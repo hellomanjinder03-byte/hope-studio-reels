@@ -1,15 +1,82 @@
 {
-  "series": "Instagram update",
-  "voice": "bm_george",
-  "lang": "en-gb",
-  "speed": 1.12,
-  "caption": "Instagram told everyone what decides your reach and most people missed it. Watch time, likes per reach and sends per reach. Sends matter most for reaching new people. Send this to someone whose reels are stuck. #instagramtips #instagramalgorithm #reelstips #dubaibusiness #socialmediamarketing",
-  "sources": ["https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/"],
-  "scenes": [
-    {"type": "title", "kicker": "Straight from Instagram", "lines": ["Your reach is", "decided by", "3 numbers."], "hl": [2], "sub": "The head of Instagram said it himself.", "vo": "Your reach on Instagram is decided by three numbers. And the head of Instagram said it himself."},
-    {"type": "point", "num": "01", "label": "Watch time", "lines": ["Do they", "keep watching?"], "hl": [1], "body": "Hook them in the first 2 seconds or lose them.", "vo": "Number one, watch time. If people swipe away in the first two seconds, nothing else matters."},
-    {"type": "point", "num": "02", "label": "Likes per reach", "lines": ["Likes help your", "followers see it."], "hl": [1], "body": "Likes matter most for people who already follow you.", "vo": "Number two, likes per reach. This decides how many of your own followers see your post."},
-    {"type": "point", "num": "03", "label": "Sends per reach", "lines": ["Sends bring", "new people."], "hl": [1], "body": "Every DM share tells Instagram: show this to strangers.", "vo": "Number three, and the big one. Sends. Every time someone sends your reel in a DM, Instagram shows it to new people."},
-    {"type": "end", "lines": ["Make it worth", "sending."], "hl": [1], "cta": "Send this to someone whose reels are stuck", "small": "Free growth tips daily · @hopestudio.uae", "vo": "So stop asking for likes. Make something worth sending. Like this. Send it to someone whose reels are stuck."}
-  ]
+ "series": "Instagram update",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "caption": "Instagram told everyone what decides your reach and most people missed it. Watch time, likes per reach and sends per reach. Sends matter most for reaching new people. Send this to someone whose reels are stuck. #instagramtips #instagramalgorithm #reelstips #dubaibusiness #socialmediamarketing",
+ "sources": [
+  "https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Straight from Instagram",
+   "lines": [
+    "Your reach is",
+    "decided by",
+    "3 numbers."
+   ],
+   "hl": [
+    2
+   ],
+   "sub": "The head of Instagram said it himself.",
+   "vo": "Your reach on Instagram is decided by three numbers. And the head of Instagram said it himself."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Watch time",
+   "lines": [
+    "Do they",
+    "keep watching?"
+   ],
+   "hl": [
+    1
+   ],
+   "body": "Hook them in the first 2 seconds or lose them.",
+   "vo": "Number one, watch time. If people swipe away in the first two seconds, nothing else matters."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Likes per reach",
+   "lines": [
+    "Likes help your",
+    "followers see it."
+   ],
+   "hl": [
+    1
+   ],
+   "body": "Likes matter most for people who already follow you.",
+   "vo": "Number two, likes per reach. This decides how many of your own followers see your post."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Sends per reach",
+   "lines": [
+    "Sends bring",
+    "new people."
+   ],
+   "hl": [
+    1
+   ],
+   "body": "Every DM share tells Instagram: show this to strangers.",
+   "vo": "Number three, and the big one. Sends. Every time someone sends your reel in a DM, Instagram shows it to new people."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Make it worth",
+    "sending."
+   ],
+   "hl": [
+    1
+   ],
+   "cta": "Send this to someone whose reels are stuck",
+   "small": "Free growth tips daily \u00b7 @hopestudio.uae",
+   "vo": "So stop asking for likes. Make something worth sending. Like this. Send it to someone whose reels are stuck."
+  }
+ ],
+ "pitch": 0.97
 }

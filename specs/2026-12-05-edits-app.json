@@ -1,6 +1,6 @@
 {
  "series": "App of the week",
- "voice": "bm_george",
+ "voice": "bm_george:0.5+bm_fable:0.5",
  "caption": "Instagram has its own editing app and it is free. Edits now works on Mac and iPad too, with speed curves and audio balancing built in. Save this and send it to someone who edits on their phone. #instagramtips #reelstips #contentcreation #videoediting #dubaibusiness",
  "sources": [
   "https://www.heyorca.com/blog/instagram-social-news"
@@ -78,5 +78,6 @@
   }
  ],
  "lang": "en-gb",
- "speed": 1.12
+ "speed": 1.1,
+ "pitch": 0.97
 }

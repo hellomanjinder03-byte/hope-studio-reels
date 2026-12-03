@@ -35,7 +35,7 @@ Series pill text (pick the best fit): Instagram update · Turn this on · App of
 ## Build
 pip install --break-system-packages kokoro-onnx soundfile numpy playwright
 python3 make_reel.py specs/<f>.json reels/<f>.mp4
-Voice: Higgsfield preset "Arthur" (seed_audio, voice_id 30fc8796-ceb6-4a66-b3a7-4a145ef7f346) when Higgsfield has credits and the file downloads; put each line's file path in the scene's "audio" field. Otherwise Kokoro bm_george, lang en-gb, speed 1.12.
+Voice (free, runs locally): "voice": "bm_george:0.5+bm_fable:0.5", "lang": "en-gb", "speed": 1.1, "pitch": 0.97. Online voice services (ElevenLabs, Higgsfield) are not used.
 
 ## Post
 Push to main. URL: https://cdn.jsdelivr.net/gh/hellomanjinder03-byte/hope-studio-reels@main/reels/<f>.mp4

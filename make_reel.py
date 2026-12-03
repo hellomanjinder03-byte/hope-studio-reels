@@ -31,6 +31,19 @@ def ensure_models():
             subprocess.run(["curl", "-sSL", "-o", p, MODEL_URL + f], check=True)
     return os.path.join(CACHE, "kokoro-v1.0.onnx"), os.path.join(CACHE, "voices-v1.0.bin")
 
+DEFAULT_VOICE = "bm_george:0.5+bm_fable:0.5"
+
+def voice_style(k, v):
+    """'bm_george' or a blend like 'bm_george:0.5+bm_fable:0.5'."""
+    if "+" not in v and ":" not in v:
+        return v
+    st = None
+    for part in v.split("+"):
+        name, w = (part.split(":") + ["1"])[:2]
+        x = k.get_voice_style(name) * float(w)
+        st = x if st is None else st + x
+    return st
+
 def voice_lines(spec):
     from kokoro_onnx import Kokoro
     m, v = ensure_models()
@@ -41,7 +54,12 @@ def voice_lines(spec):
             wav = os.path.join(CACHE, "ext.wav")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", s["audio"], "-ac", "1", "-ar", "24000", wav], check=True)
             a, sr = sf.read(wav, dtype="float32"); out.append((a, sr)); continue
-        a, sr = k.create(s["vo"], voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.08), lang=spec.get("lang", "en-us"))
+        a, sr = k.create(s["vo"], voice=voice_style(k, spec.get("voice", DEFAULT_VOICE)), speed=spec.get("speed", 1.08), lang=spec.get("lang", "en-us"))
+        p = spec.get("pitch", 1.0)
+        if p != 1.0:  # lower or raise pitch, keep speed
+            raw = os.path.join(CACHE, "p_in.wav"); shifted = os.path.join(CACHE, "p_out.wav"); sf.write(raw, a, sr)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"asetrate={int(sr*p)},aresample={sr},atempo={1/p:.4f}", shifted], check=True)
+            a, sr = sf.read(shifted, dtype="float32")
         out.append((a.astype(np.float32), sr))
     return out
 
