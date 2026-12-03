@@ -1,0 +1,13 @@
+{
+  "series": "App of the week",
+  "voice": "am_michael",
+  "caption": "Instagram has its own editing app and it is free. Edits now works on Mac and iPad too, with speed curves and audio balancing built in. Save this and send it to someone who edits on their phone. #instagramtips #reelstips #contentcreation #videoediting #dubaibusiness",
+  "sources": ["https://www.heyorca.com/blog/instagram-social-news"],
+  "scenes": [
+    {"type": "title", "kicker": "App of the week", "lines": ["Instagram has", "its own editing", "app. It's free."], "hl": [2], "sub": "Most founders still don't use it.", "vo": "Instagram has its own video editing app, and it's completely free."},
+    {"type": "point", "num": "01", "label": "What it is", "lines": ["It's called", "Edits."], "hl": [1], "body": "Made by Instagram, built just for reels.", "vo": "It's called Edits, and it's built by Instagram just for reels."},
+    {"type": "point", "num": "02", "label": "New this month", "lines": ["Now on", "Mac and iPad."], "hl": [1], "body": "Edit on a bigger screen when your phone feels too small.", "vo": "And now it works on Mac and iPad too, so you can edit on a bigger screen."},
+    {"type": "point", "num": "03", "label": "Try this", "lines": ["Speed curves", "and audio", "balancing."], "hl": [2], "body": "Smoother speed ramps and cleaner sound, with no extra apps.", "vo": "Try the new speed curves and audio balancing for smoother, cleaner edits."},
+    {"type": "end", "lines": ["Follow for an app", "every week."], "hl": [1], "cta": "Send this to someone who edits on their phone", "small": "New app every week · @hopestudio.uae", "vo": "Follow for a new app every week, and send this to someone who edits on their phone."}
+  ]
+}

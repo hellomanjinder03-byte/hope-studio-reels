@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+html,body{margin:0;background:#0A0A0A}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0A0A0A;color:#F4F2EE;font-family:Archivo}
+.abs{position:absolute}
+.disp{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:.95}
+.mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:4px}
+.or{color:#FF5A1F}
+.ln{display:block;white-space:nowrap}
+.mask{overflow:hidden;display:block}
+</style></head><body><div id="root"></div>
+<script>
+const OR="#FF5A1F",WH="#F4F2EE",BK="#0A0A0A",GR="#8C8C8C";
+const C=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>C((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),back=x=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const R=document.getElementById('root'),$=id=>document.getElementById(id);
+function sun(w,c,bg){const h=w*100/120;return `<svg viewBox="0 0 120 100" width="${w}" height="${h}"><path d="M14 80 A46 46 0 0 1 106 80 Z" fill="${c}"/><rect x="0" y="56" width="120" height="5" fill="${bg}"/><rect x="0" y="68" width="120" height="4" fill="${bg}"/><rect x="6" y="86" width="108" height="6" rx="3" fill="${c}"/></svg>`}
+let SERIES="",TOTAL=1;
+function chrome(){return `<div class="abs" style="left:80px;right:80px;top:150px;display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:14px">${sun(46,WH,BK)}<span style="font-family:Sora;font-size:30px;letter-spacing:-.5px"><b style="font-weight:700">hope</b><span style="font-weight:300"> studio</span></span></div>
+<span class="mono" style="font-size:20px;color:${BK};background:${OR};padding:10px 16px;border-radius:999px">${SERIES}</span></div>
+<div class="abs" style="left:80px;right:80px;top:236px;height:3px;background:rgba(244,242,238,.12)"><div id="prog" style="height:100%;width:0;background:${OR}"></div></div>
+<div class="abs mono" style="left:80px;top:1500px;font-size:20px;color:${GR}">@hopestudio.uae</div>`}
+function fit(el,maxw,cap){el.style.fontSize='100px';let m=0;el.querySelectorAll('.ln').forEach(s=>{s.style.display='inline-block';m=Math.max(m,s.getBoundingClientRect().width);s.style.display='';});el.style.fontSize=Math.min(cap,Math.floor(100*maxw/m))+'px';}
+function lines(ls,hl){return ls.map((l,i)=>`<span class="mask"><span class="ln" id="L${i}" style="transform:translateY(105%);${(hl||[]).includes(i)?'color:'+OR:''}">${l}</span></span>`).join('')}
+function riseLines(t,n,start=0.05,step=.16){for(let i=0;i<n;i++){const e=$('L'+i);if(e)e.style.transform=`translateY(${(1-eo(seg(t,start+i*step,start+i*step+.5)))*105}%)`}}
+function fadeIn(id,t,a,b,dy=30){const e=$(id);if(!e)return;const q=eo(seg(t,a,b));e.style.opacity=q;e.style.transform=`translateY(${(1-q)*dy}px)`}
+// generic scenes
+function centerBlk(){const b=$('blk');const h=b.getBoundingClientRect().height;b.style.top=Math.round(860-h/2)+'px';}
+function titleScene(o){return {d:o.d||3.4,build(){R.innerHTML=chrome()+`<div id="blk" class="abs" style="left:80px;right:80px;top:400px;display:flex;flex-direction:column">
+<div class="mono" id="kick" style="font-size:26px;color:${OR};opacity:0;margin-bottom:34px">● ${o.kicker}</div>
+<h1 id="hd" class="disp" style="margin:0">${lines(o.lines,o.hl)}</h1>
+${o.sub?`<div id="sub" style="margin-top:46px;font-size:44px;line-height:1.35;color:#C9C6C0;opacity:0">${o.sub}</div>`:''}</div>`;fit($('hd'),920,o.cap||190);centerBlk();},
+ f(t){fadeIn('kick',t,0,.4,10);riseLines(t,o.lines.length,.1,.18);fadeIn('sub',t,1.1,1.6)}}}
+function pointScene(o){return {d:o.d||4,build(){R.innerHTML=chrome()+`<div id="blk" class="abs" style="left:80px;right:80px;top:400px;display:flex;flex-direction:column">
+<div id="lab" style="display:flex;align-items:center;gap:20px;opacity:0;margin-bottom:34px"><span class="disp" style="font-size:90px;color:transparent;-webkit-text-stroke:2px ${OR};line-height:1">${o.num||''}</span><span class="mono" style="font-size:26px;color:${OR}">${o.label}</span></div>
+<h2 id="hd" class="disp" style="margin:0">${lines(o.lines,o.hl)}</h2>
+<div id="bar" style="margin-top:50px;height:6px;width:0;background:${OR}"></div>
+<div id="sub" style="margin-top:44px;font-size:46px;line-height:1.4;color:#D6D3CD;opacity:0">${o.body}</div></div>`;fit($('hd'),920,o.cap||160);centerBlk();},
+ f(t){fadeIn('lab',t,0,.4,10);riseLines(t,o.lines.length,.15,.18);$('bar').style.width=(160*eo(seg(t,.9,1.4)))+'px';fadeIn('sub',t,1.1,1.7)}}}
+function endScene(o){return {d:o.d||4,build(){R.innerHTML=chrome()+`
+<svg class="abs" style="left:0;top:0" width="1080" height="1920">${[200,300,420].map((r,i)=>`<path id="rg${i}" d="M${540-r} 1420 A${r} ${r} 0 0 1 ${540+r} 1420" fill="none" stroke="${OR}" stroke-opacity="${.55-i*.15}" stroke-width="2"/>`).join('')}<path id="core" d="M430 1420 A110 110 0 0 1 650 1420 Z" fill="${OR}"/><line x1="80" y1="1420" x2="1000" y2="1420" stroke="rgba(244,242,238,.25)" stroke-width="2"/></svg>
+<h2 id="hd" class="abs disp" style="left:80px;right:80px;top:430px;margin:0;text-align:center">${lines(o.lines,o.hl)}</h2>
+<div id="e1" class="abs" style="left:0;right:0;top:${o.ctaTop||880}px;display:flex;justify-content:center;opacity:0"><span style="display:flex;align-items:center;gap:18px;background:${WH};color:${BK};font-weight:600;font-size:40px;padding:26px 44px;border-radius:999px">${o.cta}</span></div>
+<div id="e2" class="abs mono" style="left:0;right:0;top:${(o.ctaTop||880)+150}px;text-align:center;font-size:26px;color:${GR};opacity:0">${o.small||''}</div>`;fit($('hd'),900,o.cap||150);$('hd').querySelectorAll('.ln').forEach(s=>s.style.textAlign='center')},
+ f(t){riseLines(t,o.lines.length,.05,.16);fadeIn('e1',t,.9,1.4);fadeIn('e2',t,1.3,1.8);for(let i=0;i<3;i++){const q=eo(seg(t,.1*i,1+.1*i));$('rg'+i).setAttribute('opacity',q)}$('core').setAttribute('transform',`translate(0 ${(1-eo(seg(t,0,1)))*120})`)}}}
+let S=[],cur=-1,starts=[];
+window.setup=v=>{S=window.VIDEOS[v].scenes;SERIES=window.VIDEOS[v].series;let a=0;starts=S.map(s=>{const x=a;a+=s.d;return x});TOTAL=a;cur=-1;return S.map(s=>s.d)};
+window.go=(si,t)=>{if(si!==cur){S[si].build();cur=si;}S[si].f(t);const p=$('prog');if(p)p.style.width=((starts[si]+t)/TOTAL*100)+'%';
+ const end=S[si].d;const fo=seg(t,end-.22,end);R.style.opacity=(si===S.length-1)?1:1-fo*0.0;};
+</script>
+<script src="scenes.js"></script>
+</body></html>
