@@ -48,9 +48,21 @@ def note(m):
 PROGS = [[0, 5, 3, 4], [0, 3, 5, 4], [5, 3, 0, 4], [0, 4, 5, 3]]  # scale degrees (minor)
 MINOR = [0, 2, 3, 5, 7, 8, 10]
 
-def make(seconds, seed=0):
+STYLES = {
+    # name: (bpm choices, four on the floor, clap, hat density, pad cutoff, lead amount, drum level)
+    "lofi":      ([82, 86, 90], False, 0.25, 0.5, 700, 0.22, 0.75),
+    "house":     ([120, 122, 124], True, 0.30, 1.0, 1400, 0.15, 0.9),
+    "pop":       ([100, 104, 110], False, 0.35, 0.8, 1000, 0.20, 0.9),
+    "cinematic": ([70, 76], False, 0.0, 0.0, 1800, 0.12, 0.6),
+    "trap":      ([140, 145], False, 0.40, 1.0, 900, 0.18, 0.95),
+}
+
+def make(seconds, seed=0, style=None):
     rng = np.random.default_rng(seed)
-    bpm = rng.choice([96, 100, 104, 110, 118])
+    names = list(STYLES)
+    style = style or names[seed % len(names)]
+    bpms, four, clap_amt, hat_d, cut, lead_amt, drum_lvl = STYLES[style]
+    bpm = rng.choice(bpms)
     root = 45 + int(rng.integers(0, 7))  # A2..D#3
     prog = PROGS[seed % len(PROGS)]
     beat = 60 / bpm; bar = beat * 4
@@ -89,19 +101,29 @@ def make(seconds, seed=0):
             qs = st + int(q * beat * SR)
             if qs >= n:
                 break
-            kl = min(kn, n - qs); drums[qs:qs + kl] += k[:kl]
+            kick_here = four or q in (0, 2) or style == "trap" and q == 0
+            if style == "trap" and q == 2 and rng.random() < 0.5:
+                kick_here = False
+            if style == "cinematic":
+                kick_here = q == 0 and b % 2 == 1
+            if kick_here:
+                kl = min(kn, n - qs); drums[qs:qs + kl] += k[:kl]
             dl = min(int(beat * 0.9 * SR), n - qs)
             duck[qs:qs + dl] = np.minimum(duck[qs:qs + dl], 0.35 + 0.65 * np.minimum(1, np.arange(dl) / (beat * 0.6 * SR)))
-            if q in (1, 3):
-                cl = min(int(0.25 * SR), n - qs); drums[qs:qs + cl] += 0.35 * noise_hit(cl, 22, rng)
-            for h in (0.5,) if rng.random() < 0.8 else (0.5, 0.75):
+            if clap_amt and (q in (1, 3) if style != "trap" else q == 2):
+                cl = min(int(0.25 * SR), n - qs); drums[qs:qs + cl] += clap_amt * noise_hit(cl, 22, rng)
+            if not hat_d:
+                continue
+            hats = (0.5,) if hat_d < 0.8 else ((0, 0.25, 0.5, 0.75) if style == "trap" else (0.5, 0.75) if rng.random() < 0.3 else (0.5,))
+            for h in hats:
                 hs = qs + int(h * beat * SR); hl = min(int(0.05 * SR), n - hs)
                 if hl > 0:
                     drums[hs:hs + hl] += 0.12 * noise_hit(hl, 90, rng)
         b += 1
-    pad = lowpass(pad, 900) * duck
+    pad = lowpass(pad, cut) * (duck if drum_lvl > 0.7 else 1)
+    drums *= drum_lvl
     bass = bass * duck
-    mix = 0.9 * drums + 0.5 * pad + 0.55 * bass + 0.18 * lead
+    mix = 0.9 * drums + 0.5 * pad + 0.55 * bass + lead_amt * lead
     # intro: first bar without drums feels like a lift; fade in/out
     fade_in = np.minimum(1, np.arange(n) / (0.4 * SR)); fade_out = np.clip((seconds + 0.6 - np.arange(n) / SR) / 1.2, 0, 1)
     mix *= fade_in * fade_out
@@ -112,4 +134,4 @@ def make(seconds, seed=0):
 
 if __name__ == "__main__":
     out, secs = sys.argv[1], float(sys.argv[2]); seed = int(sys.argv[3]) if len(sys.argv) > 3 else 0
-    sf.write(out, make(secs, seed), SR)
+    sf.write(out, make(secs, seed, sys.argv[4] if len(sys.argv) > 4 else None), SR)

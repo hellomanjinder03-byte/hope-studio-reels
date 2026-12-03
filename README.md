@@ -35,7 +35,7 @@ Series pill text (pick the best fit): Instagram update · Turn this on · App of
 ## Build
 pip install --break-system-packages kokoro-onnx soundfile numpy playwright
 python3 make_reel.py specs/<f>.json reels/<f>.mp4
-Background music is original, made by bgm.py, automatically ducked under the voice (each reel gets its own variation). Set "music_volume" (default 0.16) in a spec to adjust, or "music": false to turn it off.
+Background music is original, made by bgm.py, automatically ducked under the voice (5 styles: lofi, house, pop, cinematic, trap. Use a different "music_style" from the last reel in posted.md every time, matching the mood of the topic). Set "music_volume" (default 0.16) in a spec to adjust, or "music": false to turn it off.
 Voice (free, runs locally): "voice": "bm_george:0.5+bm_fable:0.5", "lang": "en-gb", "speed": 1.1, "pitch": 0.97. Online voice services (ElevenLabs, Higgsfield) are not used.
 
 ## Post

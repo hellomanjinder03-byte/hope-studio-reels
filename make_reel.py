@@ -146,7 +146,7 @@ def main(spec_path, out_path):
     if music:
         import bgm, zlib
         mwav = os.path.join(CACHE, "bgm.wav")
-        sf.write(mwav, bgm.make(total, spec.get("music_seed", zlib.crc32(os.path.basename(spec_path).encode()) % 1000)), bgm.SR)
+        sf.write(mwav, bgm.make(total, spec.get("music_seed", zlib.crc32(os.path.basename(spec_path).encode()) % 1000), spec.get("music_style")), bgm.SR)
         vol = spec.get("music_volume", 0.16)
         fc = (f"[1:a]aresample=44100,aformat=channel_layouts=stereo,asplit=2[v1][v2];"
               f"[2:a]volume={vol}[m];[m][v2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];"
