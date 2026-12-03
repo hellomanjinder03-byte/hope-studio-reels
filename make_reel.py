@@ -17,6 +17,7 @@ Scene length follows the voiceover line (min 3.2s), so voice and visuals stay in
 """
 import json, os, sys, subprocess, asyncio, shutil, urllib.request
 import numpy as np, soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.expanduser("~/.cache/hope-reels")
@@ -141,9 +142,19 @@ def main(spec_path, out_path):
         st = int((t + 0.15) * sr); track[st:st + len(a)] += a[:len(track) - st]; t += d
     wav = os.path.join(CACHE, "vo.wav"); sf.write(wav, track[:int(total * sr)], sr)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest",
-                    "-movflags", "+faststart", out_path], check=True)
+    music = spec.get("music", True)
+    if music:
+        import bgm, zlib
+        mwav = os.path.join(CACHE, "bgm.wav")
+        sf.write(mwav, bgm.make(total, spec.get("music_seed", zlib.crc32(os.path.basename(spec_path).encode()) % 1000)), bgm.SR)
+        vol = spec.get("music_volume", 0.16)
+        fc = (f"[1:a]aresample=44100,aformat=channel_layouts=stereo,asplit=2[v1][v2];"
+              f"[2:a]volume={vol}[m];[m][v2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];"
+              f"[v1][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-i", mwav, "-filter_complex", fc, "-map", "0:v", "-map", "[a]"]
+    else:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11"]
+    subprocess.run(cmd + ["-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out_path], check=True)
     print(json.dumps({"out": out_path, "seconds": round(total, 1), "scenes": durs}))
 
 if __name__ == "__main__":
