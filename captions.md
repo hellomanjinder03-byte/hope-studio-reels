@@ -1,7 +1,5 @@
-# Captions for ready reels (no dashes)
-## reels/2026-12-05-upload-quality.mp4 | Turn this on
-Your reels look blurry for one reason. Instagram squeezes your video unless you turn this on. Profile, menu, Settings and privacy, Media quality, then switch on Upload at highest quality. Save this before your next post. #instagramtips #reelstips #socialmediatips #contentcreator #dubaibusiness
-## reels/2026-12-06-hooks.mp4 | Steal this hook
-Three hooks you can copy today. Fill in the blanks with your niche and post. Save this for when you are stuck on your first line. #hooks #contentstrategy #reelstips #socialmediamarketing #dubaibusiness
-## reels/2026-12-07-edits-app.mp4 | App of the week
-(caption is inside specs/2026-12-07-edits-app.json)
+# Ready to post (oldest first). No dashes.
+## reels/2026-12-04-three-signals.mp4 | Instagram update
+Instagram told everyone what decides your reach and most people missed it. Watch time, likes per reach and sends per reach. Sends matter most for reaching new people. Send this to someone whose reels are stuck. #instagramtips #instagramalgorithm #reelstips #dubaibusiness #socialmediamarketing
+## reels/2026-12-05-edits-app.mp4 | App of the week
+Instagram has its own editing app and it is free. Edits now works on Mac and iPad too, with speed curves and audio balancing built in. Save this and send it to someone who edits on their phone. #instagramtips #reelstips #contentcreation #videoediting #dubaibusiness

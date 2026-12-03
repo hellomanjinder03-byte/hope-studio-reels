@@ -37,7 +37,11 @@ def voice_lines(spec):
     k = Kokoro(m, v)
     out = []
     for s in spec["scenes"]:
-        a, sr = k.create(s["vo"], voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.08), lang="en-us")
+        if s.get("audio"):  # pre made voice file (e.g. Higgsfield Arthur)
+            wav = os.path.join(CACHE, "ext.wav")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", s["audio"], "-ac", "1", "-ar", "24000", wav], check=True)
+            a, sr = sf.read(wav, dtype="float32"); out.append((a, sr)); continue
+        a, sr = k.create(s["vo"], voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.08), lang=spec.get("lang", "en-us"))
         out.append((a.astype(np.float32), sr))
     return out
 
@@ -60,9 +64,25 @@ def chrome_path():
             return p
     return None
 
-async def render(spec, durs, out_mp4):
+def word_times(spec, clips, durs, lead=0.15):
+    """Approximate per word timing inside each voice clip, using speech start/end and word length."""
+    caps, t = [], 0.0
+    for s, (a, sr), d in zip(spec["scenes"], clips, durs):
+        env = np.abs(a); thr = max(env.max() * 0.04, 1e-4)
+        idx = np.where(env > thr)[0]
+        s0 = idx[0] / sr if len(idx) else 0; s1 = idx[-1] / sr if len(idx) else len(a) / sr
+        words = s["vo"].split()
+        wts = [len(w.strip(".,!?:;'\"")) + 2 + (4 if w[-1] in ".,!?:;" else 0) for w in words]
+        tot = sum(wts); x = t + lead + s0
+        for w, wt in zip(words, wts):
+            dur = (s1 - s0) * wt / tot
+            caps.append({"w": w.replace('"', ''), "t0": round(x, 3), "t1": round(x + dur * 0.85, 3)}); x += dur
+        t += d
+    return caps
+
+async def render(spec, durs, out_mp4, caps=None):
     from playwright.async_api import async_playwright
-    js = "window.VIDEOS=window.VIDEOS||{};window.VIDEOS.custom={series:%s,scenes:[%s]};" % (
+    js = "window.CAPS=%s;" % json.dumps(caps or []) + "window.VIDEOS=window.VIDEOS||{};window.VIDEOS.custom={series:%s,scenes:[%s]};" % (
         json.dumps(spec["series"]), ",".join(scene_js(s, d) for s, d in zip(spec["scenes"], durs)))
     tmpdir = os.path.join(CACHE, "render"); shutil.rmtree(tmpdir, ignore_errors=True); os.makedirs(tmpdir)
     async with async_playwright() as p:
@@ -93,9 +113,10 @@ async def render(spec, durs, out_mp4):
 def main(spec_path, out_path):
     spec = json.load(open(spec_path))
     clips = voice_lines(spec)
-    durs = [round(max(s.get("min", 3.2), len(a) / sr + 0.7), 2) for s, (a, sr) in zip(spec["scenes"], clips)]
+    durs = [round(max(s.get("min", 3.2), len(a) / sr + 0.45), 2) for s, (a, sr) in zip(spec["scenes"], clips)]
     silent = os.path.join(CACHE, "silent.mp4")
-    asyncio.run(render(spec, durs, silent))
+    caps = word_times(spec, clips, durs) if spec.get("captions", True) else []
+    asyncio.run(render(spec, durs, silent, caps))
     sr = clips[0][1]; total = sum(durs)
     track = np.zeros(int((total + 0.5) * sr), dtype=np.float32); t = 0
     for (a, _), d in zip(clips, durs):

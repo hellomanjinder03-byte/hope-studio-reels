@@ -1,19 +1,45 @@
 # Hope Studio daily reels
 
-Faceless animated reels for @hopestudio.uae. Posted every day at 7 pm Dubai, fully automatic.
+Faceless animated reels for @hopestudio.uae. 3 a day: 9 am, 1 pm, 7 pm Dubai. Fully automatic.
 
-## Series rotation (by day of year, mod 5)
-0 Instagram update · 1 Turn this on · 2 App of the week · 3 Steal this hook · 4 Before you post
+## The strategy
+Give away so much real value that viewers think: "if this is free, imagine working with them."
+Audience: Dubai business owners first (real estate, clinics, restaurants, salons, coaches, founders), creators and personal brands second.
+Instagram ranks by watch time, likes per reach and sends per reach. Sends bring new people. So every reel must be something a viewer would DM to a friend, partner or their social media person.
 
-## Daily run
-1. Pick today's series. Research the topic on the web.
-2. Safety rule: news (Instagram update, app news) goes out only if confirmed by an official Instagram or Meta source, or two reliable outlets. Otherwise switch to an evergreen series for the day.
-3. Write `specs/YYYY-MM-DD-slug.json` (see existing specs). 5 scenes: title, 3 points, end. Short lines, one orange highlight per scene, plain words.
-4. `pip install --break-system-packages kokoro-onnx soundfile playwright numpy && python3 make_reel.py specs/<f>.json reels/<f>.mp4`
-5. Look at 5 frames before posting.
-6. Commit and push to main. Video URL: `https://cdn.jsdelivr.net/gh/hellomanjinder03-byte/hope-studio-reels@main/reels/<f>.mp4`
-7. Post through Composio Instagram: create container via Graph API proxy with `media_type=REELS`, `video_url`, `caption`, `is_ai_generated=true`; wait until FINISHED; publish.
-8. Log the permalink in `posted.md`.
+## Slots
+- 9 am: quick win (a setting, an app, a 10 second fix)
+- 1 pm: strategy (algorithm truths, mistakes, what is working now, Dubai specific angles)
+- 7 pm: the most shareable idea of the day (news, myth busting, hooks to steal, "send this to")
 
-## Caption rules
-Hook line, 2 short sentences of value, a share or save ask, 5 hashtags. No hyphens or dashes anywhere. Never mention team locations.
+Series pill text (pick the best fit): Instagram update · Turn this on · App of the week · Steal this hook · Before you post · Growth truth · Stop doing this · Dubai business
+
+## Finding topics (every run)
+1. Web search what is new or working this week: Instagram/Meta announcements, Edits, Threads, WhatsApp Business, AI tools, Google Business Profile, what top creators and agencies are posting about.
+2. Prefer topics that are proven (talked about by several sources, or a format already going viral) over clever ideas.
+3. Never repeat a topic in posted.md.
+4. Safety: news only if confirmed by an official Instagram or Meta source or two reliable outlets.
+
+## Writing a reel
+- Hook (scene 1): a specific promise, warning or surprising fact in under 2 seconds. Numbers beat adjectives.
+- 3 points: each one concrete and doable today. No fluff, no vague advice.
+- End: a reason to send it ("Send this to someone who...") or save it.
+- Voice lines are spoken naturally, short sentences, 20 to 35 seconds total.
+- Plain English. No hyphens or dashes anywhere. Never mention where the team is located.
+
+## Double check (required before posting)
+1. Sense check: read every screen line and voice line in order. Does it make sense to a busy shop owner with no context? Is every claim true and sourced? Is each step correct in the current app?
+2. Render, then look at frames from every scene: no overflowing, overlapping or cut text, captions readable.
+3. Score it 1 to 10 for "would someone DM this to a friend". Below 8, rewrite and re-render.
+
+## Build
+pip install --break-system-packages kokoro-onnx soundfile numpy playwright
+python3 make_reel.py specs/<f>.json reels/<f>.mp4
+Voice: Higgsfield preset "Arthur" (seed_audio, voice_id 30fc8796-ceb6-4a66-b3a7-4a145ef7f346) when Higgsfield has credits and the file downloads; put each line's file path in the scene's "audio" field. Otherwise Kokoro bm_george, lang en-gb, speed 1.12.
+
+## Post
+Push to main. URL: https://cdn.jsdelivr.net/gh/hellomanjinder03-byte/hope-studio-reels@main/reels/<f>.mp4
+Composio Instagram proxy: POST /40396750086636020/media (media_type=REELS, video_url, caption, share_to_feed=true, is_ai_generated=true), wait for FINISHED, POST /40396750086636020/media_publish. Log in posted.md.
+
+## Captions
+Hook line, two short value sentences, a send or save ask, 5 hashtags including #dubaibusiness. No dashes.

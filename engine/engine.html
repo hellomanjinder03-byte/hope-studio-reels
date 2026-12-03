@@ -8,7 +8,9 @@ html,body{margin:0;background:#0A0A0A}
 .or{color:#FF5A1F}
 .ln{display:block;white-space:nowrap}
 .mask{overflow:hidden;display:block}
-</style></head><body><div id="root"></div>
+#capt{position:absolute;left:70px;right:70px;text-align:center;font-family:Anton;font-size:88px;line-height:1.05;text-transform:uppercase;color:#F4F2EE;text-shadow:0 6px 24px rgba(0,0,0,.85),0 0 4px #000}
+#capt span{display:inline-block;margin:0 12px}
+</style></head><body><div id="root"></div><div id="cap" style="position:absolute;left:0;top:0;width:1080px;height:0;pointer-events:none"></div>
 <script>
 const OR="#FF5A1F",WH="#F4F2EE",BK="#0A0A0A",GR="#8C8C8C";
 const C=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>C((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),back=x=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
@@ -25,7 +27,7 @@ function lines(ls,hl){return ls.map((l,i)=>`<span class="mask"><span class="ln" 
 function riseLines(t,n,start=0.05,step=.16){for(let i=0;i<n;i++){const e=$('L'+i);if(e)e.style.transform=`translateY(${(1-eo(seg(t,start+i*step,start+i*step+.5)))*105}%)`}}
 function fadeIn(id,t,a,b,dy=30){const e=$(id);if(!e)return;const q=eo(seg(t,a,b));e.style.opacity=q;e.style.transform=`translateY(${(1-q)*dy}px)`}
 // generic scenes
-function centerBlk(){const b=$('blk');const h=b.getBoundingClientRect().height;b.style.top=Math.round(860-h/2)+'px';}
+function centerBlk(){const b=$('blk');const h=b.getBoundingClientRect().height;b.style.top=Math.round(800-h/2)+'px';}
 function titleScene(o){return {d:o.d||3.4,build(){R.innerHTML=chrome()+`<div id="blk" class="abs" style="left:80px;right:80px;top:400px;display:flex;flex-direction:column">
 <div class="mono" id="kick" style="font-size:26px;color:${OR};opacity:0;margin-bottom:34px">● ${o.kicker}</div>
 <h1 id="hd" class="disp" style="margin:0">${lines(o.lines,o.hl)}</h1>
@@ -45,8 +47,12 @@ function endScene(o){return {d:o.d||4,build(){R.innerHTML=chrome()+`
  f(t){riseLines(t,o.lines.length,.05,.16);fadeIn('e1',t,.9,1.4);fadeIn('e2',t,1.3,1.8);for(let i=0;i<3;i++){const q=eo(seg(t,.1*i,1+.1*i));$('rg'+i).setAttribute('opacity',q)}$('core').setAttribute('transform',`translate(0 ${(1-eo(seg(t,0,1)))*120})`)}}}
 let S=[],cur=-1,starts=[];
 window.setup=v=>{S=window.VIDEOS[v].scenes;SERIES=window.VIDEOS[v].series;let a=0;starts=S.map(s=>{const x=a;a+=s.d;return x});TOTAL=a;cur=-1;return S.map(s=>s.d)};
+window.CAPS=window.CAPS||[];let CH=null;
+function chunks(){if(CH)return CH;CH=[];let c=[];window.CAPS.forEach((w,i)=>{c.push(w);const brk=/[.,!?:;]$/.test(w.w)||c.length>=3;if(brk||i===window.CAPS.length-1){CH.push(c);c=[]}});return CH}
+function drawCap(gt,last){const cs=chunks();let k=-1;for(let i=0;i<cs.length;i++){if(gt>=cs[i][0].t0-.05)k=i}const box=$('cap');if(k<0||gt>cs[k][cs[k].length-1].t1+.35){box.innerHTML='';return}
+ const top=last?1215:1300;box.innerHTML=`<div id="capt" style="top:${top}px">${cs[k].map(w=>{const on=gt>=w.t0&&gt<w.t1+.08;const q=eo(seg(gt,w.t0,w.t0+.12));return `<span style="color:${on?OR:WH};transform:scale(${on?0.9+0.1*back(q):1})">${w.w.replace(/[.,!?:;]$/,'')}</span>`}).join('')}</div>`}
 window.go=(si,t)=>{if(si!==cur){S[si].build();cur=si;}S[si].f(t);const p=$('prog');if(p)p.style.width=((starts[si]+t)/TOTAL*100)+'%';
- const end=S[si].d;const fo=seg(t,end-.22,end);R.style.opacity=(si===S.length-1)?1:1-fo*0.0;};
+ drawCap(starts[si]+t,si===S.length-1);const end=S[si].d;const fo=seg(t,end-.22,end);R.style.opacity=(si===S.length-1)?1:1-fo*0.0;};
 </script>
 <script src="scenes.js"></script>
 </body></html>
