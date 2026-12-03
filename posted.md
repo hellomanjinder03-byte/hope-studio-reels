@@ -2,3 +2,5 @@
 | Date (Dubai) | Series | File | Link |
 |---|---|---|---|
 | 2026-12-04 | Instagram update | reels/2026-12-04-ai-labels.mp4 | https://www.instagram.com/reel/DggESO4xHOW/ |
+| 2026-12-04 01:48 | App of the week | Edits app on Mac and iPad, speed curves, audio balancing (music: house) | reels/2026-12-05-edits-app.mp4 | https://www.instagram.com/reel/DggIIpiMy30/ |
+| 2026-12-04 01:48 | Instagram update | 3 numbers that decide your reach (music: pop) | reels/2026-12-04-three-signals.mp4 | https://www.instagram.com/reel/DggIIjlMdqu/ |
