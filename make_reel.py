@@ -86,6 +86,7 @@ def chrome_path():
 def word_times(spec, clips, durs, lead=0.15):
     """Approximate per word timing inside each voice clip, using speech start/end and word length."""
     caps, t = [], 0.0
+    for s in spec["scenes"]: s["_W"] = []
     for s, (a, sr), d in zip(spec["scenes"], clips, durs):
         env = np.abs(a); thr = max(env.max() * 0.04, 1e-4)
         idx = np.where(env > thr)[0]
@@ -95,9 +96,67 @@ def word_times(spec, clips, durs, lead=0.15):
         tot = sum(wts); x = t + lead + s0
         for w, wt in zip(words, wts):
             dur = (s1 - s0) * wt / tot
-            caps.append({"w": w.replace('"', ''), "t0": round(x, 3), "t1": round(x + dur * 0.85, 3)}); x += dur
+            caps.append({"w": w.replace('"', ''), "t0": round(x, 3), "t1": round(x + dur * 0.85, 3)})
+            s["_W"].append({"w": w, "t": round(x - t, 3)}); x += dur
         t += d
     return caps
+
+async def render2(spec, durs, out_mp4, caps):
+    """Engine 2: motion graphics, visuals synced to voice, transitions. Returns sound effect cues."""
+    from playwright.async_api import async_playwright
+    scenes = []
+    for s, d in zip(spec["scenes"], durs):
+        o = {k: v for k, v in s.items() if not k.startswith("_") and k not in ("vo", "audio")}
+        o["d"] = d; o["W"] = s.get("_W", []); scenes.append(o)
+    js = "window.CAPS=%s;window.REEL=%s;" % (json.dumps(caps or []), json.dumps({"series": spec["series"], "scenes": scenes}))
+    tmpdir = os.path.join(CACHE, "render"); shutil.rmtree(tmpdir, ignore_errors=True); os.makedirs(tmpdir)
+    async with async_playwright() as p:
+        cp = chrome_path()
+        b = await (p.chromium.launch(executable_path=cp) if cp else p.chromium.launch())
+        pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+        await pg.goto("file://" + os.path.join(HERE, "engine", "engine2.html"))
+        await pg.add_script_tag(content=js)
+        await pg.evaluate("""Promise.all(['100px Anton','30px Sora','700 30px Sora','300 30px Sora','20px "JetBrains Mono"','40px Archivo','600 40px Archivo'].map(f=>document.fonts.load(f)))""")
+        sfx = await pg.evaluate("setup()")
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
+                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS), out_mp4], stdin=subprocess.PIPE)
+        for si, d in enumerate(durs):
+            for f in range(round(d * FPS)):
+                await pg.evaluate(f"go({si},{f / FPS})")
+                ff.stdin.write(await pg.screenshot(type="jpeg", quality=92))
+        ff.stdin.close()
+        if ff.wait() != 0:
+            raise RuntimeError("ffmpeg failed")
+        await b.close()
+    return sfx
+
+def sfx_track(cues, total, sr):
+    """Small synthesized sound effects (whoosh, pop, click, thud) placed at visual beats."""
+    rng = np.random.default_rng(7); out = np.zeros(int((total + 1) * sr), dtype=np.float32)
+    def env(n, a=0.01, r=None):
+        e = np.ones(n); k = max(1, int(a * sr)); e[:k] = np.linspace(0, 1, k); return e
+    def whoosh(L=0.38, lo=300, hi=3800, v=0.32):
+        n = int(L * sr); x = rng.standard_normal(n); t = np.linspace(0, 1, n)
+        fc = lo + (hi - lo) * np.sin(np.pi * t) ** 2; y = np.zeros(n); a = 0.0
+        for i in range(n):  # one pole low pass with moving cutoff
+            al = 1 - np.exp(-2 * np.pi * fc[i] / sr); a += al * (x[i] - a); y[i] = a
+        return (y / (np.abs(y).max() + 1e-9) * np.sin(np.pi * t) ** 1.5 * v).astype(np.float32)
+    def pop(v=0.28):
+        n = int(0.09 * sr); t = np.arange(n) / sr; f = 1100 * np.exp(-t * 18) + 380
+        return (np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 38) * v).astype(np.float32)
+    def click(v=0.22):
+        n = int(0.03 * sr); t = np.arange(n) / sr
+        return (rng.standard_normal(n) * np.exp(-t * 260) * v + np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 200) * v * .6).astype(np.float32)
+    def thud(v=0.55):
+        n = int(0.32 * sr); t = np.arange(n) / sr; f = 140 * np.exp(-t * 9) + 45
+        body = np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 11)
+        return ((body + rng.standard_normal(n) * np.exp(-t * 90) * .3) * v).astype(np.float32)
+    bank = {"whoosh": whoosh(), "whoosh2": whoosh(0.3, 600, 5000, 0.2), "pop": pop(), "click": click(), "thud": thud()}
+    for c in cues:
+        snd = bank.get(c["k"]); st = int(max(0, c["t"]) * sr)
+        if snd is None or st >= len(out): continue
+        seg_ = snd[:len(out) - st]; out[st:st + len(seg_)] += seg_
+    return out[:int(total * sr)]
 
 async def render(spec, durs, out_mp4, caps=None):
     from playwright.async_api import async_playwright
@@ -132,15 +191,20 @@ async def render(spec, durs, out_mp4, caps=None):
 def main(spec_path, out_path):
     spec = json.load(open(spec_path))
     clips = voice_lines(spec)
-    durs = [round(max(s.get("min", 3.2), len(a) / sr + 0.45), 2) for s, (a, sr) in zip(spec["scenes"], clips)]
+    v2 = spec.get("engine", 2) == 2
+    gap = 0.3 if v2 else 0.45
+    durs = [round(max(s.get("min", 2.4 if v2 else 3.2), len(a) / sr + gap), 2) for s, (a, sr) in zip(spec["scenes"], clips)]
     silent = os.path.join(CACHE, "silent.mp4")
     caps = word_times(spec, clips, durs) if spec.get("captions", True) else []
-    asyncio.run(render(spec, durs, silent, caps))
+    cues = asyncio.run(render2(spec, durs, silent, caps)) if v2 else (asyncio.run(render(spec, durs, silent, caps)) or [])
     sr = clips[0][1]; total = sum(durs)
     track = np.zeros(int((total + 0.5) * sr), dtype=np.float32); t = 0
     for (a, _), d in zip(clips, durs):
         st = int((t + 0.15) * sr); track[st:st + len(a)] += a[:len(track) - st]; t += d
-    wav = os.path.join(CACHE, "vo.wav"); sf.write(wav, track[:int(total * sr)], sr)
+    track = track[:int(total * sr)]
+    if cues and spec.get("sfx", True):
+        track = track + sfx_track(cues, total, sr) * spec.get("sfx_volume", 1.0)
+    wav = os.path.join(CACHE, "vo.wav"); sf.write(wav, track, sr)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     music = spec.get("music", True)
     if music:

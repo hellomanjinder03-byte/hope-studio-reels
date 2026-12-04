@@ -1,0 +1,107 @@
+{
+ "engine": 2,
+ "series": "Before you post",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "trap",
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Instagram confirmed",
+   "lines": [
+    "3 myths",
+    "*killing* your reach"
+   ],
+   "visual": {
+    "kind": "stack",
+    "items": [
+     "More hashtags, more reach",
+     "Never edit a caption",
+     "Scheduled posts flop"
+    ]
+   },
+   "vo": "Three Instagram myths are killing your reach. Instagram says all three are false."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Hashtags",
+   "lines": [
+    "Hashtags do not",
+    "grow *reach*"
+   ],
+   "visual": {
+    "kind": "myth",
+    "myth": "30 hashtags means more reach",
+    "truth": "Max 5 now. Use them to say what it is about.",
+    "strike_at": "false",
+    "flip_at": "grow"
+   },
+   "vo": "Myth one. More hashtags means more reach. False. Hashtags do not grow your reach, and you can only use five now."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Captions",
+   "lines": [
+    "Fix the typo.",
+    "Reach is *safe*."
+   ],
+   "visual": {
+    "kind": "compose",
+    "title": "Edit info",
+    "button": "Done",
+    "from": "Fresh coffe every morning",
+    "typo": "coffe",
+    "text": "Fresh coffee every morning",
+    "fix_at": "nothing",
+    "tap_at": "spot",
+    "toast": "Saved. Nothing reset."
+   },
+   "vo": "Myth two. Editing your caption resets your reach. Instagram says nothing gets reset. Spot a typo? Just fix it."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Scheduling",
+   "lines": [
+    "Scheduled posts",
+    "are *not* punished"
+   ],
+   "visual": {
+    "kind": "calendar",
+    "title": "December",
+    "days": 12,
+    "fill_at": "head",
+    "done_at": "batch",
+    "toast": "12 posts scheduled"
+   },
+   "vo": "Myth three. Scheduled posts get less reach. The head of Instagram said no. So batch your whole month in one afternoon."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Know someone",
+    "who *still believes*",
+    "*these?*"
+   ],
+   "visual": {
+    "kind": "chat",
+    "name": "Your friend",
+    "msgs": [
+     {
+      "me": true,
+      "reel": true,
+      "t": ""
+     },
+     {
+      "t": "Wait, I do all three"
+     }
+    ]
+   },
+   "vo": "Know someone who still believes these? Send this to them."
+  }
+ ]
+}
