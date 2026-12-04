@@ -1,0 +1,86 @@
+{
+ "series": "Growth truth",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "house",
+ "caption": "One carousel can get three chances to be seen, and most businesses waste all three. Put your hook on slide one, a second hook on slide two, and add music so it can show up in Reels. Send this to whoever makes your posts. #instagramtips #instagramcarousel #contentstrategy #dubaibusiness #socialmediamarketing",
+ "sources": [
+  "https://uppbeat.io/blog/creator-news/whats-working-on-instagram-right-now-carousels-and-sends-says-adam-mosseri",
+  "https://onlinemarketing.de/social-media-marketing/carousels-musik-im-reels-bereich",
+  "https://ccstartup.com/blog/2024/10/21/why-instagram-carousels-sometimes-start-on-the-second-slide/",
+  "https://planoly.com/blog/instagram-carousels-are-making-a-comeback"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Straight from Instagram",
+   "lines": [
+    "One carousel.",
+    "Three chances",
+    "to be seen."
+   ],
+   "hl": [
+    1
+   ],
+   "sub": "Most businesses waste all three.",
+   "vo": "One carousel post can get three chances to be seen. Most businesses waste all three."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Slide one",
+   "lines": [
+    "Put a hook",
+    "on slide one."
+   ],
+   "hl": [
+    0
+   ],
+   "body": "Big text with a clear promise. Not just a logo or a photo.",
+   "vo": "Chance one. Your first slide. Instagram itself says put text on it. A clear promise, not just your logo."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Slide two",
+   "lines": [
+    "Slide two is",
+    "a second hook."
+   ],
+   "hl": [
+    1
+   ],
+   "body": "Scroll past it and Instagram can show it again, starting on slide two.",
+   "vo": "Chance two. If someone scrolls past, Instagram can show the post again, starting on slide two. So make slide two a hook too."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Add music",
+   "lines": [
+    "Add music",
+    "before you post."
+   ],
+   "hl": [
+    0
+   ],
+   "body": "Carousels with music can show up in Reels, in front of new people.",
+   "vo": "Chance three. Add music before you post. Carousels with music can show up in Reels, in front of people who do not follow you."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Three chances.",
+    "Use all three."
+   ],
+   "hl": [
+    1
+   ],
+   "cta": "Send this to whoever makes your posts",
+   "small": "Free growth tips daily · @hopestudio.uae",
+   "vo": "Three chances. Use all three. Send this to whoever makes your posts."
+  }
+ ]
+}
