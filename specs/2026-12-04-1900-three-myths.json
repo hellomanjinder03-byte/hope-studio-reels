@@ -1,0 +1,62 @@
+{
+ "series": "Before you post",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "trap",
+ "caption": "Three Instagram myths that Instagram itself says are false. Hashtags will not grow your reach, fixing a caption does not reset anything, and scheduled posts are not punished. Send this to someone who still believes these. #instagramtips #instagrammyths #contentstrategy #dubaibusiness #socialmediamarketing",
+ "sources": [
+  "https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/",
+  "https://www.businesstoday.in/technology/news/story/no-more-hashtag-stuffing-instagram-limits-hashtag-usage-to-just-5-per-reel-and-post-507444-2025-12-19",
+  "https://onlinemarketing.de/social-media-marketing/instagram-chef-caption-mythos",
+  "https://planoly.com/blog/debunking-common-instagram-myths",
+  "https://planoly.com/blog/does-scheduling-your-posts-affect-your-post-reach",
+  "https://metricool.com/does-scheduling-social-media-posts-affect-reach/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Straight from Instagram",
+   "lines": ["3 myths", "wasting your", "time."],
+   "hl": [0],
+   "sub": "Instagram itself says they are false.",
+   "vo": "Three Instagram myths are wasting your time. Instagram itself says they are false."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Hashtags",
+   "lines": ["Hashtags do not", "grow your reach."],
+   "hl": [1],
+   "body": "You can only use 5 now. Use them to say what the post is about.",
+   "vo": "Myth one. More hashtags means more reach. The head of Instagram says hashtags do not grow your reach. And you can only use five now. Use them to say what your post is about."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Captions",
+   "lines": ["Fix the typo.", "Reach is safe."],
+   "hl": [0],
+   "body": "Editing a caption after you post does not reset anything.",
+   "vo": "Myth two. Editing your caption kills your reach. Instagram says nothing gets reset. Spot a typo? Just fix it."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Scheduling",
+   "lines": ["Scheduled posts", "are not punished."],
+   "hl": [1],
+   "body": "Plan your whole week in one sitting. Reach stays the same.",
+   "vo": "Myth three. Scheduled posts get less reach. The head of Instagram said no. Scheduling does not change your reach. So plan your whole week in one sitting."
+  },
+  {
+   "type": "end",
+   "lines": ["Stop guessing.", "Start posting."],
+   "hl": [1],
+   "cta": "Send this to someone who still believes these",
+   "small": "Free growth tips daily · @hopestudio.uae",
+   "vo": "Stop guessing. Start posting. Send this to someone who still believes these."
+  }
+ ]
+}
