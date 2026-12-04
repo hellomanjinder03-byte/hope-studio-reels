@@ -5,3 +5,4 @@
 | 2026-12-04 01:48 | App of the week | Edits app on Mac and iPad, speed curves, audio balancing (music: house) | reels/2026-12-05-edits-app.mp4 | https://www.instagram.com/reel/DggIIpiMy30/ |
 | 2026-12-04 01:48 | Instagram update | 3 numbers that decide your reach (music: pop) | reels/2026-12-04-three-signals.mp4 | https://www.instagram.com/reel/DggIIjlMdqu/ |
 | 2026-12-04 09:00 | Turn this on | Trial reels: test a reel on non followers first (music: lofi) | reels/2026-12-04-0900-trial-reels.mp4 | https://www.instagram.com/reel/Dgg3vqMBuhw/ |
+| 2026-12-04 13:00 | Growth truth | One carousel, three chances: hook on slide one, second hook on slide two, add music (music: house) | reels/2026-12-04-1300-carousel-chances.mp4 | https://www.instagram.com/reel/DghVRxoIpZX/ |
