@@ -1,0 +1,84 @@
+{
+ "series": "Turn this on",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "lofi",
+ "caption": "Stop testing new reels on your followers. Instagram lets you show a reel to people who do not follow you first. Check the numbers in about a day and only share the winners with everyone. Send this to whoever posts your reels. #instagramtips #reelstips #trialreels #dubaibusiness #socialmediamarketing",
+ "sources": [
+  "https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers-first/",
+  "https://superprofile.bio/guides/instagram-trial-reels"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Hidden Instagram button",
+   "lines": [
+    "Test your reel",
+    "on strangers",
+    "first."
+   ],
+   "hl": [
+    1
+   ],
+   "sub": "Your followers never see the flops.",
+   "vo": "Scared a reel will flop? Instagram lets you test it on strangers first. Your followers never see the misses."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Tap Trial",
+   "lines": [
+    "Tap Trial",
+    "before sharing."
+   ],
+   "hl": [
+    0
+   ],
+   "body": "It goes to people who do not follow you yet.",
+   "vo": "Step one. Make your reel as normal. Before you share it, tap Trial. It only goes to people who do not follow you yet."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Wait a day",
+   "lines": [
+    "Check the",
+    "numbers."
+   ],
+   "hl": [
+    1
+   ],
+   "body": "In about 24 hours you see views, likes, comments and shares.",
+   "vo": "Step two. After about a day, check the views, likes, comments and shares. Instagram even compares it with your past trials."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Share the winners",
+   "lines": [
+    "Only share",
+    "the winners."
+   ],
+   "hl": [
+    1
+   ],
+   "body": "Tap Share to everyone, or turn on auto share in Trial settings.",
+   "vo": "Step three. If it does well, tap share to everyone. Or turn on auto share in trial settings, and Instagram does it for you."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Test first.",
+    "Post winners."
+   ],
+   "hl": [
+    1
+   ],
+   "cta": "Send this to whoever posts your reels",
+   "small": "Free growth tips daily · @hopestudio.uae",
+   "vo": "Test first. Post only the winners. Send this to whoever posts your reels."
+  }
+ ]
+}
