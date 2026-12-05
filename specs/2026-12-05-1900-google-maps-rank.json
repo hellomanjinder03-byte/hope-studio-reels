@@ -1,0 +1,113 @@
+{
+ "engine": 2,
+ "series": "Dubai business",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "house",
+ "caption": "Your competitor shows up first on Google Maps and you do not? Google says nobody can pay for a better local ranking. Get your profile verified, fill in every box including holiday hours, and reply to every review. Send this to a business owner who is hard to find on Google. #googlemaps #googlebusinessprofile #localseo #dubaibusiness #smallbusinessuae",
+ "sources": [
+  "https://support.google.com/business/answer/7091?hl=en"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Straight from Google",
+   "lines": [
+    "Get found on",
+    "*Google Maps*"
+   ],
+   "visual": {
+    "kind": "stack",
+    "items": [
+     "Pay for a better ranking",
+     "Set it and forget it",
+     "Ignore your reviews"
+    ],
+    "stamp": "WRONG"
+   },
+   "vo": "Your competitor shows up first on Google Maps? Google says you cannot pay for that. Do these three things. Number three takes one minute."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Verify",
+   "lines": [
+    "Get *verified*",
+    "first"
+   ],
+   "visual": {
+    "kind": "myth",
+    "myth": "My listing is live, so I am done",
+    "truth": "Verified profiles are more likely to show up",
+    "truth_label": "GOOGLE SAYS",
+    "strike_at": "verified",
+    "flip_at": "Google"
+   },
+   "vo": "One. Check that your profile is verified. Google says verified businesses are more likely to show up."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Details",
+   "lines": [
+    "Fill in *every*",
+    "box"
+   ],
+   "visual": {
+    "kind": "steps",
+    "items": [
+     "The right category",
+     "Hours and holiday hours",
+     "Extras like parking"
+    ],
+    "at": "category",
+    "end_at": "matches"
+   },
+   "vo": "Two. Fill in every box. Category, hours, holiday hours, even parking. Google matches you to more searches."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Reviews",
+   "lines": [
+    "Reply to *every*",
+    "review"
+   ],
+   "visual": {
+    "kind": "compose",
+    "title": "Reply to review",
+    "button": "Post",
+    "media": "star",
+    "text": "Thank you Sara! See you next week.",
+    "type_at": "Reply",
+    "tap_at": "minute",
+    "toast": "Reply posted"
+   },
+   "vo": "Three. Reply to every review, good or bad. Google says helpful replies make you stand out. It takes one minute."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Know a shop",
+    "nobody can *find?*"
+   ],
+   "visual": {
+    "kind": "chat",
+    "name": "Your friend",
+    "msgs": [
+     {
+      "me": true,
+      "reel": true,
+      "t": ""
+     },
+     {
+      "t": "Checking my profile now"
+     }
+    ]
+   },
+   "vo": "Know a business that is hard to find on Google? Send this to the owner."
+  }
+ ]
+}
