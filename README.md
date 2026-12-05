@@ -43,7 +43,8 @@ Visual kinds and their fields. Timing fields ending in _at take a word from that
 - calendar: phone calendar filling with posts. title, days, done_at, toast.
 - chat: phone DM. name, msgs [{"me":true,"reel":true,"t":""},{"t":"reply"}]. Default for the end scene.
 - icon: name (hashtag, calendar, pencil, send, eye, heart, clock, chart, bell, sparkle, lock, play, check, phone, camera, user, msg, star, money, link), orbit (3 icon names). Fallback only.
-Use at least 3 different visual kinds per reel. Sound effects (whoosh, pop, click, thud) are added automatically on transitions and visual beats.
+Use at least 3 different visual kinds per reel.
+Safe zone: keep the top 280 px empty (Instagram puts its Reels and Friends tabs and back button there). The old top bar (logo, series pill, progress bar) is hidden for this reason. Nothing new goes above the headline. Sound effects (whoosh, pop, click, thud) are added automatically on transitions and visual beats.
 Old engine: add "engine": 1 to a spec to use the previous text only style.
 
 ## Double check (required before posting)
