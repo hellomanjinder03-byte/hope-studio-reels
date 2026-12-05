@@ -9,3 +9,4 @@
 | 2026-12-04 19:00 | Before you post | 3 myths Instagram says are false: hashtags, editing captions, scheduling (music: trap) | reels/2026-12-04-1900-three-myths.mp4 | https://www.instagram.com/reel/Dgh-IbGR4GM/ |
 | 2026-12-05 09:00 | Turn this on | Fix it after posting: edit stories (15 min), replace audio on posts, edit comments (15 min) (music: pop) | reels/2026-12-05-0900-fix-after-posting.mp4 | https://www.instagram.com/reel/DgjesFRQFd-/ |
 | 2026-12-05 13:00 | Growth truth | Stop reposting: Instagram checks 30 days, a credit is not enough, collab, remix or share to story instead (music: cinematic) | reels/2026-12-05-1300-stop-reposting.mp4 | https://www.instagram.com/reel/Dgj4TRmq5M9/ |
+| 2026-12-05 19:00 | Dubai business | Get found on Google Maps, straight from Google: you cannot pay to rank, get verified, fill in every box, reply to every review (music: house) | reels/2026-12-05-1900-google-maps-rank.mp4 | https://www.instagram.com/reel/DgkjRSwBJrf/ |
