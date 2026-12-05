@@ -8,3 +8,4 @@
 | 2026-12-04 13:00 | Growth truth | One carousel, three chances: hook on slide one, second hook on slide two, add music (music: house) | reels/2026-12-04-1300-carousel-chances.mp4 | https://www.instagram.com/reel/DghVRxoIpZX/ |
 | 2026-12-04 19:00 | Before you post | 3 myths Instagram says are false: hashtags, editing captions, scheduling (music: trap) | reels/2026-12-04-1900-three-myths.mp4 | https://www.instagram.com/reel/Dgh-IbGR4GM/ |
 | 2026-12-05 09:00 | Turn this on | Fix it after posting: edit stories (15 min), replace audio on posts, edit comments (15 min) (music: pop) | reels/2026-12-05-0900-fix-after-posting.mp4 | https://www.instagram.com/reel/DgjesFRQFd-/ |
+| 2026-12-05 13:00 | Growth truth | Stop reposting: Instagram checks 30 days, a credit is not enough, collab, remix or share to story instead (music: cinematic) | reels/2026-12-05-1300-stop-reposting.mp4 | https://www.instagram.com/reel/Dgj4TRmq5M9/ |
