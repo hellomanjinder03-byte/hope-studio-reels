@@ -1,0 +1,117 @@
+{
+ "engine": 2,
+ "series": "Turn this on",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "pop",
+ "caption": "Posted a mistake on Instagram? Do not delete it. You can now edit a story for 15 minutes, swap the song on a post or carousel without losing a single like, and fix a comment for 15 minutes. Save this for your next typo and send it to someone who always deletes and reposts. #instagramtips #instagramupdate #socialmediatips #dubaibusiness #smallbusinessuae",
+ "sources": [
+  "https://9to5mac.com/2026/11/18/instagram-finally-lets-users-edit-stories-after-publishing-but-theres-a-catch/",
+  "https://gadgets.beebom.com/news/instagram-edit-stories-after-posting-15-minutes",
+  "https://techcrunch.com/2026/07/21/instagram-now-lets-you-swap-out-the-music-in-your-old-posts/",
+  "https://metricool.com/how-to-change-the-audio-on-instagram-posts/",
+  "https://techcrunch.com/2026/04/09/you-can-now-edit-your-instagram-comments/",
+  "https://www.macrumors.com/2026/04/09/instagram-edit-comments/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Before you hit delete",
+   "lines": [
+    "Posted a *mistake?*",
+    "Do not delete it"
+   ],
+   "visual": {
+    "kind": "stack",
+    "items": [
+     "Typo in your story",
+     "Wrong song on a post",
+     "Typo in a reply"
+    ],
+    "stamp": "FIXABLE"
+   },
+   "vo": "Posted a mistake? Do not delete it. Fix these three things after you post. The last one saves you with customers."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Stories",
+   "lines": [
+    "Edit your story",
+    "for *15 minutes*"
+   ],
+   "visual": {
+    "kind": "compose",
+    "title": "Edit story",
+    "button": "Done",
+    "media": "camera",
+    "from": "Open till 10pm tonihgt",
+    "typo": "tonihgt",
+    "text": "Open till 10pm tonight",
+    "fix_at": "edit",
+    "tap_at": "fifteen",
+    "toast": "Story updated. Views kept."
+   },
+   "vo": "One. Typo in your story? Tap the three dots, then edit story. You have fifteen minutes, and you keep your views."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Music",
+   "lines": [
+    "Swap the *song*.",
+    "Keep the likes."
+   ],
+   "visual": {
+    "kind": "compare",
+    "bad": "Delete and repost. Lose every like.",
+    "good": "Tap edit and replace the audio.",
+    "bad_at": "delete",
+    "good_at": "replace"
+   },
+   "vo": "Two. Wrong song on a post or carousel? Do not delete and repost. Tap edit and replace the audio. Your likes and comments stay."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Comments",
+   "lines": [
+    "Fix your reply",
+    "within *15 minutes*"
+   ],
+   "visual": {
+    "kind": "counter",
+    "from": 0,
+    "to": 15,
+    "label": "minutes to edit a comment",
+    "at": "reply",
+    "end_at": "fifteen"
+   },
+   "vo": "Three. Typo in a reply to a customer? You can now edit your comments for fifteen minutes. People only see a small edited label."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Know someone who",
+    "*deletes and reposts?*"
+   ],
+   "visual": {
+    "kind": "chat",
+    "name": "Your friend",
+    "msgs": [
+     {
+      "me": true,
+      "reel": true,
+      "t": ""
+     },
+     {
+      "t": "Wait, I deleted one yesterday"
+     }
+    ]
+   },
+   "vo": "Know someone who deletes and reposts? Send this to them."
+  }
+ ]
+}
