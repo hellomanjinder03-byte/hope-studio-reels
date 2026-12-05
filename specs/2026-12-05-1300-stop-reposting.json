@@ -1,0 +1,114 @@
+{
+ "engine": 2,
+ "series": "Growth truth",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "cinematic",
+ "caption": "Reposting other people's reels to keep your page busy? Instagram checks your last 30 days, and if most of your posts are not yours, it stops showing you to new people. A border, a watermark or a credit in the caption does not fix it. Collab, remix with your own take, or share to your story instead. Send this to the page that only reposts. #instagramtips #instagramgrowth #contentstrategy #dubaibusiness #smallbusinessuae",
+ "sources": [
+  "https://creators.instagram.com/blog/rewarding-original-creators-on-instagram",
+  "https://www.socialmediatoday.com/news/instagram-expands-originality-reach-penalties/819016/",
+  "https://petapixel.com/2026/04/30/new-instagram-policies-target-reposted-content/",
+  "https://tubefilter.com/2026/04/30/instagram-removes-algorithm-recommendations-repost-content-aggregator"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Before you repost",
+   "lines": [
+    "Reposting is",
+    "*hiding* your page"
+   ],
+   "visual": {
+    "kind": "stack",
+    "items": [
+     "Saved viral reel",
+     "Another page's meme",
+     "Copied carousel"
+    ],
+    "stamp": "REPOST"
+   },
+   "vo": "Reposting other people's content? Instagram may stop showing you to new people. Number three is how to share it the right way."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "The rule",
+   "lines": [
+    "It checks your",
+    "last *30 days*"
+   ],
+   "visual": {
+    "kind": "counter",
+    "from": 0,
+    "to": 30,
+    "label": "days Instagram looks back",
+    "at": "looks",
+    "end_at": "posts"
+   },
+   "vo": "One. Instagram looks at your last thirty days of posts. If most are not yours, new people stop seeing you. Your followers still do."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Credits",
+   "lines": [
+    "A credit is",
+    "*not enough*"
+   ],
+   "visual": {
+    "kind": "myth",
+    "myth": "Add a border and a credit",
+    "truth": "Add your own voice or opinion",
+    "truth_label": "ORIGINAL",
+    "strike_at": "enough",
+    "flip_at": "voice"
+   },
+   "vo": "Two. A border, a watermark or a credit in the caption is not enough. Add your own voice, review or opinion."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Do this",
+   "lines": [
+    "Share it the",
+    "*right way*"
+   ],
+   "visual": {
+    "kind": "steps",
+    "items": [
+     "Invite them to a collab",
+     "Remix it with your take",
+     "Share it to your story"
+    ],
+    "at": "invite",
+    "end_at": "story"
+   },
+   "vo": "Three. Love someone's post? Invite them to a collab, remix it with your own take, or share it to your story."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Know a page that",
+    "*only reposts?*"
+   ],
+   "visual": {
+    "kind": "chat",
+    "name": "Your friend",
+    "msgs": [
+     {
+      "me": true,
+      "reel": true,
+      "t": ""
+     },
+     {
+      "t": "So that is why my reach died"
+     }
+    ]
+   },
+   "vo": "Know a page that only reposts? Send this to them."
+  }
+ ]
+}
