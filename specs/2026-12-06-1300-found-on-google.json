@@ -1,0 +1,55 @@
+{
+ "engine": 2,
+ "series": "Growth truth",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "pop",
+ "caption": "Google can show your Instagram posts in search results now. It works for public business and creator accounts, so keep search engine results switched on in Account privacy. Write your first caption line the way a customer would search, like lash lift in JLT, and add your service and area to the name on your profile. Send this to a business owner who wants to be found. #instagramseo #instagramtips #smallbusinesstips #dubaibusiness #smallbusinessuae",
+ "sources": [
+  "https://help.instagram.com/147542625391305",
+  "https://www.websitebuilderexpert.com/news/instagram-content-search-engines/",
+  "https://metricool.com/instagram-indexing-on-google/",
+  "https://sproutsocial.com/insights/instagram-seo/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Get found",
+   "lines": ["Google now shows", "your *Instagram*"],
+   "visual": {"kind": "stack", "items": ["Your reels", "Your carousels", "Your captions"], "stamp": "ON GOOGLE"},
+   "vo": "Google can now show your Instagram posts in search. Most businesses waste it. Number three takes ten seconds."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Check it",
+   "lines": ["Make sure you", "*qualify*"],
+   "visual": {"kind": "steps", "items": ["Business or creator account", "Public profile", "Search engine results on"], "at": "public", "end_at": "switched"},
+   "vo": "One. It only works for public business or creator accounts. In Account privacy, keep search engine results switched on."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Captions",
+   "lines": ["Write line one", "for *search*"],
+   "visual": {"kind": "compare", "bad": "New post! Link in bio.", "good": "Lash lift in JLT. What to expect.", "bad_at": "first", "good_at": "lash"},
+   "vo": "Two. Google reads your first caption line. Say what you do and where, like lash lift in JLT."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Your name",
+   "lines": ["Put keywords in", "your *name*"],
+   "visual": {"kind": "compose", "title": "Edit profile", "button": "Done", "media": "user", "field": "Name", "text": "Sara | Lash studio JLT", "type_at": "add", "tap_at": "people", "toast": "Profile saved"},
+   "vo": "Three. Add your service and area to the name on your profile. People search for words, not just usernames."
+  },
+  {
+   "type": "end",
+   "lines": ["Know a business", "*no one can find?*"],
+   "visual": {"kind": "chat", "name": "Your friend", "msgs": [{"me": true, "reel": true, "t": ""}, {"t": "Changing my caption now"}]},
+   "vo": "Know a business no one can find? Send this to them."
+  }
+ ]
+}

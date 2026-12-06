@@ -39,7 +39,7 @@ Visual kinds and their fields. Timing fields ending in _at take a word from that
 - chart: bars (numbers), labels, hi (index to highlight), prefix, suffix.
 - steps: items (2 to 4 short steps). Checklist ticking off.
 - list: phone settings screen. title, rows, hi (row index), toggle (true to flip a switch), tap_at, toast. Use for "turn this on" tips: rows must match the real app wording.
-- compose: phone post editor. title, button, text (typed out), or from + typo + text (fixes a typo), tags (chips), tap_at, toast.
+- compose: phone post editor. title, button, field (label above the text, default Caption), text (typed out), or from + typo + text (fixes a typo), tags (chips), tap_at, toast.
 - calendar: phone calendar filling with posts. title, days, done_at, toast.
 - chat: phone DM. name, msgs [{"me":true,"reel":true,"t":""},{"t":"reply"}]. Default for the end scene.
 - icon: name (hashtag, calendar, pencil, send, eye, heart, clock, chart, bell, sparkle, lock, play, check, phone, camera, user, msg, star, money, link), orbit (3 icon names). Fallback only.
