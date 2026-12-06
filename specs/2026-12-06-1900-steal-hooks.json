@@ -1,0 +1,52 @@
+{
+ "engine": 2,
+ "series": "Steal this hook",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "trap",
+ "caption": "Instagram says the first few seconds of a reel decide everything. So open with a bold claim, ask the question your customers already ask you, or show the finished result in the very first second. Save this for your next reel and send it to whoever makes your content. #reelstips #instagramtips #contentcreation #dubaibusiness #smallbusinessuae",
+ "sources": [
+  "https://www.socialmediatoday.com/news/instagram-shares-tips-on-video-creation/827172/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Steal this hook",
+   "lines": ["3 hooks that stop", "the *scroll*"],
+   "visual": {"kind": "stack", "items": ["Hi guys, welcome back", "New post! Link in bio", "Slow logo intro"], "stamp": "SKIP"},
+   "vo": "Instagram says the first seconds of a reel decide everything. Steal these three hooks. Number three works for any business."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Bold claim",
+   "lines": ["Open with a", "*bold* claim"],
+   "visual": {"kind": "compare", "bad": "Welcome to our salon", "good": "Most people wash their hair wrong", "bad_at": "Not", "good_at": "most"},
+   "vo": "One. Open with a bold claim. Not, welcome to our salon. Say, most people wash their hair wrong."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Question",
+   "lines": ["Ask what they", "*already* ask"],
+   "visual": {"kind": "compose", "title": "New reel", "button": "Share", "media": "camera", "field": "Text on screen", "text": "What does a villa in JVC really cost?", "type_at": "Ask", "tap_at": "answer", "toast": "Reel shared"},
+   "vo": "Two. Ask the question customers already ask you. What does a villa in JVC really cost? Then answer it."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Result first",
+   "lines": ["Show the *result*", "first"],
+   "visual": {"kind": "steps", "items": ["The finished dish", "The new smile", "The sold sign"], "at": "result", "end_at": "sold"},
+   "vo": "Three. Show the result in the first second. The finished dish, the new smile, the sold sign. Then show how you got there."
+  },
+  {
+   "type": "end",
+   "lines": ["Who makes", "your *reels?*"],
+   "visual": {"kind": "chat", "name": "Your friend", "msgs": [{"me": true, "reel": true, "t": ""}, {"t": "Trying hook two tomorrow"}]},
+   "vo": "Send this to whoever makes your reels, and try one tomorrow."
+  }
+ ]
+}
