@@ -1,0 +1,54 @@
+{
+ "engine": 2,
+ "series": "Turn this on",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "lofi",
+ "caption": "Your WhatsApp Business can reply for you, even when you are busy or closed. Turn on a greeting message for new customers, an away message for after hours, and quick replies so your prices and location go out with one slash. All three are free and live in Settings, then Business tools. Save this and send it to a business owner who replies late. #whatsappbusiness #smallbusinesstips #customerservice #dubaibusiness #smallbusinessuae",
+ "sources": [
+  "https://faq.whatsapp.com/1791149784551042/?cms_platform=android",
+  "https://www.businessinsider.in/tech/apps/news/how-to-use-auto-reply-messages-from-whatsapp/articleshow/102900423.cms",
+  "https://whatsappbusiness.com/resources/resource-library/strong-first-impression-whatsapp-business-app/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "WhatsApp Business",
+   "lines": ["3 settings that", "*reply for you*"],
+   "visual": {"kind": "stack", "items": ["Greeting message", "Away message", "Quick replies"], "stamp": "TURN ON"},
+   "vo": "Your WhatsApp can reply to customers for you. Turn on these three settings today. Number three saves the most time."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Greeting",
+   "lines": ["New customer?", "*Instant* hello"],
+   "visual": {"kind": "list", "title": "Business tools", "rows": ["Business profile", "Catalog", "Greeting message", "Away message", "Quick replies"], "hi": 2, "toggle": true, "tap_at": "switch", "toast": "Greeting message on"},
+   "vo": "One. Go to settings, business tools, greeting message, and switch it on. New customers get a hello in seconds, not silence."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Away",
+   "lines": ["Closed?", "Reply *anyway*"],
+   "visual": {"kind": "compare", "bad": "Message at 11pm. No reply till lunch.", "good": "Away message: We open at 9am and reply first.", "bad_at": "away", "good_at": "schedule"},
+   "vo": "Two. Away message. Set your schedule, and anyone who messages after closing is told when you will reply."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Quick replies",
+   "lines": ["Type a *slash*.", "Send in one tap."],
+   "visual": {"kind": "compose", "title": "Quick reply", "button": "Send", "media": "msg", "from": "/prices", "typo": "/prices", "text": "Haircut AED 60. Beard AED 40.", "fix_at": "slash", "tap_at": "send", "toast": "Sent in one tap"},
+   "vo": "Three. Quick replies. Save your prices, location and hours. In any chat, type a slash, and send them in one tap."
+  },
+  {
+   "type": "end",
+   "lines": ["Know a business that", "*replies late?*"],
+   "visual": {"kind": "chat", "name": "Your friend", "msgs": [{"me": true, "reel": true, "t": ""}, {"t": "Setting this up right now"}]},
+   "vo": "Know a business owner who replies late? Send this to them."
+  }
+ ]
+}
