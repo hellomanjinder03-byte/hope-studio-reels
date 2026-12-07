@@ -14,7 +14,12 @@ Spec fields:
   stats       optional {"1": ["£2,166", "a year for a typical home"]}  (key = slide index, 1 = first inner slide)
   src         source line for the last slide
   photo_url   direct image URL (reuse licensed)
-  photo_credit  e.g. "Photo: Jane Doe, CC BY 2.0, via Wikimedia Commons"
+  photo_credit  e.g. "Photo: Jane Doe, CC BY 2.0, via Wikimedia Commons" (several photos: join with "; ")
+  photo_focus   optional 0..1, vertical crop position of the cover photo (0 = keep the top, 0.5 = centre).
+                Use about 0.2 to 0.35 when faces are in the upper part so heads are never cut off.
+  slide_photos  passed to Renderer (not JSON): {"2": (PIL image, focus)} puts a real photo panel at the top
+                of that inner slide (key = inner slide number, 1 = first inner slide). Use for faces and
+                real scenes of the story.
 """
 import io, json, os, sys
 import requests
@@ -58,11 +63,11 @@ def inter(s, wt="Bold"):
     return f
 
 
-def cover_crop(im, w, h):
+def cover_crop(im, w, h, fy=0.5):
     r = max(w / im.width, h / im.height)
     im = im.resize((int(im.width * r + 1), int(im.height * r + 1)), Image.LANCZOS)
     x = (im.width - w) // 2
-    y = (im.height - h) // 2
+    y = int((im.height - h) * max(0.0, min(1.0, fy)))
     return im.crop((x, y, x + w, y + h))
 
 
@@ -113,16 +118,18 @@ def overlay_rr(im, box, radius, fill):
 
 
 class Renderer:
-    def __init__(self, spec, photo):
+    def __init__(self, spec, photo, slide_photos=None):
         self.s = spec
         self.br = BRANDS[spec["page"]]
         self.photo = photo
+        self.focus = float(spec.get("photo_focus", 0.5))
+        self.slide_photos = {str(k): v for k, v in (slide_photos or {}).items()}
         self._bg = None
 
     # ---------- cover ----------
     def cover(self):
         br = self.br
-        im = cover_crop(self.photo, W, H)
+        im = cover_crop(self.photo, W, H, self.focus)
         grad = Image.new("L", (1, H))
         for y in range(H):
             grad.putpixel((0, y), 0 if y < 420 else int(min(1, (y - 420) / 650) ** 1.2 * 240))
@@ -188,6 +195,21 @@ class Renderer:
         d = self.header(im, i, total)
         x, maxw = 84, W - 168
         stat = (self.s.get("stats") or {}).get(str(i - 1))
+        pic = self.slide_photos.get(str(i - 1))
+        top = 200
+        if pic:
+            pim, pf = pic if isinstance(pic, tuple) else (pic, 0.35)
+            ph = 540
+            panel = cover_crop(pim, W - 128, ph, pf)
+            g = Image.new("L", (1, ph))
+            for yy in range(ph):
+                g.putpixel((0, yy), int(max(0, (yy - ph * 0.6) / (ph * 0.4)) * 150))
+            panel = Image.composite(Image.new("RGB", panel.size, (8, 10, 15)), panel, g.resize(panel.size))
+            m = Image.new("L", panel.size, 0)
+            ImageDraw.Draw(m).rounded_rectangle((0, 0, panel.width - 1, ph - 1), radius=30, fill=255)
+            im.paste(panel, (64, 130), m)
+            d = ImageDraw.Draw(im)
+            top = 130 + ph + 44
 
         def layout(tsize, ssize, bsize):
             ft = anton(tsize)
@@ -206,11 +228,13 @@ class Renderer:
                 h += (len(ls) * lh + (56 if b else 26)) + (22 if b else 0)
             return ft, tl, fb, items, lh, h
 
-        for tsize, ssize, bsize in [(92, 230, 50), (86, 210, 46), (80, 190, 43), (74, 170, 40), (68, 150, 37), (64, 130, 34)]:
+        avail = H - top - 150
+        for tsize, ssize, bsize in [(92, 230, 50), (86, 210, 46), (80, 190, 43), (74, 170, 40), (68, 150, 37),
+                                    (64, 130, 34), (58, 112, 31), (54, 100, 29)]:
             ft, tl, fb, items, lh, h = layout(tsize, ssize, bsize)
-            if h < H - 200 - 150:
+            if h < avail:
                 break
-        y = 200 + ((H - 200 - 150) - h) // 2
+        y = top + (avail - h) // 2 if not pic else top
         for ln in tl:
             d.text((x, y), ln, font=ft, fill=(255, 255, 255))
             y += int(tsize * 1.1)
@@ -287,7 +311,7 @@ class Renderer:
         hw = d.textlength(br["handle"], font=fh)
         d.rounded_rectangle((x, y, x + hw + 60, y + 96), radius=48, fill=br["acc"])
         d.text((x + 30, y + 10), br["handle"], font=fh, fill=(10, 12, 18))
-        y = H - 250
+        y = H - 278
         im = overlay_rr(im, (x, y, W - 84, y + 150), 22, (0, 0, 0, 110))
         d = ImageDraw.Draw(im)
         d.text((x + 30, y + 24), "QUELLE" if de else "SOURCE", font=inter(24, "Bold"), fill=br["acc"])
@@ -301,7 +325,9 @@ class Renderer:
             cr = "Foto: Wikimedia Commons" if de else "Photo: Wikimedia Commons"
         fc = inter(22, "Regular")
         if cr:
-            d.text((x, H - 72), wrap_text(cr, fc, maxw, d)[0], font=fc, fill=(130, 132, 144))
+            lines = wrap_text(cr, fc, maxw, d)[:2]
+            for n, ln in enumerate(lines):
+                d.text((x, H - 72 - 28 * (len(lines) - 1 - n)), ln, font=fc, fill=(130, 132, 144))
         self.header(im, i, total)
         return im
 
