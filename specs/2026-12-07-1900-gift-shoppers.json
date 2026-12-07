@@ -1,0 +1,110 @@
+{
+ "engine": 2,
+ "series": "Dubai business",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "pop",
+ "caption": "Gift shoppers are scrolling right now, not just searching. Meta and Ipsos asked over 14,000 shoppers and 37% use social media to find gifts. Show the product in a video, share real customer reviews and make buying one easy step. Send this to a business owner who needs sales this month. #dubaibusiness #instagramtips #smallbusinessuae #giftideas #reelstips",
+ "sources": [
+  "https://www.socialmediatoday.com/news/meta-says-social-media-is-key-driver-for-holiday-discovery/875523/",
+  "https://wersm.com/?p=123400",
+  "https://www.socialmediatoday.com/news/meta-shares-holiday-2026-tips-for-small-businesses/826785/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Meta research",
+   "lines": [
+    "*37%* find gifts",
+    "on social media"
+   ],
+   "visual": {
+    "kind": "counter",
+    "from": 0,
+    "to": 37,
+    "label": "percent of gift shoppers",
+    "at": "thirty",
+    "end_at": "gifts"
+   },
+   "vo": "Thirty seven percent of gift shoppers find gifts on social media. Here is what to post. Number three is where most shops lose the sale."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Video",
+   "lines": [
+    "Show it in",
+    "a *video*"
+   ],
+   "visual": {
+    "kind": "compare",
+    "bad": "A flyer full of text",
+    "good": "A short reel of the product in use",
+    "good_at": "reel"
+   },
+   "vo": "One. Meta says video moves gift shoppers most. Skip the flyer. Post a short reel of the product in use."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Reviews",
+   "lines": [
+    "Let *customers*",
+    "sell it"
+   ],
+   "visual": {
+    "kind": "steps",
+    "items": [
+     "Screenshot a real review",
+     "Ask the customer first",
+     "Share it to your story"
+    ],
+    "at": "screenshot",
+    "end_at": "story"
+   },
+   "vo": "Two. Real reviews turn a maybe into a yes. Screenshot a happy customer, ask them first, then share it to your story."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Buying",
+   "lines": [
+    "Make buying",
+    "*one step*"
+   ],
+   "visual": {
+    "kind": "compose",
+    "title": "New post",
+    "button": "Share",
+    "text": "Gift box AED 149. Tap the link or DM GIFT to order.",
+    "tap_at": "easy",
+    "toast": "Price and next step shown"
+   },
+   "vo": "Three. Put the price and one easy next step in every post. If buying takes effort, they buy elsewhere."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Who needs sales",
+    "*this month?*"
+   ],
+   "visual": {
+    "kind": "chat",
+    "name": "Business friend",
+    "msgs": [
+     {
+      "me": true,
+      "reel": true,
+      "t": ""
+     },
+     {
+      "t": "Posting a product reel today"
+     }
+    ]
+   },
+   "vo": "Know a business owner who needs sales this month? Send this to them."
+  }
+ ]
+}
