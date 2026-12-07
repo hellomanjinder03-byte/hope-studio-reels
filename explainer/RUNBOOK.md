@@ -108,6 +108,9 @@ print(publish("uk", CAPTION, keys))
 * Faces must never be cut off: set spec "photo_focus" (0 keeps the top of the photo, 0.5 centre; about 0.2
   to 0.35 when faces are high) and the focus value for each panel. Check the rendered slides.
 * If publish fails, run recent_posts(page) before retrying so nothing is posted twice.
+* The workbench sandbox is SHARED by all page runs at the same time, so generic variables (SPEC, CAPTION, keys,
+  cands) can be overwritten by another run between cells. Use page prefixed names (NZ_SPEC, NZ_KEYS) and check
+  every key name starts with your page ("nz_slide_") before publish. On 2026-12-08 this put German slides on @kiwiexplained.
 * Never use COMPOSIO_PROXY_EXECUTE for Instagram (it posts to the default account). pipeline.publish already
   passes the right account and checks the username; if it says "STOP wrong account", stop and tell the owner.
 

@@ -15,3 +15,4 @@
 | 2026-12-07 23:48 (Dubai) | uae | Burj Khalifa's builder stops replacing staff. AI is the reason | https://www.instagram.com/p/DgqN2T2mZUQ/ |
 | 2026-12-07 23:58 (Dubai) | uae | Guggenheim Abu Dhabi opens Thursday. Who gets in free | https://www.instagram.com/p/DgqPA08HXiy/ |
 | 2026-12-08 00:01 (Dubai) | de | Spritpreise 2026 Rekordjahr, Tankrabatt endet an Silvester (+17 Cent), Preisdeckel ab 5.1. | https://www.instagram.com/p/DgqPVTzHSuM/ |
+| 2026-12-08 00:00 (Dubai) | nz | MPs' families get unlimited free domestic flights (20 trip cap scrapped) | https://www.instagram.com/p/DgqPm1THc1l/ |
