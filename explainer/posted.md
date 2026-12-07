@@ -2,3 +2,7 @@
 
 | Date (Dubai) | Page | Topic | Permalink |
 | --- | --- | --- | --- |
+| 2026-12-07 19:58 (Dubai) | uk | ISA rules change in Budget 2026 | https://www.instagram.com/p/Dgp2s6foUzE/ |
+| 2026-12-07 19:58 (Dubai) | uae | December petrol prices up to 22% cheaper | https://www.instagram.com/p/Dgp2whJoWuw/ |
+| 2026-12-07 20:05 (Dubai) | de | Führerschein Umtausch Frist 19. Januar 2027 (2002 bis 2004) | https://www.instagram.com/p/Dgp3QemocL1/ |
+| 2026-12-07 20:40 (Dubai) | nz | Summer public holidays 2026/27 | https://www.instagram.com/p/Dgp37c9FMY8/ |

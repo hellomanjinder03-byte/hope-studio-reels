@@ -1,0 +1,95 @@
+"""Workbench helpers for the explainer pages. Run each step in its OWN workbench cell (3 minute limit).
+
+Cell 1:  exec(requests.get(RAW + "pipeline.py").text); setup()
+Cell 2:  cands = photos_for("query")            # list titles, pick the best index
+Cell 3:  keys = render_upload(spec, cands[i])   # renders slides, uploads, returns child_image_files
+Cell 4:  print(publish(page, caption, keys))    # checks username, posts, returns permalink
+
+Files persist in /mnt/files/explainer between cells and resets, so after a reset just run Cell 1 again
+and reload with json.load(open(STATE)).
+"""
+import os, sys, json, time, contextlib, io as _io, requests
+
+REPO = "hellomanjinder03-byte/hope-studio-reels"
+RAW = f"https://raw.githubusercontent.com/{REPO}/main/explainer/"
+B = "/mnt/files/explainer"
+STATE = B + "/state.json"
+ACC = {
+    "uk": ("instagram_ough-chamma", "29979394868413045", "britexplained"),
+    "uae": ("instagram_voile-uncall", "28853850970961316", "emiratesexplained"),
+    "de": ("instagram_weeda-blader", "29409155158710973", "deutschlanderklaert"),
+    "nz": ("instagram_inter-tshi", "29586520624313637", "kiwiexplained"),
+}
+
+
+def setup():
+    os.makedirs(B, exist_ok=True)
+    for f in ["render.py", "photos.py"]:
+        r = requests.get(RAW + f, timeout=30); r.raise_for_status()
+        open(f"{B}/{f}", "w").write(r.text)
+    if B not in sys.path:
+        sys.path.insert(0, B)
+    import importlib
+    importlib.invalidate_caches()
+    global render, photos
+    import render, photos
+    importlib.reload(render); importlib.reload(photos)
+    render.FONT_DIR = B + "/fonts"
+    render.ensure_fonts()
+    print("ready")
+
+
+def photos_for(query, n=12):
+    cs = photos.find_photos(query, n)
+    for i, c in enumerate(cs):
+        print(i, c["src"], c["lic"], c["w"], "x", c["h"], "|", c["title"])
+    return cs
+
+
+def render_upload(spec, cand, lang=None):
+    lang = lang or ("de" if spec["page"] == "de" else "en")
+    im, cr = photos.fetch(cand, lang)
+    spec = dict(spec, photo_url=cand.get("landing") or cand["url"], photo_credit=cr)
+    out = f"{B}/out/{spec['page']}_{int(time.time())}"
+    paths = render.Renderer(spec, im).render(out)
+    keys = []
+    for p in paths:
+        with contextlib.redirect_stdout(_io.StringIO()):
+            r, e = upload_local_file(p)  # noqa: F821 (workbench builtin)
+        keys.append({"name": f"{spec['page']}_{os.path.basename(p)}", "mimetype": "image/jpeg", "s3key": r["s3key"]})
+    json.dump({"spec": spec, "keys": keys, "out": out}, open(STATE, "w"), ensure_ascii=False)
+    print(len(keys), "slides ready in", out, "| credit:", cr)
+    return keys
+
+
+def _run(slug, args, acc):
+    with contextlib.redirect_stdout(_io.StringIO()):
+        return run_composio_tool(slug, args, account=acc)  # noqa: F821 (workbench builtin)
+
+
+def publish(page, caption, keys):
+    acc, igid, uname = ACC[page]
+    info, e = _run("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username"}, acc)
+    if (info or {}).get("data", {}).get("username") != uname:
+        return ("STOP wrong account", info, e)
+    cont, e = _run("INSTAGRAM_CREATE_CAROUSEL_CONTAINER",
+                   {"ig_user_id": igid, "caption": caption, "child_image_files": keys}, acc)
+    if e:
+        return ("ERR container", str(e)[:300])
+    cid = (cont.get("data") or {}).get("id")
+    pub, e = _run("INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH",
+                  {"ig_user_id": igid, "creation_id": str(cid), "max_wait_seconds": 90}, acc)
+    if e:
+        return ("ERR publish, check recent_posts before retrying", str(e)[:300], cid)
+    mid = (pub.get("data") or {}).get("id")
+    pl, e = _run("INSTAGRAM_GET_IG_MEDIA", {"ig_media_id": str(mid), "fields": "permalink"}, acc)
+    return ("OK", mid, ((pl or {}).get("data") or {}).get("permalink"))
+
+
+def recent_posts(page, n=10):
+    acc, igid, _ = ACC[page]
+    r, e = _run("INSTAGRAM_GET_IG_USER_MEDIA", {"ig_user_id": igid, "fields": "id,permalink,timestamp,caption", "limit": n}, acc)
+    items = ((r or {}).get("data") or {}).get("data") or []
+    for x in items:
+        print(x.get("timestamp"), x.get("permalink"), "|", (x.get("caption") or "")[:70].replace("\n", " "))
+    return items

@@ -11,9 +11,34 @@ UA = {"User-Agent": "ExplainerPagesBot/1.0 (bymanjinder.com)"}
 
 
 def find_photos(query, n=8):
+    """Openverse first (short timeout), then Wikimedia Commons search as a fallback."""
+    try:
+        return _openverse(query, n)
+    except Exception:
+        return find_photos_commons(query, n)
+
+
+def find_photos_commons(query, n=8):
+    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=20, params={
+        "action": "query", "format": "json", "generator": "search", "gsrsearch": f"filetype:bitmap {query}",
+        "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|size|extmetadata"})
+    out = []
+    for pg in (r.json().get("query", {}).get("pages", {}) or {}).values():
+        ii = (pg.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
+        lic = md.get("LicenseShortName", {}).get("value", "")
+        if not lic or "fair use" in lic.lower() or "non-free" in lic.lower():
+            continue
+        import re as _re
+        by = _re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip()[:60]
+        out.append({"url": ii.get("url"), "w": ii.get("width"), "h": ii.get("height"), "lic": lic.replace("CC ", "").lower(),
+                    "by": by, "src": "wikimedia", "title": pg.get("title", "")[5:85], "landing": ii.get("descriptionurl")})
+    return [c for c in out if (c["w"] or 0) >= 1000]
+
+
+def _openverse(query, n=8):
     r = requests.get("https://api.openverse.org/v1/images/",
                      params={"q": query, "page_size": n, "license_type": "commercial,modification", "size": "large"},
-                     headers=UA, timeout=30)
+                     headers=UA, timeout=15)
     r.raise_for_status()
     out = []
     for x in r.json().get("results", []):
@@ -44,7 +69,7 @@ def fetch(c, lang="en"):
     last = None
     for u in urls:
         for attempt in range(3):
-            r = requests.get(u, headers=UA, timeout=60)
+            r = requests.get(u, headers=UA, timeout=25)
             last = r.status_code
             if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
                 im = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
