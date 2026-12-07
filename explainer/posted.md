@@ -7,3 +7,4 @@
 | 2026-12-07 20:05 (Dubai) | de | Führerschein Umtausch Frist 19. Januar 2027 (2002 bis 2004) | https://www.instagram.com/p/Dgp3QemocL1/ |
 | 2026-12-07 20:40 (Dubai) | nz | Summer public holidays 2026/27 | https://www.instagram.com/p/Dgp37c9FMY8/ |
 | 2026-12-07 21:40 (Dubai) | uk | Banksy CCTV tribute to Sir Michael Caine off Whitehall | https://www.instagram.com/p/Dgp_LcYHfDZ/ |
+| 2026-12-07 21:42 (Dubai) | de | MP Wahl Sachsen Anhalt 8.12.: erster AfD Ministerpräsident? | https://www.instagram.com/p/Dgp_YPGHadD/ |
