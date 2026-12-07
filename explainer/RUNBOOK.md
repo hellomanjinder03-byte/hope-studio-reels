@@ -129,7 +129,8 @@ Then `git pull --rebase origin main` and `git -c push.negotiate=true push origin
 The owner approves every UAE post by email.
 1. Start of each UAE run (after the comment replies in step 4): search Gmail for replies to threads with subject starting "[Emirates Explained] Approve".
    For each pending item in explainer/pending/uae.md whose thread has a reply saying POST (or yes, ok, approve),
-   check the facts are still current, then publish it with the saved keys (re-upload the slides from the repo
+   first run recent_posts("uae") and skip publishing if a post with the same caption start already exists
+   (another run may have published it; just mark it posted), then check the facts are still current, then publish it with the saved keys (re-upload the slides from the repo
    folder if the keys are older than a few hours) and move it to posted.md. A reply saying NO or SKIP: remove it.
    Pending items older than 24 hours with no reply: drop them if they were time sensitive.
 2. Then make a new post as normal but do NOT publish. Commit its slides to explainer/pending/uae/<id>/ and push,
