@@ -1,0 +1,56 @@
+"""Find a reuse-licensed real photo via Openverse and download a usable size.
+
+find_photos(query) -> list of candidates (dicts with url, w, h, lic, by, src, landing)
+fetch(candidate)   -> (PIL.Image, credit string)
+"""
+import io, time, urllib.parse
+import requests
+from PIL import Image, ImageOps
+
+UA = {"User-Agent": "ExplainerPagesBot/1.0 (bymanjinder.com)"}
+
+
+def find_photos(query, n=8):
+    r = requests.get("https://api.openverse.org/v1/images/",
+                     params={"q": query, "page_size": n, "license_type": "commercial,modification", "size": "large"},
+                     headers=UA, timeout=30)
+    r.raise_for_status()
+    out = []
+    for x in r.json().get("results", []):
+        out.append({"url": x["url"], "w": x.get("width"), "h": x.get("height"),
+                    "lic": (x["license"] + " " + (x.get("license_version") or "")).strip(),
+                    "by": x.get("creator") or "", "src": x.get("source") or "",
+                    "title": (x.get("title") or "")[:80], "landing": x.get("foreign_landing_url")})
+    return out
+
+
+def _wm_thumb(url, width):
+    parts = urllib.parse.urlparse(url).path.split("/")
+    name = parts[-1]
+    return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{parts[-3]}/{parts[-2]}/{name}/{width}px-{name}"
+
+
+def credit(c, lang="en"):
+    lic = c["lic"].upper().replace("BY", "CC BY").replace("CC0 1.0", "CC0").replace("CC CC", "CC")
+    where = "Wikimedia Commons" if c["src"] == "wikimedia" else (c["src"] or "Openverse")
+    by = c["by"] or where
+    return ("Foto: " if lang == "de" else "Photo: ") + f"{by}, {lic}, via {where}"
+
+
+def fetch(c, lang="en"):
+    urls = [c["url"]]
+    if "upload.wikimedia.org" in c["url"]:
+        urls = [_wm_thumb(c["url"], w) for w in (1920, 1280, 960)] + urls
+    last = None
+    for u in urls:
+        for attempt in range(3):
+            r = requests.get(u, headers=UA, timeout=60)
+            last = r.status_code
+            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
+                im = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
+                return im, credit(c, lang)
+            if r.status_code == 429:
+                time.sleep(10 * (attempt + 1))
+            else:
+                break
+    raise RuntimeError(f"could not download photo ({last}): {c['url']}")
