@@ -93,3 +93,30 @@ def recent_posts(page, n=10):
     for x in items:
         print(x.get("timestamp"), x.get("permalink"), "|", (x.get("caption") or "")[:70].replace("\n", " "))
     return items
+
+
+def unanswered_comments(page, n_posts=6):
+    """Comments on the latest posts that the page has not replied to yet."""
+    acc, igid, uname = ACC[page]
+    r, e = _run("INSTAGRAM_GET_IG_USER_MEDIA", {"ig_user_id": igid, "fields": "id,caption", "limit": n_posts}, acc)
+    out = []
+    for m in ((r or {}).get("data") or {}).get("data") or []:
+        c, e = _run("INSTAGRAM_GET_IG_MEDIA_COMMENTS",
+                    {"ig_media_id": m["id"], "fields": "id,text,username,timestamp,replies{username}", "limit": 50}, acc)
+        for x in ((c or {}).get("data") or {}).get("data") or []:
+            if x.get("username") == uname:
+                continue
+            reps = ((x.get("replies") or {}).get("data")) or []
+            if any(y.get("username") == uname for y in reps):
+                continue
+            out.append({"comment_id": x["id"], "user": x.get("username"), "text": x.get("text"),
+                        "post": (m.get("caption") or "")[:60].replace("\n", " ")})
+    for x in out:
+        print(x)
+    return out
+
+
+def reply_comment(page, comment_id, text):
+    acc = ACC[page][0]
+    r, e = _run("INSTAGRAM_POST_IG_COMMENT_REPLIES", {"ig_comment_id": str(comment_id), "message": text}, acc)
+    return ("ERR", str(e)[:200]) if e else ("OK", (r or {}).get("data"))

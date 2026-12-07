@@ -56,8 +56,25 @@ Carousel spec (JSON) for render.py:
 * German page: everything in natural German.
 * NEVER use hyphens or dashes ("-", "–", "—") anywhere in slides or captions. Rewrite instead.
 
-Caption: hook line with one emoji, 2 to 4 short paragraphs with the key facts, a question to drive comments
-("... 👇"), a share line ("📩 Send this to ..."), "Source: ..." (German: "Quelle: ..."), then 4 to 6 hashtags.
+Caption (written to be found in Instagram Search and Google, and to be sent):
+* First line = hook that also contains the words people would SEARCH for this story, including the country or
+  city name (e.g. "UK petrol prices: what changes on 1 January 🚗", "Dubai Salik new rates explained").
+  Instagram and Google read the first line most.
+* 2 to 4 short paragraphs with the key facts. Name the places (city, region, country) and the people,
+  teams or brands in the story in plain text, so the post matches local searches.
+* A question that people can answer in one word or a number ("Would you pay this? 👇"), comments help reach.
+* A send line aimed at a specific person ("📩 Send this to someone who drives every day"). Sends to friends
+  are the strongest signal for reaching non followers.
+* "Source: ..." (German: "Quelle: ...").
+* 3 to 5 hashtags: 1 or 2 broad local ones (#uk #dubai #deutschland #newzealand) plus 2 or 3 specific to the
+  story (#salik #premierleague #bahnstreik). No banned or spammy tags, no long hashtag blocks.
+
+Slides for reach:
+* Cover: a big clear promise or surprise in under 10 words. The photo must show the actual subject.
+* Slide 2 must ALSO work as a hook on its own: Instagram often re shows a carousel starting from slide 2 to
+  people who did not swipe. Put the most surprising number or fact there.
+* Keep it 4 to 7 slides total; each slide must make people want the next one.
+* Never put another account's watermark, logo or screenshot in a slide (original content only).
 
 ## 3. Make and post it (Composio workbench)
 
@@ -82,7 +99,15 @@ print(publish("uk", CAPTION, keys))
 * Never use COMPOSIO_PROXY_EXECUTE for Instagram (it posts to the default account). pipeline.publish already
   passes the right account and checks the username; if it says "STOP wrong account", stop and tell the owner.
 
-## 4. Log it
+## 4. Reply to comments (every run, before posting the new one)
+
+Early replies tell Instagram a post is creating conversation. Run `unanswered_comments(page)` and reply to each
+genuine comment with `reply_comment(page, comment_id, text)`: short, friendly, factual, in the page's language,
+sounding like a local news page (no emojis spam, no links, never argue, never mention the owner or other pages).
+If someone asks a question you can answer from the post's facts, answer it. Skip spam, insults and anything
+political or offensive (leave those alone). Maximum 15 replies per run. UAE: keep replies extra neutral.
+
+## 5. Log it
 
 Add a row to explainer/posted.md: `| YYYY-MM-DD HH:MM (local) | page | topic | permalink |`.
 Then `git pull --rebase origin main` and `git -c push.negotiate=true push origin HEAD:main` (retry once on conflict).
@@ -90,7 +115,7 @@ Then `git pull --rebase origin main` and `git -c push.negotiate=true push origin
 ## UAE approval flow (emiratesexplained only)
 
 The owner approves every UAE post by email.
-1. Start of each UAE run: search Gmail for replies to threads with subject starting "[Emirates Explained] Approve".
+1. Start of each UAE run (after the comment replies in step 4): search Gmail for replies to threads with subject starting "[Emirates Explained] Approve".
    For each pending item in explainer/pending/uae.md whose thread has a reply saying POST (or yes, ok, approve),
    check the facts are still current, then publish it with the saved keys (re-upload the slides from the repo
    folder if the keys are older than a few hours) and move it to posted.md. A reply saying NO or SKIP: remove it.
