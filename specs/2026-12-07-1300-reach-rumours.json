@@ -1,0 +1,57 @@
+{
+ "engine": 2,
+ "series": "Growth truth",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "cinematic",
+ "caption": "Your followers are not seeing your posts? The head of Instagram busted three reach rumours. Nobody reaches every follower because many do not open the app that day, saying link in bio does not hurt your reach, and resharing your post to your story will not really change it. What works is a post people send to a friend. Send this to someone who blames the algorithm. #instagramtips #instagramgrowth #reelstips #dubaibusiness #smallbusinessuae",
+ "sources": [
+  "https://petapixel.com/2024/04/05/adam-mosseri-this-is-apparently-why-your-instagram-photos-reels-arent-reaching-your-followers",
+  "https://searchengineland.com/instagram-why-content-isnt-reaching-followers-439028",
+  "https://petapixel.com/2025/07/25/link-in-bio-rumor-not-true-says-instagram-chief/",
+  "https://www.socialmediatoday.com/news/instagram-doesnt-penalize-posts-that-include-link-in-bio/753899/",
+  "https://www.socialmediatoday.com/news/instagram-chief-debunks-popular-engagement-hack/816781/",
+  "https://www.socialmediatoday.com/news/instagram-chief-reiterates-sends-now-key-focus/720531/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Head of Instagram",
+   "lines": ["3 reach rumours", "to *stop believing*"],
+   "visual": {"kind": "stack", "items": ["Instagram hides my posts", "Link in bio kills reach", "Reshare to story for reach"], "stamp": "MYTH"},
+   "vo": "Followers not seeing your posts? The head of Instagram busted three reach rumours. Number three, almost every business does."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Followers",
+   "lines": ["Nobody reaches", "*every* follower"],
+   "visual": {"kind": "myth", "myth": "Instagram hides my posts from followers", "truth": "Many followers did not open the app that day", "truth_label": "TRUTH", "strike_at": "nobody", "flip_at": "many"},
+   "vo": "One. Nobody reaches all their followers. Many just did not open the app that day. So judge each reel by its views, not your follower count."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Link in bio",
+   "lines": ["Say *link in bio*.", "Reach is safe."],
+   "visual": {"kind": "compose", "title": "New post", "button": "Share", "text": "Book your table this weekend. Link in bio.", "tap_at": "add", "toast": "Reach not affected"},
+   "vo": "Two. Saying link in bio does not hurt your reach. The head of Instagram said so himself. So say it, and add the link."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Stories",
+   "lines": ["Resharing is *not*", "a reach hack"],
+   "visual": {"kind": "compare", "bad": "Reshare every post to your story for reach", "good": "Make posts people send to a friend", "bad_at": "resharing", "good_at": "works"},
+   "vo": "Three. Resharing your post to your story will not really change your reach. What works is a post people send to a friend."
+  },
+  {
+   "type": "end",
+   "lines": ["Who blames", "*the algorithm?*"],
+   "visual": {"kind": "chat", "name": "Your friend", "msgs": [{"me": true, "reel": true, "t": ""}, {"t": "Okay, I will stop blaming it"}]},
+   "vo": "Know someone who blames the algorithm? Send this to them."
+  }
+ ]
+}
