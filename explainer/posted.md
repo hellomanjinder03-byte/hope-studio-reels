@@ -17,3 +17,4 @@
 | 2026-12-08 00:01 (Dubai) | de | Spritpreise 2026 Rekordjahr, Tankrabatt endet an Silvester (+17 Cent), Preisdeckel ab 5.1. | https://www.instagram.com/p/DgqPVTzHSuM/ |
 | 2026-12-08 00:00 (Dubai) | nz | MPs' families get unlimited free domestic flights (20 trip cap scrapped) | https://www.instagram.com/p/DgqPm1THc1l/ |
 | 2026-12-08 00:30 (Dubai) | uk | Stonehenge legal weddings from 2027, £12,495 + VAT, 4 dates | https://www.instagram.com/p/DgqSrGImZfR/ |
+| 2026-12-08 01:45 (Dubai) | nz | Woolworths data breach: 10.3m records for sale, NZ customers not impacted | https://www.instagram.com/p/DgqbNwcmchH/ |
