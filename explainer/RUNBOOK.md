@@ -87,14 +87,26 @@ import requests; exec(requests.get("https://raw.githubusercontent.com/hellomanji
 # Cell 2: find a real photo (reuse licensed). Try 1 to 3 queries, pick the most fitting, eye catching one.
 cands = photos_for("Big Ben London")
 # Cell 3
-keys = render_upload(SPEC, cands[INDEX])
+keys = render_upload(SPEC, cands[INDEX], extra={2: (cands2[J], 0.3)})  # extra = photo panels with faces
 # Cell 4 (only after checking slides, see below)
 print(publish("uk", CAPTION, keys))
 ```
 * Before publishing, look at the cover and at least one inner slide (upload_local_file gives an s3_url; or
   open the jpg with PIL and display it) and check nothing is cut or overflowing. Fix the text and re-render if so.
-* Photos: real, reuse licensed photos only (Openverse or Wikimedia Commons via photos_for). Prefer a photo of
-  the actual place, person, team or object in the story. Never use logos or news agency photos.
+* Photos: real, reuse licensed photos only (Openverse or Wikimedia Commons via photos_for). Never use logos,
+  screenshots or news agency photos.
+* FACES SELL. Use photos with real human faces as much as possible, and always photos of the actual topic:
+  - If the story is about a person (politician, athlete, celebrity, CEO), the cover is a clear photo of THAT
+    person's face. Search their full name; Commons has licensed photos of most public figures.
+  - Sport: the actual player, manager or team celebrating, or fans in the stadium.
+  - Money, prices, rules, transport, weather: real people in that scene (shoppers at a till, drivers at a
+    petrol pump, commuters on a platform, people in the rain), in that country if possible.
+  - Never present a random member of the public as involved in a negative story (crime, scandal, illness);
+    use the place or a neutral scene there instead. Avoid children as the main subject.
+* Use 2 or 3 photos per carousel: the cover plus a photo panel on 1 or 2 inner slides (pass
+  extra={inner_slide_number: (candidate, focus)} to render_upload). Pick slides with short text for panels.
+* Faces must never be cut off: set spec "photo_focus" (0 keeps the top of the photo, 0.5 centre; about 0.2
+  to 0.35 when faces are high) and the focus value for each panel. Check the rendered slides.
 * If publish fails, run recent_posts(page) before retrying so nothing is posted twice.
 * Never use COMPOSIO_PROXY_EXECUTE for Instagram (it posts to the default account). pipeline.publish already
   passes the right account and checks the username; if it says "STOP wrong account", stop and tell the owner.

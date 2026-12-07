@@ -46,20 +46,31 @@ def photos_for(query, n=12):
     return cs
 
 
-def render_upload(spec, cand, lang=None):
+def render_upload(spec, cand, lang=None, extra=None):
+    """cand = cover photo candidate. extra = {inner_slide_number: (candidate, focus)} for photo panels
+    (faces and real scenes) on inner slides. spec may set photo_focus for the cover crop."""
     lang = lang or ("de" if spec["page"] == "de" else "en")
     im, cr = photos.fetch(cand, lang)
-    spec = dict(spec, photo_url=cand.get("landing") or cand["url"], photo_credit=cr)
+    credits = [cr]
+    sp = {}
+    for k, v in (extra or {}).items():
+        c, f = v if isinstance(v, tuple) else (v, 0.35)
+        pim, pcr = photos.fetch(c, lang)
+        sp[str(k)] = (pim, f)
+        if pcr not in credits:
+            credits.append(pcr.split(": ", 1)[-1] if credits else pcr)
+    spec = dict(spec, photo_url=cand.get("landing") or cand["url"], photo_credit="; ".join(credits))
     out = f"{B}/out/{spec['page']}_{int(time.time())}"
-    paths = render.Renderer(spec, im).render(out)
+    paths = render.Renderer(spec, im, sp).render(out)
     keys = []
     for p in paths:
         with contextlib.redirect_stdout(_io.StringIO()):
             r, e = upload_local_file(p)  # noqa: F821 (workbench builtin)
-        keys.append({"name": f"{spec['page']}_{os.path.basename(p)}", "mimetype": "image/jpeg", "s3key": r["s3key"]})
+        keys.append({"name": f"{spec['page']}_{os.path.basename(p)}", "mimetype": "image/jpeg", "s3key": r["s3key"],
+                     "s3_url": r.get("s3_url")})
     json.dump({"spec": spec, "keys": keys, "out": out}, open(STATE, "w"), ensure_ascii=False)
-    print(len(keys), "slides ready in", out, "| credit:", cr)
-    return keys
+    print(len(keys), "slides ready in", out, "| credit:", spec["photo_credit"])
+    return [{k: v for k, v in x.items() if k != "s3_url"} for x in keys]
 
 
 def _run(slug, args, acc):
