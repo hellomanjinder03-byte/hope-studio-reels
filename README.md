@@ -1,6 +1,6 @@
 # Hope Studio daily reels
 
-Faceless animated reels for @hopestudio.uae. 3 a day: 9 am, 1 pm, 7 pm Dubai. Fully automatic.
+Faceless animated reels for @hopestudio.uae. 1 a day at 7 pm Dubai. Fully automatic.
 
 ## The strategy
 Give away so much real value that viewers think: "if this is free, imagine working with them."
@@ -8,9 +8,10 @@ Audience: Dubai business owners first (real estate, clinics, restaurants, salons
 Instagram ranks by watch time, likes per reach and sends per reach. Sends bring new people. So every reel must be something a viewer would DM to a friend, partner or their social media person.
 
 ## Slots
-- 9 am: quick win (a setting, an app, a 10 second fix)
-- 1 pm: strategy (algorithm truths, mistakes, what is working now, Dubai specific angles)
-- 7 pm: the most shareable idea of the day (news, myth busting, hooks to steal, "send this to")
+One reel a day, posted at 7 pm Dubai. As it is the only reel of the day, make it the strongest one, using whichever content type fits best:
+- quick win (a setting, an app, a 10 second fix)
+- strategy (algorithm truths, mistakes, what is working now, Dubai specific angles)
+- the most shareable idea of the day (news, myth busting, hooks to steal, "send this to")
 
 Series pill text (pick the best fit): Instagram update · Turn this on · App of the week · Steal this hook · Before you post · Growth truth · Stop doing this · Dubai business
 
