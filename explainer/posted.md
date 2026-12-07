@@ -11,3 +11,4 @@
 | 2026-12-07 21:45 (Dubai) | nz | OCR decision tomorrow 2pm: all 5 banks tip hike to 3% | https://www.instagram.com/p/Dgp_uF0Cfiv/ |
 | 2026-12-07 21:47 (Dubai) | uk | Zelenskyy UK visit: "they hate you" warning and new UK cruise missiles | https://www.instagram.com/p/Dgp_81sCeZy/ |
 | 2026-12-07 21:48 (Dubai) | de | Audi: bis zu 12.500 weitere Stellen und Gehaltskürzungen | https://www.instagram.com/p/DgqAGrdCcH_/ |
+| 2026-12-07 21:55 (Dubai) | nz | All Blacks 2027 home Tests confirmed, Wellington misses out | https://www.instagram.com/p/DgqA62dnSLA/ |
