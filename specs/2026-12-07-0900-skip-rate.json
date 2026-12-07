@@ -1,0 +1,54 @@
+{
+ "engine": 2,
+ "series": "Before you post",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "house",
+ "caption": "Your reel insights now tell you why people swipe away. Open any reel, tap View insights and check your skip rate: the share of people who left in the first 3 seconds. Then slide along the retention graph to find the exact second they leave, and cut that part next time. Save this and send it to whoever makes your reels. #instagramtips #reelstips #instagraminsights #dubaibusiness #smallbusinessuae",
+ "sources": [
+  "https://www.socialmediatoday.com/news/instagram-adds-retention-insights-reels/758464/",
+  "https://www.websitebuilderexpert.com/news/instagram-reel-retention-chart/",
+  "https://metricool.com/instagram-reel-analytics/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Reel insights",
+   "lines": ["Why people", "*swipe away*"],
+   "visual": {"kind": "counter", "from": 0, "to": 3, "label": "seconds to win or lose them", "at": "swipe", "end_at": "three"},
+   "vo": "Your reels now show why people swipe away. Check three things today. Number three shows the exact second they leave."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Find it",
+   "lines": ["Tap *View insights*", "on any reel"],
+   "visual": {"kind": "list", "title": "Reel insights", "rows": ["Views", "Watch time", "Skip rate", "Retention", "Shares"], "hi": 2, "tap_at": "skip", "toast": "Skip rate found"},
+   "vo": "One. Open any reel and tap View insights. Find your skip rate. That is how many people swiped away in the first three seconds."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Read it",
+   "lines": ["High skip rate?", "Fix the *opening*"],
+   "visual": {"kind": "compare", "bad": "High skip rate: they left before you said anything", "good": "Low skip rate: your first line works", "bad_at": "high", "good_at": "opening"},
+   "vo": "Two. A high skip rate means they left before you said anything. Fix the opening, not the whole video."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Find the dip",
+   "lines": ["Find the *drop*.", "Cut that part."],
+   "visual": {"kind": "chart", "bars": [100, 80, 72, 41, 38], "labels": ["0s", "3s", "6s", "9s", "12s"], "hi": 3, "suffix": "%", "at": "slide", "end_at": "drops"},
+   "vo": "Three. Slide your finger along the retention graph. See where the line drops, and cut that part next time. A flatter line means people stayed."
+  },
+  {
+   "type": "end",
+   "lines": ["Who makes", "*your reels?*"],
+   "visual": {"kind": "chat", "name": "Your reels person", "msgs": [{"me": true, "reel": true, "t": ""}, {"t": "Checking our skip rate now"}]},
+   "vo": "Send this to whoever makes your reels."
+  }
+ ]
+}
