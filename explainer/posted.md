@@ -10,3 +10,4 @@
 | 2026-12-07 21:42 (Dubai) | de | MP Wahl Sachsen Anhalt 8.12.: erster AfD Ministerpräsident? | https://www.instagram.com/p/Dgp_YPGHadD/ |
 | 2026-12-07 21:45 (Dubai) | nz | OCR decision tomorrow 2pm: all 5 banks tip hike to 3% | https://www.instagram.com/p/Dgp_uF0Cfiv/ |
 | 2026-12-07 21:47 (Dubai) | uk | Zelenskyy UK visit: "they hate you" warning and new UK cruise missiles | https://www.instagram.com/p/Dgp_81sCeZy/ |
+| 2026-12-07 21:48 (Dubai) | de | Audi: bis zu 12.500 weitere Stellen und Gehaltskürzungen | https://www.instagram.com/p/DgqAGrdCcH_/ |
