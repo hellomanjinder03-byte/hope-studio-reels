@@ -132,6 +132,7 @@ Then `git pull --rebase origin main` and `git -c push.negotiate=true push origin
 The owner approves every UAE post by email.
 1. Start of each UAE run (after the comment replies in step 4): search Gmail for replies to threads with subject starting "[Emirates Explained] Approve".
    For each pending item in explainer/pending/uae.md whose thread has a reply saying POST (or yes, ok, approve),
+   (for items of type reel: publish with reel_container(page, caption, url) then reel_finish(page, cid))
    first run recent_posts("uae") and skip publishing if a post with the same caption start already exists
    (another run may have published it; just mark it posted), then check the facts are still current, then publish it with the saved keys (re-upload the slides from the repo
    folder if the keys are older than a few hours) and move it to posted.md. A reply saying NO or SKIP: remove it.
@@ -146,3 +147,47 @@ The owner approves every UAE post by email.
 
 5 scheduled runs a day per page. Each run posts 1 carousel. If there is a SECOND big fresh story that would be
 missed by the next run, post it too (wait about 15 minutes between them). Maximum 7 posts per page per day.
+
+## REELS (2 a day per page: uk, nz, uae; de once its German voice download is allowed)
+
+Reels are how the pages reach non followers. Same topic rules as carousels (freshest, most shareable story,
+facts confirmed), but pick the single story of the moment people are most likely to SEND to a friend. It may
+be a story that also got a carousel, as long as the reel is not a copy of the slides. Never repeat a reel topic
+in posted.md (reels are logged with "reel" in the topic column).
+
+Design (fixed, the owner approved it): calm dark background, the photo in a rounded frame in the middle,
+plain white headline above the photo, centred white captions below it, natural voiceover, original music,
+"SEND THIS" end screen. Everything stays inside Instagram's safe area. Do not change the design.
+
+1. Write the script as a spec JSON at explainer/reel_specs/<id>.json (id like 20261209-uk-energy-cap):
+   ```json
+   {"page": "uk", "media_dir": "<id>",
+    "scenes": [{"photo": 0, "focus": 0.3, "head": "Energy bills drop in January", "vo": "Good news if you pay energy bills..."},
+               ...]}
+   ```
+   * 4 to 6 scenes, whole voiceover 18 to 32 seconds. Scene 1 is the hook: a surprising fact, number or
+     question in the first 2 seconds ("Your energy bill is about to drop. Here's by how much.").
+   * Voice lines: natural spoken English (German for de), short sentences, like a friend explaining it.
+     Write numbers the way they are said ("thirty pounds"). No hyphens or dashes anywhere.
+   * Headlines ("head"): max about 6 words, plain text (no stars).
+   * Photos: 2 to 4 real photos, faces first (the people in the story, real people in the scene). "photo" is
+     the index into the photos you push in step 2; "focus" 0 to 1 keeps faces in the frame (0.3 when high).
+2. Photos (Composio workbench, one step per cell):
+   `exec(...pipeline.py); setup()`, then `cands = photos_for("query")` for each photo, then
+   `push_photos("<id>", [cands[i], cands[j], ...], lang)`. This saves them to explainer/media/<id>/ in the repo.
+3. Render on THIS machine (not the workbench): `git pull`, then
+   `python3 explainer/reel_local.py explainer/reel_specs/<id>.json /tmp/<id>.mp4`
+   (first run installs the voice engine and downloads models, a few minutes). Open the printed _check.jpg
+   with the Read tool and look at it: headline readable, faces in frame, captions not cut. Fix and re render
+   if anything is wrong.
+4. Host the video: commit it to the reel-videos branch (not main):
+   `git fetch origin reel-videos && git worktree add /tmp/rv origin/reel-videos && cd /tmp/rv && git checkout -B reel-videos`,
+   copy to `<page>/<id>.mp4`, commit, `git push origin reel-videos`, wait 60 seconds.
+   URL: https://cdn.jsdelivr.net/gh/hellomanjinder03-byte/hope-studio-reels@<commit sha>/<page>/<id>.mp4
+5. Post (workbench): `print(reel_container(page, CAPTION, URL))` then `print(reel_finish(page, CID))`
+   (call reel_finish again if it says WAIT). Caption: same rules as carousel captions, plus a last line with
+   the photo credits printed by reel_local.py ("Photos: ...").
+   UAE: do NOT publish. Email the owner "[Emirates Explained] Approve reel: <headline>" with the caption and
+   the video URL, and add it to explainer/pending/uae.md with type reel and the URL. The hourly approval check
+   publishes it with reel_container + reel_finish after he replies POST.
+6. Log it in explainer/posted.md (topic starts with "reel:"), commit the spec on main, push.
