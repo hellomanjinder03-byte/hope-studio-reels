@@ -24,3 +24,4 @@
 | 2026-12-08 11:27 (Dubai) | uae | Michael Jackson's Thriller jacket sells for Dh49 million in Abu Dhabi (approved by email) | https://www.instagram.com/p/Dgrd1H5lRjf/ |
 | 2026-12-08 11:57 (Dubai) | uk | Under 16s social media ban starts 26 May 2027 (apps list, age checks, fines) | https://www.instagram.com/p/DgrhNVlIW_V/ |
 | 2026-12-08 11:58 (Dubai) | nz | Woolworths shuts NZ online shopping and Everyday Rewards after second cyber incident | https://www.instagram.com/p/DgrhWevkV5N/ |
+| 2026-12-08 13:57 (Dubai) | de | MP Wahl Sachsen Anhalt: Siegmund (AfD) scheitert im 1. Wahlgang mit 41 von 42 Stimmen | https://www.instagram.com/p/Dgru_TCoOuC/ |
