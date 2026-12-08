@@ -1,0 +1,40 @@
+{
+ "note": "Rendered in the Composio workbench at /mnt/files/explainer/out/uae_1796738229; slides copied into this folder via Google Drive (folder 1DHZc3YXw-zPaf6_MsSuwPhnxNLrFQadw, files gitex2_uae_slide_N.jpg). Cover: Wikimedia Commons 'Dream Dubai GITEX 2023' (Grntn98, CC BY 4.0) = photos_for('GITEX Dubai')[1], focus 0.5; panel on inner slide 3: 'Expo 2020 metro station' (Jpbowen, CC BY-SA 4.0) = photos_for('Expo 2020 metro station Dubai')[0], focus 0.5. If s3 keys are stale, re-upload these repo JPGs with upload_local_file. Time sensitive: Gitex ends 11 Dec, drop if not approved by 10 Dec evening.",
+ "keys": [
+  {
+   "name": "uae_slide_1.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/7io82edz7fud"
+  },
+  {
+   "name": "uae_slide_2.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/jxxvgbpdwgo1"
+  },
+  {
+   "name": "uae_slide_3.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/sl2w83d61vii"
+  },
+  {
+   "name": "uae_slide_4.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/xqf385m0524i"
+  },
+  {
+   "name": "uae_slide_5.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/kpxnat572kbq"
+  },
+  {
+   "name": "uae_slide_6.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/vr881d0a0ibu"
+  },
+  {
+   "name": "uae_slide_7.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/7oay6etvshdk"
+  }
+ ]
+}
