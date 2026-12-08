@@ -22,7 +22,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 W, H, FPS = 1080, 1920, 30
-B = "/mnt/files/explainer"
+B = globals().get("B", "/tmp/explainer")  # set by pipeline.py
 T = "/tmp/reel"
 TTS = "/tmp/tts"
 RAWBASE = "https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/"

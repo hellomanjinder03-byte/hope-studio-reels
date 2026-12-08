@@ -12,7 +12,18 @@ import os, sys, json, time, contextlib, io as _io, requests
 
 REPO = "hellomanjinder03-byte/hope-studio-reels"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/explainer/"
-B = "/mnt/files/explainer"
+def _pick_base():
+    for b in ("/mnt/files/explainer", "/tmp/explainer"):
+        try:
+            os.makedirs(b, exist_ok=True)
+            open(b + "/.w", "w").write("ok")
+            return b
+        except Exception:
+            continue
+    return "/tmp/explainer"
+
+
+B = _pick_base()  # persistent storage when it works, /tmp otherwise
 STATE = B + "/state.json"
 ACC = {
     "uk": ("instagram_ough-chamma", "29979394868413045", "britexplained"),
@@ -27,6 +38,7 @@ def setup():
     for f in ["render.py", "photos.py"]:
         r = requests.get(RAW + f, timeout=30); r.raise_for_status()
         open(f"{B}/{f}", "w").write(r.text)
+    sys.path[:] = [x for x in sys.path if not x.startswith("/mnt/files") or x == B]
     if B not in sys.path:
         sys.path.insert(0, B)
     import importlib
