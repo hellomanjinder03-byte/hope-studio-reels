@@ -55,8 +55,14 @@ def sh(args, timeout=170):
 
 
 def ffmpeg():
+    import shutil
+    if shutil.which("ffmpeg"):
+        return shutil.which("ffmpeg")
     import imageio_ffmpeg
     return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else None
 
 
 # ---------------------------------------------------------------- setup
@@ -79,18 +85,28 @@ def tts_setup(background=True):
         p = f"{TTS}/{f}"
         if os.path.exists(p) and os.path.getsize(p) > 1000:
             continue
-        script += (f"with requests.get({u!r},stream=True,timeout=60) as r:\n"
-                   f"    r.raise_for_status()\n"
-                   f"    with open({p + '.part'!r},'wb') as o:\n"
-                   f"        [o.write(c) for c in r.iter_content(1<<20)]\n"
-                   f"os.rename({p + '.part'!r},{p!r})\n")
+        script += (f"try:\n"
+                   f"    with requests.get({u!r},stream=True,timeout=60) as r:\n"
+                   f"        r.raise_for_status()\n"
+                   f"        with open({p + '.part'!r},'wb') as o:\n"
+                   f"            [o.write(c) for c in r.iter_content(1<<20)]\n"
+                   f"    os.rename({p + '.part'!r},{p!r})\n"
+                   f"except Exception as e:\n"
+                   f"    print('download failed', {f!r}, str(e)[:200])\n")
     open("/tmp/tts_dl.py", "w").write(script)
-    subprocess.Popen([sys.executable, "/tmp/tts_dl.py"], stdout=open("/tmp/tts_dl.log", "w"),
-                     stderr=subprocess.STDOUT, start_new_session=True)
-    for f in ["bgm.py"]:
+    if background:
+        subprocess.Popen([sys.executable, "/tmp/tts_dl.py"], stdout=open("/tmp/tts_dl.log", "w"),
+                         stderr=subprocess.STDOUT, start_new_session=True)
+    else:
+        subprocess.run([sys.executable, "/tmp/tts_dl.py"], check=True, timeout=900)
+    local_bgm = os.path.join(HERE, "..", "bgm.py") if HERE else None
+    if local_bgm and os.path.exists(local_bgm):
+        import shutil
+        shutil.copy(local_bgm, f"{T}/bgm.py")
+    else:
         import requests
-        open(f"{T}/{f}", "w").write(requests.get(RAWBASE + f, timeout=30).text)
-    print("setup started; check tts_ready()")
+        open(f"{T}/bgm.py", "w").write(requests.get(RAWBASE + "bgm.py", timeout=30).text)
+    print("setup done" if not background else "setup started; check tts_ready()")
 
 
 def tts_ready():
@@ -164,6 +180,21 @@ def make_voice(spec):
                        capture_output=True, text=True, timeout=170)
     print(r.stdout[-400:], r.stderr[-800:])
     return json.load(open(f"{T}/durs.json"))
+
+
+def fetch_voice(base_url, n_lines):
+    """Workbench side: download vo_0.wav .. vo_N.wav and durs.json made on the scheduled machine
+    (voice_local.py) from GitHub, e.g. base_url = RAW_AT_SHA + "explainer/media/<id>/"."""
+    import requests
+    os.makedirs(T, exist_ok=True)
+    for i in range(n_lines):
+        r = requests.get(f"{base_url}vo_{i}.wav", timeout=60); r.raise_for_status()
+        open(f"{T}/vo_{i}.wav", "wb").write(r.content)
+    r = requests.get(f"{base_url}durs.json", timeout=30); r.raise_for_status()
+    open(f"{T}/durs.json", "wb").write(r.content)
+    d = json.load(open(f"{T}/durs.json"))
+    print("voice ready", [round(x, 2) for x in d])
+    return d
 
 
 def _make_voice_inproc(spec):
