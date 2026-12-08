@@ -192,3 +192,41 @@ def push_voice(media_id, spec):
             raise RuntimeError(f"github upload failed: {str(e)[:300]}")
     print("voice pushed", d)
     return d
+
+
+def reel_container(page, caption, video_url, cover_offset_ms=600):
+    """Create the Instagram reel container from a public mp4 URL (jsDelivr link to the reel-videos branch).
+    Checks the username first. Returns ("CONTAINER", id) or an error tuple."""
+    acc, igid, uname = ACC[page]
+    info, e = _run("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username"}, acc)
+    if (info or {}).get("data", {}).get("username") != uname:
+        return ("STOP wrong account", info, e)
+    cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": igid, "media_type": "REELS", "video_url": video_url,
+                                                   "caption": caption, "share_to_feed": True,
+                                                   "thumb_offset": cover_offset_ms}, acc)
+    if e:
+        return ("ERR container", str(e)[:300])
+    return ("CONTAINER", (cont.get("data") or {}).get("id"))
+
+
+def reel_finish(page, cid, publish=True, wait=150):
+    """Wait for Instagram to process the reel, then publish it. Call again if it returns WAIT."""
+    acc, igid, _ = ACC[page]
+    t = time.time()
+    while time.time() - t < wait:
+        st, e = _run("INSTAGRAM_GET_IG_MEDIA", {"ig_media_id": str(cid), "fields": "status_code,status"}, acc)
+        code = ((st or {}).get("data") or {}).get("status_code")
+        if code == "FINISHED":
+            if not publish:
+                return ("READY", cid)
+            pub, e = _run("INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH",
+                          {"ig_user_id": igid, "creation_id": str(cid), "max_wait_seconds": 60}, acc)
+            if e:
+                return ("ERR publish, check recent_posts before retrying", str(e)[:300])
+            mid = (pub.get("data") or {}).get("id")
+            pl, e = _run("INSTAGRAM_GET_IG_MEDIA", {"ig_media_id": str(mid), "fields": "permalink"}, acc)
+            return ("OK", mid, ((pl or {}).get("data") or {}).get("permalink"))
+        if code == "ERROR":
+            return ("ERROR processing", (st or {}).get("data"))
+        time.sleep(10)
+    return ("WAIT", cid)
