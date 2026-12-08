@@ -28,3 +28,4 @@
 | 2026-12-08 14:21 (Dubai) | uk | National grid: Neso 6th power supply alert in 2 weeks (2 margin notices 8 Dec, not a power cut warning, £1,200/MWh) | https://www.instagram.com/p/DgrxtndoOsZ/ |
 | 2026-12-08 16:14 (Dubai) | uae | Polar air heads to the UAE: rain, 60 km/h winds, some areas below 10°C (owner approved) | https://www.instagram.com/p/Dgr-q5VoNeN/ |
 | 2026-12-08 16:34 (Dubai) | de | MP Wahl Sachsen Anhalt: Siegmund (AfD) im 2. Wahlgang mit 44 von 83 Stimmen gewählt, erster AfD Ministerpräsident | https://www.instagram.com/p/DgsA_JICfKZ/ |
+| 2026-12-08 17:22 (Dubai) | uk | BBC licence fee: household levy on every home "not ruled out" (Nandy), £180 fee, decision by year end | https://www.instagram.com/p/DgsGgFDoCOT/ |
