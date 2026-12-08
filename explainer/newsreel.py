@@ -1,0 +1,454 @@
+"""News reels for the explainer pages (1080x1920, voiceover, captions, original music).
+
+Runs in the Composio workbench. Each step fits in one cell (3 minute limit):
+    tts_setup()                          # installs voice engines, downloads models into /tmp (redo after a reset)
+    voice = make_voice(spec)             # writes scene wavs, returns timings
+    mp4 = make_reel(spec, photos_list)   # renders the video with music
+Spec:
+{
+ "page": "uk",
+ "scenes": [
+   {"photo": 0, "focus": 0.3, "head": "Big *hook* headline", "vo": "First voice line, the hook."},
+   {"photo": 1, "focus": 0.35, "head": "Short point", "vo": "Second line."},
+   ...
+ ],
+ "end_vo": "Follow for UK news explained every day."     (optional, default per page)
+}
+photos_list = list of PIL images (index used by scene "photo").
+Headlines: max about 6 words, *stars* mark accent words. Voice lines: natural spoken sentences, 1 or 2 per scene.
+"""
+import os, sys, json, re, subprocess, time, random, math
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+W, H, FPS = 1080, 1920, 30
+B = "/mnt/files/explainer"
+T = "/tmp/reel"
+TTS = "/tmp/tts"
+RAWBASE = "https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/"
+
+VOICES = {  # kokoro voice (english pages) or piper model (german page)
+    "uk": {"engine": "kokoro", "voice": "bm_george:0.5+bm_fable:0.5", "lang": "en-gb", "speed": 1.12},
+    "nz": {"engine": "kokoro", "voice": "bm_lewis:0.5+bm_george:0.5", "lang": "en-gb", "speed": 1.12},
+    "uae": {"engine": "kokoro", "voice": "bm_fable:0.6+bm_daniel:0.4", "lang": "en-gb", "speed": 1.1},
+    "de": {"engine": "piper", "model": "de_DE-thorsten-high", "speed": 1.08},
+}
+END_VO = {
+    "uk": "Follow Brit Explained for the UK, explained every day.",
+    "nz": "Follow Kiwi Explained for New Zealand, explained every day.",
+    "uae": "Follow Emirates Explained for the UAE, explained every day.",
+    "de": "Folg Deutschland Erklärt für die Nachrichten, jeden Tag einfach erklärt.",
+}
+END_TXT = {
+    "uk": ("SEND THIS", "to someone who needs to know"),
+    "nz": ("SEND THIS", "to someone who needs to know"),
+    "uae": ("SEND THIS", "to someone who needs to know"),
+    "de": ("SCHICK DAS", "an jemanden, der es wissen muss"),
+}
+
+
+def sh(args, timeout=170):
+    r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    if r.returncode:
+        raise RuntimeError(r.stderr[-1500:])
+    return r
+
+
+def ffmpeg():
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+# ---------------------------------------------------------------- setup
+def tts_setup(background=True):
+    """pip installs + model downloads. Kokoro's big model downloads in the background; call tts_ready()."""
+    import importlib
+    need = [m for m in ("kokoro_onnx", "soundfile", "imageio_ffmpeg", "piper") if importlib.util.find_spec(m) is None]
+    if need:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "kokoro-onnx", "soundfile", "imageio-ffmpeg",
+                        "piper-tts"], capture_output=True, timeout=170)
+    os.makedirs(TTS, exist_ok=True); os.makedirs(T, exist_ok=True)
+    files = {
+        "voices-v1.0.bin": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "de_DE-thorsten-high.onnx": "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx",
+        "de_DE-thorsten-high.onnx.json": "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json",
+        "kokoro-v1.0.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+    }
+    script = "import requests,os\n"
+    for f, u in files.items():
+        p = f"{TTS}/{f}"
+        if os.path.exists(p) and os.path.getsize(p) > 1000:
+            continue
+        script += (f"with requests.get({u!r},stream=True,timeout=60) as r:\n"
+                   f"    r.raise_for_status()\n"
+                   f"    with open({p + '.part'!r},'wb') as o:\n"
+                   f"        [o.write(c) for c in r.iter_content(1<<20)]\n"
+                   f"os.rename({p + '.part'!r},{p!r})\n")
+    open("/tmp/tts_dl.py", "w").write(script)
+    subprocess.Popen([sys.executable, "/tmp/tts_dl.py"], stdout=open("/tmp/tts_dl.log", "w"),
+                     stderr=subprocess.STDOUT, start_new_session=True)
+    for f in ["bgm.py"]:
+        import requests
+        open(f"{T}/{f}", "w").write(requests.get(RAWBASE + f, timeout=30).text)
+    print("setup started; check tts_ready()")
+
+
+def tts_ready():
+    ok = {f: os.path.exists(f"{TTS}/{f}") for f in
+          ("voices-v1.0.bin", "kokoro-v1.0.onnx", "de_DE-thorsten-high.onnx", "de_DE-thorsten-high.onnx.json")}
+    print(ok, open("/tmp/tts_dl.log").read()[-300:] if os.path.exists("/tmp/tts_dl.log") else "")
+    return all(ok.values())
+
+
+# ---------------------------------------------------------------- voice
+_K = None
+
+
+def _kokoro():
+    global _K
+    if _K is None:
+        from kokoro_onnx import Kokoro
+        _K = Kokoro(f"{TTS}/kokoro-v1.0.onnx", f"{TTS}/voices-v1.0.bin")
+    return _K
+
+
+def _blend(k, v):
+    if "+" not in v and ":" not in v:
+        return v
+    st = None
+    for part in v.split("+"):
+        n, w = (part.split(":") + ["1"])[:2]
+        x = k.get_voice_style(n) * float(w)
+        st = x if st is None else st + x
+    return st
+
+
+def _say(page, text, out):
+    import soundfile as sf
+    cfg = VOICES[page]
+    if cfg["engine"] == "kokoro":
+        k = _kokoro()
+        a, sr = k.create(text, voice=_blend(k, cfg["voice"]), speed=cfg["speed"], lang=cfg["lang"])
+        sf.write(out, a, sr)
+    else:
+        import wave
+        from piper import PiperVoice
+        v = PiperVoice.load(f"{TTS}/{cfg['model']}.onnx")
+        with wave.open(out, "wb") as wf:
+            try:
+                from piper import SynthesisConfig
+                v.synthesize_wav(text, wf, syn_config=SynthesisConfig(length_scale=1 / cfg["speed"]))
+            except ImportError:
+                v.synthesize(text, wf, length_scale=1 / cfg["speed"])
+    a, sr = sf.read(out, dtype="float32")
+    if a.ndim > 1:
+        a = a.mean(1)
+    # trim silence at both ends, keep 60 ms
+    idx = np.where(np.abs(a) > 0.01)[0]
+    if len(idx):
+        a = a[max(0, idx[0] - int(0.06 * sr)): idx[-1] + int(0.06 * sr)]
+    sf.write(out, a, sr)
+    return len(a) / sr
+
+
+def make_voice(spec):
+    os.makedirs(T, exist_ok=True)
+    lines = [s["vo"] for s in spec["scenes"]] + [spec.get("end_vo") or END_VO[spec["page"]]]
+    durs = []
+    for i, t in enumerate(lines):
+        durs.append(_say(spec["page"], _clean(t), f"{T}/vo_{i}.wav"))
+    json.dump(durs, open(f"{T}/durs.json", "w"))
+    print("voice seconds:", [round(d, 2) for d in durs], "total", round(sum(durs), 1))
+    return durs
+
+
+def _clean(t):
+    return re.sub(r"\s+", " ", t.replace("*", "")).strip()
+
+
+# ---------------------------------------------------------------- drawing
+def _font(name, size):
+    from PIL import ImageFont
+    import render  # explainer renderer provides the font files
+    p = os.path.join(render.FONT_DIR, "Anton.ttf" if name == "anton" else "Inter.ttf")
+    f = ImageFont.truetype(p, size)
+    if name != "anton":
+        try:
+            f.set_variation_by_name("Black" if name == "black" else "Bold")
+        except Exception:
+            pass
+    return f
+
+
+def _acc(page):
+    import render
+    return render.BRANDS[page]["acc"], render.BRANDS[page]["name"]
+
+
+def _fit_photo(im, focus=0.35, scale=1.12):
+    w, h = int(W * scale), int(H * scale)
+    r = max(w / im.width, h / im.height)
+    im = im.resize((int(im.width * r + 1), int(im.height * r + 1)), Image.LANCZOS)
+    x = (im.width - w) // 2
+    y = int((im.height - h) * max(0, min(1, focus)))
+    return im.crop((x, y, x + w, y + h))
+
+
+def _photo_frame(im, focus):
+    """Photo for a portrait reel. Wide photos get a blurred fill behind a sharp centred copy so faces stay whole."""
+    if im.width / im.height > 0.9:
+        bg = _fit_photo(im, 0.5).filter(ImageFilter.GaussianBlur(40))
+        bg = Image.blend(bg, Image.new("RGB", bg.size, (0, 0, 0)), 0.35)
+        fw = bg.width
+        fh = int(fw * im.height / im.width)
+        fh = min(fh, int(bg.height * 0.62))
+        sharp = ImageOps.fit(im, (fw, fh), Image.LANCZOS, centering=(0.5, focus))
+        bg.paste(sharp, (0, int(bg.height * 0.30)))
+        return bg
+    return _fit_photo(im, focus)
+
+
+def _overlay(page, head, idx, total):
+    acc, name = _acc(page)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    # top and bottom shade for readability
+    for y in range(0, 700):
+        a = int(200 * (1 - y / 700) ** 1.6)
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, a))
+    for y in range(1100, H):
+        a = int(215 * ((y - 1100) / (H - 1100)) ** 1.3)
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, a))
+    # brand pill
+    f = _font("black", 30)
+    tw = d.textlength(name, font=f)
+    d.rounded_rectangle((60, 120, 60 + tw + 44, 176), radius=28, fill=acc)
+    d.text((82, 128), name, font=f, fill=(10, 12, 18))
+    # progress bars
+    gap, bw = 10, (W - 120 - gap * (total - 1)) / total
+    for n in range(total):
+        x0 = 60 + n * (bw + gap)
+        d.rounded_rectangle((x0, 70, x0 + bw, 78), radius=4, fill=acc if n <= idx else (255, 255, 255, 90))
+    # headline
+    if head:
+        toks = []
+        for part in re.split(r"(\*[^*]+\*)", head.upper()):
+            if not part:
+                continue
+            a = part.startswith("*")
+            toks += [(w, a) for w in part.strip("*").split()]
+        for size in range(150, 70, -6):
+            fh = _font("anton", size)
+            lines, cur = [], []
+            for t in toks:
+                test = " ".join(x[0] for x in cur + [t])
+                if d.textlength(test, font=fh) > W - 140 and cur:
+                    lines.append(cur); cur = [t]
+                else:
+                    cur.append(t)
+            lines.append(cur)
+            if len(lines) <= 3:
+                break
+        y = 230
+        for ln in lines:
+            x = 70
+            for w_, a in ln:
+                for dx, dy in ((4, 4), (3, 3)):
+                    d.text((x + dx, y + dy), w_, font=fh, fill=(0, 0, 0, 160))
+                d.text((x, y), w_, font=fh, fill=acc if a else (255, 255, 255))
+                x += d.textlength(w_ + " ", font=fh)
+            y += int(size * 1.08)
+    return im
+
+
+def _caption_png(text, page, path):
+    acc, _ = _acc(page)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    f = _font("black", 66)
+    words = text.split()
+    lines, cur = [], []
+    for w_ in words:
+        if d.textlength(" ".join(cur + [w_]), font=f) > W - 200 and cur:
+            lines.append(cur); cur = [w_]
+        else:
+            cur.append(w_)
+    lines.append(cur)
+    y = 1290 - (len(lines) - 1) * 40
+    for i, ln in enumerate(lines):
+        s = " ".join(ln)
+        tw = d.textlength(s, font=f)
+        x = (W - tw) / 2
+        d.text((x, y), s, font=f, fill=(255, 255, 255), stroke_width=7, stroke_fill=(0, 0, 0))
+        y += 84
+    im.save(path)
+
+
+def _chunks(text, n=3):
+    words = _clean(text).split()
+    out, cur = [], []
+    for w_ in words:
+        cur.append(w_)
+        if len(cur) >= n or re.search(r"[.,!?;:]$", w_):
+            out.append(" ".join(cur)); cur = []
+    if cur:
+        out.append(" ".join(cur))
+    return out
+
+
+def _end_png(page, path):
+    acc, name = _acc(page)
+    big, small = END_TXT[page]
+    import render
+    handle = render.BRANDS[page]["handle"]
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 150))
+    d = ImageDraw.Draw(im)
+    f1, f2, f3 = _font("anton", 170), _font("black", 54), _font("anton", 90)
+    d.text(((W - d.textlength(big, font=f1)) / 2, 560), big, font=f1, fill=acc)
+    tw = d.textlength(small, font=f2)
+    d.text(((W - tw) / 2, 780), small, font=f2, fill=(255, 255, 255))
+    hw = d.textlength(handle, font=f3)
+    d.rounded_rectangle(((W - hw) / 2 - 40, 940, (W + hw) / 2 + 40, 1070), radius=65, fill=acc)
+    d.text(((W - hw) / 2, 948), handle, font=f3, fill=(10, 12, 18))
+    fl = _font("black", 46)
+    t = "FOLGEN FÜR MEHR" if page == "de" else "FOLLOW FOR MORE"
+    d.text(((W - d.textlength(t, font=fl)) / 2, 1110), t, font=fl, fill=(235, 235, 240))
+    im.save(path)
+
+
+# ---------------------------------------------------------------- render
+def make_reel(spec, photos, out=None, seed=None):
+    """photos: list of PIL images. Needs make_voice(spec) first. Returns the mp4 path."""
+    import soundfile as sf
+    FF = ffmpeg()
+    page = spec["page"]
+    durs = json.load(open(f"{T}/durs.json"))
+    scenes = spec["scenes"]
+    total = len(scenes) + 1
+    gap = 0.18
+    seg_paths = []
+    for i, sc in enumerate(scenes + [{"end": True}]):
+        dur = durs[i] + gap + (0.6 if sc.get("end") else 0)
+        dur = max(dur, 1.6)
+        pi = sc.get("photo", 0) if not sc.get("end") else scenes[-1].get("photo", 0)
+        base = _photo_frame(photos[pi], sc.get("focus", scenes[-1].get("focus", 0.35) if sc.get("end") else 0.35))
+        if sc.get("end"):
+            base = base.filter(ImageFilter.GaussianBlur(18))
+        bp = f"{T}/bg_{i}.jpg"; base.save(bp, quality=92)
+        ov = f"{T}/ov_{i}.png"
+        if sc.get("end"):
+            _end_png(page, ov)
+        else:
+            _overlay(page, sc.get("head", ""), i, total).save(ov)
+        # captions timed by characters
+        cl = f"{T}/cap_{i}.txt"
+        with open(cl, "w") as fcl:
+            if sc.get("end"):
+                blank = f"{T}/blank.png"; Image.new("RGBA", (W, H), (0, 0, 0, 0)).save(blank)
+                fcl.write(f"file '{blank}'\nduration {dur:.3f}\nfile '{blank}'\n")
+            else:
+                ch = _chunks(sc["vo"])
+                tot = sum(len(c) + 4 for c in ch)
+                usable = durs[i]
+                for j, c in enumerate(ch):
+                    p = f"{T}/c_{i}_{j}.png"; _caption_png(c, page, p)
+                    dd = usable * (len(c) + 4) / tot + (gap if j == len(ch) - 1 else 0)
+                    fcl.write(f"file '{p}'\nduration {dd:.3f}\n")
+                fcl.write(f"file '{T}/c_{i}_{len(ch) - 1}.png'\n")
+        n = int(round(dur * FPS))
+        zin = (i % 2 == 0)
+        z = f"'min(1+0.10*on/{n},1.1)'" if zin else f"'max(1.1-0.10*on/{n},1.0)'"
+        seg = f"{T}/seg_{i}.mp4"
+        sh([FF, "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", bp,
+            "-loop", "1", "-t", f"{dur:.3f}", "-i", ov, "-f", "concat", "-safe", "0", "-i", cl,
+            "-filter_complex",
+            f"[0:v]zoompan=z={z}:d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}[bg];"
+            f"[bg][1:v]overlay[a];[2:v]format=rgba,fps={FPS}[c];[a][c]overlay=format=auto,format=yuv420p[v]",
+            "-map", "[v]", "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", seg])
+        seg_paths.append((seg, dur))
+    # audio: voice lines placed at scene starts + original music
+    sr = 24000
+    voice = np.zeros(int(sum(d for _, d in seg_paths) * sr) + sr)
+    t0 = 0.0
+    for i, (_, dur) in enumerate(seg_paths):
+        a, r = sf.read(f"{T}/vo_{i}.wav", dtype="float32")
+        if r != sr:
+            a = np.interp(np.linspace(0, len(a), int(len(a) * sr / r), endpoint=False), np.arange(len(a)), a)
+        s = int((t0 + 0.08) * sr)
+        voice[s:s + len(a)] += a[: len(voice) - s]
+        t0 += dur
+    total_s = t0
+    voice = voice[: int(total_s * sr)]
+    vp = f"{T}/voice.wav"; sf.write(vp, voice / max(1e-6, np.abs(voice).max()) * 0.95, sr)
+    sys.path.insert(0, T)
+    import bgm
+    import importlib; importlib.reload(bgm)
+    mus = bgm.make(total_s + 1, seed if seed is not None else random.randint(0, 9999))
+    mp = f"{T}/music.wav"; sf.write(mp, mus, bgm.SR)
+    lst = f"{T}/segs.txt"
+    open(lst, "w").write("".join(f"file '{p}'\n" for p, _ in seg_paths))
+    out = out or f"{B}/reels_out/{page}_{int(time.time())}.mp4"
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    sh([FF, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", vp, "-i", mp,
+        "-filter_complex",
+        f"[2:a]volume=0.16,afade=t=out:st={total_s - 1.2:.2f}:d=1.2[m];[1:a]volume=1.0[v];"
+        f"[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total_s:.2f}",
+        "-movflags", "+faststart", out])
+    print("reel", out, round(total_s, 1), "s")
+    return out
+
+
+def frame_check(mp4, times=(0.5, 3, 8)):
+    """Saves a contact sheet of frames to look at before posting; returns its path."""
+    FF = ffmpeg()
+    ims = []
+    for t in times:
+        p = f"{T}/chk_{t}.jpg"
+        sh([FF, "-y", "-loglevel", "error", "-ss", str(t), "-i", mp4, "-frames:v", "1", p])
+        ims.append(Image.open(p).resize((360, 640)))
+    sheet = Image.new("RGB", (360 * len(ims), 640))
+    for n, im in enumerate(ims):
+        sheet.paste(im, (360 * n, 0))
+    sp = f"{T}/sheet.jpg"; sheet.save(sp, quality=85)
+    return sp
+
+
+def publish_reel(page, caption, mp4):
+    """Uploads and posts a reel on the page's own account (username checked). Returns permalink."""
+    import contextlib, io as _io
+    acc, igid, uname = ACC[page]  # noqa: F821 (from pipeline.py)
+    info, e = _run("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username"}, acc)  # noqa: F821
+    if (info or {}).get("data", {}).get("username") != uname:
+        return ("STOP wrong account", info, e)
+    with contextlib.redirect_stdout(_io.StringIO()):
+        r, e = upload_local_file(mp4)  # noqa: F821
+    vf = {"name": os.path.basename(mp4), "mimetype": "video/mp4", "s3key": r["s3key"]}
+    cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": igid, "media_type": "REELS", "video_file": vf,
+                                                    "caption": caption, "share_to_feed": True, "thumb_offset": 400}, acc)  # noqa: F821
+    if e:
+        return ("ERR container", str(e)[:300])
+    cid = (cont.get("data") or {}).get("id")
+    json.dump({"page": page, "cid": cid, "caption": caption}, open(f"{B}/reel_pending.json", "w"))
+    return ("CONTAINER", cid)
+
+
+def finish_reel(page, cid, wait=150):
+    """Waits for processing, then publishes. Call in its own cell; call again if it returns WAIT."""
+    acc, igid, _ = ACC[page]  # noqa: F821
+    t = time.time()
+    while time.time() - t < wait:
+        st, e = _run("INSTAGRAM_GET_IG_MEDIA", {"ig_media_id": str(cid), "fields": "status_code"}, acc)  # noqa: F821
+        code = ((st or {}).get("data") or {}).get("status_code")
+        if code == "FINISHED":
+            pub, e = _run("INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH", {"ig_user_id": igid, "creation_id": str(cid),  # noqa: F821
+                                                                   "max_wait_seconds": 60}, acc)
+            if e:
+                return ("ERR publish, check recent_posts before retrying", str(e)[:300])
+            mid = (pub.get("data") or {}).get("id")
+            pl, e = _run("INSTAGRAM_GET_IG_MEDIA", {"ig_media_id": str(mid), "fields": "permalink"}, acc)  # noqa: F821
+            return ("OK", mid, ((pl or {}).get("data") or {}).get("permalink"))
+        if code == "ERROR":
+            return ("ERROR processing", st)
+        time.sleep(10)
+    return ("WAIT", cid)
