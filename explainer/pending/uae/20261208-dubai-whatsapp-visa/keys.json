@@ -1,0 +1,48 @@
+{
+ "note": "Rendered in the Composio workbench at /mnt/files/explainer/out/uae_1796716502. Slide JPGs could not be copied into this repo (no file channel from the workbench to git this run), so they were uploaded to the owner's Google Drive folder 1t7FwtHgNFMzU8tztshUhhKRIYJ1RX-zb. To publish: use these s3 keys if fresh, otherwise re-upload the Drive files or re-render from spec.json with cover Wikimedia Commons 'Dubai Marina Skyline.jpg' (Norlando Pobre, CC BY 2.0, focus 0.5) via photos_for('Dubai Marina')[0], and panel on inner slide 2 rawpixel CC0 'Free close man using iPhone' via photos_for('man using mobile phone')[3] (focus 0.3).",
+ "drive_folder": "https://drive.google.com/drive/folders/1t7FwtHgNFMzU8tztshUhhKRIYJ1RX-zb",
+ "keys": [
+  {
+   "name": "uae_slide_1.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/qe5evr2ff42z",
+   "drive": "https://drive.google.com/file/d/1wVsGYAbLSX-ei6fGbmdU4HQklvcCpGrx/view"
+  },
+  {
+   "name": "uae_slide_2.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/h1wgbcu4k28p",
+   "drive": "https://drive.google.com/file/d/1KegfiHd7domfVw_X14L0Od43S9OopPOl/view"
+  },
+  {
+   "name": "uae_slide_3.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/ogrli69q2mvy",
+   "drive": "https://drive.google.com/file/d/1stE6AVKCD6Vrj_fVzJ4YSvLe0vckdF_Q/view"
+  },
+  {
+   "name": "uae_slide_4.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/o1xh9fomd4td",
+   "drive": "https://drive.google.com/file/d/1eHfro1V1FmG4A13N9YFXSLrZR36GGwRQ/view"
+  },
+  {
+   "name": "uae_slide_5.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/mran2g8h8p7k",
+   "drive": "https://drive.google.com/file/d/1grZKD6IVNI5_GfVhTdZeb8baR-Bn3reX/view"
+  },
+  {
+   "name": "uae_slide_6.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/aexd98znmxl4",
+   "drive": "https://drive.google.com/file/d/1s-Og3WSMnruoHvinZDK2TJc7MIPA4m8y/view"
+  },
+  {
+   "name": "uae_slide_7.jpg",
+   "mimetype": "image/jpeg",
+   "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_rfTmQnNkAf_S/files/he7es3jt6vy5",
+   "drive": "https://drive.google.com/file/d/1XMdJS3u3FjF9e7rB6cf3IAQpcyEyDH7y/view"
+  }
+ ]
+}
