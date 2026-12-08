@@ -1,0 +1,9 @@
+{"note": "Rendered in the Composio workbench at /mnt/files/explainer/out/uae_1796748736 (2026-12-08 ~20:55 Dubai). s3 keys expire; if stale re-upload slide_N.jpg from this folder (or the Drive folder 1t7FwtHgNFMzU8tztshUhhKRIYJ1RX-zb, files uae_ai_law_slide_1,2,4,5 and uae_ai_law_v2_slide_3,6) before publishing.",
+ "keys": [
+  {"name": "uae_slide_1.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_cUNotiDdTpDQ/files/f8bm034qvta6"},
+  {"name": "uae_slide_2.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_cUNotiDdTpDQ/files/uwie67l3gdg7"},
+  {"name": "uae_slide_3.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_cUNotiDdTpDQ/files/lma622pdimyr"},
+  {"name": "uae_slide_4.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_cUNotiDdTpDQ/files/7z2zjbufd06u"},
+  {"name": "uae_slide_5.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_cUNotiDdTpDQ/files/nooiyere4193"},
+  {"name": "uae_slide_6.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_cUNotiDdTpDQ/files/tm8v9sloos08"}
+ ]}

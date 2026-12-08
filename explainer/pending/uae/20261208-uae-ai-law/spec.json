@@ -1,0 +1,11 @@
+{"page": "uae",
+ "head": "New UAE law: AI can't make the *final call* on *you*",
+ "slides": [
+  ["AI can help. It can't decide alone", ["A new Federal Decree Law issued today sets the rules for how UAE federal government bodies use artificial intelligence.", "• AI can analyse, recommend and handle procedures", "• It cannot replace officials or use their legal powers", "• A human must review what it decides or recommends"]],
+  ["You have to be told", ["If AI played an important part in a decision that legally affects you, the government body must let you know.", "Your right to complain, object or appeal stays exactly the same."]],
+  ["Your data is protected", ["• Data can only go into AI systems for approved purposes", "• Bodies must stop anyone accessing, using or leaking it without permission", "• Every AI system must be checked for risks before and during use"]],
+  ["Who it covers", ["Federal government entities, their committees and anyone doing government work for them.", "• It does not cover private companies or free zone businesses", "• The Cabinet can add extra rules for sensitive sectors"]]
+ ],
+ "src": "WAM, The National, Emirates 24|7",
+ "photo_focus": 0.5,
+ "photos": "cover: Wikimedia Commons 'Museum of The Future.jpg' (Jhaezeey, CC BY-SA 4.0) via photos.find_photos_commons('Museum of the Future Dubai')[1]; panel inner slide 2: Wikimedia Commons 'Person giving thumbs up gesture while using laptop...' (Shixart1985, CC BY 2.0) via photos_for('person using laptop office')[9], focus 0.4"}
