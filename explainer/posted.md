@@ -32,3 +32,4 @@
 | 2026-12-08 20:33 (Dubai) | de | Creditreform: 26.200 Firmenpleiten 2026, höchster Stand seit 2012, 305.000 Beschäftigte betroffen | https://www.instagram.com/p/DgscVYOFP2f/ |
 | 2026-12-08 21:15 (Dubai) | uae | New UAE federal AI law: AI can't make the final call, human review, right to be told and to appeal (owner approved) | https://www.instagram.com/p/Dgsg-xKFA1I/ |
 | 2026-12-08 21:34 (Dubai) | uk | TRNSMT scrapped: Scotland's biggest festival will not return after 9 years (DF Concerts) | https://www.instagram.com/p/DgsjPhciShU/ |
+| 2026-12-08 22:54 (Dubai) | nz | Google Year in Search 2026 NZ: sport 5 of top 6, Elijah Just most searched Kiwi, dumpling lasagne | https://www.instagram.com/p/DgssYn9CdjK/ |
