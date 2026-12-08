@@ -1,0 +1,114 @@
+{
+ "engine": 2,
+ "series": "Instagram update",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "cinematic",
+ "caption": "Someone reposted your reel with no credit? Instagram now has Content protection for eligible accounts. It looks for copies of your videos on Instagram and Facebook and alerts you. Then you choose: track it, hide it from everyone, or add a credit link back to you. Send this to a business whose videos keep getting copied. #dubaibusiness #instagramtips #reelstips #contentcreator #smallbusinessuae",
+ "sources": [
+  "https://www.instagram.com/p/Df2M_DDkcb-/",
+  "https://www.socialmediatoday.com/news/meta-expands-content-protection-to-instagram/874965/",
+  "https://nofilmschool.com/instagram-content-protection",
+  "https://tubefilter.com/2026/11/17/meta-content-protection-tool-instagram-reels"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "New on Instagram",
+   "lines": [
+    "Someone stole",
+    "your *reel?*"
+   ],
+   "visual": {
+    "kind": "stack",
+    "items": [
+     "Your video",
+     "Another account",
+     "Zero credit"
+    ],
+    "stamp": "COPIED"
+   },
+   "vo": "Someone reposted your reel with no credit? Instagram can now catch copies for you. Number three turns thieves into traffic."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "Enroll",
+   "lines": [
+    "Turn on",
+    "*Content protection*"
+   ],
+   "visual": {
+    "kind": "steps",
+    "items": [
+     "Open your professional tools",
+     "Tap Content protection",
+     "Enroll if eligible"
+    ],
+    "at": "open",
+    "end_at": "enroll"
+   },
+   "vo": "One. On a professional account, open your tools and tap Content protection. Enroll if your account is eligible."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "Alerts",
+   "lines": [
+    "Instagram finds",
+    "the *copies*"
+   ],
+   "visual": {
+    "kind": "compare",
+    "bad": "Hunting for copies yourself",
+    "good": "An alert when a match is found",
+    "good_at": "alerts"
+   },
+   "vo": "Two. It scans Instagram and Facebook for copies of your videos, and alerts you when it finds a match."
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "Your call",
+   "lines": [
+    "You choose",
+    "what *happens*"
+   ],
+   "visual": {
+    "kind": "steps",
+    "items": [
+     "Track it",
+     "Hide it from everyone",
+     "Add a credit link to you"
+    ],
+    "at": "track",
+    "end_at": "credit"
+   },
+   "vo": "Three. You decide. Track the copy, hide it from everyone, or add a credit link that sends viewers back to you."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Whose videos",
+    "get *copied?*"
+   ],
+   "visual": {
+    "kind": "chat",
+    "name": "Business friend",
+    "msgs": [
+     {
+      "me": true,
+      "reel": true,
+      "t": ""
+     },
+     {
+      "t": "Turning this on now"
+     }
+    ]
+   },
+   "vo": "Know a business whose videos keep getting copied? Send this to them."
+  }
+ ]
+}
