@@ -30,7 +30,7 @@ def find_photos_commons(query, n=8):
             continue
         import re as _re
         by = _re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip()[:60]
-        out.append({"url": ii.get("url"), "w": ii.get("width"), "h": ii.get("height"), "lic": lic.replace("CC ", "").lower(),
+        out.append({"url": (ii.get("url") or "").split("?")[0], "w": ii.get("width"), "h": ii.get("height"), "lic": lic.replace("CC ", "").lower(),
                     "by": by, "src": "wikimedia", "title": pg.get("title", "")[5:85], "landing": ii.get("descriptionurl")})
     return [c for c in out if (c["w"] or 0) >= 1000]
 
@@ -50,7 +50,7 @@ def _openverse(query, n=8):
 
 
 def _wm_thumb(url, width):
-    parts = urllib.parse.urlparse(url).path.split("/")
+    parts = urllib.parse.urlparse(url.split("?")[0]).path.split("/")
     name = parts[-1]
     return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{parts[-3]}/{parts[-2]}/{name}/{width}px-{name}"
 
