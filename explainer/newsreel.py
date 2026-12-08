@@ -152,6 +152,21 @@ def _say(page, text, out):
 
 
 def make_voice(spec):
+    """Runs the voice engine in a separate process so its memory is freed afterwards (workbench has 1 GB)."""
+    import requests
+    os.makedirs(T, exist_ok=True)
+    json.dump(spec, open(f"{T}/spec.json", "w"), ensure_ascii=False)
+    src = f"{T}/newsreel_src.py"
+    if not os.path.exists(src):
+        open(src, "w").write(requests.get(RAWBASE + "explainer/newsreel.py", timeout=30).text)
+    r = subprocess.run([sys.executable, "-c",
+                        f"import json;exec(open({src!r}).read());_make_voice_inproc(json.load(open({T + '/spec.json'!r})))"],
+                       capture_output=True, text=True, timeout=170)
+    print(r.stdout[-400:], r.stderr[-800:])
+    return json.load(open(f"{T}/durs.json"))
+
+
+def _make_voice_inproc(spec):
     os.makedirs(T, exist_ok=True)
     lines = [s["vo"] for s in spec["scenes"]] + [spec.get("end_vo") or END_VO[spec["page"]]]
     durs = []
