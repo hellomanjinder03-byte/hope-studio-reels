@@ -72,7 +72,7 @@ def tts_setup(background=True):
         "voices-v1.0.bin": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
         "de_DE-thorsten-high.onnx": "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx",
         "de_DE-thorsten-high.onnx.json": "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json",
-        "kokoro-v1.0.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+        "kokoro-v1.0.int8.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
     }
     script = "import requests,os\n"
     for f, u in files.items():
@@ -95,7 +95,7 @@ def tts_setup(background=True):
 
 def tts_ready():
     ok = {f: os.path.exists(f"{TTS}/{f}") for f in
-          ("voices-v1.0.bin", "kokoro-v1.0.onnx", "de_DE-thorsten-high.onnx", "de_DE-thorsten-high.onnx.json")}
+          ("voices-v1.0.bin", "kokoro-v1.0.int8.onnx", "de_DE-thorsten-high.onnx", "de_DE-thorsten-high.onnx.json")}
     print(ok, open("/tmp/tts_dl.log").read()[-300:] if os.path.exists("/tmp/tts_dl.log") else "")
     return all(ok.values())
 
@@ -108,7 +108,7 @@ def _kokoro():
     global _K
     if _K is None:
         from kokoro_onnx import Kokoro
-        _K = Kokoro(f"{TTS}/kokoro-v1.0.onnx", f"{TTS}/voices-v1.0.bin")
+        _K = Kokoro(f"{TTS}/kokoro-v1.0.int8.onnx", f"{TTS}/voices-v1.0.bin")
     return _K
 
 
