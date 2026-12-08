@@ -27,3 +27,4 @@
 | 2026-12-08 13:57 (Dubai) | de | MP Wahl Sachsen Anhalt: Siegmund (AfD) scheitert im 1. Wahlgang mit 41 von 42 Stimmen | https://www.instagram.com/p/Dgru_TCoOuC/ |
 | 2026-12-08 14:21 (Dubai) | uk | National grid: Neso 6th power supply alert in 2 weeks (2 margin notices 8 Dec, not a power cut warning, £1,200/MWh) | https://www.instagram.com/p/DgrxtndoOsZ/ |
 | 2026-12-08 16:14 (Dubai) | uae | Polar air heads to the UAE: rain, 60 km/h winds, some areas below 10°C (owner approved) | https://www.instagram.com/p/Dgr-q5VoNeN/ |
+| 2026-12-08 16:34 (Dubai) | de | MP Wahl Sachsen Anhalt: Siegmund (AfD) im 2. Wahlgang mit 44 von 83 Stimmen gewählt, erster AfD Ministerpräsident | https://www.instagram.com/p/DgsA_JICfKZ/ |
