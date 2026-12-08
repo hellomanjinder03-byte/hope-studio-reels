@@ -255,84 +255,104 @@ def _photo_frame(im, focus):
     return _fit_photo(im, focus)
 
 
+# Instagram Reels safe area on a 1080x1920 frame: the top ~250 px (Reels bar, camera), the bottom ~420 px
+# (caption, username, audio) and the right ~150 px (like, comment, share buttons) are covered by the app.
+SAFE_TOP, SAFE_BOTTOM, SAFE_LEFT, SAFE_RIGHT = 270, H - 440, 64, W - 170
+SAFE_W = SAFE_RIGHT - SAFE_LEFT
+
+
+def _head_tokens(head):
+    toks = []
+    for part in re.split(r"(\*[^*]+\*)", head.upper()):
+        if not part:
+            continue
+        a = part.startswith("*")
+        for w in part.strip("*").split():
+            if toks and all(ch in "?!.,:;" for ch in w):
+                toks[-1] = (toks[-1][0] + w, toks[-1][1])  # keep "?" on the word before it
+            else:
+                toks.append((w, a))
+    return toks
+
+
 def _overlay(page, head, idx, total):
     acc, name = _acc(page)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    # top and bottom shade for readability
-    for y in range(0, 700):
-        a = int(200 * (1 - y / 700) ** 1.6)
+    # soft shade behind the headline and behind the captions
+    for y in range(0, 900):
+        a = int(190 * max(0.0, 1 - y / 900) ** 1.4)
         d.line([(0, y), (W, y)], fill=(0, 0, 0, a))
-    for y in range(1100, H):
-        a = int(215 * ((y - 1100) / (H - 1100)) ** 1.3)
+    for y in range(1000, H):
+        a = int(200 * ((y - 1000) / (H - 1000)) ** 1.2)
         d.line([(0, y), (W, y)], fill=(0, 0, 0, a))
-    # brand pill
+    # brand pill + live style tag
     f = _font("black", 30)
     tw = d.textlength(name, font=f)
-    d.rounded_rectangle((60, 120, 60 + tw + 44, 176), radius=28, fill=acc)
-    d.text((82, 128), name, font=f, fill=(10, 12, 18))
-    # progress bars
-    gap = 10
-    bw = (W - 120 - gap * (total - 1)) / total
-    for n in range(total):
-        x0 = 60 + n * (bw + gap)
-        d.rounded_rectangle((x0, 70, x0 + bw, 78), radius=4, fill=acc if n <= idx else (255, 255, 255, 90))
-    # headline
+    y0 = SAFE_TOP
+    d.rounded_rectangle((SAFE_LEFT, y0, SAFE_LEFT + tw + 44, y0 + 56), radius=28, fill=acc)
+    d.text((SAFE_LEFT + 22, y0 + 8), name, font=f, fill=(10, 12, 18))
+    # headline: white words, accent words on a highlight box
     if head:
-        toks = []
-        for part in re.split(r"(\*[^*]+\*)", head.upper()):
-            if not part:
-                continue
-            a = part.startswith("*")
-            for w in part.strip("*").split():
-                if toks and all(ch in "?!.,:;" for ch in w):
-                    toks[-1] = (toks[-1][0] + w, toks[-1][1])  # keep "?" on the word before it
-                else:
-                    toks.append((w, a))
-        for size in range(150, 70, -6):
+        toks = _head_tokens(head)
+        for size in range(132, 64, -6):
             fh = _font("anton", size)
-            lines, cur = [], []
+            sp = d.textlength(" ", font=fh)
+            lines, cur, cw = [], [], 0
             for t in toks:
-                test = " ".join(x[0] for x in cur + [t])
-                if d.textlength(test, font=fh) > W - 140 and cur:
-                    lines.append(cur); cur = [t]
+                ww = d.textlength(t[0], font=fh) + (30 if t[1] else 0)
+                if cur and cw + sp + ww > SAFE_W:
+                    lines.append(cur); cur, cw = [t], ww
                 else:
-                    cur.append(t)
+                    cw = cw + (sp if cur else 0) + ww; cur.append(t)
             lines.append(cur)
             if len(lines) <= 3:
                 break
-        y = 230
+        y = y0 + 96
+        lh = int(size * 1.16)
         for ln in lines:
-            x = 70
+            x = SAFE_LEFT
             for w_, a in ln:
-                for dx, dy in ((4, 4), (3, 3)):
-                    d.text((x + dx, y + dy), w_, font=fh, fill=(0, 0, 0, 160))
-                d.text((x, y), w_, font=fh, fill=acc if a else (255, 255, 255))
-                x += d.textlength(w_ + " ", font=fh)
-            y += int(size * 1.08)
+                tw_ = d.textlength(w_, font=fh)
+                if a:
+                    bb = d.textbbox((x + 15, y), w_, font=fh)
+                    d.rounded_rectangle((x, bb[1] - 12, x + tw_ + 30, bb[3] + 14), radius=14, fill=acc)
+                    d.text((x + 15, y), w_, font=fh, fill=(10, 12, 18))
+                    x += tw_ + 30 + sp
+                else:
+                    d.text((x + 4, y + 5), w_, font=fh, fill=(0, 0, 0, 150))
+                    d.text((x, y), w_, font=fh, fill=(255, 255, 255))
+                    x += tw_ + sp
+            y += lh
     return im
 
 
-def _caption_png(text, page, path):
+def _caption_png(text, page, path, active=None):
+    """Caption chunk; the word at index `active` is drawn in the page colour (word by word highlight)."""
     acc, _ = _acc(page)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    f = _font("black", 80)
+    f = _font("black", 76)
     words = text.split()
+    sp = d.textlength(" ", font=f)
     lines, cur = [], []
-    for w_ in words:
-        if d.textlength(" ".join(cur + [w_]), font=f) > W - 200 and cur:
-            lines.append(cur); cur = [w_]
+    for i, w_ in enumerate(words):
+        if cur and d.textlength(" ".join(words[j] for j in cur + [i]), font=f) > SAFE_W - 20:
+            lines.append(cur); cur = [i]
         else:
-            cur.append(w_)
+            cur.append(i)
     lines.append(cur)
-    y = 1300 - (len(lines) - 1) * 50
-    for i, ln in enumerate(lines):
-        s = " ".join(ln)
-        tw = d.textlength(s, font=f)
-        x = (W - tw) / 2
-        d.text((x, y), s, font=f, fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
-        y += 100
+    lh = 96
+    y = SAFE_BOTTOM - 130 - (len(lines) - 1) * lh
+    cx = (SAFE_LEFT + SAFE_RIGHT) / 2
+    for ln in lines:
+        s = " ".join(words[j] for j in ln)
+        x = cx - d.textlength(s, font=f) / 2
+        for j in ln:
+            col = acc if j == active else (255, 255, 255)
+            d.text((x, y), words[j], font=f, fill=col, stroke_width=9, stroke_fill=(0, 0, 0))
+            x += d.textlength(words[j], font=f) + sp
+        y += lh
     im.save(path)
 
 
@@ -356,15 +376,16 @@ def _end_png(page, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 150))
     d = ImageDraw.Draw(im)
     f1, f2, f3 = _font("anton", 170), _font("black", 54), _font("anton", 90)
-    d.text(((W - d.textlength(big, font=f1)) / 2, 560), big, font=f1, fill=acc)
+    cx = (SAFE_LEFT + SAFE_RIGHT) / 2
+    d.text((cx - d.textlength(big, font=f1) / 2, 560), big, font=f1, fill=acc)
     tw = d.textlength(small, font=f2)
-    d.text(((W - tw) / 2, 780), small, font=f2, fill=(255, 255, 255))
+    d.text((cx - tw / 2, 780), small, font=f2, fill=(255, 255, 255))
     hw = d.textlength(handle, font=f3)
-    d.rounded_rectangle(((W - hw) / 2 - 40, 940, (W + hw) / 2 + 40, 1070), radius=65, fill=acc)
-    d.text(((W - hw) / 2, 948), handle, font=f3, fill=(10, 12, 18))
+    d.rounded_rectangle((cx - hw / 2 - 40, 940, cx + hw / 2 + 40, 1070), radius=65, fill=acc)
+    d.text((cx - hw / 2, 948), handle, font=f3, fill=(10, 12, 18))
     fl = _font("black", 46)
     t = "FOLGEN FÜR MEHR" if page == "de" else "FOLLOW FOR MORE"
-    d.text(((W - d.textlength(t, font=fl)) / 2, 1110), t, font=fl, fill=(235, 235, 240))
+    d.text((cx - d.textlength(t, font=fl) / 2, 1110), t, font=fl, fill=(235, 235, 240))
     im.save(path)
 
 
@@ -413,14 +434,21 @@ def make_reel(spec, photos, out=None, seed=None, budget=140, fresh=False):
                 fcl.write(f"file '{blank}'\nduration {dur:.3f}\nfile '{blank}'\n")
             else:
                 ch = _chunks(sc["vo"])
-                tot = sum(len(c) + 4 for c in ch)
+                words_all = [w_ for c in ch for w_ in c.split()]
+                tot = sum(len(w_) + 2 for w_ in words_all)
                 usable = durs[i]
+                last = None
                 for j, c in enumerate(ch):
-                    p = f"{T}/c_{i}_{j}.png"; _caption_png(c, page, p)
-                    Image.open(p).resize((RW, RH), Image.LANCZOS).save(p)
-                    dd = usable * (len(c) + 4) / tot + (gap if j == len(ch) - 1 else 0)
-                    fcl.write(f"file '{p}'\nduration {dd:.3f}\n")
-                fcl.write(f"file '{T}/c_{i}_{len(ch) - 1}.png'\n")
+                    cw = c.split()
+                    for k, w_ in enumerate(cw):
+                        p = f"{T}/c_{i}_{j}_{k}.png"; _caption_png(c, page, p, active=k)
+                        Image.open(p).resize((RW, RH), Image.LANCZOS).save(p)
+                        dd = usable * (len(w_) + 2) / tot
+                        if j == len(ch) - 1 and k == len(cw) - 1:
+                            dd += gap
+                        fcl.write(f"file '{p}'\nduration {dd:.3f}\n")
+                        last = p
+                fcl.write(f"file '{last}'\n")
         n = int(round(dur * FPS))
         zin = (i % 2 == 0)
         z = f"'min(1+0.10*on/{n},1.1)'" if zin else f"'max(1.1-0.10*on/{n},1.0)'"
