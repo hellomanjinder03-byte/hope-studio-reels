@@ -284,7 +284,11 @@ def _overlay(page, head, idx, total):
             if not part:
                 continue
             a = part.startswith("*")
-            toks += [(w, a) for w in part.strip("*").split()]
+            for w in part.strip("*").split():
+                if toks and all(ch in "?!.,:;" for ch in w):
+                    toks[-1] = (toks[-1][0] + w, toks[-1][1])  # keep "?" on the word before it
+                else:
+                    toks.append((w, a))
         for size in range(150, 70, -6):
             fh = _font("anton", size)
             lines, cur = [], []
@@ -313,7 +317,7 @@ def _caption_png(text, page, path):
     acc, _ = _acc(page)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    f = _font("black", 66)
+    f = _font("black", 80)
     words = text.split()
     lines, cur = [], []
     for w_ in words:
@@ -322,13 +326,13 @@ def _caption_png(text, page, path):
         else:
             cur.append(w_)
     lines.append(cur)
-    y = 1290 - (len(lines) - 1) * 40
+    y = 1300 - (len(lines) - 1) * 50
     for i, ln in enumerate(lines):
         s = " ".join(ln)
         tw = d.textlength(s, font=f)
         x = (W - tw) / 2
-        d.text((x, y), s, font=f, fill=(255, 255, 255), stroke_width=7, stroke_fill=(0, 0, 0))
-        y += 84
+        d.text((x, y), s, font=f, fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
+        y += 100
     im.save(path)
 
 

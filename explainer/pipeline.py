@@ -174,3 +174,21 @@ def push_photos(media_id, cands, lang="en", max_side=1700):
 def _run_gh(slug, args):
     with contextlib.redirect_stdout(_io.StringIO()):
         return run_composio_tool(slug, args, account="github_jon-avahi")  # noqa: F821 (workbench builtin)
+
+
+def push_voice(media_id, spec):
+    """German reels only: the Piper voice download is blocked on the scheduled machine, so make the voice
+    here (newsreel.py must be exec'd and tts_setup() done) and save vo_N.wav + durs.json to the repo."""
+    import base64
+    owner, repo = REPO.split("/")
+    d = make_voice(spec)  # noqa: F821 (from newsreel.py)
+    files = [f"vo_{i}.wav" for i in range(len(spec["scenes"]) + 1)] + ["durs.json"]
+    for f in files:
+        b64 = base64.b64encode(open(f"{T}/{f}", "rb").read()).decode()  # noqa: F821
+        r, e = _run_gh("GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS", {
+            "owner": owner, "repo": repo, "branch": "main", "path": f"explainer/media/{media_id}/{f}",
+            "message": f"Reel voice {media_id}", "content": b64})
+        if e:
+            raise RuntimeError(f"github upload failed: {str(e)[:300]}")
+    print("voice pushed", d)
+    return d

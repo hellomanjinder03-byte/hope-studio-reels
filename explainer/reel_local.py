@@ -26,8 +26,17 @@ newsreel.RW, newsreel.RH = 1080, 1920   # full HD here (8 GB machine)
 spec = json.load(open(sys.argv[1]))
 out = os.path.abspath(sys.argv[2])
 os.makedirs(os.path.dirname(out), exist_ok=True)
-newsreel.tts_setup(background=False)
-newsreel._make_voice_inproc(spec)
+md0 = os.path.join(HERE, "media", spec.get("media_dir") or "_none_")
+if os.path.exists(os.path.join(md0, "durs.json")):   # voice already made in the workbench (German)
+    import shutil as _sh
+    os.makedirs(newsreel.T, exist_ok=True)
+    for f in os.listdir(md0):
+        if f.startswith("vo_") or f == "durs.json":
+            _sh.copy(os.path.join(md0, f), os.path.join(newsreel.T, f))
+    newsreel.tts_setup(background=False)  # still needed for the music file
+else:
+    newsreel.tts_setup(background=False)
+    newsreel._make_voice_inproc(spec)
 lang = "de" if spec["page"] == "de" else "en"
 ims, credits = [], []
 media = spec.get("media_dir")  # photos saved by the workbench (pipeline.push_photos), after git pull
@@ -42,7 +51,7 @@ else:
         im, cr = photos.fetch(c, lang)
         ims.append(im)
         credits.append(cr)
-path = newsreel.make_reel(spec, ims, out=out)
+path = newsreel.make_reel(spec, ims, out=out, fresh=True, budget=10**6)
 sheet = newsreel.frame_check(path, times=(0.6, 3.0, 6.5, 10.0))
 import shutil
 chk = out[:-4] + "_check.jpg"
