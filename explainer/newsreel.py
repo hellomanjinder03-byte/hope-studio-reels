@@ -363,10 +363,16 @@ def _end_png(page, path):
 
 
 # ---------------------------------------------------------------- render
-def make_reel(spec, photos, out=None, seed=None):
-    """photos: list of PIL images. Needs make_voice(spec) first. Returns the mp4 path."""
+def make_reel(spec, photos, out=None, seed=None, budget=140, fresh=False):
+    """photos: list of PIL images. Needs the voice files first. Returns the mp4 path, or None when the time
+    budget ran out: then just call it again in the next cell (finished scenes are kept)."""
     import soundfile as sf
     FF = ffmpeg()
+    t_start = time.time()
+    if fresh:
+        for f in os.listdir(T):
+            if f.startswith("seg_"):
+                os.remove(f"{T}/{f}")
     page = spec["page"]
     durs = json.load(open(f"{T}/durs.json"))
     scenes = spec["scenes"]
@@ -376,6 +382,11 @@ def make_reel(spec, photos, out=None, seed=None):
     for i, sc in enumerate(scenes + [{"end": True}]):
         dur = durs[i] + gap + (0.6 if sc.get("end") else 0)
         dur = max(dur, 1.6)
+        seg = f"{T}/seg_{i}.mp4"
+        if os.path.exists(seg) and os.path.getsize(seg) > 1000:
+            seg_paths.append((seg, dur)); continue
+        if time.time() - t_start > budget:
+            print(f"rendered {i} of {total} scenes, call make_reel again"); return None
         pi = sc.get("photo", 0) if not sc.get("end") else scenes[-1].get("photo", 0)
         base = _photo_frame(photos[pi], sc.get("focus", scenes[-1].get("focus", 0.35) if sc.get("end") else 0.35))
         if sc.get("end"):
@@ -404,7 +415,6 @@ def make_reel(spec, photos, out=None, seed=None):
         n = int(round(dur * FPS))
         zin = (i % 2 == 0)
         z = f"'min(1+0.10*on/{n},1.1)'" if zin else f"'max(1.1-0.10*on/{n},1.0)'"
-        seg = f"{T}/seg_{i}.mp4"
         sh([FF, "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", bp,
             "-loop", "1", "-t", f"{dur:.3f}", "-i", ov, "-f", "concat", "-safe", "0", "-i", cl,
             "-filter_complex",
