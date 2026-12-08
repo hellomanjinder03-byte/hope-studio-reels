@@ -143,3 +143,34 @@ def reply_comment(page, comment_id, text):
     acc = ACC[page][0]
     r, e = _run("INSTAGRAM_POST_IG_COMMENT_REPLIES", {"ig_comment_id": str(comment_id), "message": text}, acc)
     return ("ERR", str(e)[:200]) if e else ("OK", (r or {}).get("data"))
+
+
+def push_photos(media_id, cands, lang="en", max_side=1700):
+    """Workbench side of a reel: download the chosen photos and save them to the repo at
+    explainer/media/<media_id>/photo_N.jpg (+ credits.json) through the Composio GitHub connection,
+    so the scheduled machine can render the reel. Returns the list of credits."""
+    import base64
+    from PIL import Image
+    owner, repo = REPO.split("/")
+    credits = []
+    for n, c in enumerate(cands):
+        im, cr = photos.fetch(c, lang)
+        im.thumbnail((max_side, max_side), Image.LANCZOS)
+        p = f"/tmp/photo_{n}.jpg"; im.save(p, quality=88)
+        b64 = base64.b64encode(open(p, "rb").read()).decode()
+        r, e = _run_gh("GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS", {
+            "owner": owner, "repo": repo, "branch": "main", "path": f"explainer/media/{media_id}/photo_{n}.jpg",
+            "message": f"Reel photos {media_id} ({n})", "content": b64})
+        if e:
+            raise RuntimeError(f"github upload failed: {str(e)[:300]}")
+        credits.append(cr)
+        print(n, im.size, cr)
+    r, e = _run_gh("GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS", {
+        "owner": owner, "repo": repo, "branch": "main", "path": f"explainer/media/{media_id}/credits.json",
+        "message": f"Reel photo credits {media_id}", "content": json.dumps(credits, ensure_ascii=False)})
+    return credits
+
+
+def _run_gh(slug, args):
+    with contextlib.redirect_stdout(_io.StringIO()):
+        return run_composio_tool(slug, args, account="github_jon-avahi")  # noqa: F821 (workbench builtin)

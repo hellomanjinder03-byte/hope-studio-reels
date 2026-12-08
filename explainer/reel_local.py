@@ -22,6 +22,7 @@ if need:
 import render, photos, newsreel
 render.FONT_DIR = os.path.join(HERE, "fonts")
 
+newsreel.RW, newsreel.RH = 1080, 1920   # full HD here (8 GB machine)
 spec = json.load(open(sys.argv[1]))
 out = os.path.abspath(sys.argv[2])
 os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -29,10 +30,18 @@ newsreel.tts_setup(background=False)
 newsreel._make_voice_inproc(spec)
 lang = "de" if spec["page"] == "de" else "en"
 ims, credits = [], []
-for c in spec["photos"]:
-    im, cr = photos.fetch(c, lang)
-    ims.append(im)
-    credits.append(cr)
+media = spec.get("media_dir")  # photos saved by the workbench (pipeline.push_photos), after git pull
+if media:
+    from PIL import Image
+    md = os.path.join(HERE, "media", media)
+    n = len([f for f in os.listdir(md) if f.startswith("photo_")])
+    ims = [Image.open(os.path.join(md, f"photo_{i}.jpg")).convert("RGB") for i in range(n)]
+    credits = json.load(open(os.path.join(md, "credits.json")))
+else:
+    for c in spec["photos"]:
+        im, cr = photos.fetch(c, lang)
+        ims.append(im)
+        credits.append(cr)
 path = newsreel.make_reel(spec, ims, out=out)
 sheet = newsreel.frame_check(path, times=(0.6, 3.0, 6.5, 10.0))
 import shutil
