@@ -31,3 +31,4 @@
 | 2026-12-08 17:22 (Dubai) | uk | BBC licence fee: household levy on every home "not ruled out" (Nandy), £180 fee, decision by year end | https://www.instagram.com/p/DgsGgFDoCOT/ |
 | 2026-12-08 20:33 (Dubai) | de | Creditreform: 26.200 Firmenpleiten 2026, höchster Stand seit 2012, 305.000 Beschäftigte betroffen | https://www.instagram.com/p/DgscVYOFP2f/ |
 | 2026-12-08 21:15 (Dubai) | uae | New UAE federal AI law: AI can't make the final call, human review, right to be told and to appeal (owner approved) | https://www.instagram.com/p/Dgsg-xKFA1I/ |
+| 2026-12-08 21:34 (Dubai) | uk | TRNSMT scrapped: Scotland's biggest festival will not return after 9 years (DF Concerts) | https://www.instagram.com/p/DgsjPhciShU/ |
