@@ -1,0 +1,12 @@
+{
+ "note": "Rendered in the Composio workbench at /mnt/files/explainer/out/uae_1796726982; slides copied into this folder (byte identical). Cover: Wikimedia Commons 'Sunrise on the Jebel Jais Mountain on a Chilly Winter Morning.jpg' (Clintonrebeiro, CC BY-SA 4.0) = photos_for('Jebel Jais')[10]; panel on inner slide 3: 'Rain in Dubai.jpg' (Darvin.wilson, CC BY-SA 4.0) = photos_for('Dubai rain')[7], focus 0.5. If s3 keys are stale, re-upload these repo JPGs with upload_local_file. Drive copy: folder 1DHZc3YXw-zPaf6_MsSuwPhnxNLrFQadw.",
+ "keys": [
+  {"name": "uae_slide_1.jpg", "mimetype": "image/jpeg"},
+  {"name": "uae_slide_2.jpg", "mimetype": "image/jpeg"},
+  {"name": "uae_slide_3.jpg", "mimetype": "image/jpeg"},
+  {"name": "uae_slide_4.jpg", "mimetype": "image/jpeg"},
+  {"name": "uae_slide_5.jpg", "mimetype": "image/jpeg"},
+  {"name": "uae_slide_6.jpg", "mimetype": "image/jpeg"},
+  {"name": "uae_slide_7.jpg", "mimetype": "image/jpeg"}
+ ]
+}
