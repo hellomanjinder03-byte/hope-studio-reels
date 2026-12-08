@@ -271,7 +271,8 @@ def _overlay(page, head, idx, total):
     d.rounded_rectangle((60, 120, 60 + tw + 44, 176), radius=28, fill=acc)
     d.text((82, 128), name, font=f, fill=(10, 12, 18))
     # progress bars
-    gap, bw = 10, (W - 120 - gap * (total - 1)) / total
+    gap = 10
+    bw = (W - 120 - gap * (total - 1)) / total
     for n in range(total):
         x0 = 60 + n * (bw + gap)
         d.rounded_rectangle((x0, 70, x0 + bw, 78), radius=4, fill=acc if n <= idx else (255, 255, 255, 90))
