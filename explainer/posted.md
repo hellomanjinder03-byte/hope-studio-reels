@@ -20,3 +20,4 @@
 | 2026-12-08 01:45 (Dubai) | nz | Woolworths data breach: 10.3m records for sale, NZ customers not impacted | https://www.instagram.com/p/DgqbNwcmchH/ |
 | 2026-12-08 04:44 (Dubai) | nz | Letterboxd (Auckland founded) bought by The New York Times for NZ$610m | https://www.instagram.com/p/Dgqvt8vDXlq/ |
 | 2026-12-08 08:53 (Dubai) | nz | No new government a month after the election: coalition one seat short of 66, Opportunity kingmaker | https://www.instagram.com/p/DgrMMJnAN5k/ |
+| 2026-12-08 11:00 (Dubai) | de | Glatteis Unwetter: Eisregen heute in Mitte und Süden (DWD) | https://www.instagram.com/p/DgrYbssFWnq/ |
