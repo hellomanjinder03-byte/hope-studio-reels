@@ -21,7 +21,8 @@ import os, sys, json, re, subprocess, time, random, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1080, 1920, 30   # design size
+RW, RH = 720, 1280           # output size (the workbench has 1 GB RAM; 1080p gets killed)
 B = globals().get("B", "/tmp/explainer")  # set by pipeline.py
 T = "/tmp/reel"
 TTS = "/tmp/tts"
@@ -392,17 +393,19 @@ def make_reel(spec, photos, out=None, seed=None, budget=140, fresh=False):
         base = _photo_frame(photos[pi], sc.get("focus", scenes[-1].get("focus", 0.35) if sc.get("end") else 0.35))
         if sc.get("end"):
             base = base.filter(ImageFilter.GaussianBlur(18))
-        bp = f"{T}/bg_{i}.jpg"; base.save(bp, quality=92)
+        bp = f"{T}/bg_{i}.jpg"
+        base.resize((int(RW * base.width / W), int(RH * base.height / H)), Image.LANCZOS).save(bp, quality=92)
         ov = f"{T}/ov_{i}.png"
         if sc.get("end"):
             _end_png(page, ov)
         else:
             _overlay(page, sc.get("head", ""), i, total).save(ov)
+        Image.open(ov).resize((RW, RH), Image.LANCZOS).save(ov)
         # captions timed by characters
         cl = f"{T}/cap_{i}.txt"
         with open(cl, "w") as fcl:
             if sc.get("end"):
-                blank = f"{T}/blank.png"; Image.new("RGBA", (W, H), (0, 0, 0, 0)).save(blank)
+                blank = f"{T}/blank.png"; Image.new("RGBA", (RW, RH), (0, 0, 0, 0)).save(blank)
                 fcl.write(f"file '{blank}'\nduration {dur:.3f}\nfile '{blank}'\n")
             else:
                 ch = _chunks(sc["vo"])
@@ -410,6 +413,7 @@ def make_reel(spec, photos, out=None, seed=None, budget=140, fresh=False):
                 usable = durs[i]
                 for j, c in enumerate(ch):
                     p = f"{T}/c_{i}_{j}.png"; _caption_png(c, page, p)
+                    Image.open(p).resize((RW, RH), Image.LANCZOS).save(p)
                     dd = usable * (len(c) + 4) / tot + (gap if j == len(ch) - 1 else 0)
                     fcl.write(f"file '{p}'\nduration {dd:.3f}\n")
                 fcl.write(f"file '{T}/c_{i}_{len(ch) - 1}.png'\n")
@@ -419,9 +423,10 @@ def make_reel(spec, photos, out=None, seed=None, budget=140, fresh=False):
         sh([FF, "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", bp,
             "-loop", "1", "-t", f"{dur:.3f}", "-i", ov, "-f", "concat", "-safe", "0", "-i", cl,
             "-filter_complex",
-            f"[0:v]zoompan=z={z}:d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}[bg];"
+            f"[0:v]zoompan=z={z}:d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={RW}x{RH}:fps={FPS}[bg];"
             f"[bg][1:v]overlay[a];[2:v]format=rgba,fps={FPS}[c];[a][c]overlay=format=auto,format=yuv420p[v]",
-            "-map", "[v]", "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", seg])
+            "-map", "[v]", "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-x264-params", "threads=2",
+            "-crf", "19", seg])
         seg_paths.append((seg, dur))
     # audio: voice lines placed at scene starts + original music
     sr = 24000
