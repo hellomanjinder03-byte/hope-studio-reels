@@ -221,7 +221,7 @@ def _font(name, size):
     f = ImageFont.truetype(p, size)
     if name != "anton":
         try:
-            f.set_variation_by_name("Black" if name == "black" else "Bold")
+            f.set_variation_by_name({"black": "Black", "bold": "Bold", "semi": "SemiBold"}.get(name, "Bold"))
         except Exception:
             pass
     return f
@@ -546,3 +546,235 @@ def finish_reel(page, cid, wait=150):
             return ("ERROR processing", st)
         time.sleep(10)
     return ("WAIT", cid)
+
+
+# ================================================================ v2: clean framed layout, smooth motion
+# Rendered frame by frame in Python (sub pixel zoom, no jitter) and piped to ffmpeg. Needs a normal machine
+# (the scheduled task's), not the 1 GB workbench.
+CARD = (64, 760, W - 64, 1330)        # photo frame (x0, y0, x1, y1)
+HEAD_Y = 360                           # headline top
+CAP_Y = 1405                           # caption centre line (bottom safe edge is about 1480)
+
+
+def _bg_layer(photo, page, card=True):
+    acc, _ = _acc(page)
+    base = Image.new("RGB", (W, H), (9, 11, 16))
+    soft = ImageOps.fit(photo, (W // 8, H // 8), Image.LANCZOS).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.LANCZOS)
+    base = Image.blend(base, soft, 0.22)
+    shade = Image.new("L", (W, H))
+    sd = ImageDraw.Draw(shade)
+    for y in range(H):
+        sd.line([(0, y), (W, y)], fill=int(150 + 80 * abs(y - 1050) / 1050))
+    base = Image.composite(Image.new("RGB", (W, H), (9, 11, 16)), base, shade)
+    if not card:
+        return base
+    sh_ = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh_).rounded_rectangle((CARD[0] + 6, CARD[1] + 22, CARD[2] - 6, CARD[3] + 30), radius=56, fill=170)
+    sh_ = sh_.filter(ImageFilter.GaussianBlur(26))
+    base = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), base, sh_)
+    return base
+
+
+def _text_layer(page, head):
+    acc, name = _acc(page)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    f = _font("black", 28)
+    tw = d.textlength(name, font=f)
+    d.rounded_rectangle((SAFE_LEFT, SAFE_TOP, SAFE_LEFT + tw + 40, SAFE_TOP + 52), radius=26, fill=acc)
+    d.text((SAFE_LEFT + 20, SAFE_TOP + 8), name, font=f, fill=(10, 12, 18))
+    if head:
+        words = [w for w, _ in _head_tokens(head)]
+        maxw = SAFE_RIGHT - SAFE_LEFT
+        for size in range(112, 60, -4):
+            fh = _font("anton", size)
+            lines, cur = [], []
+            for w_ in words:
+                if cur and d.textlength(" ".join(cur + [w_]), font=fh) > maxw:
+                    lines.append(cur); cur = [w_]
+                else:
+                    cur.append(w_)
+            lines.append(cur)
+            lh = int(size * 1.12)
+            if len(lines) <= 3 and HEAD_Y + lh * len(lines) + 30 < CARD[1]:
+                break
+        block = lh * len(lines)
+        y = max(SAFE_TOP + 90, CARD[1] - 78 - block)
+        for ln in lines:
+            d.text((SAFE_LEFT, y), " ".join(ln), font=fh, fill=(255, 255, 255))
+            y += lh
+    return im
+
+
+def _card_source(photo, focus, zoom_max=1.07):
+    cw, ch = CARD[2] - CARD[0], CARD[3] - CARD[1]
+    sw, sh_ = int(cw * zoom_max) + 2, int(ch * zoom_max) + 2
+    return ImageOps.fit(photo, (sw, sh_), Image.LANCZOS, centering=(0.5, max(0, min(1, focus))))
+
+
+def _card_frame(src, z):
+    """Sub pixel zoom: crop a (cw/z x ch/z) window from the centre of src and scale it to the card size."""
+    cw, ch = CARD[2] - CARD[0], CARD[3] - CARD[1]
+    zmax = src.width / cw
+    s = zmax / z
+    wx, wy = cw * s, ch * s
+    x0, y0 = (src.width - wx) / 2, (src.height - wy) / 2
+    a = s * cw / cw
+    return src.transform((cw, ch), Image.AFFINE, (wx / cw, 0, x0, 0, wy / ch, y0), resample=Image.BICUBIC)
+
+
+_MASK = None
+
+
+def _card_mask():
+    global _MASK
+    if _MASK is None:
+        cw, ch = CARD[2] - CARD[0], CARD[3] - CARD[1]
+        m = Image.new("L", (cw * 2, ch * 2), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, cw * 2 - 1, ch * 2 - 1), radius=56, fill=255)
+        _MASK = m.resize((cw, ch), Image.LANCZOS)
+    return _MASK
+
+
+def _caption_layer(text, page):
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if not text:
+        return im
+    d = ImageDraw.Draw(im)
+    f = _font("bold", 60)
+    words = text.split()
+    lines, cur = [], []
+    for w_ in words:
+        if cur and d.textlength(" ".join(cur + [w_]), font=f) > SAFE_RIGHT - SAFE_LEFT - 40:
+            lines.append(cur); cur = [w_]
+        else:
+            cur.append(w_)
+    lines.append(cur)
+    lh = 74
+    y = CAP_Y - lh * len(lines) / 2
+    for ln in lines:
+        s = " ".join(ln)
+        x = (W - d.textlength(s, font=f)) / 2
+        d.text((x + 2, y + 3), s, font=f, fill=(0, 0, 0, 170))
+        d.text((x, y), s, font=f, fill=(255, 255, 255))
+        y += lh
+    return im
+
+
+def _end_layer(page):
+    acc, name = _acc(page)
+    import render
+    handle = render.BRANDS[page]["handle"]
+    big, small = END_TXT[page]
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    f = _font("black", 28)
+    tw = d.textlength(name, font=f)
+    d.rounded_rectangle((SAFE_LEFT, SAFE_TOP, SAFE_LEFT + tw + 40, SAFE_TOP + 52), radius=26, fill=acc)
+    d.text((SAFE_LEFT + 20, SAFE_TOP + 8), name, font=f, fill=(10, 12, 18))
+    f1, f2, f3, f4 = _font("anton", 150), _font("bold", 50), _font("bold", 58), _font("bold", 40)
+    cx = W / 2
+    d.text((cx - d.textlength(big, font=f1) / 2, 640), big, font=f1, fill=(255, 255, 255))
+    d.text((cx - d.textlength(small, font=f2) / 2, 840), small, font=f2, fill=(205, 208, 218))
+    hw = d.textlength(handle, font=f3)
+    d.rounded_rectangle((cx - hw / 2 - 44, 990, cx + hw / 2 + 44, 1100), radius=55, fill=acc)
+    d.text((cx - hw / 2, 1010), handle, font=f3, fill=(10, 12, 18))
+    t = "Folgen für mehr" if page == "de" else "Follow for more"
+    d.text((cx - d.textlength(t, font=f4) / 2, 1140), t, font=f4, fill=(170, 174, 186))
+    return im
+
+
+def make_reel_v2(spec, photos, out, seed=None):
+    """Clean framed reel at 1080x1920, 30 fps. Needs vo_N.wav + durs.json in T (voice step)."""
+    import soundfile as sf
+    FF = ffmpeg()
+    page = spec["page"]
+    durs = json.load(open(f"{T}/durs.json"))
+    scenes = spec["scenes"]
+    gap = 0.22
+    plan = []  # (start, dur, scene)
+    t0 = 0.0
+    for i, sc in enumerate(scenes + [{"end": True}]):
+        dur = max(1.6, durs[i] + gap + (0.8 if sc.get("end") else 0))
+        plan.append((t0, dur, sc)); t0 += dur
+    total_s = t0
+    # per scene assets
+    assets = []
+    for i, (st, dur, sc) in enumerate(plan):
+        if sc.get("end"):
+            ph = photos[scenes[-1].get("photo", 0)]
+            bg = _bg_layer(ph, page, card=False)
+            assets.append({"bg": bg, "txt": _end_layer(page), "src": None, "caps": []})
+            continue
+        ph = photos[sc.get("photo", 0)]
+        bg = _bg_layer(ph, page)
+        txt = _text_layer(page, sc.get("head", ""))
+        src = _card_source(ph, sc.get("focus", 0.35))
+        ch = _chunks(sc["vo"], n=4)
+        tot = sum(len(c) + 3 for c in ch)
+        caps, tt = [], st + 0.08
+        for c in ch:
+            d_ = durs[i] * (len(c) + 3) / tot
+            caps.append((tt, tt + d_, _caption_layer(c, page))); tt += d_
+        assets.append({"bg": bg, "txt": txt, "src": src, "caps": caps, "zin": i % 2 == 0})
+    blank = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+
+    def frame(i, t):
+        st, dur, sc = plan[i]
+        a = assets[i]
+        im = a["bg"].copy()
+        if a["src"] is not None:
+            p = min(1.0, max(0.0, (t - st) / dur))
+            p = p * p * (3 - 2 * p)  # ease in out
+            z = 1.0 + 0.06 * p if a["zin"] else 1.06 - 0.06 * p
+            card = _card_frame(a["src"], z)
+            im.paste(card, (CARD[0], CARD[1]), _card_mask())
+        im = Image.alpha_composite(im.convert("RGBA"), a["txt"])
+        cap = next((c for s, e, c in a["caps"] if s <= t < e), None)
+        if cap is None and a["caps"] and t >= a["caps"][-1][0]:
+            cap = a["caps"][-1][2]
+        if cap is not None:
+            im = Image.alpha_composite(im, cap)
+        return im.convert("RGB")
+
+    vid = f"{T}/video.mp4"
+    p = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                          "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
+    nfr = int(round(total_s * FPS))
+    fade = 7  # frames of cross fade between scenes
+    for k in range(nfr):
+        t = k / FPS
+        i = max(j for j, (st, _, _) in enumerate(plan) if st <= t + 1e-9)
+        im = frame(i, t)
+        st = plan[i][0]
+        kk = int(round((t - st) * FPS))
+        if i > 0 and kk < fade:
+            prev = frame(i - 1, st - 1e-3)
+            im = Image.blend(prev, im, (kk + 1) / (fade + 1))
+        p.stdin.write(im.tobytes())
+    p.stdin.close(); p.wait()
+    # audio
+    sr = 24000
+    voice = np.zeros(int(total_s * sr) + sr)
+    for i, (st, dur, sc) in enumerate(plan):
+        a_, r = sf.read(f"{T}/vo_{i}.wav", dtype="float32")
+        if r != sr:
+            a_ = np.interp(np.linspace(0, len(a_), int(len(a_) * sr / r), endpoint=False), np.arange(len(a_)), a_)
+        s = int((st + 0.08) * sr)
+        voice[s:s + len(a_)] += a_[: len(voice) - s]
+    voice = voice[: int(total_s * sr)]
+    vp = f"{T}/voice.wav"; sf.write(vp, voice / max(1e-6, np.abs(voice).max()) * 0.95, sr)
+    sys.path.insert(0, T)
+    import bgm, importlib
+    importlib.reload(bgm)
+    mus = bgm.make(total_s + 1, seed if seed is not None else random.randint(0, 9999))
+    mp = f"{T}/music.wav"; sf.write(mp, mus, bgm.SR)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    sh([FF, "-y", "-loglevel", "error", "-i", vid, "-i", vp, "-i", mp, "-filter_complex",
+        f"[2:a]volume=0.14,afade=t=out:st={total_s - 1.2:.2f}:d=1.2[m];[1:a]volume=1.0[v];"
+        f"[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total_s:.2f}",
+        "-movflags", "+faststart", out], timeout=600)
+    print("reel", out, round(total_s, 1), "s")
+    return out

@@ -51,7 +51,7 @@ else:
         im, cr = photos.fetch(c, lang)
         ims.append(im)
         credits.append(cr)
-path = newsreel.make_reel(spec, ims, out=out, fresh=True, budget=10**6)
+path = newsreel.make_reel_v2(spec, ims, out)
 sheet = newsreel.frame_check(path, times=(0.6, 3.0, 6.5, 10.0))
 import shutil
 chk = out[:-4] + "_check.jpg"
