@@ -18,3 +18,4 @@
 | 2026-12-08 00:00 (Dubai) | nz | MPs' families get unlimited free domestic flights (20 trip cap scrapped) | https://www.instagram.com/p/DgqPm1THc1l/ |
 | 2026-12-08 00:30 (Dubai) | uk | Stonehenge legal weddings from 2027, £12,495 + VAT, 4 dates | https://www.instagram.com/p/DgqSrGImZfR/ |
 | 2026-12-08 01:45 (Dubai) | nz | Woolworths data breach: 10.3m records for sale, NZ customers not impacted | https://www.instagram.com/p/DgqbNwcmchH/ |
+| 2026-12-08 04:44 (Dubai) | nz | Letterboxd (Auckland founded) bought by The New York Times for NZ$610m | https://www.instagram.com/p/Dgqvt8vDXlq/ |
