@@ -1,0 +1,10 @@
+{"note": "Slides rendered in the Composio workbench at /mnt/files/explainer/out/uae_1796706659 (state in /mnt/files/explainer/uae_state.json). Slide JPGs could not be copied into this repo this run, so these Composio s3 keys / links are the slides to publish. If they have expired, re-render from spec.json with cover photo Wikimedia Commons 'Michael Jackson 1984 publicity photo.jpg' (focus 0.15) and panel on inner slide 3 'Cityview from Al Maryah Island.jpg' (focus 0.5).",
+ "keys": [
+  {"name": "uae_slide_1.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_JWQPub3B4Tjw/files/wcrqz69nizgw", "url": "https://backend.composio.dev/api/v3/sl/vgQNVYXUpD"},
+  {"name": "uae_slide_2.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_JWQPub3B4Tjw/files/vl1bpzcespl2", "url": "https://backend.composio.dev/api/v3/sl/gKFOJ0-35z"},
+  {"name": "uae_slide_3.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_JWQPub3B4Tjw/files/5ao265f9lgd2", "url": "https://backend.composio.dev/api/v3/sl/gmb01E0Bx1"},
+  {"name": "uae_slide_4.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_JWQPub3B4Tjw/files/0t1irps0j482", "url": "https://backend.composio.dev/api/v3/sl/uSl6-KglBP"},
+  {"name": "uae_slide_5.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_JWQPub3B4Tjw/files/80rj01rlwuno", "url": "https://backend.composio.dev/api/v3/sl/uoivGiiyhE"},
+  {"name": "uae_slide_6.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_JWQPub3B4Tjw/files/zdj9ixvjb9zb", "url": "https://backend.composio.dev/api/v3/sl/V4eNVXa90h"},
+  {"name": "uae_slide_7.jpg", "mimetype": "image/jpeg", "s3key": "session_scope/ok_Asb1gZWVwLXB/pr_iQcX-5U_9yOW/trs_JWQPub3B4Tjw/files/p5vq6sqmmgim", "url": "https://backend.composio.dev/api/v3/sl/-uq1rQT3iJ"}
+ ]}
