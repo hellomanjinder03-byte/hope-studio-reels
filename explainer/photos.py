@@ -62,10 +62,27 @@ def credit(c, lang="en"):
     return ("Foto: " if lang == "de" else "Photo: ") + f"{by}, {lic}, via {where}"
 
 
+def _wm_api_thumb(url, width=1600):
+    """Official thumbnail URL from the Commons API (direct thumbnail sizes get rate limited)."""
+    name = urllib.parse.unquote(urllib.parse.urlparse(url).path.split("/")[-1])
+    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=20, params={
+        "action": "query", "format": "json", "titles": "File:" + name, "prop": "imageinfo",
+        "iiprop": "url", "iiurlwidth": width})
+    for pg in r.json().get("query", {}).get("pages", {}).values():
+        ii = (pg.get("imageinfo") or [{}])[0]
+        if ii.get("thumburl"):
+            return ii["thumburl"]
+    return None
+
+
 def fetch(c, lang="en"):
     urls = [c["url"]]
     if "upload.wikimedia.org" in c["url"]:
-        urls = [_wm_thumb(c["url"], w) for w in (1920, 1280, 960)] + urls
+        try:
+            t = _wm_api_thumb(c["url"])
+        except Exception:
+            t = None
+        urls = ([t] if t else []) + [_wm_thumb(c["url"], w) for w in (1280,)] + urls
     last = None
     for u in urls:
         for attempt in range(3):
@@ -74,8 +91,8 @@ def fetch(c, lang="en"):
             if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
                 im = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
                 return im, credit(c, lang)
-            if r.status_code == 429:
-                time.sleep(10 * (attempt + 1))
+            if r.status_code == 429 and attempt == 0:
+                time.sleep(4)
             else:
                 break
     raise RuntimeError(f"could not download photo ({last}): {c['url']}")
