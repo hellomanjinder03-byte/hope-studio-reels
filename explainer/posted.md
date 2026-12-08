@@ -21,3 +21,4 @@
 | 2026-12-08 04:44 (Dubai) | nz | Letterboxd (Auckland founded) bought by The New York Times for NZ$610m | https://www.instagram.com/p/Dgqvt8vDXlq/ |
 | 2026-12-08 08:53 (Dubai) | nz | No new government a month after the election: coalition one seat short of 66, Opportunity kingmaker | https://www.instagram.com/p/DgrMMJnAN5k/ |
 | 2026-12-08 11:00 (Dubai) | de | Glatteis Unwetter: Eisregen heute in Mitte und Süden (DWD) | https://www.instagram.com/p/DgrYbssFWnq/ |
+| 2026-12-08 11:27 (Dubai) | uae | Michael Jackson's Thriller jacket sells for Dh49 million in Abu Dhabi (approved by email) | https://www.instagram.com/p/Dgrd1H5lRjf/ |
