@@ -35,3 +35,4 @@
 | 2026-12-08 22:54 (Dubai) | nz | Google Year in Search 2026 NZ: sport 5 of top 6, Elijah Just most searched Kiwi, dumpling lasagne | https://www.instagram.com/p/DgssYn9CdjK/ |
 | 2026-12-08 20:43 (Berlin) | de | Conny Froboess gestorben (83): Pack die Badehose ein, Zwei kleine Italiener, Münchner Kammerspiele | https://www.instagram.com/p/DgsyEGvHals/ |
 | 2026-12-08 20:33 (London) | uk | Ofcom parcel delivery review: 71% had a problem, firms may have to knock louder, decision on new rules by end of 2027 | https://www.instagram.com/p/Dgs3y9rmf5U/ |
+| 2026-12-09 01:44 (Dubai) | nz | Auckland man wins $30.2m Powerball on his work break, finishes his shift (biggest win of 2026) | https://www.instagram.com/p/Dgs_12ineYZ/ |
