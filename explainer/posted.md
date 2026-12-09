@@ -40,3 +40,4 @@
 | 2026-12-09 05:08 (Dubai) | nz | OCR decision: Reserve Bank lifts OCR to 3%, signals more hikes, inflation tipped 4.3% | https://www.instagram.com/p/DgtXS_wDaIN/ |
 | 2026-12-09 08:38 (Dubai) | nz | South Island storm round two: $2 coin hail, 140km/h gusts, Wellington and Christchurch wind warnings Thursday, Queenstown lakes flood watch | https://www.instagram.com/p/DgtvOykjaVR/ |
 | 2026-12-09 10:02 (Dubai) | nz | reel: Woolworths NZ online shopping still down day two: stores open, rewards scan only, refunds, scam warning | https://www.instagram.com/reel/Dgt4yWFiA3R/ |
+| 2026-12-09 10:14 (Dubai) | uae | Dubai parents visa: sponsor parents and relatives on the DubaiNow app in 10 minutes (GDRFA Dubai) | https://www.instagram.com/p/Dgt6R_cFZRO/ |
