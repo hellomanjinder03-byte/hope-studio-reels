@@ -60,3 +60,4 @@
 | 2026-12-09 21:14 (Dubai) | uae | Abu Dhabi's TAMM app GovIQ will now act before you ask | https://www.instagram.com/p/DgvF1hplPOX/ |
 | 2026-12-09 17:22 (London) | uk | Hargreaves Lansdown cyber attack: names, DOB, NI numbers, contact details and balances taken; bank details, passwords, ID not taken; 2.2m clients, FCA engaging, scam warning | https://www.instagram.com/p/DgvGwLoFFfe/ |
 | 2026-12-09 22:44 (Dubai) | nz | US visa waiver at risk: 250,000 Kiwis a year on ESTA, US EBSP data deal deadline 31 Dec 2026, MFAT says it breaks NZ law and Privacy Act, no decision yet | https://www.instagram.com/p/DgvQFl_Ccs2/ |
+| 2026-12-09 18:57 (London) | uk | reel: Cyber Risk Orders ("cyber ASBOs"): hacking suspects could be banned from Discord, Telegram and VPNs before trial, GTA VI hacker bail breach, £15bn a year cost | https://www.instagram.com/reel/DgvRfDlMDal/ |

@@ -1,0 +1,42 @@
+{
+ "page": "uk",
+ "media_dir": "20261209-uk-cyber-asbo",
+ "scenes": [
+  {
+   "photo": 0,
+   "focus": 0.5,
+   "head": "Banned from Discord and VPNs?",
+   "vo": "Hackers in the UK could soon be banned from Discord, Telegram and even VPNs."
+  },
+  {
+   "photo": 1,
+   "focus": 0.25,
+   "head": "Meet the cyber ASBO",
+   "vo": "Security minister Dan Jarvis unveiled new Cyber Risk Orders today."
+  },
+  {
+   "photo": 0,
+   "focus": 0.5,
+   "head": "Even before a trial",
+   "vo": "Courts could block suspects from certain apps while police are still investigating them."
+  },
+  {
+   "photo": 0,
+   "focus": 0.5,
+   "head": "Why? The GTA six hacker",
+   "vo": "Bail rules get broken. The GTA six hacker kept hacking while on bail."
+  },
+  {
+   "photo": 2,
+   "focus": 0.5,
+   "head": "£15 billion a year",
+   "vo": "Cyber attacks cost UK firms almost fifteen billion pounds a year."
+  },
+  {
+   "photo": 1,
+   "focus": 0.25,
+   "head": "Fair or too far?",
+   "vo": "Fair, or too far? Send this to your mate who lives on Discord."
+  }
+ ]
+}
