@@ -49,3 +49,4 @@
 | 2026-12-09 12:16 (Dubai) | uae | reel: Jebel Jais is open again | https://www.instagram.com/reel/DguH63PN2p3/ |
 | 2026-12-09 12:18 (Dubai) | uae | Global Village lights up tonight with fireworks | https://www.instagram.com/p/DguIHBVobTn/ |
 | 2026-12-09 10:38 (Berlin) | de | Champions League: Bayern verliert 3:5 gegen Slavia Prag, 40 Heimspiele Serie gerissen, erste Vorrunden Heimniederlage seit 2013 | https://www.instagram.com/p/DguRpt4oQZd/ |
+| 2026-12-09 10:22 (London) | uk | Royal Mail to hire 20,000 16 to 24 year olds by 2030, driving test funding pilot, 15,000 applicants a year rejected for no licence | https://www.instagram.com/p/DguWsX2IEGI/ |
