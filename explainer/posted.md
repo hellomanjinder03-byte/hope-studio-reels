@@ -58,3 +58,4 @@
 | 2026-12-09 19:15 (Dubai) | uae | reel: Fujairah Police warn Dh18,000 federal government job ad is fake, interviews claimed 17 Dec in Abu Dhabi, how to stay safe | https://www.instagram.com/reel/Dgu4HSJMcMX/ |
 | 2026-12-09 17:30 (Berlin) | de | dm Online Apotheke: LG Karlsruhe weist Klage der Wettbewerbszentrale ab, dm med darf weiter apothekenpflichtige rezeptfreie Medikamente verkaufen | https://www.instagram.com/p/DgvAuVflF_z/ |
 | 2026-12-09 21:14 (Dubai) | uae | Abu Dhabi's TAMM app GovIQ will now act before you ask | https://www.instagram.com/p/DgvF1hplPOX/ |
+| 2026-12-09 17:22 (London) | uk | Hargreaves Lansdown cyber attack: names, DOB, NI numbers, contact details and balances taken; bank details, passwords, ID not taken; 2.2m clients, FCA engaging, scam warning | https://www.instagram.com/p/DgvGwLoFFfe/ |
