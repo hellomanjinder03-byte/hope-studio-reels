@@ -46,3 +46,5 @@
 | 2026-12-09 11:36 (Dubai) | nz | Emirates new All Blacks jersey sponsor from 2028 (8 years), Air NZ out as official airline after almost 30 years | https://www.instagram.com/p/DguDqh7lesJ/ |
 | 2026-12-09 12:10 (Dubai) | uae | Gitex just opened at Expo City. How to get there | https://www.instagram.com/p/DguHnb8ITI5/ |
 | 2026-12-09 12:11 (Dubai) | uae | Renew your Dubai visa on WhatsApp in one minute | https://www.instagram.com/p/DguHs9jlWIz/ |
+| 2026-12-09 12:16 (Dubai) | uae | reel: Jebel Jais is open again | https://www.instagram.com/reel/DguH63PN2p3/ |
+| 2026-12-09 12:18 (Dubai) | uae | Global Village lights up tonight with fireworks | https://www.instagram.com/p/DguIHBVobTn/ |
