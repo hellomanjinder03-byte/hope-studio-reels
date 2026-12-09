@@ -48,3 +48,4 @@
 | 2026-12-09 12:11 (Dubai) | uae | Renew your Dubai visa on WhatsApp in one minute | https://www.instagram.com/p/DguHs9jlWIz/ |
 | 2026-12-09 12:16 (Dubai) | uae | reel: Jebel Jais is open again | https://www.instagram.com/reel/DguH63PN2p3/ |
 | 2026-12-09 12:18 (Dubai) | uae | Global Village lights up tonight with fireworks | https://www.instagram.com/p/DguIHBVobTn/ |
+| 2026-12-09 10:38 (Berlin) | de | Champions League: Bayern verliert 3:5 gegen Slavia Prag, 40 Heimspiele Serie gerissen, erste Vorrunden Heimniederlage seit 2013 | https://www.instagram.com/p/DguRpt4oQZd/ |
