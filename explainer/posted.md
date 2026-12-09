@@ -52,3 +52,4 @@
 | 2026-12-09 10:22 (London) | uk | Royal Mail to hire 20,000 16 to 24 year olds by 2030, driving test funding pilot, 15,000 applicants a year rejected for no licence | https://www.instagram.com/p/DguWsX2IEGI/ |
 | 2026-12-09 15:14 (Dubai) | uae | 23 years in the UAE. Now he just won Dh1 million | https://www.instagram.com/p/DgucmW0oc2G/ |
 | 2026-12-09 12:16 (London) | uk | reel: "Netflix tax" Commons vote today: £180 licence only for live TV or iPlayer now, Nandy won't rule out household levy, symbolic Tory vote | https://www.instagram.com/reel/DgujoNLT53j/ |
+| 2026-12-09 13:27 (Berlin) | de | Google Jahresrückblick 2026 DE: Warum ist Diesel teurer als Benzin? Platz 1, Trends WM/Wal Ostsee/Irankrieg, Personen Ulmen/Klopp/Vonn, Darf man Salz streuen, 67 | https://www.instagram.com/p/Dguk6mqIHB2/ |
