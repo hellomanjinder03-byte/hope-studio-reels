@@ -39,3 +39,4 @@
 | 2026-12-09 02:59 (Dubai) | nz | reel: Liam Lawson racing in NZ for first time in 7 years, Race of Champions Wellington 9 and 10 Jan, free on TVNZ 1 | https://www.instagram.com/reel/DgtIZkWhTGA/ |
 | 2026-12-09 05:08 (Dubai) | nz | OCR decision: Reserve Bank lifts OCR to 3%, signals more hikes, inflation tipped 4.3% | https://www.instagram.com/p/DgtXS_wDaIN/ |
 | 2026-12-09 08:38 (Dubai) | nz | South Island storm round two: $2 coin hail, 140km/h gusts, Wellington and Christchurch wind warnings Thursday, Queenstown lakes flood watch | https://www.instagram.com/p/DgtvOykjaVR/ |
+| 2026-12-09 10:02 (Dubai) | nz | reel: Woolworths NZ online shopping still down day two: stores open, rewards scan only, refunds, scam warning | https://www.instagram.com/reel/Dgt4yWFiA3R/ |
