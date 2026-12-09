@@ -95,6 +95,15 @@ print(publish("uk", CAPTION, keys))
   open the jpg with PIL and display it) and check nothing is cut or overflowing. Fix the text and re-render if so.
 * Photos: real, reuse licensed photos only (Openverse or Wikimedia Commons via photos_for). Never use logos,
   screenshots or news agency photos.
+* LOOK BEFORE YOU PICK (mandatory, carousels and reels): titles lie. For every photo you use, run
+  `preview_photos("<id>_<n>", cands)` in the workbench, then on this machine `git pull` and open
+  explainer/media/previews/<id>_<n>.jpg with the Read tool and actually look at the candidates.
+  Only pick a photo that clearly shows THE ACTUAL SUBJECT of the story (the real place, event, person,
+  team or object), is sharp, well lit and good looking, and is a real photo. Reject: composites or montages
+  of landmarks, replicas or look-alikes, a different place or event, generic stock that does not match,
+  blurry, dark, tiny, watermarked or text-heavy images, maps and logos. If nothing fits, search again with
+  better queries (the exact venue, the person's full name, the event name plus year). If still nothing fits,
+  use a clearly related real photo (the venue entrance, the city skyline at night) rather than a wrong one.
 * FACES SELL. Use photos with real human faces as much as possible, and always photos of the actual topic:
   - If the story is about a person (politician, athlete, celebrity, CEO), the cover is a clear photo of THAT
     person's face. Search their full name; Commons has licensed photos of most public figures.

@@ -8,7 +8,7 @@ Cell 4:  print(publish(page, caption, keys))    # checks username, posts, return
 Files persist in /mnt/files/explainer between cells and resets, so after a reset just run Cell 1 again
 and reload with json.load(open(STATE)).
 """
-import os, sys, json, time, contextlib, io as _io, requests
+import os, sys, json, time, contextlib, io, io as _io, requests
 
 REPO = "hellomanjinder03-byte/hope-studio-reels"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/explainer/"
@@ -230,3 +230,43 @@ def reel_finish(page, cid, publish=True, wait=150):
             return ("ERROR processing", (st or {}).get("data"))
         time.sleep(10)
     return ("WAIT", cid)
+
+
+def preview_photos(name, cands, cols=4, max_n=12):
+    """Contact sheet of numbered candidate photos so the run can LOOK at them before choosing.
+    Saves explainer/media/previews/<name>.jpg to the repo (via the GitHub connection). On the scheduled
+    machine: git pull, then open that file with the Read tool and pick by index."""
+    import base64
+    from PIL import Image, ImageDraw, ImageFont
+    owner, repo = REPO.split("/")
+    cw, ch = 400, 300
+    cands = cands[:max_n]
+    rows = (len(cands) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * cw, rows * (ch + 46)), (20, 20, 24))
+    d = ImageDraw.Draw(sheet)
+    try:
+        f = ImageFont.truetype(os.path.join(render.FONT_DIR, "Inter.ttf"), 20)
+    except Exception:
+        f = ImageFont.load_default()
+    for i, c in enumerate(cands):
+        x, y = (i % cols) * cw, (i // cols) * (ch + 46)
+        try:
+            u = c["url"]
+            if "upload.wikimedia.org" in u:
+                u = photos._wm_api_thumb(u, 500) or u
+            r = requests.get(u, headers=photos.UA, timeout=20)
+            im = Image.open(io.BytesIO(r.content)).convert("RGB")
+            im.thumbnail((cw - 8, ch - 8))
+            sheet.paste(im, (x + (cw - im.width) // 2, y + (ch - im.height) // 2))
+        except Exception as e:
+            d.text((x + 10, y + 10), "failed", font=f, fill=(255, 80, 80))
+        d.rectangle((x + 6, y + 6, x + 46, y + 40), fill=(255, 210, 0))
+        d.text((x + 14, y + 10), str(i), font=f, fill=(0, 0, 0))
+        d.text((x + 8, y + ch + 8), (c.get("title") or "")[:34], font=f, fill=(220, 220, 220))
+    p = f"/tmp/preview_{name}.jpg"; sheet.save(p, quality=82)
+    b64 = base64.b64encode(open(p, "rb").read()).decode()
+    r, e = _run_gh("GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS", {
+        "owner": owner, "repo": repo, "branch": "main", "path": f"explainer/media/previews/{name}.jpg",
+        "message": f"Photo preview {name}", "content": b64})
+    print("preview saved: explainer/media/previews/%s.jpg" % name, "(error: %s)" % str(e)[:200] if e else "")
+    return p
