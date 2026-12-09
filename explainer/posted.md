@@ -63,3 +63,4 @@
 | 2026-12-09 18:57 (London) | uk | reel: Cyber Risk Orders ("cyber ASBOs"): hacking suspects could be banned from Discord, Telegram and VPNs before trial, GTA VI hacker bail breach, £15bn a year cost | https://www.instagram.com/reel/DgvRfDlMDal/ |
 | 2026-12-09 20:34 (Berlin) | de | Organspende Widerspruchsregelung beschlossen: 355 Ja, 211 Nein, 14 Enthaltungen, ab 2030, Angehörige nur noch Zeugen des Willens, 8.200 Warteliste, 985 Spender | https://www.instagram.com/p/DgvV2CVmcNF/ |
 | 2026-12-09 20:22 (London) | uk | Diana revenge dress sells for world record $7.2m with fees ($5.8m hammer, estimate $150k to $300k) at Sotheby's New York, Stambolian, 29 June 1994 Serpentine, beats Monroe $4.8m | https://www.instagram.com/p/DgvbSHqmeUo/ |
+| 2026-12-10 01:38 (Dubai) | nz | Air NZ new safety video We Know a Place: two versions, shortest domestic ever (2m09s), staff stars, regional lollies | https://www.instagram.com/p/DgvkChSGV4S/ |
