@@ -43,3 +43,4 @@
 | 2026-12-09 10:14 (Dubai) | uae | Dubai parents visa: sponsor parents and relatives on the DubaiNow app in 10 minutes (GDRFA Dubai) | https://www.instagram.com/p/Dgt6R_cFZRO/ |
 | 2026-12-09 07:31 (Berlin) | de | Organspende Widerspruchslösung: Bundestag stimmt heute ab (254 vs 58 MdB, 8.199 auf Warteliste, 985 Spender 2025) | https://www.instagram.com/p/Dgt8L24IWjn/ |
 | 2026-12-09 07:23 (London) | uk | NAO: 73 English universities at risk of closing (30 two years ago), 15 could go bust within a year, 44,000 students, loans still owed | https://www.instagram.com/p/DguCH1WlfQR/ |
+| 2026-12-09 11:36 (Dubai) | nz | Emirates new All Blacks jersey sponsor from 2028 (8 years), Air NZ out as official airline after almost 30 years | https://www.instagram.com/p/DguDqh7lesJ/ |
