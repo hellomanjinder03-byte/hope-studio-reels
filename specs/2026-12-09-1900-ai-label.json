@@ -1,0 +1,48 @@
+{
+ "engine": 2,
+ "series": "Instagram update",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "trap",
+ "caption": "Posting AI photos or videos? Read this first. Instagram now stops recommending realistic AI posts that have no AI label, and profiles that keep skipping it can lose recommendations completely. Instagram says the label itself does not cut your reach, and cartoons or small AI edits do not need one. Send this to anyone making AI product photos. #dubaibusiness #instagramtips #aitools #reelstips #smallbusinessuae",
+ "sources": [
+  "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+  "https://www.digitaltrends.com/social-media/instagram-unlabeled-ai-posts-recommendations/",
+  "https://www.socialmediatoday.com/topic/instagram/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "New on Instagram",
+   "lines": ["Posting AI photos?", "Read *this* first"],
+   "visual": {"kind": "stack", "items": ["AI product photo", "No AI label", "Hidden from new people"], "stamp": "HIDDEN"},
+   "vo": "Posting AI photos? Instagram just started hiding unlabeled ones from new people. Number three protects your whole profile."
+  },
+  {
+   "type": "point", "num": "01", "label": "Label it",
+   "lines": ["Label realistic", "*AI* posts"],
+   "visual": {"kind": "compare", "bad": "No label: not shown to new people", "good": "AI label on: still recommended", "good_at": "turn"},
+   "vo": "One. If an AI photo or video could pass as real, turn on the AI label when you post."
+  },
+  {
+   "type": "point", "num": "02", "label": "Reach",
+   "lines": ["The label is", "*safe*"],
+   "visual": {"kind": "myth", "myth": "The AI label kills your reach", "truth": "Instagram says the label does not cut reach", "truth_label": "TRUTH", "strike_at": "scared", "flip_at": "says"},
+   "vo": "Two. Scared the label hurts your reach? Instagram says the label itself does not."
+  },
+  {
+   "type": "point", "num": "03", "label": "Profile",
+   "lines": ["Protect your", "*profile*"],
+   "visual": {"kind": "steps", "items": ["Got a notice? Add the label", "Wrong call? Request a review", "Keep skipping it, profile drops"], "at": "notice", "end_at": "whole"},
+   "vo": "Three. Got a notice? Add the label or request a review. Keep skipping it, and your whole profile stops being recommended."
+  },
+  {
+   "type": "end",
+   "lines": ["Who posts", "*AI photos?*"],
+   "visual": {"kind": "chat", "name": "Business friend", "msgs": [{"me": true, "reel": true, "t": ""}, {"t": "Labeling mine today"}]},
+   "vo": "Know someone making AI product photos? Send this to them."
+  }
+ ]
+}
