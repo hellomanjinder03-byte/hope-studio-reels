@@ -270,3 +270,40 @@ def preview_photos(name, cands, cols=4, max_n=12):
         "message": f"Photo preview {name}", "content": b64})
     print("preview saved: explainer/media/previews/%s.jpg" % name, "(error: %s)" % str(e)[:200] if e else "")
     return p
+
+
+
+def stock_photos(query, source="unsplash", n=8, orientation=None):
+    """Real, high quality photos from Unsplash or Pexels (free to use, no attribution required, we still credit).
+    Best for everyday scenes with real people (shoppers, drivers, commuters, families, offices, weather).
+    Paid through the Composio wallet: about $0.002 per Unsplash photo and $0.004 per Pexels photo, so keep n at
+    8 or less and use free sources (photos_for) first for specific people, places and events."""
+    slug = "GETANYAPI_UNSPLASH_SEARCH_PHOTOS" if source == "unsplash" else "GETANYAPI_PEXELS_SEARCH_PHOTOS"
+    args = {"query": query, "limit": int(n), "max_cost_usd": "0.06"}
+    if orientation:
+        args["orientation"] = orientation
+    with contextlib.redirect_stdout(_io.StringIO()):
+        r, e = run_composio_tool(slug, args)  # noqa: F821 (workbench builtin)
+    if e:
+        print("stock search failed:", str(e)[:200]); return []
+    items = ((((r or {}).get("data") or {}).get("output") or {}).get("data") or {}).get("photos") or []
+    out = []
+    for x in items:
+        url = x.get("imageFull") or x.get("imageOriginal") or x.get("image")
+        if source == "pexels":
+            url = x.get("image") or x.get("imageOriginal")
+        out.append({"url": url, "w": x.get("width"), "h": x.get("height"), "lic": source, "src": source,
+                    "by": x.get("photographer") or "", "title": (x.get("alt") or x.get("description") or "")[:80],
+                    "landing": x.get("url") or x.get("photographerUrl")})
+    for i, c in enumerate(out):
+        print(i, c["src"], c["w"], "x", c["h"], "|", c["title"])
+    return out
+
+
+def official_photo(image_url, by, title="", landing=None):
+    """Candidate for an official image: government (UK gov.uk and No 10 images are under the Open Government
+    Licence), police, NHS, ministries, UAE government media offices, or a company / club / event PRESS KIT or
+    newsroom image published for media use. `by` is the credit, e.g. "UK Government (OGL)", "Dubai Media Office",
+    "Emirates press office". Never use news agency photos (Getty, Reuters, AP, AFP, PA, EPA) this way."""
+    return {"url": image_url, "w": None, "h": None, "lic": "official", "src": "official", "by": by,
+            "title": title[:80], "landing": landing or image_url}

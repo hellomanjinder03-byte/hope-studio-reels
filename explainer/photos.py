@@ -56,6 +56,11 @@ def _wm_thumb(url, width):
 
 
 def credit(c, lang="en"):
+    pre = "Foto: " if lang == "de" else "Photo: "
+    if c.get("src") in ("unsplash", "pexels"):
+        return pre + f"{c.get('by') or c['src'].title()} / {c['src'].title()}"
+    if c.get("src") == "official":
+        return pre + (c.get("by") or "official press image")
     lic = c["lic"].upper().replace("BY", "CC BY").replace("CC0 1.0", "CC0").replace("CC CC", "CC")
     where = "Wikimedia Commons" if c["src"] == "wikimedia" else (c["src"] or "Openverse")
     by = c["by"] or where

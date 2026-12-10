@@ -95,6 +95,18 @@ print(publish("uk", CAPTION, keys))
   open the jpg with PIL and display it) and check nothing is cut or overflowing. Fix the text and re-render if so.
 * Photos: real, reuse licensed photos only (Openverse or Wikimedia Commons via photos_for). Never use logos,
   screenshots or news agency photos.
+* PHOTO SOURCES (owner's rule: proper, specific photos, but only from sources that allow reuse). Try in order:
+  1. The actual subject from free licensed sources: `photos_for("exact name / venue / event")` (Wikimedia
+     Commons, Flickr Creative Commons via Openverse). Best for public figures, places, teams, landmarks.
+  2. Official images: government and public bodies (gov.uk and No 10 images are Open Government Licence;
+     police, NHS, ministries, Dubai Media Office, WAM, NCM), or a company / club / event PRESS KIT or newsroom
+     image made for media use. Find them with web search, then `official_photo(image_url, by="...")`.
+  3. Real people and real scenes from `stock_photos("query", "unsplash")` or `stock_photos(..., "pexels")`
+     (costs a fraction of a cent per photo from the Composio wallet: at most 2 searches of 8 per post).
+     Use for everyday topics: shoppers, drivers, commuters, families, offices, weather, food prices.
+  NEVER use news agency photos (Getty, Reuters, AP, AFP, PA, EPA, Shutterstock) or photos taken from news
+  sites or social media posts. If a story is about a specific person and no licensed photo of them exists,
+  use the most relevant real scene instead, never a look-alike.
 * LOOK BEFORE YOU PICK (mandatory, carousels and reels): titles lie. For every photo you use, run
   `preview_photos("<id>_<n>", cands)` in the workbench, then on this machine `git pull` and open
   explainer/media/previews/<id>_<n>.jpg with the Read tool and actually look at the candidates.
