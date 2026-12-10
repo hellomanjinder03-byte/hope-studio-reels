@@ -1,0 +1,48 @@
+{
+ "engine": 2,
+ "series": "Turn this on",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "pop",
+ "caption": "Your carousel can have 20 captions, not one. Switch Single caption to Multiple captions and every slide gets its own words, so the caption changes as people swipe. Put the price and one detail under every product, room or dish and your post works like a menu. Do not see the switch yet? Update the app. Send this to someone who sells on Instagram. #dubaibusiness #instagramtips #carousel #smallbusinessuae #socialmediatips",
+ "sources": [
+  "https://engadget.com/2197622/instagram-now-lets-you-add-a-unique-caption-to-each-carousel-slide",
+  "https://gulfnews.com/technology/new-instagram-update-finally-lets-users-add-unique-captions-to-every-carousel-slide-and-creators-are-thrilled-1.500582917",
+  "https://www.digitaltrends.com/social-media/your-instagram-photo-dumps-just-got-a-caption-for-every-single-slide/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Most people missed this",
+   "lines": ["Your carousel gets", "*20* captions"],
+   "visual": {"kind": "counter", "from": 1, "to": 20, "label": "captions in one carousel", "at": "carousel", "end_at": "one"},
+   "vo": "Your carousel can now have twenty captions, not one. Number three turns your post into a menu."
+  },
+  {
+   "type": "point", "num": "01", "label": "Switch",
+   "lines": ["Switch to", "*multiple* captions"],
+   "visual": {"kind": "list", "title": "Caption", "rows": ["Single caption", "Multiple captions"], "hi": 1, "toggle": true, "tap_at": "switch", "toast": "Multiple captions on"},
+   "vo": "One. Start a carousel, tap the caption, and switch Single caption to Multiple captions."
+  },
+  {
+   "type": "point", "num": "02", "label": "Each slide",
+   "lines": ["One caption", "per *slide*"],
+   "visual": {"kind": "compose", "title": "Slide 2 of 6", "button": "Next", "media": "camera", "field": "Caption for this slide", "text": "Sea view bedroom. Ready to move in.", "type_at": "give", "tap_at": "changes", "toast": "Caption added"},
+   "vo": "Two. Swipe and give each slide its own caption. It changes as people swipe."
+  },
+  {
+   "type": "point", "num": "03", "label": "Sell",
+   "lines": ["Make it a", "*menu*"],
+   "visual": {"kind": "compare", "bad": "One long caption nobody reads", "good": "Price and one detail under every slide", "good_at": "put"},
+   "vo": "Three. Put the price and one detail under every product, room or dish. Now it works like a menu."
+  },
+  {
+   "type": "end",
+   "lines": ["Who sells on", "*Instagram?*"],
+   "visual": {"kind": "chat", "name": "Business friend", "msgs": [{"me": true, "reel": true, "t": ""}, {"t": "Doing this for our menu"}]},
+   "vo": "Know someone selling on Instagram? Send this to them."
+  }
+ ]
+}
