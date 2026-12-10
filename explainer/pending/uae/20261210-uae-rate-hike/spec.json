@@ -1,0 +1,32 @@
+{
+ "page": "uae",
+ "head": "UAE interest rates go *up* today. What it means for *you*",
+ "slides": [
+  ["Second rise in 3 months", [
+    "The UAE Central Bank raised its Base Rate from 3.9% to 4.15%.",
+    "It starts today, 10 December."
+  ]],
+  ["Why the UAE followed the US", [
+    "The dirham is pegged to the US dollar, so UAE rates move with the US Federal Reserve.",
+    "• September: 3.65% to 3.9%",
+    "• Today: 3.9% to 4.15%"
+  ]],
+  ["Home loans", [
+    "• Variable rate mortgage: your payment can rise at the next review, as EIBOR goes up",
+    "• Fixed rate mortgage: no change until the fixed period ends",
+    "• New home loans may cost a little more"
+  ]],
+  ["Savings and other loans", [
+    "• Savers: banks may pay more on deposits",
+    "• Most personal and car loans are fixed, so little change",
+    "• Credit card rates are already high, little change expected"
+  ]],
+  ["What to do now", [
+    "Check when your mortgage rate is next reviewed.",
+    "If you have cash sitting idle, compare savings rates between banks."
+  ]]
+ ],
+ "stats": {"1": ["4.15%", "new UAE Base Rate from today"]},
+ "src": "Central Bank of the UAE via Gulf News, Arabian Business",
+ "photo_focus": 0.5
+}
