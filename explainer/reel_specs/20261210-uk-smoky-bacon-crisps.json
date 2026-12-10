@@ -1,0 +1,36 @@
+{
+ "page": "uk",
+ "media_dir": "20261210-uk-smoky-bacon-crisps",
+ "scenes": [
+  {
+   "photo": 0,
+   "focus": 0.3,
+   "head": "Smoky bacon crisps banned?",
+   "vo": "Are smoky bacon crisps really being banned in the UK? Here's the truth."
+  },
+  {
+   "photo": 1,
+   "focus": 0.3,
+   "head": "New UK and EU food rules",
+   "vo": "Under the new food deal with the EU, words like bacon, chicken and beef will be saved for food with real meat in it."
+  },
+  {
+   "photo": 0,
+   "focus": 0.3,
+   "head": "There's no bacon in them",
+   "vo": "And Walkers Smoky Bacon is actually vegetarian."
+  },
+  {
+   "photo": 2,
+   "focus": 0.25,
+   "head": "Minister: they won't be banned",
+   "vo": "But minister Stephen Morgan says the crisps won't be banned. The rules start in August twenty twenty nine, so the name or recipe might change."
+  },
+  {
+   "photo": 1,
+   "focus": 0.3,
+   "head": "Send this to a crisp fan",
+   "vo": "Old packs can be sold until twenty thirty two. Send this to your mate who lives on smoky bacon."
+  }
+ ]
+}
