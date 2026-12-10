@@ -289,7 +289,7 @@ def stock_photos(query, source="unsplash", n=8, orientation=None):
     items = ((((r or {}).get("data") or {}).get("output") or {}).get("data") or {}).get("photos") or []
     out = []
     for x in items:
-        url = x.get("imageFull") or x.get("imageOriginal") or x.get("image")
+        url = (x.get("image") or "").replace("w=1080", "w=1800") or x.get("imageFull") or x.get("imageOriginal")
         if source == "pexels":
             url = x.get("image") or x.get("imageOriginal")
         out.append({"url": url, "w": x.get("width"), "h": x.get("height"), "lic": source, "src": source,
