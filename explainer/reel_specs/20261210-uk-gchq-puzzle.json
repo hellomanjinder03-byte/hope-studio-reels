@@ -1,0 +1,42 @@
+{
+ "page": "uk",
+ "media_dir": "20261210-uk-gchq-puzzle",
+ "scenes": [
+  {
+   "photo": 0,
+   "focus": 0.5,
+   "head": "UK spies sent a puzzle",
+   "vo": "Britain's spies just released a Christmas puzzle. Can you crack it?"
+  },
+  {
+   "photo": 1,
+   "focus": 0.25,
+   "head": "Seven puzzles, all numbers",
+   "vo": "GCHQ's Christmas card has seven brain teasers, and every answer is a number."
+  },
+  {
+   "photo": 1,
+   "focus": 0.25,
+   "head": "Then a secret message",
+   "vo": "Plot all seven on the grid on the front, and a hidden message appears."
+  },
+  {
+   "photo": 0,
+   "focus": 0.5,
+   "head": "Set by a spy called Colin",
+   "vo": "It's made by their chief puzzler, known only as Colin. There's even hidden Morse code."
+  },
+  {
+   "photo": 2,
+   "focus": 0.3,
+   "head": "Answers out at 8.01pm",
+   "vo": "It's free on the GCHQ website, and the answers drop at eight oh one tonight."
+  },
+  {
+   "photo": 2,
+   "focus": 0.3,
+   "head": "Who's solving it with you?",
+   "vo": "Send this to the cleverest person you know."
+  }
+ ]
+}
