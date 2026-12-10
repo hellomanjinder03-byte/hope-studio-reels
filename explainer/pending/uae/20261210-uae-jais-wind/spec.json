@@ -1,0 +1,12 @@
+{"page": "uae",
+ "head": "The UAE just hit *8.1°C* and the *wind* is not done yet",
+ "slides": [
+  ["The coldest spot today", ["Jebel Jais in Ras Al Khaimah hit 8.1°C at 5am on Thursday, the lowest reading in the UAE today.", "Tonight inland areas can fall to 13 to 17°C."]],
+  ["Strong winds and dust", ["Winds can reach 60 km/h on the coast today and 50 km/h on Friday, blowing dust inland.", "• Driving? Slow down and use low beam lights", "• Asthma or allergies? Limit time outside"]],
+  ["Stay out of the sea", ["The Arabian Gulf is rough to very rough.", "A rough sea alert covers the Oman Sea until 6am Saturday, with waves up to 8 feet."]],
+  ["When it gets better", ["• Saturday: winds ease, some dust", "• Sunday: the calmest day, light winds, calm sea", "• Monday: warmer again", "Mist or fog is possible on Sunday and Monday mornings."]]
+ ],
+ "stats": {"1": ["8.1°C", "Jebel Jais, 5am Thursday"]},
+ "src": "NCM via Gulf News, Khaleej Times",
+ "photo_focus": 0.5,
+ "photos": {"cover": "Wikimedia Commons 'View from Jebel Jais - panoramio' (wilhelmtittes, CC BY 3.0)", "slide_4_panel": "Pexels, Walid Ahmad, Dubai beach with Burj Al Arab"}}
