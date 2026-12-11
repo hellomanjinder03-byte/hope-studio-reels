@@ -69,7 +69,9 @@ Voice (free, runs locally): "voice": "bm_george:0.5+bm_fable:0.5", "lang": "en-g
 
 ## Post
 Push to main. URL: https://cdn.jsdelivr.net/gh/hellomanjinder03-byte/hope-studio-reels@<commit sha>/reels/<f>.mp4 (always use the commit sha, never @main, so the CDN never serves an old copy)
-Composio Instagram proxy: POST /40396750086636020/media (media_type=REELS, video_url, caption, share_to_feed=true, is_ai_generated=true), wait for FINISHED, POST /40396750086636020/media_publish. Log in posted.md, including the format number from Formats.
+Composio Instagram proxy: POST /40396750086636020/media (media_type=REELS, video_url, caption, share_to_feed=true, is_ai_generated as below), wait for FINISHED, POST /40396750086636020/media_publish. Log in posted.md, including the format number from Formats.
+
+AI label rule (Meta): animated graphics, text and music never need the label. A realistic AI voice does. So set is_ai_generated=true on every reel that uses the AI voice (Kokoro). Leave it off (false) only when every voice line in the reel is a real human recording passed in through the scene "audio" field, or the reel has no voice at all. Posting an AI voice reel without the label risks losing recommendations.
 
 ## Captions
 Hook line, one or two short value sentences, a send ask that names the person (same as the reel's end), 5 hashtags including #dubaibusiness. No dashes.
