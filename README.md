@@ -2,32 +2,37 @@
 
 Faceless animated reels for @hopestudio.uae. 1 a day at 7 pm Dubai. Fully automatic.
 
-## The strategy
+## The strategy (updated 11 Dec 2026)
 Give away so much real value that viewers think: "if this is free, imagine working with them."
 Audience: Dubai business owners first (real estate, clinics, restaurants, salons, coaches, founders), creators and personal brands second.
-Instagram ranks by watch time, likes per reach and sends per reach. Sends bring new people. So every reel must be something a viewer would DM to a friend, partner or their social media person.
+Instagram ranks by watch time, likes per reach and sends per reach. Sends bring new people. So every reel must be something a viewer would DM to one specific person: their social media person, their partner, a friend who runs a business.
 
-## Slots
-One reel a day, posted at 7 pm Dubai. As it is the only reel of the day, make it the strongest one, using whichever content type fits best:
-- quick win (a setting, an app, a 10 second fix)
-- strategy (algorithm truths, mistakes, what is working now, Dubai specific angles)
-- the most shareable idea of the day (news, myth busting, hooks to steal, "send this to")
+Why this changed: the first 19 reels (3 to 11 Dec) got a median of 24 views and 4 shares in total. About 77% of viewers swiped away in the first 3 seconds and the average watch was about 6 seconds. The page has almost no followers, so nearly every viewer is a stranger who decides in one second. Settings tips and Instagram news get saved, not sent, and every agency posts them. The best reel (Stop reposting, 155 views) warned people about something they were doing.
 
-Series pill text (pick the best fit): Instagram update · Turn this on · App of the week · Steal this hook · Before you post · Growth truth · Stop doing this · Dubai business
+## Formats (pick one per day)
+Rotate so the same format never runs two days in a row. Check the last 3 rows of posted.md.
+1. Client chat skit (most shareable, use it at least twice a week). A funny, true to life WhatsApp chat between a Dubai business owner and their content agency or social media person. Build it with the chat visual: 4 to 6 short bubbles that pop in on cue words. The joke is a thing every agency hears ("Can it go viral by Friday?", "Budget? Exposure.", "Make the logo bigger", "Post daily but no budget for shoots"). End ask: "Send this to your social media person." Keep it kind: laugh with clients, never at a real person or business, no real names.
+2. Industry callout. Name one type of Dubai business in the hook and give it one specific fix. Rotate industries (salons, clinics, restaurants, real estate agents, gyms, cafes, coaches). Hook example: "Dubai salon owners, your bio is losing bookings." End ask names the same person: "Send this to a salon owner you know."
+3. We tested it. Real numbers from @hopestudio.uae itself (pull them read only through Composio, see Weekly review). Show the number, what it means, what we are changing. Hook example: "We posted 19 reels. 77% swiped in 3 seconds." End ask: "Send this to someone posting every day with no growth." Never make up or round numbers in our favour.
+4. Before and after. A real client's reel or profile before and after, with real numbers. ONLY use a client listed in client-okays.md with their okay written there. If that file has no client, skip this format.
+5. Quick win (settings tip, app tip, Instagram update). At most ONE a week. Frame it as a warning or a mistake ("Stop doing this"), not a feature tour, and still name who to send it to.
+
+Series pill text (pick the best fit): Client chats · Dubai business · We tested it · Before and after · Stop doing this · Steal this hook · Growth truth · Instagram update
 
 ## Finding topics (every run)
-1. Web search what is new or working this week: Instagram/Meta announcements, Edits, Threads, WhatsApp Business, AI tools, Google Business Profile, what top creators and agencies are posting about.
-2. Prefer topics that are proven (talked about by several sources, or a format already going viral) over clever ideas.
-3. Never repeat a topic in posted.md.
-4. Safety: news only if confirmed by an official Instagram or Meta source or two reliable outlets.
+1. Read posted.md: never repeat a topic, never run the same format two days running, and follow the Weekly numbers notes (do more of what beat the median).
+2. For skits and callouts, base the joke or the fix on real, common situations. Web search what Dubai business owners and agencies complain about or ask this week if you need fresh angles.
+3. For quick wins, prefer proven topics (talked about by several sources) over clever ideas.
+4. Safety: news only if confirmed by an official Instagram or Meta source or two reliable outlets. No real people, client names or competitors mocked.
 
 ## Writing a reel (retention first)
 People decide in the first second, then leave whenever the screen stops changing. So:
-- Hook (scene 1): one bold claim or warning with a number, spoken in under 4 seconds. Frame one must already show the full headline and visual (engine 2 does this). Open a loop: promise something they only get by watching ("number 3 is the one everyone gets wrong").
-- 3 points: each is ONE idea, voice line 1 to 3 short sentences (under 7 seconds), and each gets its own visual that SHOWS the point (a phone doing the step, a myth being stamped, a number counting, a before and after). Never a scene that is only text.
-- Screen headline: max 6 words, 2 lines. Put the key word in *asterisks* to make it orange. The voice and the auto captions carry the detail, so no body paragraphs.
-- End: a reason to send it, shown as a DM being sent (chat visual).
-- Whole reel 20 to 32 seconds. Cut any sentence that does not add value.
+- First second: name the viewer ("Dubai salon owners") or show the result or the punchline setup. Frame one already shows the full headline and visual (engine 2 does this). No warm up, no "Did you know", no "Instagram just".
+- First voice line: under 2 seconds spoken (about 6 words or fewer). Put the detail in the next line.
+- Whole reel 12 to 20 seconds. That means a hook plus 2 points (or one skit), not 3 points. Each point's voice line is one short sentence (under 5 seconds). Cut any word that does not add value.
+- Each point gets its own visual that SHOWS the point (a chat, a phone doing the step, a myth being stamped, a number counting, a before and after). Never a scene that is only text. The screen changes at least every 2 seconds.
+- Screen headline: max 6 words, 2 lines. Put the key word in *asterisks* to make it orange.
+- End: always name the exact person to send it to, matching the hook ("Send this to your social media person", "Send this to a clinic owner you know"), shown as a DM being sent (chat visual). Never "share with 5 friends".
 - Plain English. No hyphens or dashes anywhere. Never mention where the team is located.
 
 ## Engine 2 (default): scene visuals
@@ -42,16 +47,17 @@ Visual kinds and their fields. Timing fields ending in _at take a word from that
 - list: phone settings screen. title, rows, hi (row index), toggle (true to flip a switch), tap_at, toast. Use for "turn this on" tips: rows must match the real app wording.
 - compose: phone post editor. title, button, field (label above the text, default Caption), text (typed out), or from + typo + text (fixes a typo), tags (chips), tap_at, toast.
 - calendar: phone calendar filling with posts. title, days, done_at, toast.
-- chat: phone DM. name, msgs [{"me":true,"reel":true,"t":""},{"t":"reply"}]. Default for the end scene.
+- chat: phone DM. name, msgs [{"me":true,"reel":true,"t":""},{"t":"reply"}]. Default for the end scene. For client chat skits use it in the title and point scenes too: name is the client (e.g. "Client"), each msg has t (one short line) and optional at (a word from the scene's voice line or seconds) so bubbles pop in on cue. me:true bubbles are the agency side.
 - icon: name (hashtag, calendar, pencil, send, eye, heart, clock, chart, bell, sparkle, lock, play, check, phone, camera, user, msg, star, money, link), orbit (3 icon names). Fallback only.
-Use at least 3 different visual kinds per reel.
+Use at least 2 different visual kinds per reel (a client chat skit may be all chat scenes).
 Safe zone: keep the top 280 px empty (Instagram puts its Reels and Friends tabs and back button there). The old top bar (logo, series pill, progress bar) is hidden for this reason. Nothing new goes above the headline. Sound effects (whoosh, pop, click, thud) are added automatically on transitions and visual beats.
 Old engine: add "engine": 1 to a spec to use the previous text only style.
 
 ## Double check (required before posting)
 1. Sense check: read every screen line and voice line in order. Does it make sense to a busy shop owner with no context? Is every claim true and sourced? Is each step correct in the current app?
 2. Render, then look at frames from the start, middle and end of every scene: no overflowing, overlapping or cut text, captions readable, each visual beat lands on the right word, the screen changes at least every 2 seconds.
-3. Score it 1 to 10 for "would someone DM this to a friend". Below 8, rewrite and re-render.
+3. Check the clock: first voice line under 2 seconds, whole reel 12 to 20 seconds. Fix and re-render if not.
+4. Score it 1 to 10 for "would someone DM this to one specific person". Name that person. Below 8, rewrite and re-render.
 
 ## Build
 pip install --break-system-packages kokoro-onnx soundfile numpy playwright
@@ -61,7 +67,14 @@ Voice (free, runs locally): "voice": "bm_george:0.5+bm_fable:0.5", "lang": "en-g
 
 ## Post
 Push to main. URL: https://cdn.jsdelivr.net/gh/hellomanjinder03-byte/hope-studio-reels@<commit sha>/reels/<f>.mp4 (always use the commit sha, never @main, so the CDN never serves an old copy)
-Composio Instagram proxy: POST /40396750086636020/media (media_type=REELS, video_url, caption, share_to_feed=true, is_ai_generated=true), wait for FINISHED, POST /40396750086636020/media_publish. Log in posted.md.
+Composio Instagram proxy: POST /40396750086636020/media (media_type=REELS, video_url, caption, share_to_feed=true, is_ai_generated=true), wait for FINISHED, POST /40396750086636020/media_publish. Log in posted.md, including the format number from Formats.
 
 ## Captions
-Hook line, two short value sentences, a send or save ask, 5 hashtags including #dubaibusiness. No dashes.
+Hook line, one or two short value sentences, a send ask that names the person (same as the reel's end), 5 hashtags including #dubaibusiness. No dashes.
+
+## Weekly review (every Sunday run, before making the reel)
+Read only. Never change or delete posts.
+1. Composio Instagram, account hopestudio.uae (account id instagram_cardo-titi, confirm the username first). INSTAGRAM_GET_IG_USER_MEDIA with insights.metric(views,reach,saved,shares,ig_reels_avg_watch_time) for the last 7 reels, and INSTAGRAM_GET_IG_MEDIA_INSIGHTS metric reels_skip_rate for each. Also followers_count from INSTAGRAM_GET_USER_INFO.
+2. Add one row per reel to the Weekly numbers table in posted.md: date, format, views, reach, shares, saves, skip rate, average watch seconds. Then one line: the week's median views and shares, follower count, best reel and why.
+3. Plan next week: repeat the best format and hook style, drop what lost. Targets: skip rate under 60%, at least 1 share per 100 reach.
+4. A fresh, honest result from this review can be the day's "We tested it" reel.

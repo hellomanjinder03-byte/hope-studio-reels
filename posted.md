@@ -20,3 +20,11 @@
 | 2026-12-09 19:00 | Instagram update | Posting AI photos? Label realistic AI posts or lose recommendations, the label does not cut reach, add the label or request a review to protect your profile (music: trap) | reels/2026-12-09-1900-ai-label.mp4 | https://www.instagram.com/reel/Dgu0-8ZS8zC/ |
 | 2026-12-10 19:00 | Turn this on | 20 captions in one carousel: switch Single caption to Multiple captions, one caption per slide, put price and one detail under every slide like a menu (music: pop) | reels/2026-12-10-1900-carousel-captions.mp4 | https://www.instagram.com/reel/DgxZPcRB89o/ |
 | 2026-12-11 19:00 | Turn this on | Your reel speaks 14 languages: switch on Translate voices with Meta AI, pick languages and lip sync, see views by language in insights (music: house) | reels/2026-12-11-1900-reel-languages.mp4 | https://www.instagram.com/reel/Dg0AJycvbJI/ |
+
+# Weekly numbers
+Filled in every Sunday (see README, Weekly review). Read only from Instagram insights.
+
+Baseline, 3 to 11 Dec 2026 (19 reels, 4 followers): 647 views total, median 24 views and 14 reach, 4 shares, 5 saves, skip rate about 77% (10 reels checked), average watch about 6 seconds. Best: Stop reposting (155 views). Weakest: Google Maps and three myths (13 views each).
+
+| Week ending | Date | Format | Views | Reach | Shares | Saves | Skip rate | Avg watch (s) |
+|---|---|---|---|---|---|---|---|---|
