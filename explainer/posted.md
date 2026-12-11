@@ -96,3 +96,4 @@
 | 2026-12-11 13:38 (London) | uk | The Traitors series 5 dates and trailer: NYD Fri 1 Jan 8pm BBC One/iPlayer, Sat 2 Jan, then Wed 6/Thu 7/Fri 8 Jan; up to £120,000; Highlands castle; iPlayer extras Claudia Decides and Recruitment Tapes 9.05pm launch night; Uncloaked; Weakest Link Traitors special Romesh Sat 2 Jan 7.15pm | https://www.instagram.com/p/Dgz2vEyoJo9/ |
 | 2026-12-11 19:15 (Dubai) | uae | Turn 12 days of leave into 37 days off in 2027 (UAE public holidays 2027 long weekends) | https://www.instagram.com/p/Dg0Bw5-lEOM/ |
 | 2026-12-11 19:17 (Dubai) | uae | reel: Attested in seconds, not days (MoFA agentic AI document attestation) | https://www.instagram.com/reel/Dg0B7SqK5WF/ |
+| 2026-12-11 20:15 (Dubai) | uae | Up to 150 shooting stars an hour over the UAE this weekend (Geminids peak 12 and 13 Dec) | https://www.instagram.com/p/Dg0Iow8FA5y/ |
