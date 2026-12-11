@@ -1,0 +1,67 @@
+{
+ "page": "uae",
+ "head": "Turn *12 days* of leave into *37 days* off in 2027",
+ "photo_focus": 0.5,
+ "slides": [
+  [
+   "The 2027 holiday trick",
+   [
+    "Next year's UAE public holidays sit right next to weekends.",
+    "Add a few leave days around them and you get four long breaks."
+   ]
+  ],
+  [
+   "Break 1: New Year",
+   [
+    "• New Year's Day is Friday 1 January",
+    "• Take 4 to 8 January off (5 days)",
+    "• You are off 1 to 10 January: 10 days"
+   ]
+  ],
+  [
+   "Break 2: Eid Al Fitr",
+   [
+    "• Expected Tuesday 9 to Friday 12 March",
+    "• Take Monday 8 March off (1 day)",
+    "• You are off 6 to 14 March: 9 days",
+    "• If Eid ends Thursday, take Friday 12 off too"
+   ]
+  ],
+  [
+   "Break 3: Eid Al Adha",
+   [
+    "• Arafah Day and Eid expected 15 to 18 May",
+    "• Take 19 to 21 May off (3 days)",
+    "• You are off 15 to 23 May: 9 days"
+   ]
+  ],
+  [
+   "Break 4: Eid Al Etihad",
+   [
+    "• National Day holiday expected 2 and 3 December",
+    "• Take 29 November to 1 December off (3 days)",
+    "• You are off 27 November to 5 December: 9 days"
+   ]
+  ],
+  [
+   "Before you book flights",
+   [
+    "Islamic holiday dates depend on the moon sighting, so they can move by a day.",
+    "This plan is for a Monday to Friday job, and your manager still has to approve your leave."
+   ]
+  ]
+ ],
+ "stats": {
+  "1": [
+   "37",
+   "days off for 12 days of leave"
+  ]
+ },
+ "src": "Gulf News, Khaleej Times",
+ "photos": {
+  "cover": "photos_for('Jumeirah Beach Dubai')[5] 'Beach @ Jumeirah Beach Residence @ Dubai Marina (15852332215)' Guilhem Vellut CC BY 2.0",
+  "slide2": "photos_for('Jumeirah Beach Dubai')[0] 'Beach @ Jumeirah Beach Residence @ Dubai Marina (15664734188)' Guilhem Vellut CC BY 2.0",
+  "slide4": "photos_for('Jumeirah Beach Dubai')[8] 'Jumeirah Beach (7576420938)' Studio Sarah Lou CC BY 2.0"
+ },
+ "render": "render_upload(spec, cands[5], extra={2:(cands[0],0.5),4:(cands[8],0.5)})"
+}
