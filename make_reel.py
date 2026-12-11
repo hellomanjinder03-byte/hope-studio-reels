@@ -108,7 +108,7 @@ async def render2(spec, durs, out_mp4, caps):
     for s, d in zip(spec["scenes"], durs):
         o = {k: v for k, v in s.items() if not k.startswith("_") and k not in ("vo", "audio")}
         o["d"] = d; o["W"] = s.get("_W", []); scenes.append(o)
-    js = "window.CAPS=%s;window.REEL=%s;" % (json.dumps(caps or []), json.dumps({"series": spec["series"], "scenes": scenes}))
+    js = "window.CAPS=%s;window.REEL=%s;" % (json.dumps(caps or []), json.dumps({"series": spec["series"], "theme": spec.get("theme", "bigdm"), "scenes": scenes}))
     tmpdir = os.path.join(CACHE, "render"); shutil.rmtree(tmpdir, ignore_errors=True); os.makedirs(tmpdir)
     async with async_playwright() as p:
         cp = chrome_path()
@@ -116,7 +116,7 @@ async def render2(spec, durs, out_mp4, caps):
         pg = await b.new_page(viewport={"width": 1080, "height": 1920})
         await pg.goto("file://" + os.path.join(HERE, "engine", "engine2.html"))
         await pg.add_script_tag(content=js)
-        await pg.evaluate("""Promise.all(['100px Anton','30px Sora','700 30px Sora','300 30px Sora','20px "JetBrains Mono"','40px Archivo','600 40px Archivo'].map(f=>document.fonts.load(f)))""")
+        await pg.evaluate("""Promise.all(['100px Anton','30px Sora','700 30px Sora','300 30px Sora','20px "JetBrains Mono"','40px Archivo','600 40px Archivo','800 100px "Bricolage Grotesque"'].map(f=>document.fonts.load(f)))""")
         sfx = await pg.evaluate("setup()")
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS), out_mp4], stdin=subprocess.PIPE)

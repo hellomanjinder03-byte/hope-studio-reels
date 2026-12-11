@@ -33,9 +33,18 @@ People decide in the first second, then leave whenever the screen stops changing
 - First voice line: under 2 seconds spoken (about 6 words or fewer). Put the detail in the next line.
 - Whole reel 12 to 20 seconds. That means a hook plus 2 points (or one skit), not 3 points. Each point's voice line is one short sentence (under 5 seconds). Cut any word that does not add value.
 - Each point gets its own visual that SHOWS the point (a chat, a phone doing the step, a myth being stamped, a number counting, a before and after). Never a scene that is only text. The screen changes at least every 2 seconds.
-- Screen headline: max 6 words, 2 lines. Put the key word in *asterisks* to make it orange.
+- Screen headline: max 6 words, 2 lines. Put the key word in *asterisks* to make it lime.
 - End: always name the exact person to send it to, matching the hook ("Send this to your social media person", "Send this to a clinic owner you know"), shown as a DM being sent (chat visual). Never "share with 5 friends".
 - Plain English. No hyphens or dashes anywhere. Never mention where the team is located.
+
+## The look: Big DM (from 12 Dec 2026)
+Our reels must not look like every other agency page (black background, orange glow, grid, big uppercase captions). Every reel uses the Big DM look, which is on by default ("theme": "bigdm" in the spec; leave it in).
+- Colours: cobalt blue background (#2436FF), lime accent (#D6FF3B) for key words, buttons and the active caption word, white text, deep navy (#0B1240) for text on lime. No orange.
+- Type: Bricolage Grotesque, extra bold, lowercase, for headlines and captions.
+- Chats: incoming bubbles white, our bubbles lime. Client chat skits are the hero format, so lean on the chat visual.
+- Motion: scenes slide up into place, and a white paper plane crosses the screen with a dotted trail on every cut. That plane is our signature.
+- Example in this look: specs/examples/v3-bigdm-skit.json.
+- If the frames in this look come out broken (overlapping or cut text, unreadable captions, the plane covering a headline), set "theme": "classic" in the spec for that day, re-render, and write what broke in posted.md so it gets fixed.
 
 ## Engine 2 (default): scene visuals
 Every scene takes "type" (title, point, end), "lines", optional "num"/"label" (points) or "kicker" (title), "vo", and a "visual". Copy specs/examples/v2-myths.json.
@@ -56,6 +65,7 @@ Safe zone: keep the top 280 px empty (Instagram puts its Reels and Friends tabs 
 Old engine: add "engine": 1 to a spec to use the previous text only style.
 
 ## Double check (required before posting)
+0. Look: the frames are in the Big DM look (cobalt, lime, lowercase type, paper plane on cuts) and nothing is orange.
 1. Sense check: read every screen line and voice line in order. Does it make sense to a busy shop owner with no context? Is every claim true and sourced? Is each step correct in the current app?
 2. Render, then look at frames from the start, middle and end of every scene: no overflowing, overlapping or cut text, captions readable, each visual beat lands on the right word, the screen changes at least every 2 seconds.
 3. Check the clock: first voice line under 2 seconds, whole reel 12 to 20 seconds. Fix and re-render if not.

@@ -1,0 +1,36 @@
+{
+ "engine": 2,
+ "theme": "bigdm",
+ "series": "Client chats",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "pop",
+ "caption": "Every agency has had this chat. Viral is not a plan, a month of reels people actually send is. Send this to your social media person. #dubaibusiness #socialmediamanager #agencylife #dubaimarketing #reels",
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Client chats",
+   "lines": ["When the client", "says *go viral*"],
+   "visual": {"kind": "chat", "name": "Client", "msgs": [
+     {"t": "can it go viral by friday?", "at": "client"},
+     {"me": true, "t": "what's the budget?", "at": "budget"},
+     {"t": "exposure", "at": "exposure"}
+   ]},
+   "vo": "The client wants viral. The budget? Exposure."
+  },
+  {
+   "type": "point", "num": "01", "label": "The fix",
+   "lines": ["Sell the *system*", "not the viral"],
+   "visual": {"kind": "compare", "bad": "One viral video by Friday", "good": "A month of reels people send", "good_at": "month"},
+   "vo": "Viral is luck. A month of reels people send is a plan."
+  },
+  {
+   "type": "end",
+   "lines": ["Send this to your", "*social media person*"],
+   "visual": {"kind": "chat", "name": "Social media person", "msgs": [{"me": true, "reel": true, "t": ""}, {"t": "this is literally my week"}]},
+   "vo": "Send this to your social media person."
+  }
+ ]
+}
