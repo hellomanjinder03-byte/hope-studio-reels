@@ -2,6 +2,8 @@
 
 Faceless animated reels for @hopestudio.uae. 1 a day at 7 pm Dubai. Fully automatic.
 
+This runbook was updated on 11 Dec 2026. Where the routine's own prompt says "three points", "title, three points, end" or to research what is new this week, the Formats, Finding topics and Writing rules below win: hook plus 2 points or one skit, 12 to 20 seconds. Posting, account, voice and music rules in the routine prompt still apply.
+
 ## The strategy (updated 11 Dec 2026)
 Give away so much real value that viewers think: "if this is free, imagine working with them."
 Audience: Dubai business owners first (real estate, clinics, restaurants, salons, coaches, founders), creators and personal brands second.
