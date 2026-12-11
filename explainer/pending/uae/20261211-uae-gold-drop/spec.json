@@ -1,0 +1,61 @@
+{
+ "page": "uae",
+ "head": "Gold in Dubai just dropped *Dh16.75* a gram in *one day*",
+ "photo_focus": 0.5,
+ "slides": [
+  [
+   "In just 24 hours",
+   [
+    "24K gold in Dubai fell to Dh440.75 a gram on Friday morning.",
+    "That is Dh16.75 less than the day before."
+   ]
+  ],
+  [
+   "Friday's rates per gram",
+   [
+    "• 24K: Dh440.75",
+    "• 22K: Dh408",
+    "• 21K: Dh391.25",
+    "• 18K: Dh335.50"
+   ]
+  ],
+  [
+   "What it means for you",
+   [
+    "A 10 gram 24K bar costs about Dh167 less than a day earlier.",
+    "Jewellery has making charges on top."
+   ]
+  ],
+  [
+   "Why it is falling",
+   [
+    "• The US dollar is near its strongest in 21 months",
+    "• The US Fed raised rates and hinted at more in 2027",
+    "• The dirham is tied to the dollar, so Dubai prices follow"
+   ]
+  ],
+  [
+   "Buy now or wait?",
+   [
+    "Gold is still about a third below its January record.",
+    "Analysts say prices could move either way, so many buy in small steps.",
+    "Rates change during the day. Check before you go."
+   ]
+  ]
+ ],
+ "stats": {
+  "1": [
+   "Dh16.75",
+   "less per gram of 24K in a day"
+  ],
+  "3": [
+   "Dh167",
+   "saved on a 10 gram 24K bar"
+  ]
+ },
+ "src": "Khaleej Times, Nukta, Dubai Jewellery Group rates",
+ "photos": {
+  "cover": "photos_for('Dubai Gold Souk')[7] 'Gold Souk, Dubai5' dconvertini CC BY-SA 2.0",
+  "slide4": "photos_for('Dubai Gold Souk')[0] 'Dubai Gold Souk (8668422526)' Rob Young CC BY 2.0"
+ }
+}
