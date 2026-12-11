@@ -97,3 +97,4 @@
 | 2026-12-11 19:15 (Dubai) | uae | Turn 12 days of leave into 37 days off in 2027 (UAE public holidays 2027 long weekends) | https://www.instagram.com/p/Dg0Bw5-lEOM/ |
 | 2026-12-11 19:17 (Dubai) | uae | reel: Attested in seconds, not days (MoFA agentic AI document attestation) | https://www.instagram.com/reel/Dg0B7SqK5WF/ |
 | 2026-12-11 20:15 (Dubai) | uae | Up to 150 shooting stars an hour over the UAE this weekend (Geminids peak 12 and 13 Dec) | https://www.instagram.com/p/Dg0Iow8FA5y/ |
+| 2026-12-11 17:27 (Berlin) | de | Affenbaby Punch tot (Japanmakak, Zoo Ichikawa, 16 Monate, IKEA Orang Utan Kuscheltier, viral seit Feb 2026, Darminfektion durch Parasiten, Ursache wird untersucht) | https://www.instagram.com/p/Dg0J-7NlHYt/ |
