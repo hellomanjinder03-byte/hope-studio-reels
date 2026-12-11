@@ -1,0 +1,12 @@
+{"page": "uae",
+ "head": "Free AI training is coming for *UAE* *residents*",
+ "slides": [
+  ["Already trained", ["Abu Dhabi started with its own government staff.", "The goal is 20,000 by the end of 2026. Next, the course opens to the public."]],
+  ["What you will learn", ["How to use AI to help you with:", "• Finding a job", "• Studying", "• Running a small business", "• Managing your money"]],
+  ["How to join", ["It runs on Tomouh, Abu Dhabi's AI learning app.", "Sign in with UAE Pass. Lessons use the free version of ChatGPT, so it costs nothing."]],
+  ["When does it open?", ["No public date yet. The government pilot comes first.", "It is run by Abu Dhabi's Department of Government Enablement with OpenAI, Microsoft and MBZUAI."]]
+ ],
+ "stats": {"1": ["14,500+", "government staff trained so far"]},
+ "src": "Khaleej Times, The National, Abu Dhabi DGE",
+ "photo_focus": 0.3,
+ "photos": {"cover": "Pexels, Thirdman (man in ghutra at laptop)", "slide_3_panel": "Pexels, Diva Plavalaguna", "slide_4_panel": "Unsplash, Vitaly Gariev"}}
