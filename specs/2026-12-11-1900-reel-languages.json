@@ -1,0 +1,49 @@
+{
+ "engine": 2,
+ "series": "Turn this on",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "house",
+ "caption": "Your reels can now speak 14 languages, free, in your own voice. Before you share, switch on Translate voices with Meta AI, pick your languages and turn on lip sync. Then open insights to see views by language. Not seeing it yet? Update the app, it is still rolling out. Send this to someone whose customers speak more than one language. #dubaibusiness #instagramtips #reels #smallbusinessuae #metaai",
+ "sources": [
+  "https://creators.instagram.com/blog/meta-ai-translations",
+  "https://about.fb.com/news/2025/10/discover-reels-around-world-meta-ai-translation/",
+  "https://techcrunch.com/2025/08/19/meta-rolls-out-ai-powered-translations-to-creators-globally-starting-with-english-and-spanish/",
+  "https://techcrunch.com/2025/10/09/meta-adds-hindi-and-portuguese-support-for-its-ai-translation-feature-for-reels"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Free, in your own voice",
+   "lines": ["Your reel speaks", "*14* languages"],
+   "visual": {"kind": "counter", "from": 1, "to": 14, "label": "languages for your reels", "at": "speak", "end_at": "free"},
+   "vo": "Your reels can now speak fourteen languages, in your own voice, for free. Number three shows who is watching."
+  },
+  {
+   "type": "point", "num": "01", "label": "Switch",
+   "lines": ["Switch on", "*Meta AI* voices"],
+   "visual": {"kind": "list", "title": "New reel", "rows": ["Translate voices with Meta AI", "More options"], "hi": 0, "toggle": true, "tap_at": "switch", "toast": "Translations on"},
+   "vo": "One. Before you share a reel, switch on Translate voices with Meta AI. Not there? Tap More options."
+  },
+  {
+   "type": "point", "num": "02", "label": "Languages",
+   "lines": ["Pick languages", "add *lip sync*"],
+   "visual": {"kind": "steps", "items": ["Tap Translation settings", "Pick your languages", "Turn on lip sync", "Preview, then publish"]},
+   "vo": "Two. Tap translation settings, pick Hindi, French or Spanish, and turn on lip sync. You can preview it first."
+  },
+  {
+   "type": "point", "num": "03", "label": "Insights",
+   "lines": ["See views by", "*language*"],
+   "visual": {"kind": "compare", "bad": "Guessing who your viewers are", "good": "Insights show views by language", "good_at": "open"},
+   "vo": "Three. Open insights to see views by language. Now you know which customers to make more for."
+  },
+  {
+   "type": "end",
+   "lines": ["Customers speak", "*Hindi?*"],
+   "visual": {"kind": "chat", "name": "Business friend", "msgs": [{"me": true, "reel": true, "t": ""}, {"t": "Doing our next reel in Hindi"}]},
+   "vo": "Know a business whose customers speak another language? Send this to them."
+  }
+ ]
+}
