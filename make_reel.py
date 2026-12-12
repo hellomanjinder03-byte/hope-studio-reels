@@ -140,7 +140,8 @@ async def render3(spec, durs, out_mp4, caps, env):
     js = "window.CAPS=%s;window.ENV=%s;window.REEL=%s;" % (json.dumps(caps or []), json.dumps(env), json.dumps({"scenes": scenes}))
     async with async_playwright() as p:
         cp = chrome_path()
-        b = await (p.chromium.launch(executable_path=cp) if cp else p.chromium.launch())
+        gl = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+        b = await (p.chromium.launch(executable_path=cp, args=gl) if cp else p.chromium.launch(args=gl))
         pg = await b.new_page(viewport={"width": 1080, "height": 1920})
         await pg.goto("file://" + os.path.join(HERE, "engine", "engine3.html"))
         await pg.add_script_tag(content=js)
