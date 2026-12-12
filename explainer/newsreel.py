@@ -22,8 +22,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 W, H, FPS = 1080, 1920, 30   # design size
-DEFAULT_HOOK = "card"   # "full" = full screen photo opening (test, waiting for the owner's OK)
-DEFAULT_END = True       # end screen with SEND THIS + handle
+DEFAULT_HOOK = "full"   # full screen photo opening (owner approved 12 Dec)
+DEFAULT_END = False      # no end screen (hurts completion); follow prompt goes in the caption
 RW, RH = 720, 1280           # output size (the workbench has 1 GB RAM; 1080p gets killed)
 B = globals().get("B", "/tmp/explainer")  # set by pipeline.py
 T = "/tmp/reel"

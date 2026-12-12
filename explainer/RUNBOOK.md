@@ -185,9 +185,13 @@ facts confirmed), but pick the single story of the moment people are most likely
 be a story that also got a carousel, as long as the reel is not a copy of the slides. Never repeat a reel topic
 in posted.md (reels are logged with "reel" in the topic column).
 
-Design (fixed, the owner approved it): calm dark background, the photo in a rounded frame in the middle,
-plain white headline above the photo, centred white captions below it, natural voiceover, original music,
-"SEND THIS" end screen. Everything stays inside Instagram's safe area. Do not change the design.
+Design (fixed, the owner approved it on 12 Dec): scene 1 is the HOOK, a full screen photo (a face or the most
+striking image of the story) with a big white headline in the dark area at the bottom; the voice starts at once.
+Later scenes: calm dark background, the photo in a rounded frame, plain white headline above it, centred white
+captions below. No end screen. Everything stays inside Instagram's safe area. Do not change the design.
+Length: 12 to 20 seconds total, 3 to 5 scenes, a new photo every 2 to 4 seconds. Put the follow and send
+prompts in the caption, not in the video. The scene 1 headline is the hook (max about 6 words, the most
+surprising fact or number), and the first voice line says it in under 2 seconds.
 
 1. Write the script as a spec JSON at explainer/reel_specs/<id>.json (id like 20261209-uk-energy-cap):
    ```json
@@ -195,7 +199,7 @@ plain white headline above the photo, centred white captions below it, natural v
     "scenes": [{"photo": 0, "focus": 0.3, "head": "Energy bills drop in January", "vo": "Good news if you pay energy bills..."},
                ...]}
    ```
-   * 4 to 6 scenes, whole voiceover 18 to 32 seconds. Scene 1 is the hook: a surprising fact, number or
+   * 3 to 5 scenes, whole voiceover 12 to 20 seconds. Scene 1 is the hook: a surprising fact, number or
      question in the first 2 seconds ("Your energy bill is about to drop. Here's by how much.").
    * Voice lines: natural spoken English (German for de), short sentences, like a friend explaining it.
      Write numbers the way they are said ("thirty pounds"). No hyphens or dashes anywhere.
