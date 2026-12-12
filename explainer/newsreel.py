@@ -22,6 +22,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 W, H, FPS = 1080, 1920, 30   # design size
+DEFAULT_HOOK = "card"   # "full" = full screen photo opening (test, waiting for the owner's OK)
+DEFAULT_END = True       # end screen with SEND THIS + handle
 RW, RH = 720, 1280           # output size (the workbench has 1 GB RAM; 1080p gets killed)
 B = globals().get("B", "/tmp/explainer")  # set by pipeline.py
 T = "/tmp/reel"
@@ -200,7 +202,9 @@ def fetch_voice(base_url, n_lines):
 
 def _make_voice_inproc(spec):
     os.makedirs(T, exist_ok=True)
-    lines = [s["vo"] for s in spec["scenes"]] + [spec.get("end_vo") or END_VO[spec["page"]]]
+    lines = [s["vo"] for s in spec["scenes"]]
+    if spec.get("end_screen", DEFAULT_END):
+        lines.append(spec.get("end_vo") or END_VO[spec["page"]])
     durs = []
     for i, t in enumerate(lines):
         durs.append(_say(spec["page"], _clean(t), f"{T}/vo_{i}.wav"))
@@ -606,6 +610,58 @@ def _text_layer(page, head):
     return im
 
 
+def _full_source(photo, focus, zoom_max=1.13):
+    sw, sh_ = int(W * zoom_max) + 2, int(H * zoom_max) + 2
+    return ImageOps.fit(photo, (sw, sh_), Image.LANCZOS, centering=(0.5, max(0, min(1, focus))))
+
+
+def _full_frame(src, z):
+    zmax = src.width / W
+    s = zmax / z
+    wx, wy = W * s, H * s
+    x0, y0 = (src.width - wx) / 2, (src.height - wy) / 2
+    return src.transform((W, H), Image.AFFINE, (wx / W, 0, x0, 0, wy / H, y0), resample=Image.BICUBIC)
+
+
+def _hook_layer(page, head):
+    """First scene: full screen photo, soft dark fade at top and bottom, brand tag, big centred headline
+    in the lower safe area. No boxes, no highlights."""
+    acc, name = _acc(page)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for y in range(0, 520):
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * (1 - y / 520) ** 1.5)))
+    for y in range(860, H):
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(250 * min(1.0, ((y - 860) / 380)) ** 1.3)))
+    f = _font("black", 28)
+    tw = d.textlength(name, font=f)
+    d.rounded_rectangle((SAFE_LEFT, SAFE_TOP, SAFE_LEFT + tw + 40, SAFE_TOP + 52), radius=26, fill=acc)
+    d.text((SAFE_LEFT + 20, SAFE_TOP + 8), name, font=f, fill=(10, 12, 18))
+    if head:
+        words = [w for w, _ in _head_tokens(head)]
+        maxw = SAFE_RIGHT - SAFE_LEFT
+        for size in range(128, 70, -4):
+            fh = _font("anton", size)
+            lines, cur = [], []
+            for w_ in words:
+                if cur and d.textlength(" ".join(cur + [w_]), font=fh) > maxw:
+                    lines.append(cur); cur = [w_]
+                else:
+                    cur.append(w_)
+            lines.append(cur)
+            if len(lines) <= 2:
+                break
+        lh = int(size * 1.08)
+        y = 1345 - lh * len(lines)
+        for ln in lines:
+            s = " ".join(ln)
+            x = (W - d.textlength(s, font=fh)) / 2
+            d.text((x + 3, y + 4), s, font=fh, fill=(0, 0, 0, 140))
+            d.text((x, y), s, font=fh, fill=(255, 255, 255))
+            y += lh
+    return im
+
+
 def _card_source(photo, focus, zoom_max=1.07):
     cw, ch = CARD[2] - CARD[0], CARD[3] - CARD[1]
     sw, sh_ = int(cw * zoom_max) + 2, int(ch * zoom_max) + 2
@@ -691,11 +747,12 @@ def make_reel_v2(spec, photos, out, seed=None):
     page = spec["page"]
     durs = json.load(open(f"{T}/durs.json"))
     scenes = spec["scenes"]
-    gap = 0.22
+    gap = 0.12
     plan = []  # (start, dur, scene)
     t0 = 0.0
-    for i, sc in enumerate(scenes + [{"end": True}]):
-        dur = max(1.6, durs[i] + gap + (0.8 if sc.get("end") else 0))
+    extra = [{"end": True}] if spec.get("end_screen", DEFAULT_END) else []
+    for i, sc in enumerate(scenes + extra):
+        dur = max(1.4, durs[i] + gap + (0.8 if sc.get("end") else 0) + (0.5 if i == len(scenes) - 1 and not extra else 0))
         plan.append((t0, dur, sc)); t0 += dur
     total_s = t0
     # per scene assets
@@ -707,16 +764,22 @@ def make_reel_v2(spec, photos, out, seed=None):
             assets.append({"bg": bg, "txt": _end_layer(page), "src": None, "caps": []})
             continue
         ph = photos[sc.get("photo", 0)]
-        bg = _bg_layer(ph, page)
-        txt = _text_layer(page, sc.get("head", ""))
-        src = _card_source(ph, sc.get("focus", 0.35))
+        hook = (i == 0 and spec.get("hook_style", DEFAULT_HOOK) == "full")
+        if hook:
+            bg = Image.new("RGB", (W, H), (9, 11, 16))
+            txt = _hook_layer(page, sc.get("head", ""))
+            src = _full_source(ph, sc.get("focus", 0.35))
+        else:
+            bg = _bg_layer(ph, page)
+            txt = _text_layer(page, sc.get("head", ""))
+            src = _card_source(ph, sc.get("focus", 0.35))
         ch = _chunks(sc["vo"], n=4)
         tot = sum(len(c) + 3 for c in ch)
         caps, tt = [], st + 0.08
         for c in ch:
             d_ = durs[i] * (len(c) + 3) / tot
             caps.append((tt, tt + d_, _caption_layer(c, page))); tt += d_
-        assets.append({"bg": bg, "txt": txt, "src": src, "caps": caps, "zin": i % 2 == 0})
+        assets.append({"bg": bg, "txt": txt, "src": src, "caps": caps, "zin": i % 2 == 0, "full": hook})
     blank = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
     def frame(i, t):
@@ -726,9 +789,13 @@ def make_reel_v2(spec, photos, out, seed=None):
         if a["src"] is not None:
             p = min(1.0, max(0.0, (t - st) / dur))
             p = p * p * (3 - 2 * p)  # ease in out
-            z = 1.0 + 0.06 * p if a["zin"] else 1.06 - 0.06 * p
-            card = _card_frame(a["src"], z)
-            im.paste(card, (CARD[0], CARD[1]), _card_mask())
+            if a.get("full"):
+                z = 1.12 - 0.12 * (1 - (1 - min(1.0, (t - st) / max(0.1, dur))) ** 3)  # quick punch in that settles
+                im = _full_frame(a["src"], z)
+            else:
+                z = 1.0 + 0.06 * p if a["zin"] else 1.06 - 0.06 * p
+                card = _card_frame(a["src"], z)
+                im.paste(card, (CARD[0], CARD[1]), _card_mask())
         im = Image.alpha_composite(im.convert("RGBA"), a["txt"])
         cap = next((c for s, e, c in a["caps"] if s <= t < e), None)
         if cap is None and a["caps"] and t >= a["caps"][-1][0]:
