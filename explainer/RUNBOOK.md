@@ -135,6 +135,15 @@ print(publish("uk", CAPTION, keys))
 * Never use COMPOSIO_PROXY_EXECUTE for Instagram (it posts to the default account). pipeline.publish already
   passes the right account and checks the username; if it says "STOP wrong account", stop and tell the owner.
 
+## FINAL FRESHNESS CHECK (every carousel and reel, right before publishing)
+
+Check today's date and the current local time in the page's country. Re read the headline, script and caption:
+* If it says tonight, today, tomorrow, this weekend, starts at, or counts down to something, confirm that moment
+  has NOT passed yet in that country. If it has, do not publish: rewrite it as the result or the news after the
+  event (who won, what happened, what changes now), or pick a different story.
+* Never publish a preview of an event that is over, a deadline that has passed, or prices that have changed.
+* Do one quick search for the story to make sure nothing new happened since you wrote it.
+
 ## 4. Reply to comments (every run, before posting the new one)
 
 Early replies tell Instagram a post is creating conversation. Run `unanswered_comments(page)` and reply to each
