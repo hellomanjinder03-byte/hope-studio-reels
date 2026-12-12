@@ -5,6 +5,7 @@ Faceless animated reels for @hopestudio.uae. 1 a day at 7 pm Dubai. Fully automa
 This runbook was updated on 11 Dec 2026. Where the routine's own prompt says "three points", "title, three points, end" or to research what is new this week, the Formats, Finding topics and Writing rules below win: hook plus 2 points or one skit, 12 to 20 seconds. Posting, account, voice and music rules in the routine prompt still apply.
 
 ## The strategy (updated 11 Dec 2026)
+Goal (owner, 12 Dec 2026): FOLLOWERS first. The page stays faceless (AI voice, animated). There is no client work to show yet, so skip format 4.
 Give away so much real value that viewers think: "if this is free, imagine working with them."
 Audience: Dubai business owners first (real estate, clinics, restaurants, salons, coaches, founders), creators and personal brands second.
 Instagram ranks by watch time, likes per reach and sends per reach. Sends bring new people. So every reel must be something a viewer would DM to one specific person: their social media person, their partner, a friend who runs a business.
@@ -17,9 +18,10 @@ Rotate so the same format never runs two days in a row. Check the last 3 rows of
 2. Industry callout. Name one type of Dubai business in the hook and give it one specific fix. Rotate industries (salons, clinics, restaurants, real estate agents, gyms, cafes, coaches). Hook example: "Dubai salon owners, your bio is losing bookings." End ask names the same person: "Send this to a salon owner you know."
 3. We tested it. Real numbers from @hopestudio.uae itself (pull them read only through Composio, see Weekly review). Show the number, what it means, what we are changing. Hook example: "We posted 19 reels. 77% swiped in 3 seconds." End ask: "Send this to someone posting every day with no growth." Never make up or round numbers in our favour.
 4. Before and after. A real client's reel or profile before and after, with real numbers. ONLY use a client listed in client-okays.md with their okay written there. If that file has no client, skip this format.
+6. Dubai brand story (broad reach, about twice a week). How a Dubai or UAE brand, café, product or trend blew up, and the one lesson any business can copy. Example hook: "This Dubai chocolate bar went global without ads." Facts from two reliable outlets (Gulf News, The National, Khaleej Times, Arabian Business). Only the brand name and facts, never logos, nothing negative or unproven. End ask: "Send this to someone starting a business."
 5. Quick win (settings tip, app tip, Instagram update). At most ONE a week. Frame it as a warning or a mistake ("Stop doing this"), not a feature tour, and still name who to send it to.
 
-Series pill text (pick the best fit): Client chats · Dubai business · We tested it · Before and after · Stop doing this · Steal this hook · Growth truth · Instagram update
+Series pill text (pick the best fit): Dubai brand story · Client chats · Dubai business · We tested it · Before and after · Stop doing this · Steal this hook · Growth truth · Instagram update
 
 ## Finding topics (every run)
 1. Read posted.md: never repeat a topic, never run the same format two days running, and follow the Weekly numbers notes (do more of what beat the median).
@@ -84,7 +86,13 @@ Composio Instagram proxy: POST /40396750086636020/media (media_type=REELS, video
 AI label rule (Meta): animated graphics, text and music never need the label. A realistic AI voice does. So set is_ai_generated=true on every reel that uses the AI voice (Kokoro). Leave it off (false) only when every voice line in the reel is a real human recording passed in through the scene "audio" field, or the reel has no voice at all. Posting an AI voice reel without the label risks losing recommendations.
 
 ## Captions
-Hook line, one or two short value sentences, a send ask that names the person (same as the reel's end), 5 hashtags including #dubaibusiness. No dashes.
+Hook line, one or two short value sentences, a send ask that names the person (same as the reel's end), then "Follow @hopestudio.uae for more like this.", 5 hashtags including #dubaibusiness. No dashes.
+
+## Trial reels
+Not possible for now: the Composio Instagram post tool has no trial option, and the proxy is not allowed (it posts with the wrong account). Post normally.
+
+## Weekly boost (owner does it in the app)
+A separate Saturday check tells the owner which reel had the best shares per reach. The owner boosts it with about AED 30 (UAE, age 25 to 55, business interests, goal: profile visits).
 
 ## Weekly review (every Sunday run, before making the reel)
 Read only. Never change or delete posts.
