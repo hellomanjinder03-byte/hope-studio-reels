@@ -1,0 +1,102 @@
+{
+ "engine": 2,
+ "theme": "bigdm",
+ "series": "Client chats",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.1,
+ "pitch": 0.97,
+ "music_style": "pop",
+ "caption": "Just 3 small changes: the music, the script and the video. Every agency has had this chat. Fix it early: approve the script before anyone films, then agree on two rounds of edits in writing. Send this to your social media person. Follow @hopestudio.uae for more like this. #dubaibusiness #socialmediamanager #agencylife #dubaimarketing #contentcreator",
+ "sources": [
+  "https://www.heyorca.com/blog/client-agency-relationship-fail-tips",
+  "https://digiday.com/marketing/confessions-social-agency-exec-clients-still-want-go-viral/",
+  "https://vistasocial.com/insights/scope-creep/"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Client chats",
+   "lines": [
+    "just *3* small",
+    "changes"
+   ],
+   "visual": {
+    "kind": "chat",
+    "name": "Client",
+    "msgs": [
+     {
+      "t": "looks perfect! just 3 small changes",
+      "at": "perfect"
+     },
+     {
+      "me": true,
+      "t": "sure, which ones?",
+      "at": "which"
+     },
+     {
+      "t": "music, script and video",
+      "at": "music"
+     }
+    ]
+   },
+   "vo": "The reel is perfect. Just three small changes. Which ones? The music, the script, and the video."
+  },
+  {
+   "type": "point",
+   "num": "01",
+   "label": "The fix",
+   "lines": [
+    "Approve the *script*",
+    "before filming"
+   ],
+   "visual": {
+    "kind": "compare",
+    "bad": "Big changes after the edit",
+    "good": "Script approved before filming",
+    "good_at": "approve"
+   },
+   "vo": "Fix it early. Approve the script before anyone films."
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "The rule",
+   "lines": [
+    "Agree two *rounds*",
+    "of edits"
+   ],
+   "visual": {
+    "kind": "steps",
+    "items": [
+     "Script: client signs off",
+     "Edit 1: client notes",
+     "Edit 2: final cut"
+    ]
+   },
+   "vo": "Then agree on two rounds of edits, in writing."
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Send this to your",
+    "*social media person*"
+   ],
+   "visual": {
+    "kind": "chat",
+    "name": "Social media person",
+    "msgs": [
+     {
+      "me": true,
+      "reel": true,
+      "t": ""
+     },
+     {
+      "t": "sending this to every client"
+     }
+    ]
+   },
+   "vo": "Send this to your social media person."
+  }
+ ]
+}
