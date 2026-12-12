@@ -2,82 +2,66 @@
 
 Faceless animated reels for @hopestudio.uae. 1 a day at 7 pm Dubai. Fully automatic.
 
-This runbook was updated on 11 Dec 2026. Where the routine's own prompt says "three points", "title, three points, end" or to research what is new this week, the Formats, Finding topics and Writing rules below win: hook plus 2 points or one skit, 12 to 20 seconds. Posting, account, voice and music rules in the routine prompt still apply.
+This runbook was updated on 12 Dec 2026 (demo style). It wins over anything older in the routine prompt about formats, length or the look. Posting, account, voice and music rules in the routine prompt still apply.
 
-## The strategy (updated 11 Dec 2026)
-Goal (owner, 12 Dec 2026): FOLLOWERS first. The page stays faceless (AI voice, animated). There is no client work to show yet, so skip format 4.
-Give away so much real value that viewers think: "if this is free, imagine working with them."
-Audience: Dubai business owners first (real estate, clinics, restaurants, salons, coaches, founders), creators and personal brands second.
-Instagram ranks by watch time, likes per reach and sends per reach. Sends bring new people. So every reel must be something a viewer would DM to one specific person: their social media person, their partner, a friend who runs a business.
+## The strategy (updated 12 Dec 2026)
+Goal (owner, 12 Dec 2026): FOLLOWERS first. The page stays faceless: our 3D robot mascot is the host, the voice is the free AI voice.
+Owner's call on 12 Dec 2026, after studying a reel he liked (@theagentbro_, "ChatGPT can call 10,000 leads"): switch to result first tutorials. Show a money or time result for a Dubai business, then demo exactly how to get it, then a comment keyword trigger.
+Audience: Dubai business owners first (real estate, clinics, restaurants, salons, gyms, cafes, coaches, founders), creators second.
+Instagram ranks by watch time, likes per reach and sends per reach. Comments on a keyword plus "follow first so the DM reaches you" turn viewers into followers. Every reel still has to be worth sending to one specific person.
 
-Why this changed: the first 19 reels (3 to 11 Dec) got a median of 24 views and 4 shares in total. About 77% of viewers swiped away in the first 3 seconds and the average watch was about 6 seconds. The page has almost no followers, so nearly every viewer is a stranger who decides in one second. Settings tips and Instagram news get saved, not sent, and every agency posts them. The best reel (Stop reposting, 155 views) warned people about something they were doing.
+Why: the first 19 reels (3 to 11 Dec) got a median of 24 views; 77% swiped away in 3 seconds. The flat text style looked like every agency. The owner wants the demo style: mascot host, formula hook, real looking app screens, something moving every half second.
 
 ## Formats (pick one per day)
-Rotate so the same format never runs two days in a row. Check the last 3 rows of posted.md.
-1. Client chat skit (most shareable, use it at least twice a week). A funny, true to life WhatsApp chat between a Dubai business owner and their content agency or social media person. Build it with the chat visual: 4 to 6 short bubbles that pop in on cue words. The joke is a thing every agency hears ("Can it go viral by Friday?", "Budget? Exposure.", "Make the logo bigger", "Post daily but no budget for shoots"). End ask: "Send this to your social media person." Keep it kind: laugh with clients, never at a real person or business, no real names.
-2. Industry callout. Name one type of Dubai business in the hook and give it one specific fix. Rotate industries (salons, clinics, restaurants, real estate agents, gyms, cafes, coaches). Hook example: "Dubai salon owners, your bio is losing bookings." End ask names the same person: "Send this to a salon owner you know."
-3. We tested it. Real numbers from @hopestudio.uae itself (pull them read only through Composio, see Weekly review). Show the number, what it means, what we are changing. Hook example: "We posted 19 reels. 77% swiped in 3 seconds." End ask: "Send this to someone posting every day with no growth." Never make up or round numbers in our favour.
-4. Before and after. A real client's reel or profile before and after, with real numbers. ONLY use a client listed in client-okays.md with their okay written there. If that file has no client, skip this format.
-6. Dubai brand story (broad reach, about twice a week). How a Dubai or UAE brand, café, product or trend blew up, and the one lesson any business can copy. Example hook: "This Dubai chocolate bar went global without ads." Facts from two reliable outlets (Gulf News, The National, Khaleej Times, Arabian Business). Only the brand name and facts, never logos, nothing negative or unproven. End ask: "Send this to someone starting a business."
-5. Quick win (settings tip, app tip, Instagram update). At most ONE a week. Frame it as a warning or a mistake ("Stop doing this"), not a feature tour, and still name who to send it to.
+1. AI tutorial demo (main format, up to 5 a week). One AI or app trick that gets a Dubai business a clear result (more leads, more bookings, more reviews, hours saved, a month of content). Hook = the result. Then the live demo (chat app, cursor, file, typed prompt, results streaming in), then the payoff number, then the comment trigger. Tools: ChatGPT, Claude, Gemini, Canva, CapCut, WhatsApp Business, Instagram, Google Business Profile, Meta Business Suite, Excel or Sheets. Only features that exist today: confirm in the tool's official help page or announcement before writing (search every run). A prompt trick that any chatbot can do needs no source, but never claim a feature, price or number you have not confirmed.
+2. Money breakdown (about once a week). A Dubai or UAE brand or trend and the one lesson any business can copy, shown with numbers (cards or month or counter visuals). Facts from two reliable outlets (Gulf News, The National, Khaleej Times, Arabian Business). Brand names and facts only, never logos, nothing negative or unproven.
+3. Stop doing this (about once a week). One costly mistake a business makes on Instagram, WhatsApp or Google, and the fix, demoed.
+Never the same tool or topic as the last 3 rows of posted.md. Never repeat a topic in posted.md.
 
-Series pill text (pick the best fit): Dubai brand story · Client chats · Dubai business · We tested it · Before and after · Stop doing this · Steal this hook · Growth truth · Instagram update
-
-## Finding topics (every run)
-1. Read posted.md: never repeat a topic, never run the same format two days running, and follow the Weekly numbers notes (do more of what beat the median).
-2. For skits and callouts, base the joke or the fix on real, common situations. Web search what Dubai business owners and agencies complain about or ask this week if you need fresh angles.
-3. For quick wins, prefer proven topics (talked about by several sources) over clever ideas.
-4. Safety: news only if confirmed by an official Instagram or Meta source or two reliable outlets. No real people, client names or competitors mocked.
+## Comment trigger (every reel)
+End scene = the comment visual: "Comment <KEYWORD>" headline, a comment being posted, a DM arriving from hopestudio.uae, the Follow button tapped. Voice: "Comment <keyword>, and I'll send you <the exact prompt / the checklist / the steps>. Follow first, so the DM reaches you."
+The keyword is one short word in capitals that matches the topic (REVIEWS, LEADS, MENU, BOOK).
+Someone must really send that DM. So every run adds a row to dm-replies.md: date, keyword, and the exact text to send (the full prompt or steps, ready to paste, no dashes). The run's message to the owner names the keyword and says the reply is in dm-replies.md.
 
 ## Writing a reel (retention first)
-People decide in the first second, then leave whenever the screen stops changing. So:
-- First second: name the viewer ("Dubai salon owners") or show the result or the punchline setup. Frame one already shows the full headline and visual (engine 2 does this). No warm up, no "Did you know", no "Instagram just".
-- First voice line: under 2 seconds spoken (about 6 words or fewer). Put the detail in the next line.
-- Whole reel 12 to 20 seconds. That means a hook plus 2 points (or one skit), not 3 points. Each point's voice line is one short sentence (under 5 seconds). Cut any word that does not add value.
-- Each point gets its own visual that SHOWS the point (a chat, a phone doing the step, a myth being stamped, a number counting, a before and after). Never a scene that is only text. The screen changes at least every 2 seconds.
-- Screen headline: max 6 words, 2 lines. Put the key word in *asterisks* to make it lime.
-- End: always name the exact person to send it to, matching the hook ("Send this to your social media person", "Send this to a clinic owner you know"), shown as a DM being sent (chat visual). Never "share with 5 friends".
-- Plain English. No hyphens or dashes anywhere. Never mention where the team is located.
+- First frame already shows the formula row and the badge (engine 3 does this). The badge is the result in 2 to 4 words ("30 Reels Free", "10,000 Calls", "Bookings x2").
+- First voice line = the promise in one breath, under 5 seconds, no warm up, no "Did you know".
+- Whole reel 20 to 30 seconds, 4 or 5 scenes: hook, demo, live result, payoff number, comment trigger.
+- Short punchy voice lines, like a live demo: "Then watch. Review one? A before and after. Review two? A chat skit." Every visual beat lands on a word.
+- Screen text: plain English, title case badges, *asterisks* around the one word to highlight in a title.
+- No hyphens or dashes anywhere. Never mention where the team is located.
 
-## The look: Big DM (from 12 Dec 2026)
-Our reels must not look like every other agency page (black background, orange glow, grid, big uppercase captions). Every reel uses the Big DM look, which is on by default ("theme": "bigdm" in the spec; leave it in).
-- Colours: cobalt blue background (#2436FF), lime accent (#D6FF3B) for key words, buttons and the active caption word, white text, deep navy (#0B1240) for text on lime. No orange.
-- Type: Bricolage Grotesque, extra bold, lowercase, for headlines and captions.
-- Chats: incoming bubbles white, our bubbles lime. Client chat skits are the hero format, so lean on the chat visual.
-- Motion: scenes slide up into place, and a white paper plane crosses the screen with a dotted trail on every cut. That plane is our signature.
-- Example in this look: specs/examples/v3-bigdm-skit.json.
-- If the frames in this look come out broken (overlapping or cut text, unreadable captions, the plane covering a headline), set "theme": "classic" in the spec for that day, re-render, and write what broke in posted.md so it gets fixed.
-
-## Engine 2 (default): scene visuals
-Every scene takes "type" (title, point, end), "lines", optional "num"/"label" (points) or "kicker" (title), "vo", and a "visual". Copy specs/examples/v2-myths.json.
-Visual kinds and their fields. Timing fields ending in _at take a word from that scene's voice line (the first word that starts with it, so pick a unique word) or seconds:
-- stack: items (3 short lines), stamp ("MYTH", "WRONG", "OLD"). Cards slam in with stamps. Best hook visual for lists of mistakes or myths.
-- myth: myth, truth, truth_label, strike_at, flip_at. Myth card gets struck out and stamped, then flips to the truth.
-- compare: bad, good, good_at. Wrong way vs right way.
-- counter: from, to, label, prefix, suffix, at, end_at. A big number counting with a ring. Use for any stat.
-- chart: bars (numbers), labels, hi (index to highlight), prefix, suffix.
-- steps: items (2 to 4 short steps). Checklist ticking off.
-- list: phone settings screen. title, rows, hi (row index), toggle (true to flip a switch), tap_at, toast. Use for "turn this on" tips: rows must match the real app wording.
-- compose: phone post editor. title, button, field (label above the text, default Caption), text (typed out), or from + typo + text (fixes a typo), tags (chips), tap_at, toast.
-- calendar: phone calendar filling with posts. title, days, done_at, toast.
-- chat: phone DM. name, msgs [{"me":true,"reel":true,"t":""},{"t":"reply"}]. Default for the end scene. For client chat skits use it in the title and point scenes too: name is the client (e.g. "Client"), each msg has t (one short line) and optional at (a word from the scene's voice line or seconds) so bubbles pop in on cue. me:true bubbles are the agency side.
-- icon: name (hashtag, calendar, pencil, send, eye, heart, clock, chart, bell, sparkle, lock, play, check, phone, camera, user, msg, star, money, link), orbit (3 icon names). Fallback only.
-Use at least 2 different visual kinds per reel (a client chat skit may be all chat scenes).
-Safe zone: keep the top 280 px empty (Instagram puts its Reels and Friends tabs and back button there). The old top bar (logo, series pill, progress bar) is hidden for this reason. Nothing new goes above the headline. Sound effects (whoosh, pop, click, thud) are added automatically on transitions and visual beats.
-Old engine: add "engine": 1 to a spec to use the previous text only style.
+## Engine 3 (default from 12 Dec 2026): demo style
+Set "engine": 3. Copy specs/examples/v4-demo.json (the approved test reel, tests/v3-test-reviews.mp4).
+The look: deep navy background with a cobalt glow, lime accents, Bricolage Grotesque headlines, 3D robot mascot host at the bottom (engine/host3d.js, three.js) that lip syncs to the voice, captions 3 words at a time above the host with the spoken word in lime.
+Scene fields:
+- "formula": the hook equation row, e.g. ["reviews","+","ai","=","1f3ac"]. Items are tiles (reviews, ai, whatsapp, instagram, calendar, phone, hope), "+", "=", "→" or a Twemoji code from engine/emoji (add more SVGs from the @twemoji/svg npm package if needed). Repeat the same formula on following scenes to keep it on screen; leave it out on the comment scene.
+- "head": {"style":"badge","lines":["30 Reels Free"]} (lime pill) or {"style":"title","lines":["Paste your *reviews*"]} (white with a lime highlight).
+- "host": mascot cues [{"at":"word","pose":"point|up|present|wave|both|think|idle","face":"happy|wow"}]. Point when showing the demo, up and wow on the big number, wave on Follow.
+- "pops": emoji pops [{"e":"1f92f","at":"word","x":880,"y":620}]. Keep them right of the stage, y 600 to 750, so they never cover the headline.
+- "visual" kinds:
+  - connect: a, b (tiles), at, label. Two tiles join with a glowing cable. Good hook.
+  - chat: app (default ChatGPT), file, file_sub, file_at, prompt, prompt_at, send_at, replies [{e,t,s,at}], instant (true = prompt already sent, use for the results scene). A cursor attaches the file, the prompt types itself, results stream in.
+  - cards: n, cols, from, to, label, at, end_at, states [[label,colour]]. Grid of lead or customer cards flipping status while a counter runs.
+  - month: to, label, at, end_at. A big counter fills a 30 day grid.
+  - steps: items [{t,at}]. Numbered steps that tick in.
+  - comment: word, type_at, dm_at, follow_at, dm, others [{u,t}] (invented handles only). The comment trigger end scene.
+Timing fields ending in _at take a word from that scene's voice line (first word starting with it) or seconds.
+Old engines: "engine": 2 (Big DM blue look) and 1 still work for old specs.
 
 ## Double check (required before posting)
-0. Look: the frames are in the Big DM look (cobalt, lime, lowercase type, paper plane on cuts) and nothing is orange.
-1. Sense check: read every screen line and voice line in order. Does it make sense to a busy shop owner with no context? Is every claim true and sourced? Is each step correct in the current app?
-2. Render, then look at frames from the start, middle and end of every scene: no overflowing, overlapping or cut text, captions readable, each visual beat lands on the right word, the screen changes at least every 2 seconds.
-3. Check the clock: first voice line under 2 seconds, whole reel 12 to 20 seconds. Fix and re-render if not.
-4. Score it 1 to 10 for "would someone DM this to one specific person". Name that person. Below 8, rewrite and re-render.
+1. Sense check: read every screen line and voice line in order as a busy shop owner with no context. Is every claim true and sourced? Does the demo match how the tool really works today?
+2. Render, then look at frames from the start, middle and end of every scene: no overlapping or cut text, the badge and title never collide with the stage, emoji never cover text, the mascot's arms stay in frame, each beat lands on its word.
+3. Clock: whole reel 20 to 30 seconds.
+4. Score it 1 to 10 for "would a Dubai business owner send this to someone or comment the keyword". Below 8, rewrite and re-render.
+5. dm-replies.md has the reply for this reel's keyword.
 
 ## Build
 pip install --break-system-packages kokoro-onnx soundfile numpy playwright
 python3 make_reel.py specs/<f>.json reels/<f>.mp4
-Background music is original, made by bgm.py, automatically ducked under the voice (5 styles: lofi, house, pop, cinematic, trap. Use a different "music_style" from the last reel in posted.md every time, matching the mood of the topic). Set "music_volume" (default 0.16) in a spec to adjust, or "music": false to turn it off.
-Voice (free, runs locally): "voice": "bm_george:0.5+bm_fable:0.5", "lang": "en-gb", "speed": 1.1, "pitch": 0.97. Online voice services (ElevenLabs, Higgsfield) are not used.
+Engine 3 renders the 3D mascot with WebGL in headless Chromium (SwiftShader flags are set in make_reel.py). A 26 second reel takes about 4 minutes.
+Background music is original, made by bgm.py, ducked under the voice (5 styles: lofi, house, pop, cinematic, trap; use a different "music_style" from the last reel in posted.md, matching the mood). "music_volume" default 0.16, 0.14 suits demo reels.
+Voice (free, local): "voice": "bm_george:0.5+bm_fable:0.5", "lang": "en-gb", "speed": 1.15, "pitch": 0.97. Online voice services (ElevenLabs, Higgsfield) are not used.
 
 ## Post
 Push to main. URL: https://cdn.jsdelivr.net/gh/hellomanjinder03-byte/hope-studio-reels@<commit sha>/reels/<f>.mp4 (always use the commit sha, never @main, so the CDN never serves an old copy)
@@ -86,7 +70,7 @@ Composio Instagram proxy: POST /40396750086636020/media (media_type=REELS, video
 AI label rule (Meta): animated graphics, text and music never need the label. A realistic AI voice does. So set is_ai_generated=true on every reel that uses the AI voice (Kokoro). Leave it off (false) only when every voice line in the reel is a real human recording passed in through the scene "audio" field, or the reel has no voice at all. Posting an AI voice reel without the label risks losing recommendations.
 
 ## Captions
-Hook line, one or two short value sentences, a send ask that names the person (same as the reel's end), then "Follow @hopestudio.uae for more like this.", 5 hashtags including #dubaibusiness. No dashes.
+Hook line with the result, two or three short sentences with the how, then "Comment <KEYWORD> and I'll send you <the thing>. Follow first so the DM reaches you.", then 5 hashtags including #dubaibusiness. No dashes.
 
 ## Trial reels
 Not possible for now: the Composio Instagram post tool has no trial option, and the proxy is not allowed (it posts with the wrong account). Post normally.
