@@ -1,0 +1,30 @@
+{
+ "page": "de",
+ "media_dir": "20261212-de-post-reel",
+ "scenes": [
+  {
+   "photo": 0,
+   "focus": 0.35,
+   "head": "114 Orte ohne Postfiliale",
+   "vo": "Hundertvierzehn Orte. Keine Post. Obwohl dort eine Filiale Pflicht ist."
+  },
+  {
+   "photo": 1,
+   "focus": 0.5,
+   "head": "Das schreibt das Gesetz vor",
+   "vo": "Denn jeder Ort mit mehr als zweitausend Einwohnern muss eine haben."
+  },
+  {
+   "photo": 2,
+   "focus": 0.5,
+   "head": "Das Problem: der Laden",
+   "vo": "Meist steckt die Post in einem kleinen Laden. Hört der Händler auf, ist auch die Post weg."
+  },
+  {
+   "photo": 3,
+   "focus": 0.5,
+   "head": "Automaten als Ersatz",
+   "vo": "Als Ersatz zählen jetzt gut zweihundert Automaten. Fehlt die Post bei dir auch?"
+  }
+ ]
+}
