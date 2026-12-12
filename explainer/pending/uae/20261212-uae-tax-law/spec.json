@@ -1,0 +1,31 @@
+{
+ "page": "uae",
+ "head": "UAE just changed its *tax law.* What it means for *you*",
+ "photo_focus": 0.35,
+ "slides": [
+  ["Paid too much tax? Fix it", [
+    "You can now file a voluntary disclosure to correct a return where you paid more tax than you should have.",
+    "This works unless the Federal Tax Authority (FTA) already set the tax for that return in an assessment."
+  ]],
+  ["6 months to update an estimate", [
+    "If the FTA estimated your tax and new information comes up within 6 months, it must update that assessment.",
+    "The new information can come from you or from another source."
+  ]],
+  ["Fairer audits", [
+    "• Late documents can still count if you had a good reason for the delay",
+    "• Deals are judged on what really happened, even if the paperwork is incomplete"
+  ]],
+  ["Fighting a tax fine in court?", [
+    "The FTA can now settle a disputed penalty before the court rules.",
+    "A deal can include instalments, a full or partial waiver, or a refund. A Cabinet decision will set the conditions."
+  ]],
+  ["But pay on time", [
+    "Miss a tax or penalty deadline and you can be ordered to pay within 5 business days of being told.",
+    "That order can be enforced directly."
+  ]]
+ ],
+ "stats": {"2": ["6 months", "to update an estimated tax bill"], "5": ["5 days", "to pay once you get a payment order"]},
+ "src": "UAE Government Media Office, The National, Gulf News (11 Dec 2026)",
+ "photo_credit": "Photos: RDNE Stock project / Pexels; Leo Rodman, CC BY-SA 2.0, via Wikimedia Commons",
+ "photos": {"cover": "media/20261212-uae-tax/photo_0.jpg (Pexels, RDNE Stock project)", "slide1": "photo_1.jpg Dubai Skyline from Dubai Metro, Leo Rodman CC BY-SA 2.0", "slide4": "photo_2.jpg (Pexels, RDNE Stock project)"}
+}
