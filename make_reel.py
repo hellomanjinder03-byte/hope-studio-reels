@@ -130,6 +130,47 @@ async def render2(spec, durs, out_mp4, caps):
         await b.close()
     return sfx
 
+async def render3(spec, durs, out_mp4, caps, env):
+    """Engine 3: demo style. Mascot host lip synced to the voice, formula hook, app demos."""
+    from playwright.async_api import async_playwright
+    scenes = []
+    for s, d in zip(spec["scenes"], durs):
+        o = {k: v for k, v in s.items() if not k.startswith("_") and k not in ("vo", "audio")}
+        o["d"] = d; o["W"] = s.get("_W", []); scenes.append(o)
+    js = "window.CAPS=%s;window.ENV=%s;window.REEL=%s;" % (json.dumps(caps or []), json.dumps(env), json.dumps({"scenes": scenes}))
+    async with async_playwright() as p:
+        cp = chrome_path()
+        gl = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+        b = await (p.chromium.launch(executable_path=cp, args=gl) if cp else p.chromium.launch(args=gl))
+        pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+        await pg.goto("file://" + os.path.join(HERE, "engine", "engine3.html"))
+        await pg.add_script_tag(content=js)
+        await pg.evaluate("""Promise.all(['40px Archivo','600 40px Archivo','700 40px Archivo','20px "JetBrains Mono"','800 100px "Bricolage Grotesque"'].map(f=>document.fonts.load(f)))""")
+        await pg.evaluate("Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))")
+        sfx = await pg.evaluate("setup()")
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
+                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS), out_mp4], stdin=subprocess.PIPE)
+        for si, d in enumerate(durs):
+            for f in range(round(d * FPS)):
+                await pg.evaluate(f"go({si},{f / FPS})")
+                ff.stdin.write(await pg.screenshot(type="jpeg", quality=92))
+        ff.stdin.close()
+        if ff.wait() != 0:
+            raise RuntimeError("ffmpeg failed")
+        await b.close()
+    return sfx
+
+def mouth_env(track, sr):
+    """Per frame mouth opening 0..1 from the voice loudness."""
+    hop = sr // FPS; n = len(track) // hop
+    e = np.array([np.sqrt(np.mean(track[i*hop:(i+1)*hop] ** 2)) for i in range(n)])
+    if e.max() > 0: e = e / np.percentile(e[e > 0], 95)
+    e = np.clip(e, 0, 1); out = []; v = 0.0
+    for x in e:
+        v = x if x > v else v * 0.55 + x * 0.45
+        out.append(round(float(v if v > 0.08 else 0), 3))
+    return out
+
 def sfx_track(cues, total, sr):
     """Small synthesized sound effects (whoosh, pop, click, thud) placed at visual beats."""
     rng = np.random.default_rng(7); out = np.zeros(int((total + 1) * sr), dtype=np.float32)
@@ -191,17 +232,20 @@ async def render(spec, durs, out_mp4, caps=None):
 def main(spec_path, out_path):
     spec = json.load(open(spec_path))
     clips = voice_lines(spec)
-    v2 = spec.get("engine", 2) == 2
+    v2 = spec.get("engine", 2) in (2, 3)
     gap = 0.3 if v2 else 0.45
     durs = [round(max(s.get("min", 2.4 if v2 else 3.2), len(a) / sr + gap), 2) for s, (a, sr) in zip(spec["scenes"], clips)]
     silent = os.path.join(CACHE, "silent.mp4")
     caps = word_times(spec, clips, durs) if spec.get("captions", True) else []
-    cues = asyncio.run(render2(spec, durs, silent, caps)) if v2 else (asyncio.run(render(spec, durs, silent, caps)) or [])
     sr = clips[0][1]; total = sum(durs)
     track = np.zeros(int((total + 0.5) * sr), dtype=np.float32); t = 0
     for (a, _), d in zip(clips, durs):
         st = int((t + 0.15) * sr); track[st:st + len(a)] += a[:len(track) - st]; t += d
     track = track[:int(total * sr)]
+    if spec.get("engine") == 3:
+        cues = asyncio.run(render3(spec, durs, silent, caps, mouth_env(track, sr)))
+    else:
+        cues = asyncio.run(render2(spec, durs, silent, caps)) if v2 else (asyncio.run(render(spec, durs, silent, caps)) or [])
     if cues and spec.get("sfx", True):
         track = track + sfx_track(cues, total, sr) * spec.get("sfx_volume", 1.0)
     wav = os.path.join(CACHE, "vo.wav"); sf.write(wav, track, sr)
