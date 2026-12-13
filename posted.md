@@ -29,3 +29,12 @@ Baseline, 3 to 11 Dec 2026 (19 reels, 4 followers): 647 views total, median 24 v
 
 | Week ending | Date | Format | Views | Reach | Shares | Saves | Skip rate | Avg watch (s) |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-13 | 2026-12-11 | Turn this on (reel languages) | 8 | 6 | 0 | 0 | 83.3% | 5.4 |
+| 2026-12-13 | 2026-12-10 | Turn this on (carousel captions) | 41 | 34 | 0 | 0 | 83.3% | 2.6 |
+| 2026-12-13 | 2026-12-09 | Instagram update (AI label) | 32 | 25 | 0 | 0 | 80.0% | 6.6 |
+| 2026-12-13 | 2026-12-08 | Instagram update (stolen reels) | 40 | 30 | 0 | 0 | 90.6% | 1.8 |
+| 2026-12-13 | 2026-12-07 | Dubai business (gift shoppers) | 17 | 12 | 0 | 0 | 71.4% | 6.5 |
+| 2026-12-13 | 2026-12-07 | Growth truth (reach rumours) | 21 | 12 | 0 | 1 | 81.3% | 7.3 |
+| 2026-12-13 | 2026-12-07 | Before you post (skip rate) | 24 | 14 | 0 | 0 | 68.8% | 7.8 |
+
+Week ending 13 Dec: median 24 views, 0 shares on all 7, 4 followers. Best: carousel captions (41 views, 34 reach), most reach from a clear "this switch exists" promise; best hold was skip rate (68.8% skip, 7.8 s watch). The 12 Dec skit reel is no longer on the account, so it has no numbers. Every reel is still far above the 60% skip target, which supports the switch to result first demo reels (first one posts 13 Dec). Plan: demo style every day, result badge in the first frame, keep the Sunday check on skip rate for the new style.

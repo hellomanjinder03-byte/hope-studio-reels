@@ -1,0 +1,45 @@
+{
+ "engine": 3,
+ "series": "AI for business",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.15,
+ "pitch": 0.97,
+ "music_style": "house",
+ "music_volume": 0.14,
+ "caption": "Clients who stopped coming are your easiest sales. Export the ones you have not seen in two months, upload the sheet to ChatGPT and ask for a short WhatsApp for each one, using their name and last service. Keep phone numbers out of the file and send each message yourself, one by one. Comment CLIENTS and I'll send you the exact prompt. Follow first so the DM reaches you. #dubaibusiness #chatgpt #whatsappbusiness #smallbusinessuae #salonowner",
+ "sources": [
+  "https://help.openai.com/articles/8555545 (File uploads: spreadsheets XLSX and CSV supported on Free and paid plans, Free users 3 uploads a day; checked 13 Dec 2026)",
+  "The message writing itself is a plain prompt any chatbot can do; no feature claims beyond spreadsheet upload."
+ ],
+ "scenes": [
+  {"formula": ["1f4ca","+","ai","=","whatsapp"], "head": {"style":"badge","lines":["Old Clients Back"]},
+   "visual": {"kind":"connect","a":"ai","b":"whatsapp","at":"one","label":"Client list in"},
+   "host": [{"at":"clients","pose":"point"},{"at":"personal","pose":"up","face":"wow"}],
+   "pops": [{"e":"1f92f","at":"personal","x":880,"y":600}],
+   "vo": "Clients who stopped coming? One ChatGPT prompt writes each of them a personal WhatsApp."},
+  {"formula": ["1f4ca","+","ai","=","whatsapp"], "head": {"style":"title","lines":["Upload your *list*"]},
+   "visual": {"kind":"chat","file":"old clients.xlsx","file_sub":"Name, last service, last visit","file_at":"upload","prompt":"Write each one a short WhatsApp with their name and last service","prompt_at":"type"},
+   "host": [{"at":"export","pose":"present"},{"at":"type","pose":"point"}],
+   "vo": "Export clients you haven't seen in two months. Upload the sheet and type: write each one a short WhatsApp with their name and last service."},
+  {"formula": ["1f4ca","+","ai","=","whatsapp"], "head": {"style":"title","lines":["Then *watch*"]},
+   "visual": {"kind":"chat","instant":true,"file":"old clients.xlsx","prompt":"Write each one a short WhatsApp with their name and last service","replies":[
+     {"e":"1f60d","t":"Sara: lash lift","s":"Hi Sara, your lashes are due a refresh. Thursday?","at":"sara"},
+     {"e":"1f4c5","t":"Omar: beard trim","s":"Omar, your usual Saturday slot is free again","at":"omar"},
+     {"e":"2b50","t":"Priya: facial","s":"Priya, fancy your winter glow facial this week?","at":"priya"}]},
+   "host": [{"at":"watch","pose":"present","face":"happy"},{"at":"priya","pose":"up","face":"wow"}],
+   "pops": [{"e":"1f525","at":"priya","x":930,"y":640}],
+   "vo": "Then watch. Sara gets her lash refresh. Omar, his Saturday slot. Priya, her winter facial."},
+  {"formula": ["1f4ca","+","ai","=","whatsapp"], "head": {"style":"badge","lines":["40 Messages Ready"]},
+   "visual": {"kind":"cards","n":8,"cols":4,"from":0,"to":40,"label":"messages ready","at":"forty","end_at":"send",
+     "states":[["Ready","#C6F432"],["Written","#9FB0FF"],["Ready","#7CE38B"]]},
+   "host": [{"at":"forty","pose":"both","face":"happy"},{"at":"send","pose":"point"}],
+   "pops": [{"e":"1f4b0","at":"send","x":930,"y":700}],
+   "vo": "Forty personal messages from one prompt. Send them one by one from your own WhatsApp."},
+  {"head": {"style":"title","lines":["Comment *CLIENTS*"]},
+   "visual": {"kind":"comment","word":"CLIENTS","type_at":"comment","dm_at":"send","follow_at":"follow","dm":"sent you the prompt",
+     "others":[{"u":"glow.salon.jlt","t":"CLIENTS"},{"u":"fit.studio.dxb","t":"CLIENTS"}]},
+   "host": [{"at":"comment","pose":"point"},{"at":"follow","pose":"wave","face":"happy"}],
+   "vo": "Comment clients, and I'll send you the exact prompt. Follow first, so the DM reaches you."}
+ ]
+}
