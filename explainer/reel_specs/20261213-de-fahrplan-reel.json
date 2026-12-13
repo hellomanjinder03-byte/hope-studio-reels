@@ -1,0 +1,36 @@
+{
+ "page": "de",
+ "media_dir": "20261213-de-fahrplan-reel",
+ "scenes": [
+  {
+   "photo": 0,
+   "focus": 0.5,
+   "head": "Ab heute neuer Bahnfahrplan",
+   "vo": "Ab heute fährt die Bahn anders."
+  },
+  {
+   "photo": 1,
+   "focus": 0.5,
+   "head": "Hamburg nach München: 5:20",
+   "vo": "Ein neuer Sprinter fährt von Hamburg nach München. In fünf Stunden zwanzig."
+  },
+  {
+   "photo": 2,
+   "focus": 0.5,
+   "head": "Berlin nach Stuttgart: 4:45",
+   "vo": "Berlin nach Stuttgart geht jetzt dreimal am Tag, in vier Stunden fünfundvierzig."
+  },
+  {
+   "photo": 3,
+   "focus": 0.5,
+   "head": "Wieder täglich direkt nach Paris",
+   "vo": "Und der ICE von Berlin nach Paris fährt wieder jeden Tag."
+  },
+  {
+   "photo": 4,
+   "focus": 0.5,
+   "head": "Hannover nach Berlin dauert länger",
+   "vo": "Aber zwischen Hannover und Berlin wird gebaut. Viele Züge brauchen rund achtzig Minuten länger."
+  }
+ ]
+}
