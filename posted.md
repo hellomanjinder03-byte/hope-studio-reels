@@ -21,6 +21,7 @@
 | 2026-12-10 19:00 | Turn this on | 20 captions in one carousel: switch Single caption to Multiple captions, one caption per slide, put price and one detail under every slide like a menu (music: pop) | reels/2026-12-10-1900-carousel-captions.mp4 | https://www.instagram.com/reel/DgxZPcRB89o/ |
 | 2026-12-11 19:00 | Turn this on | Your reel speaks 14 languages: switch on Translate voices with Meta AI, pick languages and lip sync, see views by language in insights (music: house) | reels/2026-12-11-1900-reel-languages.mp4 | https://www.instagram.com/reel/Dg0AJycvbJI/ |
 | 2026-12-12 19:00 | Client chats (format 1) | Skit: client says the reel is perfect, just 3 small changes: music, script and video. Fix: approve the script before filming, agree two rounds of edits in writing (music: pop) | reels/2026-12-12-1900-three-small-changes.mp4 | https://www.instagram.com/reel/Dg2lMnGJRR6/ (NOT LIVE: published 12 Dec, gone from the account by 13 Dec, cause unknown; do not re-post without the owner's yes) |
+| 2026-12-13 19:00 | AI tutorial demo (format 1) | Win back old clients: upload a sheet of clients not seen in two months to ChatGPT, one prompt writes each a personal WhatsApp, send one by one (keyword: CLIENTS, music: house) | reels/2026-12-13-1900-win-back-clients.mp4 | https://www.instagram.com/reel/Dg5Jojuud_r/ |
 
 # Weekly numbers
 Filled in every Sunday (see README, Weekly review). Read only from Instagram insights.
