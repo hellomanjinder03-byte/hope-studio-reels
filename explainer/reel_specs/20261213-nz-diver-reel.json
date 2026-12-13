@@ -1,0 +1,10 @@
+{
+ "page": "nz",
+ "media_dir": "20261213-nz-diver-reel",
+ "scenes": [
+  {"photo": 0, "focus": 0.55, "head": "Paddleboarder finds missing diver", "vo": "A paddleboarder found a missing diver after a four hour search."},
+  {"photo": 1, "focus": 0.5, "head": "Lost off Gisborne", "vo": "He went diving off Tuaheni Point in Gisborne on Saturday morning, then vanished from sight."},
+  {"photo": 2, "focus": 0.5, "head": "Boats, lifesavers, a chopper", "vo": "Coastguard, surf lifesavers and a chopper searched as the swell grew. Then he turned up on a paddleboard, safe."},
+  {"photo": 3, "focus": 0.45, "head": "Diving this summer?", "vo": "Diving this summer? Take a marker buoy and a beacon."}
+ ]
+}
