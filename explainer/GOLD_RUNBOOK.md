@@ -15,6 +15,7 @@ Git commits end with the session trailer the task gives you, if any.
 How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day. Each lesson = 1 English + 1 Hindi reel.
 PLUS ONE AMAN STORY EPISODE every day (next day number in order): follow explainer/AMAN_SERIES.md. Make the episode first.
 Queue it with "series": "aman" and "not_before": "<today> 17:00" so it posts in the evening, after the day's lessons.
+SKIP the episode if gold_queue.json still holds an Aman episode not yet posted on both pages (one episode a day, never two).
 
 1. Clone the repo, `cd explainer`. Read GOLD_TOPICS.md (formula, audience, topic list) and list gold_specs/ to see which topics are done
    (file names like fake_breakout_en.json). Never repeat a topic. When the list runs out, invent new ones at the same level.
