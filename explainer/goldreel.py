@@ -415,7 +415,7 @@ def preset_candles(name, seed=4):
         meta["low"] = L
         o = p; lo = L - 2.3; close = L + 0.9
         c.append([o, max(o, close) + 0.2, lo, close]); p = close
-        meta["sweep"] = len(c) - 1
+        meta["sweep"] = len(c) - 1; meta["sweep_low"] = lo
         for i in range(7):
             p = bar(p, p + 0.62 + rnd.gauss(0, 0.3), 0.4, 0.2)
         meta["last"] = len(c) - 1
@@ -586,7 +586,7 @@ def render_lesson(spec, voice):
                 y0, y1, x0, x1 = it["zone"]
                 paste_center(im, it["zone_label"], x0 + it["zone_label"].width / 2 + 6, y0 - 26, alpha=ease(e / 0.3))
             rules_on = any("rules" in x and t >= x["s"] for x in pre)
-            if "tag" in it and not rules_on:
+            if "tag" in it and not rules_on and (t < it["e"] or it["b"]["tag"].get("stay")):
                 i = pt(it["b"]["tag"]["at"]); x = chart.x(i); y = chart.y(candles[i][2]) + 70
                 paste_center(im, it["tag"], min(x, 860 - it["tag"].width / 2), y, scale=0.6 + 0.4 * ease_out_back(e / 0.35))
             if "arrow" in it["b"] and t < it["e"] + 99:
