@@ -1,0 +1,45 @@
+{
+ "engine": 3,
+ "series": "AI for business",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.15,
+ "pitch": 0.97,
+ "music_style": "lofi",
+ "music_volume": 0.14,
+ "caption": "Your menu in Arabic and English from one photo. Snap your menu or price list, upload it to the free Gemini app and ask for every item in both languages with AED prices in a table. Ask an Arabic speaker to check it before you print. Works for cafes, restaurants, salons and clinics. Comment MENU and I'll send you the exact prompt. Follow first so the DM reaches you. #dubaibusiness #dubairestaurants #gemini #smallbusinessuae #aitools",
+ "sources": [
+  "https://support.google.com/gemini/answer/14903178 (Upload and analyze files in Gemini Apps: photos and documents can be attached, up to 10 files per prompt on the free tier; checked 14 Dec 2026)",
+  "Reading a menu photo and writing a bilingual table is a plain prompt; no other feature claims. The reel and DM tell owners to have an Arabic speaker check the result."
+ ],
+ "scenes": [
+  {"formula": ["1f4f8","+","ai","=","1f37d"], "head": {"style":"badge","lines":["Arabic Menu Free"]},
+   "visual": {"kind":"connect","a":"phone","b":"ai","at":"snap","label":"Menu photo in"},
+   "host": [{"at":"snap","pose":"point"},{"at":"gemini","pose":"up","face":"wow"}],
+   "pops": [{"e":"1f92f","at":"gemini","x":880,"y":600}],
+   "vo": "Need your menu in Arabic and English? Snap one photo, and Gemini writes both, free."},
+  {"formula": ["1f4f8","+","ai","=","1f37d"], "head": {"style":"title","lines":["Snap your *menu*"]},
+   "visual": {"kind":"chat","app":"Gemini","greet":"Hello, how can I help?","file":"menu photo.jpg","file_sub":"Photo, 40 items","file_at":"upload","prompt":"Put every item in English and Arabic with AED prices in a table","prompt_at":"type"},
+   "host": [{"at":"open","pose":"present"},{"at":"type","pose":"point"}],
+   "vo": "Open Gemini, upload the photo, and type: put every item in English and Arabic, with prices, in a table."},
+  {"formula": ["1f4f8","+","ai","=","1f37d"], "head": {"style":"title","lines":["Then *watch*"]},
+   "visual": {"kind":"chat","app":"Gemini","instant":true,"file":"menu photo.jpg","prompt":"Put every item in English and Arabic with AED prices in a table","replies":[
+     {"e":"2615","t":"Karak Chai   AED 5","s":"شاي كرك","at":"karak"},
+     {"e":"1f959","t":"Chicken Shawarma   AED 14","s":"شاورما دجاج","at":"chicken"},
+     {"e":"1f34a","t":"Fresh Orange Juice   AED 12","s":"عصير برتقال طازج","at":"fresh"}]},
+   "host": [{"at":"watch","pose":"present","face":"happy"},{"at":"both","pose":"up","face":"wow"}],
+   "pops": [{"e":"1f525","at":"both","x":930,"y":640}],
+   "vo": "Then watch. Karak chai. Chicken shawarma. Fresh orange juice. Every line, in both languages."},
+  {"formula": ["1f4f8","+","ai","=","1f37d"], "head": {"style":"badge","lines":["40 Items Done"]},
+   "visual": {"kind":"cards","n":8,"cols":4,"from":0,"to":40,"label":"items in two languages","at":"forty","end_at":"check",
+     "states":[["Arabic","#C6F432"],["English","#9FB0FF"],["AED","#7CE38B"]]},
+   "host": [{"at":"forty","pose":"both","face":"happy"},{"at":"check","pose":"point"}],
+   "pops": [{"e":"2705","at":"print","x":930,"y":700}],
+   "vo": "Forty items, two languages, one photo. Ask an Arabic speaker to check it, then print."},
+  {"head": {"style":"title","lines":["Comment *MENU*"]},
+   "visual": {"kind":"comment","word":"MENU","type_at":"comment","dm_at":"send","follow_at":"follow","dm":"sent you the prompt",
+     "others":[{"u":"karak.corner.dxb","t":"MENU"},{"u":"lina.salon.jbr","t":"MENU"}]},
+   "host": [{"at":"comment","pose":"point"},{"at":"follow","pose":"wave","face":"happy"}],
+   "vo": "Comment menu, and I'll send you the exact prompt. Follow first, so the DM reaches you."}
+ ]
+}
