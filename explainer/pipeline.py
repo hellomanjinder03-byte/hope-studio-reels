@@ -199,15 +199,16 @@ def push_voice(media_id, spec):
 _REEL_URLS = {}  # reel container id -> video url, so reel_finish can share the same video to Stories
 
 
-def story_post(page, video_url, wait=150):
+def story_post(page, video_url=None, sid=None, wait=150):
     """Owner asked 14 Dec 2026: every new reel also goes to the page's Story (same video, AI label on).
-    Never fails the reel: returns a short status string."""
+    Run it in its own cell. If it returns ("STORY WAIT", sid), call story_post(page, sid=sid) again."""
     acc, igid, _ = ACC[page]
-    cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": AI_LABEL(igid), "media_type": "STORIES",
-                                                   "video_url": video_url}, acc)
-    if e:
-        return "story ERR container " + str(e)[:150]
-    sid = (cont.get("data") or {}).get("id")
+    if not sid:
+        cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": AI_LABEL(igid), "media_type": "STORIES",
+                                                       "video_url": video_url}, acc)
+        if e:
+            return ("STORY ERR container", str(e)[:150])
+        sid = (cont.get("data") or {}).get("id")
     t = time.time()
     while time.time() - t < wait:
         st, e = _run("INSTAGRAM_GET_IG_MEDIA", {"ig_media_id": str(sid), "fields": "status_code"}, acc)
@@ -215,11 +216,17 @@ def story_post(page, video_url, wait=150):
         if code == "FINISHED":
             pub, e = _run("INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH",
                           {"ig_user_id": igid, "creation_id": str(sid), "max_wait_seconds": 60}, acc)
-            return "story ERR publish " + str(e)[:150] if e else "story OK"
+            return ("STORY ERR publish", str(e)[:150]) if e else ("STORY OK", sid)
         if code == "ERROR":
-            return "story ERROR processing (video may be over 60 seconds)"
+            return ("STORY ERROR processing", sid)
         time.sleep(8)
-    return "story WAIT (not published)"
+    return ("STORY WAIT", sid)
+
+
+def reel_story(page, cid):
+    """Share a reel just published with reel_container/reel_finish to Stories (uses the same video url)."""
+    url = _REEL_URLS.get(str(cid))
+    return story_post(page, url) if url else ("STORY SKIP: url unknown, call story_post(page, video_url)",)
 
 
 def AI_LABEL(igid):
@@ -263,8 +270,7 @@ def reel_finish(page, cid, publish=True, wait=150):
             mid = (pub.get("data") or {}).get("id")
             pl, e = _run("INSTAGRAM_GET_IG_MEDIA", {"ig_media_id": str(mid), "fields": "permalink"}, acc)
             link = ((pl or {}).get("data") or {}).get("permalink")
-            story = story_post(page, _REEL_URLS.get(str(cid))) if _REEL_URLS.get(str(cid)) else "no story (url unknown)"
-            return ("OK", mid, link, story)
+            return ("OK", mid, link, "NEXT: run reel_story(page, cid) in a new cell to share it to Stories")
         if code == "ERROR":
             return ("ERROR processing", (st or {}).get("data"))
         time.sleep(10)

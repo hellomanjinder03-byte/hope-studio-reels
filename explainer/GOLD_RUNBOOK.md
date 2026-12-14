@@ -65,6 +65,7 @@ How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day
    For each page in ["xau", "xauhi"]: the first item whose "posted" has no entry for that page.
    URL = https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/<sha>/<video>
    `print(reel_container(page, caption, URL))` then `print(reel_finish(page, CID))` (call reel_finish again on WAIT).
+   Then, in a NEW cell, `print(reel_story(page, CID))` to share it to Stories (on STORY WAIT call `story_post(page, sid=SID)` again).
    On "ERR publish", check recent_posts(page) before retrying so nothing posts twice.
 3. Record each permalink in that item's "posted" (clone the repo in the shell, edit explainer/gold_queue.json, commit, push).
 4. Queue empty for a page: post nothing and say so. Never make or render reels in a poster run.

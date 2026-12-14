@@ -220,7 +220,7 @@ surprising fact or number), and the first voice line says it in under 2 seconds.
    URL: https://cdn.jsdelivr.net/gh/hellomanjinder03-byte/hope-studio-reels@<commit sha>/<page>/<id>.mp4
    If reel_finish says ERROR, test the URL: jsDelivr refuses the reel-videos branch once it passes 50 MB
    ("Package size exceeded"). Then use https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/<commit sha>/<page>/<id>.mp4 (worked 14 Dec).
-5. Post (workbench): `print(reel_container(page, CAPTION, URL))` then `print(reel_finish(page, CID))`
+5. Post (workbench): `print(reel_container(page, CAPTION, URL))` then `print(reel_finish(page, CID))`, then in a NEW cell `print(reel_story(page, CID))` to share it to Stories (owner asked 14 Dec; if it says STORY WAIT, call `story_post(page, sid=SID)` again)
    (call reel_finish again if it says WAIT). Caption: same rules as carousel captions, plus a last line with
    the photo credits printed by reel_local.py ("Photos: ...").
    UAE: do NOT publish. Email the owner "[Emirates Explained] Approve reel: <headline>" with the caption and
