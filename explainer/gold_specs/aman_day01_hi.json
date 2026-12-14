@@ -1,0 +1,112 @@
+{
+ "format": "story",
+ "lang": "hi",
+ "series": "aman",
+ "day": 1,
+ "seed": 3,
+ "path": [
+  {
+   "start": 100
+  },
+  {
+   "n": 1,
+   "to": 101.3,
+   "name": "g1",
+   "noise": 0.05
+  },
+  {
+   "n": 1,
+   "to": 100.5,
+   "name": "r1",
+   "noise": 0.05
+  },
+  {
+   "wick": "down",
+   "to": 99.1,
+   "close": 100.9,
+   "name": "w1"
+  },
+  {
+   "n": 8,
+   "to": 102.6,
+   "name": "rest",
+   "noise": 0.25
+  }
+ ],
+ "beats": [
+  {
+   "scene": "room",
+   "name": "DAY 1",
+   "sub": "CANDLE PADHNA",
+   "pose": "phone",
+   "expr": "confused",
+   "vo": "डे वन। अमन ने गोल्ड का चार्ट खोला, और उसे लाल और हरे डिब्बे दिखे। उसने सोचा, हरा मतलब बाय, लाल मतलब सेल। पूरी तरह सही नहीं।",
+   "cap": "Day 1. Aman ne gold ka chart khola, aur use laal aur hare dabbe dikhe. Usne socha, hara matlab buy, laal matlab sell. Poori tarah sahi nahi."
+  },
+  {
+   "scene": "chart",
+   "draw": "g1",
+   "expr": "confused",
+   "tag": {
+    "at": "g1",
+    "text": "UPAR BAND",
+    "col": "green"
+   },
+   "vo": "हर डिब्बे को कैंडल कहते हैं। हरी कैंडल का मतलब, प्राइस जहाँ खुला था, उससे ऊपर बंद हुआ।",
+   "cap": "Har dabbe ko candle kehte hain. Hari candle ka matlab, price jahan khula tha, usse upar band hua."
+  },
+  {
+   "scene": "chart",
+   "draw": "r1",
+   "expr": "neutral",
+   "tag": {
+    "at": "r1",
+    "text": "NEECHE BAND",
+    "col": "red"
+   },
+   "vo": "लाल कैंडल का मतलब, प्राइस जहाँ खुला था, उससे नीचे बंद हुआ।",
+   "cap": "Laal candle ka matlab, price jahan khula tha, usse neeche band hua."
+  },
+  {
+   "scene": "chart",
+   "draw": "w1",
+   "expr": "shocked",
+   "tag": {
+    "at": "w1",
+    "text": "WICK",
+    "col": "gold"
+   },
+   "vo": "और ये पतली लाइन देखी? इसे विक कहते हैं। ये बताती है कि प्राइस कितना दूर गया, और फिर वापस धकेला गया।",
+   "cap": "Aur ye patli line dekhi? Ise wick kehte hain. Ye batati hai ki price kitna door gaya, aur phir wapas dhakela gaya."
+  },
+  {
+   "scene": "chart",
+   "draw": "rest",
+   "expr": "happy",
+   "pose": "cheer",
+   "vo": "तो हर कैंडल एक छोटी कहानी बताती है। प्राइस कहाँ से शुरू हुआ, कितना दूर गया, और कहाँ ख़त्म हुआ।",
+   "cap": "Toh har candle ek chhoti kahani batati hai. Price kahan se shuru hua, kitna door gaya, aur kahan khatam hua."
+  },
+  {
+   "scene": "rules",
+   "title": "KOI BHI CANDLE PADHO",
+   "items": [
+    "Hara: open se upar band",
+    "Laal: open se neeche band",
+    "Body: open se close tak",
+    "Wick: price kitna door gaya"
+   ],
+   "vo": "तो किसी भी कैंडल को ऐसे पढ़ो। पहला, हरा मतलब ओपन से ऊपर बंद हुआ। दूसरा, लाल मतलब नीचे बंद हुआ। तीसरा, मोटी बॉडी ओपन से क्लोज़ तक होती है। और चौथा, विक बताती है कि प्राइस वापस आने से पहले कितना दूर गया।",
+   "hold": 1.2,
+   "cap": "Toh kisi bhi candle ko aise padho. Pehla, hara matlab open se upar band hua. Doosra, laal matlab neeche band hua. Teesra, moti body open se close tak hoti hai. Aur chautha, wick batati hai ki price wapas aane se pehle kitna door gaya."
+  },
+  {
+   "scene": "follow",
+   "card_top": "KAL",
+   "day": 2,
+   "vo": "कल अमन जानेगा कि लंबी विक इतनी ज़रूरी क्यों होती है। फॉलो कर लो, ताकि डे टू मिस ना हो।",
+   "hold": 1.0,
+   "cap": "Kal Aman jaanega ki lambi wick itni zaroori kyun hoti hai. Follow kar lo, taaki Day 2 miss na ho."
+  }
+ ]
+}

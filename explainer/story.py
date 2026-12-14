@@ -566,12 +566,72 @@ def sc_follow(F, lt, D, b, T):
         d.rectangle([0, 40, 299, 66], fill=(214, 48, 64, 255))
         f1 = G.font("bold", 34); f2 = G.font("anton", 92)
         top = b.get("card_top", "TOMORROW"); tw = d.textlength(top, font=f1); d.text(((300 - tw) / 2, 12), top, font=f1, fill=(255, 255, 255, 255))
-        tw = d.textlength("DAY 1", font=f2); d.text(((300 - tw) / 2, 74), "DAY 1", font=f2, fill=(30, 26, 36, 255))
+        dl = "DAY " + str(b.get("day", 1)); tw = d.textlength(dl, font=f2); d.text(((300 - tw) / 2, 74), dl, font=f2, fill=(30, 26, 36, 255))
         G.paste_center(im, card, 540, 640, scale=a)
     return im
 
 
-SCENES = {"sky": sc_sky, "room": sc_room, "jargon": sc_jargon, "board": sc_board,
+def _chart_bg(F, T):
+    ctx = F.ctx
+    grad(ctx, (22, 20, 32), (12, 12, 18))
+    glow(ctx, 540, 860, 600, GOLDC, 0.07)
+    _rr(ctx, 50, 470, 980, 760, 30); ctx.set_source_rgba(0.06, 0.06, 0.09, 1); ctx.fill_preserve()
+    ctx.set_source_rgba(*c(GOLDC, 0.6)); ctx.set_line_width(3); ctx.stroke()
+
+
+def sc_chart(F, lt, D, b, T):
+    """Aman learns on a real chart. Uses the episode "path" candles. Beat keys: draw (meta name or index),
+    level {at, label, note}, tag {at, text, col}, arrow {at, dir}, expr, pose. Earlier chart marks stay."""
+    st = b["_chart"]
+    ch, meta, candles = st["chart"], st["meta"], st["candles"]
+    _chart_bg(F, T)
+    aman(F.ctx, 905, 1450, 0.42, b.get("pose", "point"), b.get("expr", "confused"), T, blink_seed=0.7)
+    im = F.pil()
+    d = ImageDraw.Draw(im)
+    def idx(v):
+        return meta[v] if isinstance(v, str) else int(v)
+    def price(v):
+        return meta[v] if isinstance(v, str) else float(v)
+    k0, k1 = b["_k0"], b["_k1"]
+    k = k0 + (k1 - k0) * ease(min(1, lt / max(0.4, D * 0.7)))
+    ch.draw(d, k)
+    for i, lv in enumerate(b["_levels"]):
+        a = 1.0 if lv is not b.get("level") else ease(min(1, lt / 0.4))
+        y = ch.y(price(lv["at"]))
+        x = ch.x0
+        while x < ch.x0 + (ch.x1 - ch.x0) * a:
+            d.line([(x, y), (min(x + 22, ch.x1), y)], fill=GOLDC + (255,), width=4); x += 36
+        dy = -34 if lv.get("above") else 34
+        G.paste_center(im, pill_img(lv["label"], (20, 18, 26), GOLDC, 30, 18), ch.x0 + 140, y + dy, alpha=a)
+        if lv.get("note"):
+            G.paste_center(im, G.text_img([(lv["note"], (235, 235, 240))], G.font("bold", 30)), ch.x0 + 470, y + dy, alpha=a)
+    if b.get("tag"):
+        tg = b["tag"]; i = idx(tg["at"]); a = eob(min(1, max(0, (lt - D * 0.4) / 0.35)))
+        col = {"red": REDC, "green": GREENC, "gold": GOLDC}.get(tg.get("col", "red"), REDC)
+        G.paste_center(im, G.tag_img(tg["text"], col), min(max(ch.x(i), 220), 860), ch.y(candles[i][2]) + 70 + tg.get("dy", 0), scale=max(0.01, a), alpha=min(1, a * 2))
+    if b.get("arrow") and lt > D * 0.5:
+        ar = b["arrow"]; i = idx(ar["at"])
+        im.alpha_composite(G.arrow_layer(min(ch.x(i) + 20, 800), ch.y(candles[i][3]), ar.get("dir", "up") == "up", 110))
+    if b.get("headline"):
+        G.paste_center(im, G.title_img(b["headline"]), 540, 380)
+    return im
+
+
+def sc_rules(F, lt, D, b, T):
+    """Step by step rules card; each item lights up as the voice reaches it. Aman points at it."""
+    _chart_bg(F, T)
+    F.ctx.rectangle(0, 0, W, H); F.ctx.set_source_rgba(0, 0, 0, 0.35); F.ctx.fill()
+    aman(F.ctx, 880, 1460, 0.5, "point" if lt < D - 0.6 else "cheer", "excited", T)
+    im = F.pil()
+    items = b["items"]; n = len(items)
+    Dn = max(0.5, D - 0.8)
+    k = sum(1 for i in range(n) if lt >= 0.35 + Dn * (0.1 + 0.85 * i / n))
+    card = G.rules_card(b["title"], items, shown=k if lt < Dn + 0.5 else None)
+    G.paste_center(im, card, 540, 860 + (1 - eob(min(1, lt / 0.45))) * 200, alpha=min(1, lt / 0.25))
+    return im
+
+
+SCENES = {"sky": sc_sky, "chart": sc_chart, "rules": sc_rules, "room": sc_room, "jargon": sc_jargon, "board": sc_board,
           "together": sc_together, "climb": sc_climb, "follow": sc_follow}
 
 
@@ -583,6 +643,23 @@ def render_story(spec, voice):
         d = dur + bt.get("hold", 0.3)
         spans.append((t if spans else 0.0, t + d, bt)); t += d
     total = t + 0.4
+    if spec.get("path"):
+        candles, meta = G.path_candles(spec["path"], spec.get("seed", 4))
+        chart = G.Chart(candles, (90, 560, 1000, 1150))
+        st = {"chart": chart, "meta": meta, "candles": candles}
+        k, levels = 0.0, []
+        for _, _, bt in spans:
+            if bt["scene"] != "chart":
+                continue
+            bt["_chart"] = st; bt["_k0"] = k
+            dr = bt.get("draw")
+            if dr is not None:
+                i = meta[dr] if isinstance(dr, str) and not dr.endswith("_pre") else (meta[dr[:-4]] if isinstance(dr, str) else int(dr))
+                k = float(i if isinstance(dr, str) and dr.endswith("_pre") else i + 1)
+            bt["_k1"] = k
+            if bt.get("level"):
+                levels = levels + [bt["level"]]
+            bt["_levels"] = levels
     F = Frame()
     fade = 0.22
 

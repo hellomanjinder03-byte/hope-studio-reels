@@ -1,0 +1,105 @@
+{
+ "format": "story",
+ "lang": "en",
+ "series": "aman",
+ "day": 1,
+ "seed": 3,
+ "path": [
+  {
+   "start": 100
+  },
+  {
+   "n": 1,
+   "to": 101.3,
+   "name": "g1",
+   "noise": 0.05
+  },
+  {
+   "n": 1,
+   "to": 100.5,
+   "name": "r1",
+   "noise": 0.05
+  },
+  {
+   "wick": "down",
+   "to": 99.1,
+   "close": 100.9,
+   "name": "w1"
+  },
+  {
+   "n": 8,
+   "to": 102.6,
+   "name": "rest",
+   "noise": 0.25
+  }
+ ],
+ "beats": [
+  {
+   "scene": "room",
+   "name": "DAY 1",
+   "sub": "READING CANDLES",
+   "pose": "phone",
+   "expr": "confused",
+   "vo": "Day one. Aman opens a gold chart and sees red and green boxes. He thinks green means buy and red means sell. Not quite."
+  },
+  {
+   "scene": "chart",
+   "draw": "g1",
+   "expr": "confused",
+   "tag": {
+    "at": "g1",
+    "text": "CLOSED HIGHER",
+    "col": "green"
+   },
+   "vo": "Each box is called a candle. A green candle means price closed higher than where it opened."
+  },
+  {
+   "scene": "chart",
+   "draw": "r1",
+   "expr": "neutral",
+   "tag": {
+    "at": "r1",
+    "text": "CLOSED LOWER",
+    "col": "red"
+   },
+   "vo": "A red candle means price closed lower than where it opened."
+  },
+  {
+   "scene": "chart",
+   "draw": "w1",
+   "expr": "shocked",
+   "tag": {
+    "at": "w1",
+    "text": "WICK",
+    "col": "gold"
+   },
+   "vo": "And see this thin line? That's the wick. It shows how far price went, before it got pushed back."
+  },
+  {
+   "scene": "chart",
+   "draw": "rest",
+   "expr": "happy",
+   "pose": "cheer",
+   "vo": "So every candle tells a tiny story. Where price started, how far it went, and where it ended."
+  },
+  {
+   "scene": "rules",
+   "title": "READ ANY CANDLE",
+   "items": [
+    "Green: closed above the open",
+    "Red: closed below the open",
+    "Body: from open to close",
+    "Wick: how far price went"
+   ],
+   "vo": "So here's how to read any candle. First, green means it closed above where it opened. Second, red means it closed below. Third, the thick body goes from the open to the close. And fourth, the wick shows how far price went before it got pushed back.",
+   "hold": 1.2
+  },
+  {
+   "scene": "follow",
+   "card_top": "TOMORROW",
+   "day": 2,
+   "vo": "Tomorrow, Aman finds out why long wicks matter so much. Follow, so you don't miss Day 2.",
+   "hold": 1.0
+  }
+ ]
+}
