@@ -13,6 +13,8 @@ Git commits end with the session trailer the task gives you, if any.
 ## A. STUDIO run (once a day, makes the day's reels, posts nothing)
 
 How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day. Each lesson = 1 English + 1 Hindi reel.
+PLUS ONE AMAN STORY EPISODE every day (next day number in order): follow explainer/AMAN_SERIES.md. Make the episode first.
+Queue it with "series": "aman" and "not_before": "<today> 17:00" so it posts in the evening, after the day's lessons.
 
 1. Clone the repo, `cd explainer`. Read GOLD_TOPICS.md (formula, audience, topic list) and list gold_specs/ to see which topics are done
    (file names like fake_breakout_en.json). Never repeat a topic. When the list runs out, invent new ones at the same level.
@@ -65,6 +67,7 @@ How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day
 1. Workbench: `import requests; exec(requests.get("https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/explainer/pipeline.py").text); setup()`
 2. Load the queue: `requests.get("https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/explainer/gold_queue.json").json()`
    For each page in ["xau", "xauhi"]: the first item whose "posted" has no entry for that page.
+   Skip any item whose "not_before" (Asia/Dubai time) is still in the future; take the next due one.
    URL = https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/<sha>/<video>
    `print(reel_container(page, caption, URL))` then `print(reel_finish(page, CID))` (call reel_finish again on WAIT).
    Then, in a NEW cell, `print(reel_story(page, CID))` to share it to Stories (on STORY WAIT call `story_post(page, sid=SID)` again).

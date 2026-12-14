@@ -594,7 +594,10 @@ def sc_chart(F, lt, D, b, T):
         return meta[v] if isinstance(v, str) else float(v)
     k0, k1 = b["_k0"], b["_k1"]
     k = k0 + (k1 - k0) * ease(min(1, lt / max(0.4, D * 0.7)))
-    ch.draw(d, k)
+    for g in range(5):
+        yy = ch.y0 + (ch.y1 - ch.y0) * g / 4
+        d.line([(ch.x0, yy), (ch.x1, yy)], fill=(38, 38, 48, 255), width=2)
+    ch.draw(d, k, grid=False)
     for i, lv in enumerate(b["_levels"]):
         a = 1.0 if lv is not b.get("level") else ease(min(1, lt / 0.4))
         y = ch.y(price(lv["at"]))

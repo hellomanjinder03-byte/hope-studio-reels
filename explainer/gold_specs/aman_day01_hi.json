@@ -27,10 +27,10 @@
    "name": "w1"
   },
   {
-   "n": 8,
-   "to": 102.6,
+   "n": 4,
+   "to": 102.2,
    "name": "rest",
-   "noise": 0.25
+   "noise": 0.2
   }
  ],
  "beats": [
@@ -108,5 +108,14 @@
    "hold": 1.0,
    "cap": "Kal Aman jaanega ki lambi wick itni zaroori kyun hoti hai. Follow kar lo, taaki Day 2 miss na ho."
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/aman_day01_hi_0.mp3",
+  "media/gold_voice/aman_day01_hi_1.mp3",
+  "media/gold_voice/aman_day01_hi_2.mp3",
+  "media/gold_voice/aman_day01_hi_3.mp3",
+  "media/gold_voice/aman_day01_hi_4.mp3",
+  "media/gold_voice/aman_day01_hi_5.mp3",
+  "media/gold_voice/aman_day01_hi_6.mp3"
  ]
 }

@@ -1,0 +1,32 @@
+# "Gold from Zero: 30 Days with Aman" (story series, both gold pages)
+
+Owner approved 14 Dec 2026 after studying @the_money_monk01's Raju series (1.8M plays). We copy the IDEA (a relatable
+beginner, daily episodes, a story people follow), never their character, art, names or lines.
+
+Aman: 22, just finished college, first job, teal jacket, white tee with a gold candle logo (story.py draws him).
+Trailer posted 14 Dec. Day 1 is made and queued (posts 15 Dec, evening slot). Then ONE episode a day, in order.
+
+## Every episode (spec "format": "story", files gold_specs/aman_dayNN_en.json and _hi.json)
+Copy the structure of gold_specs/aman_day01_en.json exactly:
+1. "room" scene: name "DAY N", sub = topic in 2 or 3 words, Aman in a fitting pose/expr. Story hook: what Aman did or
+   felt today, usually a beginner mistake the viewer has made too ("Aman bought the first green candle he saw...").
+2. 3 or 4 "chart" scenes on the episode's "path": the concept shown step by step with tags, levels and arrows,
+   Aman reacting (expr confused, then shocked, then happy). Always the hidden WHY in plain words.
+3. "rules" scene: 3 or 4 short items; the voice walks through them: "First... Second... Third...".
+4. "follow" scene: day = N+1, a one line teaser for tomorrow's topic, "Follow, so you don't miss Day N+1".
+Voice: natural storyteller, talks to "you", short sentences, 45 to 60 seconds. Hindi in Devanagari "vo" plus Hinglish
+"cap", trading words in English. Both languages voiced with el_voice (Brian) and "voice_files" set, like Day 1.
+Caption: "Day N of 30: <topic>" hook line, 2 lines of story, the rules, "Follow for Day N+1", education only line.
+Scenes available: sky, room, jargon, board, together, climb, follow, chart, rules (see story.py).
+
+## Curriculum (zero to confident, one per day)
+1 Reading candles (done)        2 Why long wicks matter         3 Trend: higher highs, higher lows
+4 Support and resistance        5 Timeframes: H4, H1, M15       6 Pips and lot size on gold
+7 The stop loss: why and where  8 The 1% risk rule              9 Risk to reward 1:2
+10 Sessions: Asia, London, NY   11 News days (CPI, NFP)          12 Fake breakouts
+13 Liquidity: equal highs/lows  14 Stop hunts (sweeps)           15 Break of structure
+16 Buying the pullback          17 Fair value gaps               18 Order blocks, simply
+19 Round numbers                20 The dollar (DXY) and gold     21 Spread and slippage
+22 The trading journal          23 Revenge trading               24 Overtrading
+25 Your first trading plan      26 Backtesting                   27 Demo before live
+28 Prop firm rules              29 One full trade, start to end  30 Graduation: what next

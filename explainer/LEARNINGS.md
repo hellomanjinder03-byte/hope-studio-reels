@@ -20,6 +20,12 @@ Rules here override style habits in the runbooks, but never override safety, acc
 ## Gold pages (xau, xauhi)
 - 14 Dec: owner feedback. Teach real value, explain like to a friend, step by step endings. Hindi voice = ElevenLabs Brian.
 - Too new for numbers yet; the review fills this in from the first reels.
+- IDEA (owner reference 14 Dec, @the_wolf.trader, 25K likes, 1.7K comments): "6 candle patterns" cheat sheet.
+  Clean chart, one pattern every ~8 s built candle by candle, a dashed box with tiny labels ("long wick", "small body"),
+  a curved arrow showing what price did next, and a checklist of all patterns at the bottom that ticks as each is done.
+  List reels like this are saved as cheat sheets: test "N patterns/rules in 1 reel" formats with a visible progress list.
+- IDEA (owner reference 14 Dec, @the_money_monk01 Raju series, 1.8M plays): story series with a relatable beginner;
+  we run it as the Aman series (AMAN_SERIES.md). Natural storyteller voice talking to "you" feels human.
 
 ## Hope Studio (hope)
 - Too few recent numbers in this file yet; the review fills this in.
