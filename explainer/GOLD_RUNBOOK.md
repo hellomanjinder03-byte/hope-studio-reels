@@ -27,11 +27,21 @@ How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day
      use "above": true when candles sit just under the line, "side": "right" to put the label on the right.
      Tags take "dy" to move them down if they cover a line. Arrows: {"at":"last","dir":"up"|"down"}.
    * Rules card: 3 or 4 items, each under about 34 characters so each fits one line.
+   * EXPLAIN LIKE TO A FRIEND (owner feedback 14 Dec): every voice line is a full, simple spoken sentence,
+     never a list of fragments. The rules beat walks through the steps out loud: "So here's the simple rule.
+     First, wait for ... Second, only enter when ... Third, put your stop ... And it works best when ...".
+     Each step says what to do in everyday words (Hindi: "Pehla, wait karo jab tak ... Doosra, entry tabhi lo jab ...").
+     The rules card items stay short (they light up one by one as the voice reads them).
    * Last beat: {"cta": {"save": true}} and a voice line like "Save this, and send it to a trader who ...". Do not
      promise a free guide (no ManyChat yet).
    * Hindi spec: same chart and beats, "lang": "hi". "vo" in Devanagari (for the voice), "cap" in Hinglish Roman script
      (on screen), Hinglish title, notes and rules. Keep trading words in English (stop loss, wick, breakout, entry).
    * No buy or sell calls, no live price targets, no "guaranteed", no hyphens or dashes in any on screen text.
+2b. HINDI VOICE = ElevenLabs "Brian" (owner approved 14 Dec 2026; the local Hindi voice sounded bad, never use it).
+   In the Composio workbench: exec pipeline.py (see section B step 1), then
+   `print(el_voice("<topic>_hi", [b["vo"] for b in spec["beats"]]))` with the Hindi spec's Devanagari lines. It pushes one
+   mp3 per beat to explainer/media/gold_voice/ and returns their paths. `git pull` in the shell, then set the Hindi spec's
+   "voice_files" to that list. Costs about 5 cents a reel from the Composio wallet. English keeps the free local voice.
 3. Render each: `python3 goldreel.py gold_specs/<topic>_en.json /tmp/gold_out/<topic>_en.mp4` (about 2 to 3 minutes each,
    one per command). The first render installs the voice model, give it time.
    Check every reel: extract frames at 3 s, the tag beat, the rules beat and the last second

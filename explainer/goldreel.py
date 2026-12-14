@@ -490,7 +490,7 @@ def preset_candles(name, seed=4):
     return c, meta
 
 
-def rules_card(title, items, w=900):
+def rules_card(title, items, w=900, shown=None):
     ft, fi, fn = font("anton", 64), font("bold", 44), font("anton", 52)
     tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     lines = []
@@ -505,16 +505,25 @@ def rules_card(title, items, w=900):
     h = 150 + sum(len(l) * 58 + 34 for l in lines) + 30
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=36, fill=(16, 16, 20, 245), outline=GOLD + (255,), width=3)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=36, fill=(16, 16, 20, 255), outline=GOLD + (255,), width=3)
     d.text((50, 36), title, font=ft, fill=GOLD + (255,))
     y = 140
     for n, wrapped in enumerate(lines, 1):
-        d.ellipse([50, y + 2, 110, y + 62], fill=GOLD + (255,))
+        on = shown is None or n <= shown
+        cur = shown is not None and n == shown
+        a = 255 if on else 55
+        d.ellipse([50, y + 2, 110, y + 62], fill=GOLD + (a,))
         nt = str(n); d.text((80 - d.textlength(nt, font=fn) / 2, y - 3), nt, font=fn, fill=(12, 12, 14, 255))
         for j, ln in enumerate(wrapped):
-            d.text((140, y + 4 + j * 58), ln, font=fi, fill=WHITE + (255,))
+            d.text((140, y + 4 + j * 58), ln, font=fi, fill=(GOLD if cur else WHITE) + (a,))
         y += len(wrapped) * 58 + 34
     return im
+
+
+def rules_card_all(it):
+    if "rules_all" not in it:
+        r = it["b"]["rules"]; it["rules_all"] = rules_card(r["title"], r["items"])
+    return it["rules_all"]
 
 
 def tag_img(text, col):
@@ -588,7 +597,9 @@ def render_lesson(spec, voice):
         if "tag" in b:
             item["tag"] = tag_img(b["tag"]["text"], RED if b["tag"].get("col", "red") == "red" else GREEN)
         if "rules" in b:
-            item["rules"] = rules_card(b["rules"]["title"], b["rules"]["items"])
+            its = b["rules"]["items"]
+            item["rules_cards"] = [rules_card(b["rules"]["title"], its, shown=k) for k in range(len(its) + 1)]
+            item["rules"] = item["rules_cards"][-1]
         if "cta" in b:
             kw = b["cta"].get("keyword")
             item["cta1"] = text_img([("SAVE THIS", GOLD)], font("anton", 120))
@@ -666,7 +677,12 @@ def render_lesson(spec, voice):
                 e = t - it["s"]
                 dim = Image.new("RGBA", (W, H), (0, 0, 0, int(150 * ease(e / 0.3))))
                 im.alpha_composite(dim)
-                card = it["rules"]
+                n_it = len(it["rules_cards"]) - 1
+                D = max(0.5, it["e"] - it["s"] - 0.8)
+                k = sum(1 for i in range(n_it) if e >= 0.35 + D * (0.1 + 0.85 * i / n_it))
+                card = it["rules_cards"][k] if k < n_it or e < D + 0.35 else it["rules_cards"][n_it]
+                if e >= D + 0.6:
+                    card = it["rules_cards"][n_it] if False else rules_card_all(it)
                 paste_center(im, card, W / 2, 1010 + (1 - ease_out_back(e / 0.45)) * 200, alpha=ease(e / 0.25))
             if "cta1" in it and t >= it["s"]:
                 e = t - it["s"]

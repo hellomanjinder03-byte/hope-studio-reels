@@ -316,3 +316,34 @@ def official_photo(image_url, by, title="", landing=None):
     "Emirates press office". Never use news agency photos (Getty, Reuters, AP, AFP, PA, EPA) this way."""
     return {"url": image_url, "w": None, "h": None, "lic": "official", "src": "official", "by": by,
             "title": title[:80], "landing": landing or image_url}
+
+
+def el_voice(name, texts, voice_id="nPczCjzI2devNBz1zQrb"):
+    """ElevenLabs voice (Brian, owner approved 14 Dec 2026 for the Hindi gold page) for each line, pushed to
+    explainer/media/gold_voice/<name>_<i>.mp3 on main. Paid from the Composio wallet (about $0.08 per 1,000
+    characters). Returns the list of repo paths relative to explainer/, for the spec's "voice_files"."""
+    import base64
+    paths = []
+    for i, t in enumerate(texts):
+        r, e = None, None
+        for k in range(3):
+            r, e = run_composio_tool("ELEVENLABS_TEXT_TO_SPEECH", {
+                "voice_id": voice_id, "text": t, "model_id": "eleven_multilingual_v2",
+                "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True}})
+            if not e:
+                break
+            time.sleep(3)
+        f = ((r or {}).get("data") or {}).get("file") or {}
+        u = f.get("s3url") or f.get("url")
+        if not u:
+            return ("ERR voice", i, str(e)[:200])
+        data = requests.get(u, timeout=60).content
+        rel = f"media/gold_voice/{name}_{i}.mp3"
+        _, e = run_composio_tool("GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS", {
+            "owner": "hellomanjinder03-byte", "repo": "hope-studio-reels", "path": "explainer/" + rel,
+            "message": f"gold voice {name} {i}", "content": base64.b64encode(data).decode(), "branch": "main"},
+            account="github_jon-avahi")
+        if e:
+            return ("ERR push", i, str(e)[:200])
+        paths.append(rel)
+    return paths
