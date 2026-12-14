@@ -1,0 +1,36 @@
+{
+ "page": "de",
+ "media_dir": "20261214-de-euroscheine-reel",
+ "scenes": [
+  {
+   "photo": 0,
+   "focus": 0.5,
+   "head": "Heute Abend: neue Euroscheine",
+   "vo": "Heute Abend sehen wir zum ersten Mal die neuen Euroscheine."
+  },
+  {
+   "photo": 1,
+   "focus": 0.4,
+   "head": "Vögel und Flüsse?",
+   "vo": "Zur Wahl stehen Vögel wie der Eisvogel und Flüsse."
+  },
+  {
+   "photo": 2,
+   "focus": 0.2,
+   "head": "Oder große Europäer?",
+   "vo": "Oder Beethoven und Marie Curie. Fast zehn Millionen haben abgestimmt."
+  },
+  {
+   "photo": 3,
+   "focus": 0.25,
+   "head": "Um 17:30 Uhr in Frankfurt",
+   "vo": "Um halb sechs zeigt Christine Lagarde in Frankfurt den Sieger."
+  },
+  {
+   "photo": 0,
+   "focus": 0.3,
+   "head": "Im Geldbeutel erst in den 2030ern",
+   "vo": "Im Geldbeutel landen sie aber erst Anfang der Dreißigerjahre."
+  }
+ ]
+}
