@@ -203,6 +203,20 @@ def reel_container(page, caption, video_url, cover_offset_ms=600):
     info, e = _run("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username"}, acc)
     if (info or {}).get("data", {}).get("username") != uname:
         return ("STOP wrong account", info, e)
+    # AI info label (Meta requires it for reels with an AI voiceover). The Composio tool has no
+    # is_ai_generated field, so use a raw request when the raw route is signed in as this page.
+    try:
+        me, pe = proxy_execute("GET", "https://graph.instagram.com/v24.0/me", "instagram",
+                               query_params={"fields": "id,username"})
+        if not pe and (me or {}).get("username") == uname:
+            r, pe = proxy_execute("POST", f"https://graph.instagram.com/v24.0/{igid}/media", "instagram",
+                                  body={"media_type": "REELS", "video_url": video_url, "caption": caption,
+                                        "share_to_feed": True, "thumb_offset": cover_offset_ms,
+                                        "is_ai_generated": True})
+            if not pe and (r or {}).get("id"):
+                return ("CONTAINER", r["id"])
+    except Exception:
+        pass
     cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": igid, "media_type": "REELS", "video_url": video_url,
                                                    "caption": caption, "share_to_feed": True,
                                                    "thumb_offset": cover_offset_ms}, acc)
