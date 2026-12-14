@@ -184,5 +184,15 @@
    "hold": 0.8,
    "cap": "Ise agle trade ke liye save karo, aur Part 2 ke liye follow karo."
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_lotsize_hi_0.mp3",
+  "media/gold_voice/explain_lotsize_hi_1.mp3",
+  "media/gold_voice/explain_lotsize_hi_2.mp3",
+  "media/gold_voice/explain_lotsize_hi_3.mp3",
+  "media/gold_voice/explain_lotsize_hi_4.mp3",
+  "media/gold_voice/explain_lotsize_hi_5.mp3",
+  "media/gold_voice/explain_lotsize_hi_6.mp3",
+  "media/gold_voice/explain_lotsize_hi_7.mp3"
  ]
 }

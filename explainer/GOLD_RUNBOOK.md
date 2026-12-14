@@ -21,7 +21,17 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
    (file names like fake_breakout_en.json). Never repeat a topic. When the list runs out, invent new ones at the same level.
    If today has a big scheduled gold event (US CPI, NFP, FOMC, PCE; check with one quick web search), make ONE of the lessons
    about how that event moves gold and how to stay safe on that day. Teaching only, no prediction.
-2. Write each lesson as a spec. Study gold_specs/sweep_en.json and gold_specs/fake_breakout_en.json first and copy their style.
+2. CHART LESSONS USE THE EXPLAINER STYLE (owner approved 15 Dec 2026): "format": "explain" (explain.py). Copy the structure
+   of gold_specs/explain_lotsize_en.json exactly: dark hook beat with a big counting number, then light beats with a
+   kinetic top line, a big headline with one *accent* word, and objects (goldbar, coins, cards with counting values and
+   per row up/down icons, chart with a measure box, equation, rules, series bar). No bottom captions in this format.
+   CLARITY RULES (owner said the first draft was not clear): define every term before using it; one idea per beat;
+   follow ONE example from the hook to the end (same trade, same numbers); use an everyday comparison; the rules beat is
+   a worked example with real numbers, not a formula. 45 to 60 seconds is fine when it teaches clearly.
+   Voice for BOTH languages: el_voice (ElevenLabs Brian), English too. Hindi: Devanagari "vo", Hinglish "cap" (shown in
+   the top line), Hinglish heads and labels. Each lesson is part of a "Gold Basics" style series: set the series bar part.
+   (The older "lesson" format below is kept only for reference.)
+2-old. Write each lesson as a spec. Study gold_specs/sweep_en.json and gold_specs/fake_breakout_en.json first and copy their style.
    * Audience: they already trade and know candles and stop loss, but still lose. Simple words, real depth: always explain the
      hidden WHY (who is on the other side, where the orders sit), then the trade plan (entry, stop, what to wait for).
    * Title: max 2 lines, about 36 characters, *stars* around the 1 or 2 gold words. Check with

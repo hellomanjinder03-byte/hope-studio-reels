@@ -25,7 +25,8 @@ Rules here override style habits in the runbooks, but never override safety, acc
   Three English reels posted in the same minute: two of them got only 4 and 9 views. Never post two reels within 3 hours.
 - DO: the first second must move and ask: Aman (or a big red/green candle) on screen at frame 1 with a pain question
   as the title ("Why does gold hit YOUR stop first?"), not an empty chart drawing slowly.
-- DO: chart lessons 25 to 35 s (cut words, keep the why and the rules). Story episodes may run 40 to 50 s.
+- DO: chart lessons use the explainer style (owner approved 15 Dec). Clarity first: 45 to 60 s is fine if every line is clear.
+  Quick tips can be 25 to 35 s. Story episodes 40 to 55 s.
 - DO: put the payoff early: show the result (the trap, the loss, the number) in the first 3 s, then explain why.
 - IDEA (owner reference 14 Dec, @the_wolf.trader, 25K likes, 1.7K comments): "6 candle patterns" cheat sheet.
   Clean chart, one pattern every ~8 s built candle by candle, a dashed box with tiny labels ("long wick", "small body"),
