@@ -1,0 +1,541 @@
+"""Explainer lesson style (owner approved 15 Dec 2026, inspired by premium explainer reels, our own design).
+
+Dark dramatic hook, then clean light "paper" scenes. No bottom captions: the spoken words appear at the top as a
+kinetic line (words turn from grey to ink as they are spoken) above a big headline with one accent word.
+Objects explain the idea: gold bar, coins, cards that slide in with counting numbers and dashed arrows, a chart
+card with a measure box, an equation, a series bar, a rules card that lights up step by step.
+
+Spec: {"format": "explain", "lang": "en", "path": [...optional candles...], "part": [1, 5],
+       "beats": [{"vo", "cap", "theme": "dark"|"light", "head": "WHY DID I LOSE *$200*?",
+                  "show": [component, ...], "hold"}],
+       "foot": "Most brokers: 1 lot = 100 oz. Check yours."}
+Components (dicts with "type"):
+  big      {"text": "-$200", "col": "red"|"green"|"gold"|"ink", "count": true, "sub": "..."}
+  goldbar  {"label": "XAUUSD", "badge": "1 LOT = 100 OZ"}
+  coins    {"n": 10, "label": "..."}
+  cards    {"rows": [["0.10 LOT", "$10"], ...], "left_icon": "up"|"down"|none, "title": "..."}
+  chart    {"draw": name|index, "measure": {"from": name, "to": name, "text": "-$20.00", "col": "red"}}
+  equation {"parts": ["$20 MOVE", "x $10", "= $200"], "col": "red"}
+  series   {"part": 1, "of": 5, "label": "GOLD BASICS"}
+  rules    {"title": "...", "items": [...]}
+  save     {"text": "SAVE THIS", "sub": "Send it to a friend who trades too big"}
+"""
+import json, math
+import cairocffi as cairo
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import goldreel as G
+import story as S
+
+W, H, FPS = G.W, G.H, G.FPS
+PAPER = (244, 241, 234)
+GRID = (232, 228, 219)
+INK = (22, 22, 28)
+GREY = (176, 174, 178)
+RED = (226, 54, 72)
+GREEN = (22, 170, 96)
+BLUE = (37, 99, 235)
+GOLD = (214, 160, 40)
+WHITE = (255, 255, 255)
+COLS = {"red": RED, "green": GREEN, "gold": GOLD, "ink": INK, "blue": BLUE}
+
+
+def ease(x):
+    return G.ease(max(0.0, min(1.0, x)))
+
+
+def eob(x):
+    return G.ease_out_back(max(0.0, min(1.0, x)))
+
+
+def F(kind, size):
+    return G.font(kind, size)
+
+
+# ------------------------------------------------------------------ backgrounds
+def bg_dark(ctx, t):
+    ctx.set_source_rgb(0.02, 0.02, 0.03); ctx.paint()
+    S.glow(ctx, 540, 1500, 700, (190, 120, 40), 0.28)
+    S.glow(ctx, 540, 700, 500, (60, 50, 90), 0.10)
+
+
+def bg_light(ctx, t):
+    ctx.set_source_rgb(*[v / 255 for v in PAPER]); ctx.paint()
+    ctx.set_source_rgb(*[v / 255 for v in GRID]); ctx.set_line_width(2)
+    for x in range(0, W, 54):
+        ctx.move_to(x, 0); ctx.line_to(x, H)
+    for y in range(0, H, 54):
+        ctx.move_to(0, y); ctx.line_to(W, y)
+    ctx.stroke()
+    S.glow(ctx, 540, 900, 700, (255, 255, 255), 0.55)
+
+
+# ------------------------------------------------------------------ small drawing helpers (cairo)
+def rr(ctx, x, y, w, h, r):
+    S._rr(ctx, x, y, w, h, r)
+
+
+def card(ctx, x, y, w, h, r=26, fill=WHITE, a=1.0):
+    for k, al in ((14, 0.05), (8, 0.06), (3, 0.07)):
+        rr(ctx, x, y + k, w, h, r); ctx.set_source_rgba(0, 0, 0, al * a); ctx.fill()
+    rr(ctx, x, y, w, h, r); ctx.set_source_rgba(fill[0] / 255, fill[1] / 255, fill[2] / 255, a); ctx.fill()
+    rr(ctx, x, y, w, h, r); ctx.set_source_rgba(0, 0, 0, 0.06 * a); ctx.set_line_width(2); ctx.stroke()
+
+
+def gold_bar(ctx, cx, cy, s, t, a=1.0):
+    """Isometric gold bar with a moving shine."""
+    ctx.save(); ctx.translate(cx, cy + math.sin(t * 2) * 6); ctx.scale(s, s)
+    # shadow
+    ctx.save(); ctx.translate(0, 110); ctx.scale(1, 0.22); ctx.arc(0, 0, 200, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgba(0, 0, 0, 0.18 * a); ctx.fill()
+    top = [(-150, -40), (60, -95), (190, -45), (-20, 10)]
+    front = [(-150, -40), (-20, 10), (-20, 100), (-170, 45)]
+    side = [(-20, 10), (190, -45), (205, 40), (-20, 100)]
+    def poly(pts, c0, c1):
+        ctx.move_to(*pts[0])
+        for p in pts[1:]:
+            ctx.line_to(*p)
+        ctx.close_path()
+        g = cairo.LinearGradient(pts[0][0], pts[0][1], pts[2][0], pts[2][1])
+        g.add_color_stop_rgba(0, *[v / 255 for v in c0], a); g.add_color_stop_rgba(1, *[v / 255 for v in c1], a)
+        ctx.set_source(g); ctx.fill_preserve()
+        ctx.set_source_rgba(0.55, 0.36, 0.05, 0.6 * a); ctx.set_line_width(2.5); ctx.stroke()
+    poly(front, (236, 178, 46), (196, 132, 20))
+    poly(side, (214, 150, 30), (168, 108, 14))
+    poly(top, (255, 226, 120), (238, 184, 60))
+    # engraved plate on top
+    ctx.move_to(-70, -40); ctx.line_to(55, -72); ctx.line_to(110, -46); ctx.line_to(-12, -14); ctx.close_path()
+    ctx.set_source_rgba(0.75, 0.52, 0.12, 0.35 * a); ctx.fill()
+    # shine sweep
+    ph = (t * 0.6) % 2.2
+    if ph < 1:
+        ctx.save()
+        ctx.move_to(*top[0])
+        for p in top[1:]:
+            ctx.line_to(*p)
+        ctx.close_path(); ctx.clip()
+        x0 = -200 + ph * 420
+        ctx.move_to(x0, -120); ctx.line_to(x0 + 40, -120); ctx.line_to(x0 - 20, 40); ctx.line_to(x0 - 60, 40); ctx.close_path()
+        ctx.set_source_rgba(1, 1, 1, 0.55 * a); ctx.fill()
+        ctx.restore()
+    ctx.restore()
+
+
+def coin(ctx, cx, cy, r, a=1.0, flip=1.0):
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(max(0.08, abs(flip)), 1)
+    ctx.arc(0, 6, r, 0, 2 * math.pi); ctx.set_source_rgba(0, 0, 0, 0.18 * a); ctx.fill()
+    g = cairo.RadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r)
+    g.add_color_stop_rgba(0, 1, 1, 1, a); g.add_color_stop_rgba(1, 0.82, 0.82, 0.84, a)
+    ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.set_source(g); ctx.fill()
+    ctx.arc(0, 0, r * 0.78, 0, 2 * math.pi); ctx.set_source_rgba(0.6, 0.6, 0.64, 0.5 * a); ctx.set_line_width(3); ctx.stroke()
+    ctx.restore()
+
+
+def dashed_arrow(ctx, x0, y0, x1, y1, prog, col=BLUE):
+    if prog <= 0:
+        return
+    xm, ym = (x0 + x1) / 2, min(y0, y1) - 26
+    n = 40
+    pts = []
+    for i in range(int(n * prog) + 1):
+        u = i / n
+        pts.append(((1 - u) ** 2 * x0 + 2 * (1 - u) * u * xm + u * u * x1, (1 - u) ** 2 * y0 + 2 * (1 - u) * u * ym + u * u * y1))
+    ctx.set_source_rgb(*[v / 255 for v in col]); ctx.set_line_width(4); ctx.set_dash([10, 9])
+    ctx.move_to(*pts[0])
+    for p in pts[1:]:
+        ctx.line_to(*p)
+    ctx.stroke(); ctx.set_dash([])
+    if prog >= 0.98:
+        ax, ay = pts[-1]; bx, by = pts[-3]
+        ang = math.atan2(ay - by, ax - bx)
+        for da in (2.5, -2.5):
+            ctx.move_to(ax, ay); ctx.line_to(ax + 18 * math.cos(ang + da), ay + 18 * math.sin(ang + da))
+        ctx.set_line_width(4); ctx.stroke()
+
+
+def tri(ctx, x, y, up, s=16):
+    if up:
+        ctx.move_to(x, y - s); ctx.line_to(x + s, y + s * 0.7); ctx.line_to(x - s, y + s * 0.7)
+        ctx.set_source_rgb(*[v / 255 for v in GREEN])
+    else:
+        ctx.move_to(x, y + s); ctx.line_to(x + s, y - s * 0.7); ctx.line_to(x - s, y - s * 0.7)
+        ctx.set_source_rgb(*[v / 255 for v in RED])
+    ctx.close_path(); ctx.fill()
+
+
+# ------------------------------------------------------------------ text helpers (PIL)
+def txt(im, s, size, cx, cy, col, kind="black", alpha=1.0, anchor="mm", track=0):
+    d = ImageDraw.Draw(im)
+    f = F(kind, size)
+    if alpha >= 0.999:
+        d.text((cx, cy), s, font=f, fill=col + (255,), anchor=anchor)
+        return
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(lay).text((cx, cy), s, font=f, fill=col + (int(255 * alpha),), anchor=anchor)
+    im.alpha_composite(lay)
+
+
+def rich_line(im, s, size, cx, cy, base, accent, kind="black", alpha=1.0):
+    """'WHY DID I LOSE *$200*?' -> starred part in accent colour, centred."""
+    parts, acc = [], False
+    for chunk in s.split("*"):
+        if chunk:
+            parts.append((chunk, accent if acc else base))
+        acc = not acc
+    f = F(kind, size); d = ImageDraw.Draw(im)
+    tw = sum(d.textlength(p, font=f) for p, _ in parts)
+    while tw > 960 and size > 50:
+        size -= 4; f = F(kind, size); tw = sum(d.textlength(p, font=f) for p, _ in parts)
+    x = cx - tw / 2
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    for p, c in parts:
+        dl.text((x, cy), p, font=f, fill=c + (int(255 * alpha),), anchor="lm"); x += d.textlength(p, font=f)
+    im.alpha_composite(lay)
+
+
+def wrap(words, f, maxw):
+    d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    lines, cur = [], []
+    for w in words:
+        if cur and d.textlength(" ".join(cur + [w]), font=f) > maxw:
+            lines.append(cur); cur = [w]
+        else:
+            cur.append(w)
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+# ------------------------------------------------------------------ components
+class Ctx:
+    pass
+
+
+def comp_big(cx, im, c, lt, D, st, theme):
+    a = eob(lt / 0.45)
+    col = COLS.get(c.get("col", "red"), RED)
+    s = c["text"]
+    if c.get("count"):
+        num = "".join(ch for ch in s if ch.isdigit() or ch == ".")
+        try:
+            v = float(num) * ease(lt / 0.9)
+            s = s.replace(num, f"{v:,.0f}" if "." not in num else f"{v:,.2f}")
+        except ValueError:
+            pass
+    lay = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
+    ImageDraw.Draw(lay).text((W / 2, 210), s, font=F("black", 230), fill=col + (255,), anchor="mm")
+    if theme == "dark":
+        glow = lay.filter(ImageFilter.GaussianBlur(26))
+        lay = Image.alpha_composite(glow, lay)
+    G.paste_center(im, lay, W / 2, 900, scale=0.6 + 0.4 * a, alpha=min(1, lt / 0.25))
+    if c.get("sub"):
+        txt(im, c["sub"], 44, 540, 1100, (230, 230, 232) if theme == "dark" else INK, "bold", alpha=ease((lt - 0.5) / 0.4))
+
+
+def comp_goldbar(fr, im_after, c, lt, D, st, theme):
+    pass
+
+
+def draw_components(fr, beat, lt, D, prev_keys, theme):
+    """Cairo pass then PIL pass. Returns PIL image."""
+    ctx = fr.ctx
+    shows = beat.get("show", [])
+    # appear time per component: spread across the first 60% of the beat unless "at" is given
+    times = []
+    for i, c in enumerate(shows):
+        key = json.dumps(c, sort_keys=True)
+        if key in prev_keys:
+            times.append(-10.0)  # already on screen in the previous beat: no entrance
+        else:
+            times.append(c.get("at", 0.15 + i * min(0.8, D * 0.5 / max(1, len(shows)))))
+    # ---- cairo layer
+    for c, t0 in zip(shows, times):
+        e = lt - t0
+        if e < 0:
+            continue
+        ty = c["type"]
+        if ty == "goldbar":
+            k = eob(e / 0.5)
+            gold_bar(ctx, 540, 820 + (1 - k) * 160, 1.15 * (0.7 + 0.3 * k), lt, a=min(1, e / 0.25))
+        elif ty == "coins":
+            n = c.get("n", 10)
+            for i in range(n):
+                ei = e - i * 0.07
+                if ei < 0:
+                    continue
+                r_, cc = divmod(i, 5)
+                coin(ctx, 260 + cc * 140, 760 + r_ * 160 - (1 - eob(ei / 0.35)) * 60, 56, a=min(1, ei / 0.2), flip=math.cos(min(1, ei / 0.35) * math.pi * 2))
+        elif ty == "cards":
+            rows = c["rows"]
+            y0 = 640 if not c.get("title") else 720
+            for i, (l, r) in enumerate(rows):
+                ei = e - i * 0.55
+                if ei < 0:
+                    continue
+                k = eob(ei / 0.4)
+                yy = y0 + i * 170
+                card(ctx, 70 - (1 - k) * 300, yy, 400, 130, a=min(1, ei / 0.2))
+                if ei > 0.35:
+                    dashed_arrow(ctx, 490, yy + 65, 610, yy + 65, ease((ei - 0.35) / 0.35))
+                if ei > 0.6:
+                    k2 = eob((ei - 0.6) / 0.35)
+                    card(ctx, 620 + (1 - k2) * 80, yy, 390, 130, a=min(1, (ei - 0.6) / 0.2))
+                if c.get("left_icon") and ei > 0.1:
+                    tri(ctx, 70 - (1 - k) * 300 + 58, yy + 66, c["left_icon"] == "up")
+        elif ty == "chart":
+            card(ctx, 60, 600, 960, 640, a=min(1, e / 0.25))
+        elif ty == "equation":
+            card(ctx, 90, 640, 900, 560, a=min(1, e / 0.25))
+        elif ty == "series":
+            card(ctx, 90, 700, 900, 360, a=min(1, e / 0.25))
+        elif ty == "rules":
+            pass
+        elif ty == "save":
+            card(ctx, 190, 760, 700, 300, r=40, a=min(1, e / 0.25))
+    im = fr.pil()
+    # ---- PIL layer (text, numbers, chart)
+    for c, t0 in zip(shows, times):
+        e = lt - t0
+        if e < 0:
+            continue
+        ty = c["type"]
+        if ty == "big":
+            comp_big(None, im, c, e, D, None, theme)
+        elif ty == "goldbar":
+            k = eob(e / 0.5)
+            if c.get("label"):
+                lab = Image.new("RGBA", (300, 96), (0, 0, 0, 0)); d = ImageDraw.Draw(lab)
+                d.rounded_rectangle([0, 0, 299, 95], radius=22, fill=WHITE + (255,), outline=(220, 214, 200, 255), width=3)
+                d.text((150, 48), c["label"], font=F("anton", 56), fill=GOLD + (255,), anchor="mm")
+                G.paste_center(im, lab, 540, 1010 + (1 - k) * 160, alpha=min(1, e / 0.3))
+            if c.get("badge") and e > 0.6:
+                b = S.pill_img(c["badge"], WHITE, INK, 44, 30)
+                G.paste_center(im, b, 540, 1140, scale=eob((e - 0.6) / 0.35))
+        elif ty == "coins":
+            n = c.get("n", 10)
+            for i in range(n):
+                ei = e - i * 0.07
+                if ei < 0.2:
+                    continue
+                r_, cc = divmod(i, 5)
+                txt(im, c.get("sym", "¢"), 52, 260 + cc * 140, 760 + r_ * 160, (120, 120, 128), "black", alpha=min(1, (ei - 0.2) / 0.2))
+            if c.get("label") and e > n * 0.07 + 0.3:
+                G.paste_center(im, S.pill_img(c["label"], WHITE, INK, 44, 30), 540, 1110, scale=eob((e - n * 0.07 - 0.3) / 0.35))
+        elif ty == "cards":
+            rows = c["rows"]
+            y0 = 640 if not c.get("title") else 720
+            if c.get("title"):
+                txt(im, c["title"], 34, 540, 660, (120, 118, 124), "bold", alpha=min(1, e / 0.3), track=0)
+            for i, (l, r) in enumerate(rows):
+                ei = e - i * 0.55
+                if ei < 0:
+                    continue
+                k = eob(ei / 0.4)
+                yy = y0 + i * 170
+                lx = 70 - (1 - k) * 300
+                off = 50 if c.get("left_icon") else 0
+                txt(im, l, 54, lx + 32 + off, yy + 66, INK, "black", alpha=min(1, ei / 0.2), anchor="lm")
+                if ei > 0.6:
+                    s = r
+                    num = "".join(ch for ch in r if ch.isdigit() or ch == ".")
+                    if num and ei < 1.3:
+                        try:
+                            v = float(num) * ease((ei - 0.6) / 0.6)
+                            s = r.replace(num, (f"{v:,.2f}" if "." in num else f"{v:,.0f}"))
+                        except ValueError:
+                            pass
+                    k2 = eob((ei - 0.6) / 0.35)
+                    txt(im, s, 58, 620 + (1 - k2) * 80 + 360, yy + 66, BLUE, "black", alpha=min(1, (ei - 0.6) / 0.2), anchor="rm")
+        elif ty == "chart":
+            st = beat["_chart"]
+            ch, meta, candles = st["chart"], st["meta"], st["candles"]
+            d = ImageDraw.Draw(im)
+            txt(im, "XAUUSD  ·  15 MIN", 26, 100, 640, (130, 128, 134), "bold", anchor="lm")
+            for g in range(4):
+                yy = ch.y0 + (ch.y1 - ch.y0) * g / 3
+                d.line([(ch.x0, yy), (ch.x1, yy)], fill=(238, 236, 232, 255), width=2)
+            dr = c.get("draw")
+            k1 = (meta[dr] + 1) if isinstance(dr, str) else (dr or len(candles))
+            k0 = beat.get("_k0", 0)
+            k = k0 + (k1 - k0) * ease(e / max(0.4, D * 0.5))
+            ch.draw(d, k, grid=False)
+            m = c.get("measure")
+            if m and e > D * 0.35:
+                em = e - D * 0.35
+                i0, i1 = meta[m["from"]], meta[m["to"]]
+                xa, xb = ch.x(i0), ch.x(i1)
+                ya, yb = ch.y(candles[i0][3]), ch.y(candles[i1][3])
+                p = ease(em / 0.9)
+                ybp = ya + (yb - ya) * p; xbp = xa + (xb - xa) * p
+                col = COLS.get(m.get("col", "red"), RED)
+                lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+                dl.rectangle([min(xa, xbp), min(ya, ybp), max(xa, xbp), max(ya, ybp)], fill=col + (46,), outline=col + (220,), width=3)
+                im.alpha_composite(lay)
+                txtv = m["text"]
+                num = "".join(ch_ for ch_ in txtv if ch_.isdigit() or ch_ == ".")
+                if num:
+                    v = float(num) * p
+                    txtv = txtv.replace(num, f"{v:,.2f}" if "." in num else f"{v:,.0f}")
+                G.paste_center(im, S.pill_img(txtv, WHITE, col, 40, 26), (xa + xbp) / 2, min(ya, ybp) - 50)
+        elif ty == "equation":
+            parts = c["parts"]
+            col = COLS.get(c.get("col", "red"), RED)
+            for i, p in enumerate(parts):
+                ei = e - 0.2 - i * 0.7
+                if ei < 0:
+                    continue
+                last = i == len(parts) - 1
+                k = eob(ei / 0.35)
+                G.paste_center(im, G.text_img([(p, col if last else INK)], F("black", 92 if last else 72), shadow=False),
+                               540, 760 + i * 150, scale=0.6 + 0.4 * k, alpha=min(1, ei / 0.2))
+        elif ty == "series":
+            n, of = c.get("part", 1), c.get("of", 5)
+            d = ImageDraw.Draw(im)
+            txt(im, c.get("label", "GOLD BASICS"), 34, 540, 770, (120, 118, 124), "bold", alpha=min(1, e / 0.3))
+            x0, x1, y = 170, 910, 900
+            d.line([(x0, y), (x1, y)], fill=(225, 222, 216, 255), width=8)
+            prog = (n - 1 + ease(e / 1.0)) / (of - 1) if of > 1 else 1
+            d.line([(x0, y), (x0 + (x1 - x0) * min(1, prog), y)], fill=BLUE + (255,), width=8)
+            for i in range(of):
+                x = x0 + (x1 - x0) * i / (of - 1)
+                on = i < n
+                rr_ = 26 if i == n - 1 else 16
+                d.ellipse([x - rr_, y - rr_, x + rr_, y + rr_], fill=(BLUE if on else (225, 222, 216)) + (255,), outline=WHITE + (255,), width=5)
+                txt(im, f"PART {i + 1}", 24, x, y + 58, INK if i == n - 1 else (150, 148, 152), "bold")
+            if e > 0.8:
+                G.paste_center(im, S.pill_img("TODAY", WHITE, BLUE, 30, 20), x0 + (x1 - x0) * (n - 1) / (of - 1), y - 70, scale=eob((e - 0.8) / 0.3))
+            if e > 1.4 and n < of:
+                G.paste_center(im, S.pill_img("NEXT: FOLLOW", WHITE, INK, 30, 20), x0 + (x1 - x0) * n / (of - 1) + 40, y + 125, scale=eob((e - 1.4) / 0.3))
+        elif ty == "rules":
+            items = c["items"]; nn = len(items)
+            Dn = max(0.5, D - 0.8)
+            k = sum(1 for i in range(nn) if lt >= 0.35 + Dn * (0.1 + 0.85 * i / nn))
+            cardim = light_rules(c["title"], items, k if lt < Dn + 0.5 else None)
+            G.paste_center(im, cardim, 540, 900 + (1 - eob(e / 0.45)) * 160, alpha=min(1, e / 0.25))
+        elif ty == "save":
+            k = eob(e / 0.4)
+            txt(im, c.get("text", "SAVE THIS"), 96, 540, 870, INK, "black", alpha=min(1, e / 0.25))
+            if c.get("sub"):
+                txt(im, c["sub"], 38, 540, 980, (110, 108, 116), "bold", alpha=ease((e - 0.4) / 0.3))
+    return im
+
+
+def light_rules(title, items, shown=None, w=940):
+    fi = F("bold", 46); ft = F("black", 50); fn = F("black", 38)
+    lines = [wrap(it.split(), fi, w - 200) for it in items]
+    h = 150 + sum(len(l) * 60 + 34 for l in lines) + 20
+    im = Image.new("RGBA", (w + 30, h + 30), (0, 0, 0, 0))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([12, 22, w + 12, h + 22], radius=34, fill=(0, 0, 0, 40))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w, h], radius=34, fill=WHITE + (255,))
+    d.text((60, 70), title, font=ft, fill=INK + (255,), anchor="lm")
+    y = 150
+    for n, wl in enumerate(lines, 1):
+        on = shown is None or n <= shown
+        cur = shown is not None and n == shown
+        a = 255 if on else 70
+        d.ellipse([60, y, 124, y + 64], fill=(BLUE if on else (210, 208, 212)) + (255,))
+        d.text((92, y + 32), str(n), font=fn, fill=WHITE + (255,), anchor="mm")
+        for j, ln in enumerate(wl):
+            d.text((154, y + 32 + j * 60), " ".join(ln), font=fi, fill=(BLUE if cur else INK) + (a,), anchor="lm")
+        y += len(wl) * 60 + 34
+    return im
+
+
+# ------------------------------------------------------------------ kinetic top text
+def top_text(im, beat, lt, words_t, theme):
+    """Small kinetic line (spoken words go grey -> ink) and the big headline below it."""
+    dark = theme == "dark"
+    ink = (245, 245, 247) if dark else INK
+    grey = (95, 95, 102) if dark else GREY
+    # current chunk of up to 7 words
+    chunk = None
+    for ch in words_t:
+        if ch["s"] - 0.05 <= lt < ch["e"] + 0.15:
+            chunk = ch
+    if chunk is None and words_t:
+        chunk = words_t[0] if lt < words_t[0]["s"] else words_t[-1]
+    f = F("bold", 44)
+    if chunk:
+        lines = wrap(chunk["w"], f, 900)
+        y = 330
+        idx = 0
+        d = ImageDraw.Draw(im)
+        for ln in lines:
+            tw = d.textlength(" ".join(ln), font=f)
+            x = 540 - tw / 2
+            for w in ln:
+                spoken = lt >= chunk["ts"][idx]
+                d.text((x, y), w, font=f, fill=(ink if spoken else grey) + (255,), anchor="lm")
+                x += d.textlength(w + " ", font=f); idx += 1
+            y += 56
+    head = beat.get("head")
+    if head:
+        a = ease(lt / 0.3)
+        rich_line(im, head, 92, 540, 470, ink, RED if beat.get("accent", "red") == "red" else COLS[beat["accent"]], "black", alpha=a)
+
+
+# ------------------------------------------------------------------ main
+def render_explain(spec, voice):
+    beats = spec["beats"]
+    spans, t = [], 0.25
+    for bt, (_, _, dur, cap) in zip(beats, voice):
+        d = dur + bt.get("hold", 0.3)
+        spans.append([t if spans else 0.0, t + d, bt, dur, cap]); t += d
+    total = t + 0.4
+    # word timings per beat (chunks of up to 7 words), relative to beat start
+    for sp in spans:
+        s0, e0, bt, dur, cap = sp
+        voice_start = 0.25 if s0 == 0.0 else 0.0
+        words = [w for w in (cap or bt["vo"]).replace("*", "").split() if w]
+        wts = [len(w) + 2 for w in words]; tot = sum(wts) or 1
+        tt = voice_start + 0.05; ts = []
+        for wt in wts:
+            ts.append(tt); tt += dur * wt / tot
+        chunks = []
+        for i in range(0, len(words), 7):
+            cw = words[i:i + 7]; cts = ts[i:i + 7]
+            chunks.append({"w": cw, "ts": cts, "s": cts[0], "e": (ts[i + 7] if i + 7 < len(ts) else voice_start + dur)})
+        bt["_words"] = chunks
+    if spec.get("path"):
+        candles, meta = G.path_candles(spec["path"], spec.get("seed", 4))
+        ch = G.Chart(candles, (110, 690, 970, 1200))
+        k = 0
+        for _, _, bt, _, _ in spans:
+            if any(c["type"] == "chart" for c in bt.get("show", [])):
+                bt["_chart"] = {"chart": ch, "meta": meta, "candles": candles}
+                bt["_k0"] = k
+                dr = next(c for c in bt["show"] if c["type"] == "chart").get("draw")
+                k = (meta[dr] + 1) if isinstance(dr, str) else (dr or len(candles))
+    fr = S.Frame()
+    prev = {}
+    keys = []
+    for i, sp in enumerate(spans):
+        keys.append(set(json.dumps(c, sort_keys=True) for c in sp[2].get("show", [])))
+
+    def frame(tt):
+        idx = next((i for i, sp in enumerate(spans) if tt < sp[1]), len(spans) - 1)
+        s0, e0, bt, dur, cap = spans[idx]
+        lt = tt - s0
+        theme = bt.get("theme", "light")
+        (bg_dark if theme == "dark" else bg_light)(fr.ctx, tt)
+        prev_keys = keys[idx - 1] if idx > 0 and spans[idx - 1][2].get("theme", "light") == theme else set()
+        im = draw_components(fr, bt, lt, e0 - s0, prev_keys, theme)
+        top_text(im, bt, lt, bt["_words"], theme)
+        if spec.get("foot") and theme == "light":
+            txt(im, spec["foot"], 26, 540, 1420, (140, 138, 144), "bold")
+        # dark -> light: paper wipes up from the bottom
+        if idx > 0 and spans[idx - 1][2].get("theme", "light") != theme and lt < 0.35:
+            p = ease(lt / 0.35)
+            prev_im = Image.new("RGBA", (W, H), (5, 5, 8, 255) if theme == "light" else PAPER + (255,))
+            cut = int(H * (1 - p))
+            im.paste(prev_im.crop((0, 0, W, cut)), (0, 0))
+        handle = G.HANDLES.get(spec.get("lang", "en"), "")
+        txt(im, handle, 24, 540, 1612, (150, 148, 152) if theme == "light" else (120, 120, 126), "bold", alpha=0.7)
+        return im
+
+    ticks = [sp[0] for sp in spans[1:]]
+    return frame, total, ticks

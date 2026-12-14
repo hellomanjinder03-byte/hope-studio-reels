@@ -355,10 +355,13 @@ def render(spec, out, tmp="/tmp/goldreel"):
         voice = file_voice(spec["voice_files"], lines, tmp)
     else:
         voice = make_voice(lines, lang, tmp)
-    if spec["format"] in ("lesson", "story"):
+    if spec["format"] in ("lesson", "story", "explain"):
         if spec["format"] == "story":
             import story
             frame, total, ticks = story.render_story(spec, voice)
+        elif spec["format"] == "explain":
+            import explain
+            frame, total, ticks = explain.render_explain(spec, voice)
         else:
             frame, total, ticks = render_lesson(spec, voice)
         # place each voice line at its beat start
@@ -378,7 +381,7 @@ def render(spec, out, tmp="/tmp/goldreel"):
     for k in range(int(total * FPS)):
         t = k / FPS
         im = frame(t)
-        cur = next(((ws, a) for s, e, ws, a in track if s <= t < e), None)
+        cur = next(((ws, a) for s, e, ws, a in track if s <= t < e), None) if spec["format"] != "explain" else None
         if cur:
             key = (" ".join(cur[0]), cur[1])
             if key not in cap_cache:
