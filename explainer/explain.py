@@ -269,7 +269,7 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
         elif ty == "cards":
             rows = c["rows"]
             y0 = 640 if not c.get("title") else 720
-            for i, (l, r) in enumerate(rows):
+            for i, row in enumerate(rows):
                 ei = e - i * 0.55
                 if ei < 0:
                     continue
@@ -281,8 +281,9 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                 if ei > 0.6:
                     k2 = eob((ei - 0.6) / 0.35)
                     card(ctx, 620 + (1 - k2) * 80, yy, 390, 130, a=min(1, (ei - 0.6) / 0.2))
-                if c.get("left_icon") and ei > 0.1:
-                    tri(ctx, 70 - (1 - k) * 300 + 58, yy + 66, c["left_icon"] == "up")
+                icon = (rows[i][2] if len(rows[i]) > 2 else c.get("left_icon"))
+                if icon and ei > 0.1:
+                    tri(ctx, 70 - (1 - k) * 300 + 58, yy + 66, icon == "up")
         elif ty == "chart":
             card(ctx, 60, 600, 960, 640, a=min(1, e / 0.25))
         elif ty == "equation":
@@ -327,14 +328,15 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             y0 = 640 if not c.get("title") else 720
             if c.get("title"):
                 txt(im, c["title"], 34, 540, 660, (120, 118, 124), "bold", alpha=min(1, e / 0.3), track=0)
-            for i, (l, r) in enumerate(rows):
+            for i, row in enumerate(rows):
+                l, r = row[0], row[1]
                 ei = e - i * 0.55
                 if ei < 0:
                     continue
                 k = eob(ei / 0.4)
                 yy = y0 + i * 170
                 lx = 70 - (1 - k) * 300
-                off = 50 if c.get("left_icon") else 0
+                off = 50 if (len(row) > 2 or c.get("left_icon")) else 0
                 txt(im, l, 54, lx + 32 + off, yy + 66, INK, "black", alpha=min(1, ei / 0.2), anchor="lm")
                 if ei > 0.6:
                     s = r
@@ -346,7 +348,7 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                         except ValueError:
                             pass
                     k2 = eob((ei - 0.6) / 0.35)
-                    txt(im, s, 58, 620 + (1 - k2) * 80 + 360, yy + 66, BLUE, "black", alpha=min(1, (ei - 0.6) / 0.2), anchor="rm")
+                    txt(im, s, 58, 620 + (1 - k2) * 80 + 360, yy + 66, (RED if r.startswith("-") else GREEN if r.startswith("+") else BLUE), "black", alpha=min(1, (ei - 0.6) / 0.2), anchor="rm")
         elif ty == "chart":
             st = beat["_chart"]
             ch, meta, candles = st["chart"], st["meta"], st["candles"]

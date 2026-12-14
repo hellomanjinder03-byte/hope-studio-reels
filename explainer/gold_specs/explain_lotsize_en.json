@@ -42,66 +42,77 @@
      "text": "-$200",
      "col": "red",
      "count": true,
-     "sub": "Gold only moved $20"
+     "sub": "But gold only moved $20"
     }
    ],
-   "vo": "Gold moved just twenty dollars against you, and your account lost two hundred. Here's exactly why."
+   "vo": "Gold only moved twenty dollars. So why did your account lose two hundred? Let's break it down."
   },
   {
    "theme": "light",
-   "head": "GOLD BASICS *PART 1*",
-   "show": [
-    {
-     "type": "series",
-     "part": 1,
-     "of": 5,
-     "label": "GOLD BASICS SERIES"
-    }
-   ],
-   "vo": "This is part one of gold basics. Follow so you don't miss part two."
-  },
-  {
-   "theme": "light",
-   "head": "1 LOT = *100 OUNCES*",
+   "head": "WHAT IS A *LOT*?",
    "accent": "blue",
    "show": [
     {
      "type": "goldbar",
      "label": "XAUUSD",
-     "badge": "1 LOT = 100 OZ"
+     "badge": "1 LOT = 100 OUNCES"
     }
    ],
-   "vo": "On gold, one standard lot is one hundred ounces. So every one dollar move is worth one hundred dollars to you."
+   "vo": "When you trade gold, a lot is simply how much gold you're holding. One full lot means you hold one hundred ounces."
   },
   {
    "theme": "light",
-   "head": "WHAT A *$1 MOVE* PAYS",
+   "head": "1 LOT, PRICE MOVES *$1*",
    "accent": "blue",
    "show": [
     {
      "type": "cards",
-     "left_icon": "up",
+     "title": "HOLDING 100 OUNCES",
      "rows": [
       [
-       "1.00 LOT",
+       "PRICE +$1",
+       "+$100",
+       "up"
+      ],
+      [
+       "PRICE -$1",
+       "-$100",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "So if gold goes up one dollar, a hundred ounces make you a hundred dollars. If it drops one dollar, you lose a hundred."
+  },
+  {
+   "theme": "light",
+   "head": "SMALLER LOT, *SMALLER* MOVES",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "EVERY $1 GOLD MOVES",
+     "rows": [
+      [
+       "1 LOT = 100 oz",
        "$100"
       ],
       [
-       "0.10 LOT",
+       "0.1 LOT = 10 oz",
        "$10"
       ],
       [
-       "0.01 LOT",
+       "0.01 LOT = 1 oz",
        "$1"
       ]
      ]
     }
    ],
-   "vo": "Smaller lots scale down. Zero point one lot is ten dollars for every one dollar move. Zero point zero one is just one dollar."
+   "vo": "Smaller lots hold less gold. Point one lot is ten ounces, so ten dollars for every dollar gold moves. Point zero one lot is one ounce, just one dollar."
   },
   {
    "theme": "light",
-   "head": "MEASURE THE *MOVE*",
+   "head": "NOW, YOUR *TRADE*",
    "show": [
     {
      "type": "chart",
@@ -114,54 +125,55 @@
      }
     }
    ],
-   "vo": "Now measure the move. From this top to this low, gold dropped twenty dollars."
+   "vo": "Now your trade. You used point one lot, and gold fell twenty dollars, from here to here."
   },
   {
    "theme": "light",
-   "head": "YOUR *REAL* RISK",
+   "head": "THAT'S YOUR *$200*",
    "show": [
     {
      "type": "equation",
      "parts": [
-      "$20 MOVE",
-      "x $10 PER $1",
+      "GOLD FELL $20",
+      "x $10 EACH DOLLAR",
       "= -$200"
      ],
      "col": "red"
     }
    ],
-   "vo": "Twenty dollars, times ten dollars per dollar at zero point one lot. That's two hundred dollars gone."
+   "vo": "Twenty dollars down, times ten dollars for each dollar. That's your two hundred dollar loss."
   },
   {
    "theme": "light",
-   "head": "SIZE IT *RIGHT*",
+   "head": "PICK THE *RIGHT* LOT",
    "accent": "blue",
    "show": [
     {
      "type": "rules",
      "title": "BEFORE EVERY TRADE",
      "items": [
-      "Measure your stop distance in $",
-      "Decide your max loss",
-      "Max loss / distance = $ per $1",
-      "Pick the lot that matches"
+      "How far is your stop? e.g. $20",
+      "Most you'll lose? e.g. $20",
+      "$20 / $20 = $1 per dollar",
+      "$1 per dollar = 0.01 lot"
      ]
     }
    ],
-   "vo": "So before every trade. First, measure your stop distance in dollars. Second, decide the most you're willing to lose. Third, divide that loss by the distance. That's what each one dollar move can be worth, so pick the lot that matches.",
+   "vo": "So before every trade, do this. First, check how far your stop is. Say twenty dollars. Second, decide the most you're okay losing. Say twenty dollars. Third, divide them. That's one dollar per dollar gold moves, which means point zero one lot.",
    "hold": 1.0
   },
   {
    "theme": "light",
-   "head": "",
+   "head": "GOLD BASICS *PART 1*",
    "show": [
     {
-     "type": "save",
-     "text": "SAVE THIS",
-     "sub": "Send it to a friend who trades too big"
+     "type": "series",
+     "part": 1,
+     "of": 5,
+     "label": "SAVE THIS, FOLLOW FOR PART 2"
     }
    ],
-   "vo": "Save this, and send it to a friend who trades too big.",
+   "vo": "Save this for your next trade, and follow for part two.",
    "hold": 0.8
   }
  ]
