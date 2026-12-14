@@ -196,6 +196,13 @@ def push_voice(media_id, spec):
     return d
 
 
+def AI_LABEL(igid):
+    """Every reel has an AI voiceover, so Meta requires the AI info label. The Composio tool has no
+    is_ai_generated field, so the flag rides on the URL: .../<igid>/media?is_ai_generated=true#
+    (the # drops the rest of the tool's path). Verified 14 Dec 2026: is_ai_generated comes back true."""
+    return f"{igid}/media?is_ai_generated=true#"
+
+
 def reel_container(page, caption, video_url, cover_offset_ms=600):
     """Create the Instagram reel container from a public mp4 URL (jsDelivr link to the reel-videos branch).
     Checks the username first. Returns ("CONTAINER", id) or an error tuple."""
@@ -203,21 +210,7 @@ def reel_container(page, caption, video_url, cover_offset_ms=600):
     info, e = _run("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username"}, acc)
     if (info or {}).get("data", {}).get("username") != uname:
         return ("STOP wrong account", info, e)
-    # AI info label (Meta requires it for reels with an AI voiceover). The Composio tool has no
-    # is_ai_generated field, so use a raw request when the raw route is signed in as this page.
-    try:
-        me, pe = proxy_execute("GET", "https://graph.instagram.com/v24.0/me", "instagram",
-                               query_params={"fields": "id,username"})
-        if not pe and (me or {}).get("username") == uname:
-            r, pe = proxy_execute("POST", f"https://graph.instagram.com/v24.0/{igid}/media", "instagram",
-                                  body={"media_type": "REELS", "video_url": video_url, "caption": caption,
-                                        "share_to_feed": True, "thumb_offset": cover_offset_ms,
-                                        "is_ai_generated": True})
-            if not pe and (r or {}).get("id"):
-                return ("CONTAINER", r["id"])
-    except Exception:
-        pass
-    cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": igid, "media_type": "REELS", "video_url": video_url,
+    cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": AI_LABEL(igid), "media_type": "REELS", "video_url": video_url,
                                                    "caption": caption, "share_to_feed": True,
                                                    "thumb_offset": cover_offset_ms}, acc)
     if e:

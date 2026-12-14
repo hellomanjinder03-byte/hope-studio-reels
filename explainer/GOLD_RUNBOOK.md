@@ -58,3 +58,7 @@ How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day
    On "ERR publish", check recent_posts(page) before retrying so nothing posts twice.
 3. Record each permalink in that item's "posted" (clone the repo in the shell, edit explainer/gold_queue.json, commit, push).
 4. Queue empty for a page: post nothing and say so. Never make or render reels in a poster run.
+
+## AI label
+Every reel has an AI voiceover, so Meta requires the "AI info" label. reel_container() and newsreel.publish_reel()
+add it automatically (AI_LABEL in pipeline.py). Never create a reel container without it.

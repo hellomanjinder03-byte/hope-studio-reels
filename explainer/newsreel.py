@@ -522,7 +522,7 @@ def publish_reel(page, caption, mp4):
     with contextlib.redirect_stdout(_io.StringIO()):
         r, e = upload_local_file(mp4)  # noqa: F821
     vf = {"name": os.path.basename(mp4), "mimetype": "video/mp4", "s3key": r["s3key"]}
-    cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": igid, "media_type": "REELS", "video_file": vf,
+    cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": AI_LABEL(igid), "media_type": "REELS", "video_file": vf,
                                                     "caption": caption, "share_to_feed": True, "thumb_offset": 400}, acc)  # noqa: F821
     if e:
         return ("ERR container", str(e)[:300])
