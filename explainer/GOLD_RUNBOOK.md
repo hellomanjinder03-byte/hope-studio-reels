@@ -1,0 +1,60 @@
+# XAU Explained: daily runbook
+
+Pages (Composio Instagram accounts, always pass the account, never the default):
+* xau   = @xauexplained       (English, UK and UAE traders)       account instagram_vamp-cheth
+* xauhi = @xauexplainedhindi  (Hinglish, India and Gulf traders)   account instagram_doer-bande
+Both are mapped in pipeline.py ACC, so reel_container("xau", ...) and reel_container("xauhi", ...) work.
+
+Repo: hellomanjinder03-byte/hope-studio-reels (main has the code, reel-videos branch hosts the mp4s).
+Git commits end with the session trailer the task gives you, if any.
+
+## A. STUDIO run (once a day, makes the day's reels, posts nothing)
+
+How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day. Each lesson = 1 English + 1 Hindi reel.
+
+1. Clone the repo, `cd explainer`. Read GOLD_TOPICS.md (formula, audience, topic list) and list gold_specs/ to see which topics are done
+   (file names like fake_breakout_en.json). Never repeat a topic. When the list runs out, invent new ones at the same level.
+   If today has a big scheduled gold event (US CPI, NFP, FOMC, PCE; check with one quick web search), make ONE of the lessons
+   about how that event moves gold and how to stay safe on that day. Teaching only, no prediction.
+2. Write each lesson as a spec. Study gold_specs/sweep_en.json and gold_specs/fake_breakout_en.json first and copy their style.
+   * Audience: they already trade and know candles and stop loss, but still lose. Simple words, real depth: always explain the
+     hidden WHY (who is on the other side, where the orders sit), then the trade plan (entry, stop, what to wait for).
+   * Title: max 2 lines, about 36 characters, *stars* around the 1 or 2 gold words. Check with
+     `python3 -c "import goldreel as g; print(g.title_img('...').size)"`: height must be 338 (2 lines).
+   * 5 or 6 beats: hook pain, hidden why, show it on the chart, trade plan, rules card, CTA. 25 to 40 seconds in English.
+   * Chart: use "path" (see path_candles in goldreel.py) to draw the exact setup. Segments {"n","to","name"} and wick candles
+     {"wick":"down"|"up","to","close","name"}. Levels take a price number or a meta name (name_p, name_hi, name_lo, name_x);
+     use "above": true when candles sit just under the line, "side": "right" to put the label on the right.
+     Tags take "dy" to move them down if they cover a line. Arrows: {"at":"last","dir":"up"|"down"}.
+   * Rules card: 3 or 4 items, each under about 34 characters so each fits one line.
+   * Last beat: {"cta": {"save": true}} and a voice line like "Save this, and send it to a trader who ...". Do not
+     promise a free guide (no ManyChat yet).
+   * Hindi spec: same chart and beats, "lang": "hi". "vo" in Devanagari (for the voice), "cap" in Hinglish Roman script
+     (on screen), Hinglish title, notes and rules. Keep trading words in English (stop loss, wick, breakout, entry).
+   * No buy or sell calls, no live price targets, no "guaranteed", no hyphens or dashes in any on screen text.
+3. Render each: `python3 goldreel.py gold_specs/<topic>_en.json /tmp/gold_out/<topic>_en.mp4` (about 2 to 3 minutes each,
+   one per command). The first render installs the voice model, give it time.
+   Check every reel: extract frames at 3 s, the tag beat, the rules beat and the last second
+   (`ffmpeg -ss T -i X -frames:v 1 f.png`), join them into one sheet and LOOK at it with the Read tool. Fix overlaps
+   (title over chart, labels over candles, card over caption, anything past x 930 or under y 1480) and re-render.
+4. Commit the specs to main (explainer/gold_specs/). Commit the mp4s to the reel-videos branch as xau/<topic>.mp4 and
+   xauhi/<topic>.mp4 (`git fetch origin reel-videos:refs/remotes/origin/reel-videos`, worktree, push). Note the commit sha.
+5. Write the captions and add one queue item per lesson to explainer/gold_queue.json on main (append, keep order):
+   {"id": "<topic>", "sha": "<reel-videos sha>", "pages": {"xau": {"video": "xau/<topic>.mp4", "caption": "..."},
+    "xauhi": {"video": "xauhi/<topic>.mp4", "caption": "..."}}, "posted": {}}
+   Caption: a hook line ending with 👇, 2 or 3 short lines of the why, the rules as a numbered list, then
+   "Save this ... and send it to ...", then "Education only, not financial advice." (Hindi: "Sirf education ke liye,
+   financial advice nahi."), then 8 hashtags (#xauusd #goldtrading ... ; Hindi adds #tradinghindi #forextradingindia).
+   No hyphens or em dashes anywhere.
+6. Commit and push. Done.
+
+## B. POSTER run (several times a day, posts the next reel on each page)
+
+1. Workbench: `import requests; exec(requests.get("https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/explainer/pipeline.py").text); setup()`
+2. Load the queue: `requests.get("https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/explainer/gold_queue.json").json()`
+   For each page in ["xau", "xauhi"]: the first item whose "posted" has no entry for that page.
+   URL = https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/<sha>/<video>
+   `print(reel_container(page, caption, URL))` then `print(reel_finish(page, CID))` (call reel_finish again on WAIT).
+   On "ERR publish", check recent_posts(page) before retrying so nothing posts twice.
+3. Record each permalink in that item's "posted" (clone the repo in the shell, edit explainer/gold_queue.json, commit, push).
+4. Queue empty for a page: post nothing and say so. Never make or render reels in a poster run.
