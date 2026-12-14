@@ -337,7 +337,10 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                 yy = y0 + i * 170
                 lx = 70 - (1 - k) * 300
                 off = 50 if (len(row) > 2 or c.get("left_icon")) else 0
-                txt(im, l, 54, lx + 32 + off, yy + 66, INK, "black", alpha=min(1, ei / 0.2), anchor="lm")
+                fs = 54
+                while fs > 30 and ImageDraw.Draw(im).textlength(l, font=F("black", fs)) > 400 - 56 - off:
+                    fs -= 2
+                txt(im, l, fs, lx + 32 + off, yy + 66, INK, "black", alpha=min(1, ei / 0.2), anchor="lm")
                 if ei > 0.6:
                     s = r
                     num = "".join(ch for ch in r if ch.isdigit() or ch == ".")

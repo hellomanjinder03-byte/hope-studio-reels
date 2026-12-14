@@ -176,5 +176,15 @@
    "vo": "Save this for your next trade, and follow for part two.",
    "hold": 0.8
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_lotsize_en_v2_0.mp3",
+  "media/gold_voice/explain_lotsize_en_v2_1.mp3",
+  "media/gold_voice/explain_lotsize_en_v2_2.mp3",
+  "media/gold_voice/explain_lotsize_en_v2_3.mp3",
+  "media/gold_voice/explain_lotsize_en_v2_4.mp3",
+  "media/gold_voice/explain_lotsize_en_v2_5.mp3",
+  "media/gold_voice/explain_lotsize_en_v2_6.mp3",
+  "media/gold_voice/explain_lotsize_en_v2_7.mp3"
  ]
 }
