@@ -355,8 +355,12 @@ def render(spec, out, tmp="/tmp/goldreel"):
         voice = file_voice(spec["voice_files"], lines, tmp)
     else:
         voice = make_voice(lines, lang, tmp)
-    if spec["format"] == "lesson":
-        frame, total, ticks = render_lesson(spec, voice)
+    if spec["format"] in ("lesson", "story"):
+        if spec["format"] == "story":
+            import story
+            frame, total, ticks = story.render_story(spec, voice)
+        else:
+            frame, total, ticks = render_lesson(spec, voice)
         # place each voice line at its beat start
         t, fixed = 0.25, []
         for b, (_, pth, dur, cap) in zip(spec["beats"], voice):
@@ -379,6 +383,11 @@ def render(spec, out, tmp="/tmp/goldreel"):
             key = (" ".join(cur[0]), cur[1])
             if key not in cap_cache:
                 cap_cache[key] = caption_img(cur[0], cur[1], lang)
+                if spec["format"] == "story":  # dark backing so captions read over the character
+                    ci = cap_cache[key]
+                    bk = Image.new("RGBA", (ci.width + 40, ci.height + 16), (0, 0, 0, 0))
+                    ImageDraw.Draw(bk).rounded_rectangle([0, 0, bk.width - 1, bk.height - 1], radius=22, fill=(10, 10, 14, 200))
+                    bk.alpha_composite(ci, (20, 8)); cap_cache[key] = bk
             paste_center(im, cap_cache[key], W / 2, 1385)
         p.stdin.write(im.convert("RGB").tobytes())
     p.stdin.close(); p.wait()

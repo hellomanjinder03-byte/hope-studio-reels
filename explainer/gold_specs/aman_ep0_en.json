@@ -1,0 +1,56 @@
+{
+ "format": "story",
+ "lang": "en",
+ "beats": [
+  {
+   "scene": "sky",
+   "number": "30",
+   "vo": "Quick question. If you had just thirty days to learn gold trading from zero, could you do it?"
+  },
+  {
+   "scene": "room",
+   "name": "AMAN",
+   "sub": "22, FIRST JOB",
+   "pose": "wave",
+   "expr": "happy",
+   "vo": "Meet Aman. Twenty two, just finished college, first job. He opened a gold chart for the first time, and understood nothing."
+  },
+  {
+   "scene": "jargon",
+   "vo": "Everyone on YouTube said something different. Stop loss, liquidity, order blocks. His head was spinning."
+  },
+  {
+   "scene": "board",
+   "title": [
+    "30 DAYS",
+    "GOLD FROM ZERO"
+   ],
+   "pills": [
+    "1 IDEA A DAY",
+    "1 REAL CHART",
+    "1 SIMPLE RULE"
+   ],
+   "vo": "So Aman made a decision. Thirty days, thirty lessons. One simple idea a day, on a real chart, with one rule you can use the same day."
+  },
+  {
+   "scene": "together",
+   "labels": [
+    "AMAN",
+    "YOU"
+   ],
+   "day_label": "DAY 0 / 30",
+   "vo": "And you learn right alongside him, from zero. No big words, everything in plain English."
+  },
+  {
+   "scene": "climb",
+   "goal": 30,
+   "vo": "One step up every day. And by day thirty, you'll look at a chart and actually understand what's going on."
+  },
+  {
+   "scene": "follow",
+   "card_top": "TOMORROW",
+   "vo": "So follow now, because Day 1 starts tomorrow.",
+   "hold": 1.0
+  }
+ ]
+}

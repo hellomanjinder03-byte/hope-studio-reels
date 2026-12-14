@@ -1,0 +1,63 @@
+{
+ "format": "story",
+ "lang": "hi",
+ "beats": [
+  {
+   "scene": "sky",
+   "number": "30",
+   "vo": "एक सवाल। अगर तुम्हारे पास सिर्फ़ तीस दिन हों, गोल्ड ट्रेडिंग ज़ीरो से सीखने के लिए, तो क्या तुम सीख पाओगे?",
+   "cap": "Ek sawaal. Agar tumhare paas sirf 30 din hon, gold trading zero se seekhne ke liye, toh kya tum seekh paoge?"
+  },
+  {
+   "scene": "room",
+   "name": "AMAN",
+   "sub": "22 SAAL",
+   "pose": "wave",
+   "expr": "happy",
+   "vo": "मिलो अमन से। बाईस साल का, कॉलेज ख़त्म, पहली नौकरी। उसने पहली बार गोल्ड का चार्ट खोला, और कुछ समझ नहीं आया।",
+   "cap": "Milo Aman se. 22 saal ka, college khatam, pehli naukri. Usne pehli baar gold ka chart khola, aur kuch samajh nahi aaya."
+  },
+  {
+   "scene": "jargon",
+   "vo": "यूट्यूब पर हर कोई अलग बात बोल रहा था। स्टॉप लॉस, लिक्विडिटी, ऑर्डर ब्लॉक। दिमाग़ ही घूम गया।",
+   "cap": "YouTube pe har koi alag baat bol raha tha. Stop loss, liquidity, order block. Dimaag hi ghoom gaya."
+  },
+  {
+   "scene": "board",
+   "title": [
+    "30 DIN",
+    "GOLD FROM ZERO"
+   ],
+   "pills": [
+    "ROZ 1 CONCEPT",
+    "1 REAL CHART",
+    "1 SIMPLE RULE"
+   ],
+   "vo": "तो अमन ने फ़ैसला किया। तीस दिन, तीस लेसन। हर दिन एक सिंपल चीज़, असली चार्ट पर, और एक रूल जो तुम उसी दिन यूज़ कर सको।",
+   "cap": "Toh Aman ne faisla kiya. 30 din, 30 lessons. Har din ek simple cheez, asli chart pe, aur ek rule jo tum usi din use kar sako."
+  },
+  {
+   "scene": "together",
+   "labels": [
+    "AMAN",
+    "TUM"
+   ],
+   "day_label": "DAY 0 / 30",
+   "vo": "और तुम भी उसके साथ सीखोगे, बिल्कुल ज़ीरो से। कोई भारी शब्द नहीं, सब आसान भाषा में।",
+   "cap": "Aur tum bhi uske saath seekhoge, bilkul zero se. Koi bhaari shabd nahi, sab aasaan bhasha mein."
+  },
+  {
+   "scene": "climb",
+   "goal": 30,
+   "vo": "हर दिन एक सीढ़ी ऊपर। और तीसवें दिन तक, तुम चार्ट देखकर समझोगे कि असल में हो क्या रहा है।",
+   "cap": "Har din ek seedhi upar. Aur 30ve din tak, tum chart dekhkar samjhoge ki asal mein ho kya raha hai."
+  },
+  {
+   "scene": "follow",
+   "card_top": "KAL",
+   "vo": "तो फॉलो कर लो, क्योंकि कल से डे वन शुरू है।",
+   "cap": "Toh follow kar lo, kyunki kal se Day 1 shuru hai.",
+   "hold": 1.0
+  }
+ ]
+}
