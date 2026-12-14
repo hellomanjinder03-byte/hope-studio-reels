@@ -19,7 +19,14 @@ Rules here override style habits in the runbooks, but never override safety, acc
 
 ## Gold pages (xau, xauhi)
 - 14 Dec: owner feedback. Teach real value, explain like to a friend, step by step endings. Hindi voice = ElevenLabs Brian.
-- Too new for numbers yet; the review fills this in from the first reels.
+- 15 Dec data (2 followers each): every reel got its test batch of about 100 to 180 viewers, then stopped. Skip rate 54 to
+  81%, average watch 4.7 to 7.8 s on 45 to 58 s reels, so Instagram stopped pushing them. Best: the Aman trailer
+  (lowest skip 38 to 54%, 7 to 8 s watched, most shares 2 to 4 and saves). Worst: plain chart lesson openings (78 to 81% skip).
+  Three English reels posted in the same minute: two of them got only 4 and 9 views. Never post two reels within 3 hours.
+- DO: the first second must move and ask: Aman (or a big red/green candle) on screen at frame 1 with a pain question
+  as the title ("Why does gold hit YOUR stop first?"), not an empty chart drawing slowly.
+- DO: chart lessons 25 to 35 s (cut words, keep the why and the rules). Story episodes may run 40 to 50 s.
+- DO: put the payoff early: show the result (the trap, the loss, the number) in the first 3 s, then explain why.
 - IDEA (owner reference 14 Dec, @the_wolf.trader, 25K likes, 1.7K comments): "6 candle patterns" cheat sheet.
   Clean chart, one pattern every ~8 s built candle by candle, a dashed box with tiny labels ("long wick", "small body"),
   a curved arrow showing what price did next, and a checklist of all patterns at the bottom that ticks as each is done.
