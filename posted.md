@@ -22,6 +22,7 @@
 | 2026-12-11 19:00 | Turn this on | Your reel speaks 14 languages: switch on Translate voices with Meta AI, pick languages and lip sync, see views by language in insights (music: house) | reels/2026-12-11-1900-reel-languages.mp4 | https://www.instagram.com/reel/Dg0AJycvbJI/ |
 | 2026-12-12 19:00 | Client chats (format 1) | Skit: client says the reel is perfect, just 3 small changes: music, script and video. Fix: approve the script before filming, agree two rounds of edits in writing (music: pop) | reels/2026-12-12-1900-three-small-changes.mp4 | https://www.instagram.com/reel/Dg2lMnGJRR6/ (NOT LIVE: published 12 Dec, gone from the account by 13 Dec, cause unknown; do not re-post without the owner's yes) |
 | 2026-12-13 19:00 | AI tutorial demo (format 1) | Win back old clients: upload a sheet of clients not seen in two months to ChatGPT, one prompt writes each a personal WhatsApp, send one by one (keyword: CLIENTS, music: house) | reels/2026-12-13-1900-win-back-clients.mp4 | https://www.instagram.com/reel/Dg5Jojuud_r/ |
+| 2026-12-14 19:01 | AI tutorial demo (format 1) | Arabic and English menu from one photo: upload a menu or price list photo to the free Gemini app, one prompt makes a bilingual table with AED prices, an Arabic speaker checks it before printing (keyword: MENU, music: lofi) | reels/2026-12-14-1900-arabic-menu.mp4 | https://www.instagram.com/reel/Dg7ud0hAXyg/ |
 
 # Weekly numbers
 Filled in every Sunday (see README, Weekly review). Read only from Instagram insights.
