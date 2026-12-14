@@ -1,0 +1,30 @@
+{
+ "page": "nz",
+ "media_dir": "20261215-nz-barrett-reel",
+ "scenes": [
+  {
+   "photo": 0,
+   "focus": 0.15,
+   "head": "Beauden Barrett is leaving",
+   "vo": "Beauden Barrett is leaving New Zealand rugby."
+  },
+  {
+   "photo": 1,
+   "focus": 0.5,
+   "head": "Off to Bristol Bears",
+   "vo": "The All Blacks star has signed with Bristol Bears in England, reportedly on a two year deal."
+  },
+  {
+   "photo": 2,
+   "focus": 0.3,
+   "head": "But not until 2027",
+   "vo": "He's thirty five, and he won't go until after the twenty twenty seven Rugby World Cup."
+  },
+  {
+   "photo": 3,
+   "focus": 0.5,
+   "head": "One last World Cup",
+   "vo": "Until then, he says nothing changes. He's still a Blue and an All Black."
+  }
+ ]
+}
