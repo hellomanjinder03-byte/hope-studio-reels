@@ -1,0 +1,188 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "path": [
+  {
+   "start": 102
+  },
+  {
+   "n": 4,
+   "to": 103.2,
+   "name": "pre",
+   "noise": 0.25
+  },
+  {
+   "n": 1,
+   "to": 103.4,
+   "name": "top",
+   "noise": 0.05
+  },
+  {
+   "n": 7,
+   "to": 83.4,
+   "name": "bottom",
+   "noise": 0.9
+  },
+  {
+   "n": 3,
+   "to": 85,
+   "name": "end",
+   "noise": 0.5
+  }
+ ],
+ "seed": 5,
+ "foot": "Zyada tar brokers: 1 lot = 100 oz gold. Apna broker check karo.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "WHY $200 LOSS *HUA*?",
+   "show": [
+    {
+     "type": "big",
+     "text": "-$200",
+     "col": "red",
+     "count": true,
+     "sub": "Gold sirf $20 hila"
+    }
+   ],
+   "vo": "गोल्ड सिर्फ़ बीस डॉलर हिला। तो तुम्हारे अकाउंट से दो सौ डॉलर क्यों गए? चलो समझते हैं।",
+   "cap": "Gold sirf 20 dollar hila. Toh tumhare account se 200 dollar kyun gaye? Chalo samajhte hain."
+  },
+  {
+   "theme": "light",
+   "head": "LOT *KYA* HAI?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "goldbar",
+     "label": "XAUUSD",
+     "badge": "1 LOT = 100 OUNCES"
+    }
+   ],
+   "vo": "जब तुम गोल्ड ट्रेड करते हो, तो लॉट बस ये है कि तुम कितना गोल्ड पकड़े हुए हो। एक पूरा लॉट मतलब सौ औंस।",
+   "cap": "Jab tum gold trade karte ho, toh lot bas ye hai ki tum kitna gold pakde hue ho. Ek poora lot matlab 100 ounce."
+  },
+  {
+   "theme": "light",
+   "head": "1 LOT, PRICE *$1* HILA",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "100 OUNCE PAKDE HUE",
+     "rows": [
+      [
+       "PRICE +$1",
+       "+$100",
+       "up"
+      ],
+      [
+       "PRICE -$1",
+       "-$100",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "तो अगर गोल्ड एक डॉलर ऊपर गया, सौ औंस पर तुम्हें सौ डॉलर मिले। अगर एक डॉलर गिरा, तो सौ डॉलर गए।",
+   "cap": "Toh agar gold 1 dollar upar gaya, 100 ounce pe tumhe 100 dollar mile. Agar 1 dollar gira, toh 100 dollar gaye."
+  },
+  {
+   "theme": "light",
+   "head": "CHHOTA LOT, *CHHOTI* MOVE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "GOLD KE HAR $1 PE",
+     "rows": [
+      [
+       "1 LOT = 100 oz",
+       "$100"
+      ],
+      [
+       "0.1 LOT = 10 oz",
+       "$10"
+      ],
+      [
+       "0.01 LOT = 1 oz",
+       "$1"
+      ]
+     ]
+    }
+   ],
+   "vo": "छोटे लॉट में कम गोल्ड होता है। पॉइंट वन लॉट मतलब दस औंस, तो हर डॉलर पर दस डॉलर। पॉइंट ज़ीरो वन लॉट मतलब एक औंस, बस एक डॉलर।",
+   "cap": "Chhote lot mein kam gold hota hai. 0.1 lot matlab 10 ounce, toh har dollar pe 10 dollar. 0.01 lot matlab 1 ounce, bas 1 dollar."
+  },
+  {
+   "theme": "light",
+   "head": "AB TUMHARA *TRADE*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "bottom",
+     "measure": {
+      "from": "top",
+      "to": "bottom",
+      "text": "-$20.00",
+      "col": "red"
+     }
+    }
+   ],
+   "vo": "अब तुम्हारा ट्रेड। तुमने पॉइंट वन लॉट लिया, और गोल्ड यहाँ से यहाँ तक बीस डॉलर गिरा।",
+   "cap": "Ab tumhara trade. Tumne 0.1 lot liya, aur gold yahan se yahan tak 20 dollar gira."
+  },
+  {
+   "theme": "light",
+   "head": "YAHI HAI *$200*",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "GOLD $20 GIRA",
+      "x $10 HAR DOLLAR",
+      "= -$200"
+     ],
+     "col": "red"
+    }
+   ],
+   "vo": "बीस डॉलर नीचे, गुणा हर डॉलर के दस डॉलर। यही है तुम्हारा दो सौ डॉलर का लॉस।",
+   "cap": "20 dollar neeche, guna har dollar ke 10 dollar. Yahi hai tumhara 200 dollar ka loss."
+  },
+  {
+   "theme": "light",
+   "head": "SAHI LOT *CHUNO*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "HAR TRADE SE PEHLE",
+     "items": [
+      "Stop kitna door? e.g. $20",
+      "Max loss kitna? e.g. $20",
+      "$20 / $20 = $1 per dollar",
+      "$1 per dollar = 0.01 lot"
+     ]
+    }
+   ],
+   "vo": "तो हर ट्रेड से पहले ये करो। पहला, देखो तुम्हारा स्टॉप कितना दूर है, मान लो बीस डॉलर। दूसरा, तय करो तुम ज़्यादा से ज़्यादा कितना खो सकते हो, मान लो बीस डॉलर। तीसरा, दोनों को भाग करो। एक डॉलर प्रति डॉलर, यानी पॉइंट ज़ीरो वन लॉट।",
+   "hold": 1.0,
+   "cap": "Toh har trade se pehle ye karo. Pehla, dekho tumhara stop kitna door hai, maan lo 20 dollar. Doosra, tay karo tum zyada se zyada kitna kho sakte ho, maan lo 20 dollar. Teesra, dono ko divide karo. 1 dollar per dollar, yaani 0.01 lot."
+  },
+  {
+   "theme": "light",
+   "head": "GOLD BASICS *PART 1*",
+   "show": [
+    {
+     "type": "series",
+     "part": 1,
+     "of": 5,
+     "label": "SAVE KARO, PART 2 KE LIYE FOLLOW"
+    }
+   ],
+   "vo": "इसे अगले ट्रेड के लिए सेव करो, और पार्ट टू के लिए फॉलो करो।",
+   "hold": 0.8,
+   "cap": "Ise agle trade ke liye save karo, aur Part 2 ke liye follow karo."
+  }
+ ]
+}
