@@ -30,6 +30,8 @@ ACC = {
     "uae": ("instagram_voile-uncall", "28853850970961316", "emiratesexplained"),
     "de": ("instagram_weeda-blader", "29409155158710973", "deutschlanderklaert"),
     "nz": ("instagram_inter-tshi", "29586520624313637", "kiwiexplained"),
+    "xau": ("instagram_vamp-cheth", "28427641153578633", "xauexplained"),
+    "xauhi": ("instagram_doer-bande", "29461616033498526", "xauexplainedhindi"),
 }
 
 
