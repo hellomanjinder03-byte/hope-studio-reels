@@ -221,6 +221,20 @@ def make_voice(lines, lang, tmp):
     return out
 
 
+def file_voice(files, lines, tmp):
+    """Use one audio file per line (mp3 or wav). Paths are relative to this folder."""
+    import soundfile as sf
+    import newsreel
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = []
+    for i, (f, ln) in enumerate(zip(files, lines)):
+        src = f if os.path.isabs(f) else os.path.join(here, f)
+        wav = f"{tmp}/fv_{i}.wav"
+        newsreel.sh([newsreel.ffmpeg(), "-y", "-loglevel", "error", "-i", src, "-ar", "24000", "-ac", "1", wav])
+        out.append((ln["t"], wav, sf.info(wav).duration, ln.get("cap") or ln["vo"]))
+    return out
+
+
 def word_track(voice):
     """[(start, end, words, active_index)] chunks of up to 4 words, one entry per spoken word."""
     track = []
@@ -337,7 +351,10 @@ def render(spec, out, tmp="/tmp/goldreel"):
     import newsreel
     newsreel.tts_setup(background=False)
     lines = spec.get("lines") or [{"t": 0, "vo": b["vo"], "cap": b.get("cap")} for b in spec["beats"]]
-    voice = make_voice(lines, lang, tmp)
+    if spec.get("voice_files"):  # prerecorded lines (e.g. Microsoft Hindi voice made in the workbench)
+        voice = file_voice(spec["voice_files"], lines, tmp)
+    else:
+        voice = make_voice(lines, lang, tmp)
     if spec["format"] == "lesson":
         frame, total, ticks = render_lesson(spec, voice)
         # place each voice line at its beat start
