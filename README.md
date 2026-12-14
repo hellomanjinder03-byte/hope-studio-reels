@@ -4,6 +4,8 @@ Faceless animated reels for @hopestudio.uae. 1 a day at 7 pm Dubai. Fully automa
 
 This runbook was updated on 12 Dec 2026 (demo style). It wins over anything older in the routine prompt about formats, length or the look. Posting, account, voice and music rules in the routine prompt still apply.
 
+**Before choosing a topic or writing anything, read explainer/LEARNINGS.md (updated every morning from real numbers) and follow the rules for your page.**
+
 ## The strategy (updated 12 Dec 2026)
 Goal (owner, 12 Dec 2026): FOLLOWERS first. The page stays faceless: our 3D robot mascot is the host, the voice is the free AI voice.
 Owner's call on 12 Dec 2026, after studying a reel he liked (@theagentbro_, "ChatGPT can call 10,000 leads"): switch to result first tutorials. Show a money or time result for a Dubai business, then demo exactly how to get it, then a comment keyword trigger.

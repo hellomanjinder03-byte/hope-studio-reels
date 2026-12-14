@@ -12,6 +12,8 @@ Four local Instagram explainer pages in the style of @merkytv ("the world explai
 Goal: be the FIRST page in the country to explain the newest, most talked about, most shareable story.
 Every post must make someone think "I have to send this to my friend". Sends and saves grow the page.
 
+**Before choosing a topic or writing anything, read explainer/LEARNINGS.md (updated every morning from real numbers) and follow the rules for your page.**
+
 ## 1. Find the topic (most important step)
 
 Freshness rule: the story must have broken or moved in the last 24 hours (ideally the last 6), or be a

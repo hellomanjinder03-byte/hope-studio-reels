@@ -8,6 +8,8 @@ Both are mapped in pipeline.py ACC, so reel_container("xau", ...) and reel_conta
 Repo: hellomanjinder03-byte/hope-studio-reels (main has the code, reel-videos branch hosts the mp4s).
 Git commits end with the session trailer the task gives you, if any.
 
+**Before choosing a topic or writing anything, read explainer/LEARNINGS.md (updated every morning from real numbers) and follow the rules for your page.**
+
 ## A. STUDIO run (once a day, makes the day's reels, posts nothing)
 
 How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day. Each lesson = 1 English + 1 Hindi reel.
