@@ -390,6 +390,42 @@ def render(spec, out, tmp="/tmp/goldreel"):
 #    {"vo": "...", "rules": {"title": "HOW TO SPOT IT", "items": ["...", "...", "..."]}},
 #    {"vo": "...", "cta": {"save": true, "keyword": "SWEEP"}}]}
 
+def path_candles(path, seed=4):
+    """Any setup from key points. path: list of segments, each either
+    {"n": 8, "to": 103.0, "name": "high1", "noise": 0.3}  -> n candles drifting to price "to"
+    {"wick": "down", "to": 96.0, "close": 100.0, "name": "sweep"} -> one candle with a long wick to "to"
+    meta[name] = candle index; name_p = closing price; name_hi / name_lo = highest high / lowest low of the segment;
+    for wick candles name_x = wick extreme. Start price via {"start": 100} as the first item."""
+    rnd = random.Random(seed)
+    c, meta, p = [], {}, 100.0
+    for seg in path:
+        if "start" in seg:
+            p = float(seg["start"]); continue
+        nm = seg.get("name")
+        if "wick" in seg:
+            o, cl, x = p, float(seg.get("close", p)), float(seg["to"])
+            if seg["wick"] == "down":
+                c.append([o, max(o, cl) + 0.15, x, cl])
+            else:
+                c.append([o, x, min(o, cl) - 0.15, cl])
+            p = cl
+            if nm:
+                meta[nm] = len(c) - 1; meta[nm + "_p"] = cl; meta[nm + "_x"] = x
+            continue
+        n, to, nz = int(seg.get("n", 6)), float(seg["to"]), float(seg.get("noise", 0.3))
+        a = len(c)
+        for k in range(n):
+            tgt = p + (to - p) / (n - k)
+            cl = to if k == n - 1 else tgt + rnd.gauss(0, nz)
+            hi = max(p, cl) + abs(rnd.gauss(0, nz * 0.8)); lo = min(p, cl) - abs(rnd.gauss(0, nz * 0.8))
+            c.append([p, hi, lo, cl]); p = cl
+        if nm:
+            meta[nm] = len(c) - 1; meta[nm + "_p"] = to
+            meta[nm + "_hi"] = max(x[1] for x in c[a:]); meta[nm + "_lo"] = min(x[2] for x in c[a:])
+    meta["last"] = len(c) - 1
+    return c, meta
+
+
 def preset_candles(name, seed=4):
     """Candles plus named points (meta) for lessons. Prices are illustrative, not real levels."""
     rnd = random.Random(seed)
@@ -498,8 +534,13 @@ def title_img(title, maxw=900):
 
 def render_lesson(spec, voice):
     lang = spec.get("lang", "en")
-    candles, meta = preset_candles(spec.get("preset", "sweep"), spec.get("seed", 4))
-    chart = Chart(candles, (90, 640, 860, 1230))
+    if spec.get("path"):
+        candles, meta = path_candles(spec["path"], spec.get("seed", 4))
+    else:
+        candles, meta = preset_candles(spec.get("preset", "sweep"), spec.get("seed", 4))
+    def price(v):
+        return meta[v] if isinstance(v, str) else float(v)
+    chart = Chart(candles, (90, 720, 820, 1250))
     wm = text_img([(HANDLES[lang], (170, 172, 180))], font("bold", 28), shadow=False)
     title = title_img(spec["title"])
     bg = background()
@@ -534,7 +575,10 @@ def render_lesson(spec, voice):
         if "cta" in b:
             kw = b["cta"].get("keyword")
             item["cta1"] = text_img([("SAVE THIS", GOLD)], font("anton", 120))
-            sub = (f"Comment {kw} for the free guide" if lang == "en" else f"Comment karo {kw}, free guide DM mein") if kw else ""
+            if kw and b["cta"].get("guide"):  # only once ManyChat DMs are live
+                sub = f"Comment {kw} for the free guide" if lang == "en" else f"Comment karo {kw}, free guide DM mein"
+            else:
+                sub = "Send it to a trader who needs it" if lang == "en" else "Kisi trader dost ko bhejo"
             item["cta2"] = text_img([(sub, WHITE)], font("bold", 46)) if sub else None
         if "level" in b:
             lv = b["level"]
@@ -543,7 +587,7 @@ def render_lesson(spec, voice):
             item["lv_note"] = text_img([(lv.get("note", ""), WHITE)], font("bold", 34)) if lv.get("note") else None
         if "zone" in b:
             z = b["zone"]
-            item["zone"] = (chart.y(meta[z["top"]]), chart.y(meta[z["bottom"]]),
+            item["zone"] = (chart.y(price(z["top"])), chart.y(price(z["bottom"])),
                             chart.x(meta.get(z.get("from"), 0)) - chart.step / 2, chart.x0 + (chart.x1 - chart.x0))
             item["zone_label"] = text_img([(z["label"], GOLD)], font("anton", 40), shadow=False)
         pre.append(item)
@@ -579,16 +623,20 @@ def render_lesson(spec, voice):
                 continue
             e = t - it["s"]
             if "lv_y" in it:
-                paste_center(im, it["lv_label"], chart.x0 + it["lv_label"].width / 2, it["lv_y"] + 34, alpha=ease(e / 0.3))
+                right = it["b"]["level"].get("side") == "right"
+                dy = -30 if it["b"]["level"].get("above") else 34
+                lx = chart.x1 - it["lv_label"].width / 2 if right else chart.x0 + it["lv_label"].width / 2
+                paste_center(im, it["lv_label"], lx, it["lv_y"] + dy, alpha=ease(e / 0.3))
                 if it["lv_note"] is not None:
-                    paste_center(im, it["lv_note"], chart.x0 + 380, it["lv_y"] + 34, alpha=ease((e - 0.4) / 0.3))
+                    nx = chart.x1 - it["lv_label"].width - 30 - it["lv_note"].width / 2 if right else chart.x0 + it["lv_label"].width + 30 + it["lv_note"].width / 2
+                    paste_center(im, it["lv_note"], nx, it["lv_y"] + dy, alpha=ease((e - 0.4) / 0.3))
             if "zone_label" in it:
                 y0, y1, x0, x1 = it["zone"]
                 paste_center(im, it["zone_label"], x0 + it["zone_label"].width / 2 + 6, y0 - 26, alpha=ease(e / 0.3))
             rules_on = any("rules" in x and t >= x["s"] for x in pre)
             if "tag" in it and not rules_on and (t < it["e"] or it["b"]["tag"].get("stay")):
-                i = pt(it["b"]["tag"]["at"]); x = chart.x(i); y = chart.y(candles[i][2]) + 70
-                paste_center(im, it["tag"], min(x, 860 - it["tag"].width / 2), y, scale=0.6 + 0.4 * ease_out_back(e / 0.35))
+                i = pt(it["b"]["tag"]["at"]); x = chart.x(i); y = chart.y(candles[i][2]) + 70 + it["b"]["tag"].get("dy", 0)
+                paste_center(im, it["tag"], min(x, 900 - it["tag"].width / 2), y, scale=0.6 + 0.4 * ease_out_back(e / 0.35))
             if "arrow" in it["b"] and t < it["e"] + 99:
                 i = pt(it["b"]["arrow"].get("at", "last")); x, y = chart.x(i), chart.y(candles[i][3])
                 if "arr" not in it:
