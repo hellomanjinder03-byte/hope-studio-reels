@@ -1,0 +1,30 @@
+{
+ "page": "uk",
+ "media_dir": "20261214-uk-aj-bell-hack-reel",
+ "scenes": [
+  {
+   "photo": 1,
+   "focus": 0.3,
+   "head": "AJ Bell has been hacked",
+   "vo": "A J Bell, the investment platform, has just been hit by a cyber attack."
+  },
+  {
+   "photo": 0,
+   "focus": 0.35,
+   "head": "Second platform in a week",
+   "vo": "Hackers saw some customers' details, days after Hargreaves Lansdown was hit too."
+  },
+  {
+   "photo": 2,
+   "focus": 0.35,
+   "head": "Investments are safe",
+   "vo": "A J Bell says money and investments are safe, and it's emailing anyone affected."
+  },
+  {
+   "photo": 3,
+   "focus": 0.3,
+   "head": "Watch out for scam calls",
+   "vo": "If someone calls about it, hang up and contact A J Bell yourself."
+  }
+ ]
+}
