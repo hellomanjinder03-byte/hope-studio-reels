@@ -52,5 +52,14 @@
    "vo": "So follow now, because Day 1 starts tomorrow.",
    "hold": 1.0
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/aman_ep0_en_0.mp3",
+  "media/gold_voice/aman_ep0_en_1.mp3",
+  "media/gold_voice/aman_ep0_en_2.mp3",
+  "media/gold_voice/aman_ep0_en_3.mp3",
+  "media/gold_voice/aman_ep0_en_4.mp3",
+  "media/gold_voice/aman_ep0_en_5.mp3",
+  "media/gold_voice/aman_ep0_en_6.mp3"
  ]
 }

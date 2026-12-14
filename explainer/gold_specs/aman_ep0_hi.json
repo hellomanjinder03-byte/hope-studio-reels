@@ -59,5 +59,14 @@
    "cap": "Toh follow kar lo, kyunki kal se Day 1 shuru hai.",
    "hold": 1.0
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/aman_ep0_hi_0.mp3",
+  "media/gold_voice/aman_ep0_hi_1.mp3",
+  "media/gold_voice/aman_ep0_hi_2.mp3",
+  "media/gold_voice/aman_ep0_hi_3.mp3",
+  "media/gold_voice/aman_ep0_hi_4.mp3",
+  "media/gold_voice/aman_ep0_hi_5.mp3",
+  "media/gold_voice/aman_ep0_hi_6.mp3"
  ]
 }
