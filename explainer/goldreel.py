@@ -336,9 +336,18 @@ def render(spec, out, tmp="/tmp/goldreel"):
     lang = spec.get("lang", "en")
     import newsreel
     newsreel.tts_setup(background=False)
-    voice = make_voice(spec["lines"], lang, tmp)
+    lines = spec.get("lines") or [{"t": 0, "vo": b["vo"], "cap": b.get("cap")} for b in spec["beats"]]
+    voice = make_voice(lines, lang, tmp)
+    if spec["format"] == "lesson":
+        frame, total, ticks = render_lesson(spec, voice)
+        # place each voice line at its beat start
+        t, fixed = 0.25, []
+        for b, (_, pth, dur, cap) in zip(spec["beats"], voice):
+            fixed.append((t, pth, dur, cap)); t += dur + b.get("hold", 0.35)
+        voice = fixed
+    else:
+        frame, total, ticks = FORMATS[spec["format"]](spec, None)
     track = word_track(voice)
-    frame, total, ticks = FORMATS[spec["format"]](spec, None)
     cap_cache = {}
     FF = newsreel.ffmpeg()
     vid = f"{tmp}/gold_video.mp4"
@@ -364,6 +373,248 @@ def render(spec, out, tmp="/tmp/goldreel"):
                  "-movflags", "+faststart", out], timeout=600)
     print("REEL", out, round(total, 1), "s")
     return out
+
+
+
+
+# ================================================================== LESSON format (value first)
+# A spec is a list of beats. Each beat has a voice line ("vo", optional "cap" for on screen text) and chart
+# actions that start with it. Timing comes from the voice: each beat lasts as long as its line (+ "hold").
+#
+# {"format": "lesson", "lang": "en", "preset": "sweep", "seed": 4,
+#  "title": "Why gold hits your *stop loss* first",
+#  "beats": [
+#    {"vo": "...", "draw": 30, "level": {"at": "low", "label": "EQUAL LOWS", "note": "Stops sit here"}},
+#    {"vo": "...", "draw": 31, "tag": {"at": "sweep", "text": "STOP LOSS HIT", "col": "red"}},
+#    {"vo": "...", "draw": 42, "arrow": {"at": "last", "dir": "up"}},
+#    {"vo": "...", "rules": {"title": "HOW TO SPOT IT", "items": ["...", "...", "..."]}},
+#    {"vo": "...", "cta": {"save": true, "keyword": "SWEEP"}}]}
+
+def preset_candles(name, seed=4):
+    """Candles plus named points (meta) for lessons. Prices are illustrative, not real levels."""
+    rnd = random.Random(seed)
+    c, meta = [], {}
+    def bar(o, close, wick_up=0.35, wick_dn=0.35):
+        hi = max(o, close) + abs(rnd.gauss(0, wick_up)); lo = min(o, close) - abs(rnd.gauss(0, wick_dn))
+        c.append([o, hi, lo, close]); return close
+    p = 100.0
+    if name == "sweep":
+        for i in range(6):
+            p = bar(p, p - 0.45 + rnd.gauss(0, 0.3))
+        L = p - 0.8
+        for i in range(20):  # range with equal lows at L
+            o = p
+            if i % 5 == 4:
+                close = L + 0.25 + abs(rnd.gauss(0, 0.15)); hi = max(o, close) + 0.2; lo = L - rnd.uniform(0, 0.08)
+                c.append([o, hi, lo, close]); p = close
+            else:
+                tgt = L + 2.3 + rnd.gauss(0, 0.6)
+                p = bar(o, o + (tgt - o) * 0.5 + rnd.gauss(0, 0.3), 0.3, 0.2)
+                if c[-1][2] < L + 0.15:
+                    c[-1][2] = L + 0.15 + rnd.uniform(0, 0.2)
+        meta["low"] = L
+        o = p; lo = L - 2.3; close = L + 0.9
+        c.append([o, max(o, close) + 0.2, lo, close]); p = close
+        meta["sweep"] = len(c) - 1
+        for i in range(7):
+            p = bar(p, p + 0.62 + rnd.gauss(0, 0.3), 0.4, 0.2)
+        meta["last"] = len(c) - 1
+    elif name == "fvg":
+        for i in range(14):
+            p = bar(p, p + rnd.gauss(0, 0.5))
+        a = len(c)
+        p = bar(p, p + 3.6, 0.2, 0.2)          # big impulse candle
+        p = bar(p, p + 0.8, 0.3, 0.1)
+        meta["gap_top"] = c[a + 1][2]; meta["gap_bottom"] = c[a - 1][1]; meta["impulse"] = a
+        for i in range(8):
+            p = bar(p, p - 0.45 + rnd.gauss(0, 0.25))
+        meta["fill"] = len(c) - 1
+        for i in range(8):
+            p = bar(p, p + 0.7 + rnd.gauss(0, 0.3))
+        meta["last"] = len(c) - 1
+    else:
+        c = gen_candles(40, seed, name); meta["last"] = len(c) - 1
+    return c, meta
+
+
+def rules_card(title, items, w=900):
+    ft, fi, fn = font("anton", 64), font("bold", 44), font("anton", 52)
+    tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    lines = []
+    for it in items:
+        words, cur, wrapped = it.split(), [], []
+        for wd in words:
+            if cur and tmp.textlength(" ".join(cur + [wd]), font=fi) > w - 170:
+                wrapped.append(" ".join(cur)); cur = [wd]
+            else:
+                cur.append(wd)
+        wrapped.append(" ".join(cur)); lines.append(wrapped)
+    h = 150 + sum(len(l) * 58 + 34 for l in lines) + 30
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=36, fill=(16, 16, 20, 245), outline=GOLD + (255,), width=3)
+    d.text((50, 36), title, font=ft, fill=GOLD + (255,))
+    y = 140
+    for n, wrapped in enumerate(lines, 1):
+        d.ellipse([50, y + 2, 110, y + 62], fill=GOLD + (255,))
+        nt = str(n); d.text((80 - d.textlength(nt, font=fn) / 2, y - 3), nt, font=fn, fill=(12, 12, 14, 255))
+        for j, ln in enumerate(wrapped):
+            d.text((140, y + 4 + j * 58), ln, font=fi, fill=WHITE + (255,))
+        y += len(wrapped) * 58 + 34
+    return im
+
+
+def tag_img(text, col):
+    f = font("anton", 46)
+    tw = ImageDraw.Draw(Image.new("RGBA", (10, 10))).textlength(text, font=f)
+    im = Image.new("RGBA", (int(tw + 60), 84), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, im.width - 1, 83], radius=20, fill=col + (255,))
+    d.text((30, 8), text, font=f, fill=WHITE + (255,))
+    return im
+
+
+def title_img(title, maxw=900):
+    f = font("anton", 104)
+    tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    toks = []
+    for part in __import__("re").split(r"(\*[^*]+\*)", title.upper()):
+        if part:
+            toks += [(w, part.startswith("*")) for w in part.strip("*").split()]
+    lines, cur = [], []
+    for t in toks:
+        if cur and tmp.textlength(" ".join(w for w, _ in cur + [t]), font=f) > maxw:
+            lines.append(cur); cur = [t]
+        else:
+            cur.append(t)
+    lines.append(cur)
+    imgs = [text_img([(w, GOLD if a else WHITE) for w, a in ln], f) for ln in lines]
+    out = Image.new("RGBA", (max(i.width for i in imgs), sum(i.height - 18 for i in imgs) + 18), (0, 0, 0, 0))
+    y = 0
+    for i in imgs:
+        out.alpha_composite(i, ((out.width - i.width) // 2, y)); y += i.height - 18
+    return out
+
+
+def render_lesson(spec, voice):
+    lang = spec.get("lang", "en")
+    candles, meta = preset_candles(spec.get("preset", "sweep"), spec.get("seed", 4))
+    chart = Chart(candles, (90, 640, 860, 1230))
+    wm = text_img([(HANDLES[lang], (170, 172, 180))], font("bold", 28), shadow=False)
+    title = title_img(spec["title"])
+    bg = background()
+    # beat timeline from voice lengths
+    beats, t = [], 0.25
+    for b, (_, _, dur, _) in zip(spec["beats"], voice):
+        beats.append((t, t + dur + b.get("hold", 0.35), b)); t += dur + b.get("hold", 0.35)
+    total = t + 0.6
+    def pt(at):
+        if at == "low":
+            return None
+        i = meta.get(at, at) if not isinstance(at, int) else at
+        return i
+    # pre render overlays
+    pre = []
+    prev_draw = 0
+    for s, e, b in beats:
+        item = {"s": s, "e": e, "b": b, "from": prev_draw}
+        if "draw" in b:
+            dv = b["draw"]
+            if isinstance(dv, int):
+                item["to"] = dv
+            elif dv.endswith("_pre"):
+                item["to"] = meta[dv[:-4]]
+            else:
+                item["to"] = meta.get(dv, len(candles) - 1) + 1
+            prev_draw = item["to"]
+        if "tag" in b:
+            item["tag"] = tag_img(b["tag"]["text"], RED if b["tag"].get("col", "red") == "red" else GREEN)
+        if "rules" in b:
+            item["rules"] = rules_card(b["rules"]["title"], b["rules"]["items"])
+        if "cta" in b:
+            kw = b["cta"].get("keyword")
+            item["cta1"] = text_img([("SAVE THIS", GOLD)], font("anton", 120))
+            sub = (f"Comment {kw} for the free guide" if lang == "en" else f"Comment karo {kw}, free guide DM mein") if kw else ""
+            item["cta2"] = text_img([(sub, WHITE)], font("bold", 46)) if sub else None
+        if "level" in b:
+            lv = b["level"]
+            item["lv_y"] = chart.y(meta[lv["at"]] if isinstance(lv["at"], str) else lv["at"])
+            item["lv_label"] = text_img([(lv["label"], GOLD)], font("anton", 40), shadow=False)
+            item["lv_note"] = text_img([(lv.get("note", ""), WHITE)], font("bold", 34)) if lv.get("note") else None
+        if "zone" in b:
+            z = b["zone"]
+            item["zone"] = (chart.y(meta[z["top"]]), chart.y(meta[z["bottom"]]),
+                            chart.x(meta.get(z.get("from"), 0)) - chart.step / 2, chart.x0 + (chart.x1 - chart.x0))
+            item["zone_label"] = text_img([(z["label"], GOLD)], font("anton", 40), shadow=False)
+        pre.append(item)
+
+    def frame(t):
+        im = bg.copy()
+        paste_center(im, wm, W / 2, SAFE_TOP + 4)
+        paste_center(im, title, W / 2, 420 + title.height / 2 - 60, scale=0.75 + 0.25 * ease_out_back((t - 0.05) / 0.4),
+                     alpha=ease(t / 0.2))
+        # candles visible
+        k = 0
+        for it in pre:
+            if "to" in it and t >= it["s"]:
+                dur = max(0.6, min(it["e"] - it["s"], 0.5 + 0.12 * (it["to"] - it["from"])))
+                k = it["from"] + (it["to"] - it["from"]) * ease((t - it["s"]) / dur)
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        for it in pre:  # levels and zones stay once shown
+            if t < it["s"]:
+                continue
+            a = ease((t - it["s"]) / 0.4)
+            if "lv_y" in it:
+                y = it["lv_y"]; x_end = chart.x0 + (chart.x1 - chart.x0) * a
+                for x in range(int(chart.x0), int(x_end), 26):
+                    d.line([(x, y), (min(x + 14, x_end), y)], fill=GOLD + (230,), width=4)
+            if "zone" in it:
+                y0, y1, x0, x1 = it["zone"]
+                d.rectangle([x0, y0, x0 + (x1 - x0) * a, y1], fill=GOLD + (int(60 * a),), outline=GOLD + (int(200 * a),), width=2)
+        chart.draw(d, k)
+        im.alpha_composite(layer)
+        for it in pre:
+            if t < it["s"]:
+                continue
+            e = t - it["s"]
+            if "lv_y" in it:
+                paste_center(im, it["lv_label"], chart.x0 + it["lv_label"].width / 2, it["lv_y"] + 34, alpha=ease(e / 0.3))
+                if it["lv_note"] is not None:
+                    paste_center(im, it["lv_note"], chart.x0 + 380, it["lv_y"] + 34, alpha=ease((e - 0.4) / 0.3))
+            if "zone_label" in it:
+                y0, y1, x0, x1 = it["zone"]
+                paste_center(im, it["zone_label"], x0 + it["zone_label"].width / 2 + 6, y0 - 26, alpha=ease(e / 0.3))
+            rules_on = any("rules" in x and t >= x["s"] for x in pre)
+            if "tag" in it and not rules_on:
+                i = pt(it["b"]["tag"]["at"]); x = chart.x(i); y = chart.y(candles[i][2]) + 70
+                paste_center(im, it["tag"], min(x, 860 - it["tag"].width / 2), y, scale=0.6 + 0.4 * ease_out_back(e / 0.35))
+            if "arrow" in it["b"] and t < it["e"] + 99:
+                i = pt(it["b"]["arrow"].get("at", "last")); x, y = chart.x(i), chart.y(candles[i][3])
+                if "arr" not in it:
+                    it["arr"] = arrow_layer(x + 20, y, it["b"]["arrow"].get("dir", "up") == "up", 110)
+                arr = it["arr"]
+                im.alpha_composite(_fade(arr, ease(e / 0.3)))
+        for it in pre:
+            cta_on = any("cta1" in x and t >= x["s"] for x in pre)
+            if "rules" in it and t >= it["s"] and not cta_on:
+                e = t - it["s"]
+                dim = Image.new("RGBA", (W, H), (0, 0, 0, int(150 * ease(e / 0.3))))
+                im.alpha_composite(dim)
+                card = it["rules"]
+                paste_center(im, card, W / 2, 1010 + (1 - ease_out_back(e / 0.45)) * 200, alpha=ease(e / 0.25))
+            if "cta1" in it and t >= it["s"]:
+                e = t - it["s"]
+                im.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(215 * ease(e / 0.3)))))
+                paste_center(im, it["cta1"], W / 2, 900, scale=0.7 + 0.3 * ease_out_back(e / 0.4), alpha=ease(e / 0.2))
+                if it["cta2"] is not None:
+                    paste_center(im, it["cta2"], W / 2, 1040, alpha=ease((e - 0.3) / 0.3))
+        return im
+
+    return frame, total, []
+
+
+FORMATS["lesson"] = None  # handled in render()
 
 
 if __name__ == "__main__":
