@@ -16,7 +16,8 @@
      "sub": "Zero se pehle real gold trade tak"
     }
    ],
-   "vo": "अगर मुझे गोल्ड ट्रेडिंग फिर से ज़ीरो से सीखनी हो, तो मैं बिल्कुल इसी ऑर्डर में सीखूँगा। छह स्टेप्स। इसे सेव कर लो।"
+   "vo": "अगर मुझे गोल्ड ट्रेडिंग फिर से ज़ीरो से सीखनी हो, तो मैं बिल्कुल इसी ऑर्डर में सीखूँगा। छह स्टेप्स। इसे सेव कर लो।",
+   "cap": "Agar mujhe gold trading phir se zero se seekhni ho, toh main bilkul isi order mein seekhunga. 6 steps. Ise save kar lo."
   },
   {
    "theme": "light",
@@ -42,7 +43,8 @@
      ]
     }
    ],
-   "vo": "स्टेप एक, बेसिक्स। तीन शब्द सीखो। लॉट मतलब तुम कितना गोल्ड पकड़े हो। पिप मतलब प्राइस का सबसे छोटा स्टेप। स्प्रेड वो है जो ब्रोकर हर ट्रेड पर लेता है।"
+   "vo": "स्टेप एक, बेसिक्स। तीन शब्द सीखो। लॉट मतलब तुम कितना गोल्ड पकड़े हो। पिप मतलब प्राइस का सबसे छोटा स्टेप। स्प्रेड वो है जो ब्रोकर हर ट्रेड पर लेता है।",
+   "cap": "Step 1, basics. Teen shabd seekho. Lot matlab tum kitna gold pakde ho. Pip matlab price ka sabse chhota step. Spread wo hai jo broker har trade par leta hai."
   },
   {
    "theme": "light",
@@ -59,7 +61,8 @@
      "col": "red"
     }
    ],
-   "vo": "स्टेप दो, किसी भी स्ट्रेटेजी से पहले रिस्क। एक ट्रेड में कभी एक परसेंट से ज़्यादा मत गँवाओ। हज़ार डॉलर के अकाउंट पर, बस दस डॉलर।"
+   "vo": "स्टेप दो, किसी भी स्ट्रेटेजी से पहले रिस्क। एक ट्रेड में कभी एक परसेंट से ज़्यादा मत गँवाओ। हज़ार डॉलर के अकाउंट पर, बस दस डॉलर।",
+   "cap": "Step 2, kisi bhi strategy se pehle risk. Ek trade mein kabhi 1 percent se zyada mat gawaao. 1,000 dollar ke account par, bas 10 dollar."
   },
   {
    "theme": "light",
@@ -85,7 +88,8 @@
      ]
     }
    ],
-   "vo": "स्टेप तीन, लेवल्स। रोज़ सुबह कल का हाई, कल का लो, और एशिया सेशन की रेंज मार्क करो। गोल्ड इन लेवल्स पर बार बार रिएक्ट करता है।"
+   "vo": "स्टेप तीन, लेवल्स। रोज़ सुबह कल का हाई, कल का लो, और एशिया सेशन की रेंज मार्क करो। गोल्ड इन लेवल्स पर बार बार रिएक्ट करता है।",
+   "cap": "Step 3, levels. Roz subah kal ka high, kal ka low, aur Asia session ki range mark karo. Gold in levels par baar baar react karta hai."
   },
   {
    "theme": "light",
@@ -101,11 +105,12 @@
      ]
     }
    ],
-   "vo": "स्टेप चार, एक सेटअप चुनो। बस एक। उसके एग्ज़ैक्ट रूल्स लिखो, और अभी के लिए बाकी सब इग्नोर करो।"
+   "vo": "स्टेप चार, एक सेटअप चुनो। बस एक। उसके एग्ज़ैक्ट रूल्स लिखो, और अभी के लिए बाकी सब इग्नोर करो।",
+   "cap": "Step 4, ek setup chuno. Bas ek. Uske exact rules likho, aur abhi ke liye baaki sab ignore karo."
   },
   {
    "theme": "light",
-   "head": "STEP 5 AUR 6: *PROVE KARO*",
+   "head": "STEP 5 AUR 6: *PROVE* KARO",
    "accent": "blue",
    "show": [
     {
@@ -127,7 +132,8 @@
      ]
     }
    ],
-   "vo": "स्टेप पाँच, डेमो पर तीस ट्रेड लो और हर एक लिखो। स्टेप छह, सबसे छोटे लॉट, पॉइंट ज़ीरो वन से लाइव जाओ। उसके बाद ही धीरे धीरे बढ़ाओ।"
+   "vo": "स्टेप पाँच, डेमो पर तीस ट्रेड लो और हर एक लिखो। स्टेप छह, सबसे छोटे लॉट, पॉइंट ज़ीरो वन से लाइव जाओ। उसके बाद ही धीरे धीरे बढ़ाओ।",
+   "cap": "Step 5, demo par 30 trade lo aur har ek likho. Step 6, sabse chhote lot, 0.01 se live jao. Uske baad hi dheere dheere badhao."
   },
   {
    "theme": "light",
@@ -147,7 +153,8 @@
     }
    ],
    "vo": "तो ये रहा पूरा रोडमैप। बेसिक्स। रिस्क। लेवल्स। एक सेटअप। तीस डेमो ट्रेड। फिर छोटे से लाइव। ज़्यादातर लोग सीधे स्टेप छह पर कूद जाते हैं। इसीलिए छोड़ देते हैं।",
-   "hold": 1.2
+   "hold": 1.2,
+   "cap": "Toh ye raha poora roadmap. Basics. Risk. Levels. Ek setup. 30 demo trade. Phir chhote se live. Zyada tar log seedhe step 6 par kood jaate hain. Isiliye chhod dete hain."
   },
   {
    "theme": "dark",
@@ -160,7 +167,8 @@
     }
    ],
    "vo": "इसे सेव करो, और उस दोस्त को भेजो जो अभी शुरू कर रहा है।",
-   "hold": 0.8
+   "hold": 0.8,
+   "cap": "Ise save karo, aur us dost ko bhejo jo abhi shuru kar raha hai."
   }
  ],
  "voice_files": [

@@ -16,7 +16,8 @@
      "sub": "Part time job ki savings, Japan, 2000"
     }
    ],
-   "vo": "साल दो हज़ार में, जापान के एक बाईस साल के लड़के ने तेरह हज़ार छह सौ डॉलर से ट्रेडिंग शुरू की। ये उसकी पार्ट टाइम जॉब की सेविंग्स थी।"
+   "vo": "साल दो हज़ार में, जापान के एक बाईस साल के लड़के ने तेरह हज़ार छह सौ डॉलर से ट्रेडिंग शुरू की। ये उसकी पार्ट टाइम जॉब की सेविंग्स थी।",
+   "cap": "Saal 2000 mein, Japan ke ek 22 saal ke ladke ne 13,600 dollar se trading shuru ki. Ye uski part time job ki savings thi."
   },
   {
    "theme": "dark",
@@ -30,7 +31,8 @@
      "sub": "Reports ke hisaab se, 2008 tak"
     }
    ],
-   "vo": "आठ साल बाद, रिपोर्ट्स के हिसाब से ये लगभग एक सौ तिरेपन मिलियन डॉलर हो गया। उसका नाम है ताकाशी कोतेगावा। ट्रेडर्स उसे बी एन एफ बुलाते हैं।"
+   "vo": "आठ साल बाद, रिपोर्ट्स के हिसाब से ये लगभग एक सौ तिरेपन मिलियन डॉलर हो गया। उसका नाम है ताकाशी कोतेगावा। ट्रेडर्स उसे बी एन एफ बुलाते हैं।",
+   "cap": "8 saal baad, reports ke hisaab se ye lagbhag 153 million dollar ho gaya. Uska naam hai Takashi Kotegawa. Traders use BNF bulaate hain."
   },
   {
    "theme": "light",
@@ -42,35 +44,37 @@
      "title": "8 DECEMBER 2005",
      "rows": [
       [
-       "BROKER KO BECHNA THA",
+       "BECHNA THA",
        "1 SHARE"
       ],
       [
-       "BROKER NE TYPE KIYA",
-       "610,000 SHARE"
+       "TYPE HUA",
+       "610,000"
       ],
       [
        "PRICE",
-       "SIRF ¥1"
+       "¥1 EACH"
       ]
      ]
     }
    ],
-   "vo": "दिसंबर दो हज़ार पाँच। एक बड़े ब्रोकर को बस एक शेयर बेचना था। लेकिन गलती से टाइप हो गया, छह लाख दस हज़ार शेयर, सिर्फ़ एक येन में। मार्केट में पैनिक फैल गया।"
+   "vo": "दिसंबर दो हज़ार पाँच। एक बड़े ब्रोकर को बस एक शेयर बेचना था। लेकिन गलती से टाइप हो गया, छह लाख दस हज़ार शेयर, सिर्फ़ एक येन में। मार्केट में पैनिक फैल गया।",
+   "cap": "December 2005. Ek bade broker ko bas ek share bechna tha. Lekin galti se type ho gaya, 6 lakh 10 hazaar share, sirf 1 yen mein. Market mein panic phail gaya."
   },
   {
    "theme": "light",
-   "head": "SAB DARE, *USNE KHARIDA*",
+   "head": "SAB DARE, USNE *KHAREEDA*",
    "show": [
     {
      "type": "big",
-     "text": "¥2 BILLION",
+     "text": "$17M",
      "col": "green",
      "count": false,
-     "sub": "Us subah ka reported profit"
+     "sub": "¥2 billion se zyada, reported, ek subah mein"
     }
    ],
-   "vo": "सब डर गए, लेकिन उसने खरीदा। उसने दो बिलियन येन से ज़्यादा का प्रॉफिट रिपोर्ट किया। लगभग सत्रह मिलियन डॉलर, लंच से पहले।"
+   "vo": "सब डर गए, लेकिन उसने खरीदा। उसने दो बिलियन येन से ज़्यादा का प्रॉफिट रिपोर्ट किया। लगभग सत्रह मिलियन डॉलर, लंच से पहले।",
+   "cap": "Sab dar gaye, lekin usne khareeda. Usne 2 billion yen se zyada ka profit report kiya. Lagbhag 17 million dollar, lunch se pehle."
   },
   {
    "theme": "light",
@@ -87,7 +91,8 @@
      "col": "green"
     }
    ],
-   "vo": "लेकिन सीख वो लकी दिन नहीं है। सीख ये है। जीत तुम्हारे हाथ में नहीं, लेकिन हर लॉस को छोटा रखना तुम्हारे हाथ में है। ताकि जब बड़ा मौका आए, तब तुम गेम में बचे रहो।"
+   "vo": "लेकिन सीख वो लकी दिन नहीं है। सीख ये है। जीत तुम्हारे हाथ में नहीं, लेकिन हर लॉस को छोटा रखना तुम्हारे हाथ में है। ताकि जब बड़ा मौका आए, तब तुम गेम में बचे रहो।",
+   "cap": "Lekin seekh wo lucky din nahi hai. Seekh ye hai. Jeet tumhare haath mein nahi, lekin har loss ko chhota rakhna tumhare haath mein hai. Taaki jab bada mauka aaye, tab tum game mein bache raho."
   },
   {
    "theme": "light",
@@ -105,7 +110,8 @@
     }
    ],
    "vo": "तो अपने अगले गोल्ड ट्रेड पर। पहला, एंट्री से पहले स्टॉप लगाओ। दूसरा, स्टॉप हिट हुआ तो ट्रेड बंद करो, कभी स्टॉप मत हिलाओ। तीसरा, छोटा लॉस लो और अगले साफ़ सेटअप का इंतज़ार करो। ऐसे ही गेम में बचे रहते हैं।",
-   "hold": 1.0
+   "hold": 1.0,
+   "cap": "Toh apne agle gold trade par. Pehla, entry se pehle stop lagao. Doosra, stop hit hua toh trade band karo, kabhi stop mat hilao. Teesra, chhota loss lo aur agle saaf setup ka intezaar karo. Aise hi game mein bache rehte hain."
   },
   {
    "theme": "dark",
@@ -118,7 +124,8 @@
     }
    ],
    "vo": "इसे सेव करो, और उस दोस्त को भेजो जो कभी लॉस नहीं काटता।",
-   "hold": 0.8
+   "hold": 0.8,
+   "cap": "Ise save karo, aur us dost ko bhejo jo kabhi loss nahi kaatta."
   }
  ],
  "voice_files": [

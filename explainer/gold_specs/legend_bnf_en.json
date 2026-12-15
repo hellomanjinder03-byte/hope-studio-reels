@@ -42,16 +42,16 @@
      "title": "8 DECEMBER 2005",
      "rows": [
       [
-       "BROKER MEANT",
-       "SELL 1 SHARE"
+       "MEANT TO SELL",
+       "1 SHARE"
       ],
       [
-       "BROKER TYPED",
-       "SELL 610,000"
+       "TYPED",
+       "610,000"
       ],
       [
-       "PRICE",
-       "JUST ¥1 EACH"
+       "AT",
+       "¥1 EACH"
       ]
      ]
     }
@@ -64,10 +64,10 @@
    "show": [
     {
      "type": "big",
-     "text": "¥2 BILLION",
+     "text": "$17M",
      "col": "green",
      "count": false,
-     "sub": "His reported profit that morning"
+     "sub": "Over ¥2 billion, reported, in one morning"
     }
    ],
    "vo": "While everyone else froze, he bought. He reported a profit of over two billion yen. About seventeen million dollars, before lunch."

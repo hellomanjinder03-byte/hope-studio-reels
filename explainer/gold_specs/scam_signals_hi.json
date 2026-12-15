@@ -6,7 +6,7 @@
  "beats": [
   {
    "theme": "dark",
-   "head": "TUMHARA SIGNAL GROUP *JHOOTH* BOL RAHA HAI",
+   "head": "SIGNAL GROUP *SCAM* HAI?",
    "show": [
     {
      "type": "big",
@@ -16,7 +16,8 @@
      "sub": "30 second mein 3 sign check karo"
     }
    ],
-   "vo": "जो गोल्ड सिग्नल ग्रुप तुम्हारे दोस्त ने जॉइन किया है? ये रहे तीन साइन कि वो स्कैम है। तीस सेकंड में चेक करो।"
+   "vo": "जो गोल्ड सिग्नल ग्रुप तुम्हारे दोस्त ने जॉइन किया है? ये रहे तीन साइन कि वो स्कैम है। तीस सेकंड में चेक करो।",
+   "cap": "Jo gold signal group tumhare dost ne join kiya hai? Ye rahe 3 sign ki wo scam hai. 30 second mein check karo."
   },
   {
    "theme": "light",
@@ -42,7 +43,8 @@
      ]
     }
    ],
-   "vo": "साइन एक, गारंटी। सौ परसेंट एक्यूरेट। रोज़ पाँच सौ पिप्स। नो लॉस सिस्टम। गोल्ड में ये दुनिया में कोई प्रॉमिस नहीं कर सकता। ना बैंक, ना फंड। कोई नहीं।"
+   "vo": "साइन एक, गारंटी। सौ परसेंट एक्यूरेट। रोज़ पाँच सौ पिप्स। नो लॉस सिस्टम। गोल्ड में ये दुनिया में कोई प्रॉमिस नहीं कर सकता। ना बैंक, ना फंड। कोई नहीं।",
+   "cap": "Sign 1, guarantee. 100 percent accurate. Roz 500 pips. No loss system. Gold mein ye duniya mein koi promise nahi kar sakta. Na bank, na fund. Koi nahi."
   },
   {
    "theme": "light",
@@ -63,7 +65,8 @@
      ]
     }
    ],
-   "vo": "साइन दो, वो सिर्फ़ जीत पोस्ट करते हैं। हर असली ट्रेडर हारता है, और अक्सर हारता है। अगर तुम्हें कभी लॉस दिखता ही नहीं, तो लॉस डिलीट किए जा रहे हैं।"
+   "vo": "साइन दो, वो सिर्फ़ जीत पोस्ट करते हैं। हर असली ट्रेडर हारता है, और अक्सर हारता है। अगर तुम्हें कभी लॉस दिखता ही नहीं, तो लॉस डिलीट किए जा रहे हैं।",
+   "cap": "Sign 2, wo sirf jeet post karte hain. Har asli trader haarta hai, aur aksar haarta hai. Agar tumhe kabhi loss dikhta hi nahi, toh loss delete kiye ja rahe hain."
   },
   {
    "theme": "light",
@@ -79,7 +82,8 @@
      ]
     }
    ],
-   "vo": "साइन तीन, वो तुम्हारा पैसा या लॉगिन माँगते हैं। अकाउंट मैनेजर को पैसे भेजो। अपना पासवर्ड या ओ टी पी दो। प्रॉफिट निकालने के लिए फीस भरो। यही जाल है।"
+   "vo": "साइन तीन, वो तुम्हारा पैसा या लॉगिन माँगते हैं। अकाउंट मैनेजर को पैसे भेजो। अपना पासवर्ड या ओ टी पी दो। प्रॉफिट निकालने के लिए फीस भरो। यही जाल है।",
+   "cap": "Sign 3, wo tumhara paisa ya login maangte hain. Account manager ko paise bhejo. Apna password ya OTP do. Profit nikaalne ke liye fees bharo. Yahi jaal hai."
   },
   {
    "theme": "light",
@@ -97,7 +101,8 @@
     }
    ],
    "vo": "तो किसी भी ग्रुप को जॉइन करने से पहले। तीन महीने के सारे ट्रेड माँगो, लॉस भी। याद रखो प्रॉफिट की गारंटी कोई नहीं दे सकता। किसी इंसान को पैसे मत भेजो। और अपना लॉगिन कभी मत दो।",
-   "hold": 1.0
+   "hold": 1.0,
+   "cap": "Toh kisi bhi group ko join karne se pehle. 3 mahine ke saare trade maango, loss bhi. Yaad rakho profit ki guarantee koi nahi de sakta. Kisi insaan ko paise mat bhejo. Aur apna login kabhi mat do."
   },
   {
    "theme": "dark",
@@ -110,7 +115,8 @@
     }
    ],
    "vo": "ये उस दोस्त को भेजो जो सिग्नल ग्रुप में है। इससे उसका अकाउंट बच सकता है।",
-   "hold": 0.8
+   "hold": 0.8,
+   "cap": "Ye us dost ko bhejo jo signal group mein hai. Isse uska account bach sakta hai."
   }
  ],
  "voice_files": [
