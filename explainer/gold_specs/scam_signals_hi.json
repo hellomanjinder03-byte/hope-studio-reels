@@ -1,0 +1,116 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "seed": 7,
+ "foot": "Sirf education. Broker regulated hai ya nahi, hamesha check karo.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "TUMHARA SIGNAL GROUP *JHOOTH* BOL RAHA HAI",
+   "show": [
+    {
+     "type": "big",
+     "text": "SCAM?",
+     "col": "red",
+     "count": false,
+     "sub": "30 second mein 3 sign check karo"
+    }
+   ],
+   "vo": "जो गोल्ड सिग्नल ग्रुप तुम्हारे दोस्त ने जॉइन किया है? ये रहे तीन साइन कि वो स्कैम है। तीस सेकंड में चेक करो।"
+  },
+  {
+   "theme": "light",
+   "head": "SIGN 1: *GUARANTEE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AGAR YE BOLE",
+     "rows": [
+      [
+       "100% ACCURATE",
+       "RED FLAG"
+      ],
+      [
+       "ROZ 500 PIPS",
+       "RED FLAG"
+      ],
+      [
+       "NO LOSS SYSTEM",
+       "RED FLAG"
+      ]
+     ]
+    }
+   ],
+   "vo": "साइन एक, गारंटी। सौ परसेंट एक्यूरेट। रोज़ पाँच सौ पिप्स। नो लॉस सिस्टम। गोल्ड में ये दुनिया में कोई प्रॉमिस नहीं कर सकता। ना बैंक, ना फंड। कोई नहीं।"
+  },
+  {
+   "theme": "light",
+   "head": "SIGN 2: SIRF *WINS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "WO KYA POST KARTE HAIN",
+     "rows": [
+      [
+       "WINS DIKHAYE",
+       "24"
+      ],
+      [
+       "LOSS DIKHAYE",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "vo": "साइन दो, वो सिर्फ़ जीत पोस्ट करते हैं। हर असली ट्रेडर हारता है, और अक्सर हारता है। अगर तुम्हें कभी लॉस दिखता ही नहीं, तो लॉस डिलीट किए जा रहे हैं।"
+  },
+  {
+   "theme": "light",
+   "head": "SIGN 3: *PAISA* BHEJO",
+   "show": [
+    {
+     "type": "rules",
+     "title": "WO KEHTE HAIN",
+     "items": [
+      "\"Account manager\" ko paisa bhejo",
+      "Apna login ya OTP do",
+      "Profit nikalne ki fee bharo"
+     ]
+    }
+   ],
+   "vo": "साइन तीन, वो तुम्हारा पैसा या लॉगिन माँगते हैं। अकाउंट मैनेजर को पैसे भेजो। अपना पासवर्ड या ओ टी पी दो। प्रॉफिट निकालने के लिए फीस भरो। यही जाल है।"
+  },
+  {
+   "theme": "light",
+   "head": "KISI BHI GROUP SE *PEHLE*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "YE CHECK KARO",
+     "items": [
+      "3 mahine ke SAARE trades maango",
+      "Profit ki guarantee koi nahi de sakta",
+      "Kisi insaan ko paisa mat bhejo",
+      "Login ya OTP kabhi mat do"
+     ]
+    }
+   ],
+   "vo": "तो किसी भी ग्रुप को जॉइन करने से पहले। तीन महीने के सारे ट्रेड माँगो, लॉस भी। याद रखो प्रॉफिट की गारंटी कोई नहीं दे सकता। किसी इंसान को पैसे मत भेजो। और अपना लॉगिन कभी मत दो।",
+   "hold": 1.0
+  },
+  {
+   "theme": "dark",
+   "head": "BHEJO *ISE*",
+   "show": [
+    {
+     "type": "save",
+     "text": "BHEJO ISE",
+     "sub": "Us dost ko jo signal group mein hai"
+    }
+   ],
+   "vo": "ये उस दोस्त को भेजो जो सिग्नल ग्रुप में है। इससे उसका अकाउंट बच सकता है।",
+   "hold": 0.8
+  }
+ ]
+}

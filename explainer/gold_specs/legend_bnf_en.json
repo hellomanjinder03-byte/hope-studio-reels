@@ -1,0 +1,124 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "seed": 7,
+ "foot": "Figures as widely reported. Past results never guarantee future results.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "HE STARTED WITH *$13,600*",
+   "show": [
+    {
+     "type": "big",
+     "text": "$13,600",
+     "col": "gold",
+     "count": true,
+     "sub": "Part time job savings, Japan, 2000"
+    }
+   ],
+   "vo": "In the year 2000, a 22 year old in Japan started trading with thirteen thousand six hundred dollars. His savings from part time jobs."
+  },
+  {
+   "theme": "dark",
+   "head": "8 YEARS *LATER*",
+   "show": [
+    {
+     "type": "big",
+     "text": "$153M",
+     "col": "green",
+     "count": true,
+     "sub": "Widely reported, by 2008"
+    }
+   ],
+   "vo": "Eight years later, it was reported at around a hundred and fifty three million dollars. His name is Takashi Kotegawa. Traders call him B N F."
+  },
+  {
+   "theme": "light",
+   "head": "THE *J COM* MORNING",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "8 DECEMBER 2005",
+     "rows": [
+      [
+       "BROKER MEANT",
+       "SELL 1 SHARE"
+      ],
+      [
+       "BROKER TYPED",
+       "SELL 610,000"
+      ],
+      [
+       "PRICE",
+       "JUST ¥1 EACH"
+      ]
+     ]
+    }
+   ],
+   "vo": "December 2005. A big broker meant to sell one share. Instead, it typed sell six hundred and ten thousand shares, at one yen each. The market panicked."
+  },
+  {
+   "theme": "light",
+   "head": "WHILE OTHERS *PANICKED*",
+   "show": [
+    {
+     "type": "big",
+     "text": "¥2 BILLION",
+     "col": "green",
+     "count": false,
+     "sub": "His reported profit that morning"
+    }
+   ],
+   "vo": "While everyone else froze, he bought. He reported a profit of over two billion yen. About seventeen million dollars, before lunch."
+  },
+  {
+   "theme": "light",
+   "head": "BUT THAT'S NOT THE *LESSON*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "MANY SMALL LOSSES",
+      "+ A FEW BIG WINS",
+      "= GROWTH"
+     ],
+     "col": "green"
+    }
+   ],
+   "vo": "But the lesson isn't the lucky day. It's this. You can't control the wins. You can only keep every loss small, so you're still in the game when the big chance shows up."
+  },
+  {
+   "theme": "light",
+   "head": "USE IT ON *GOLD*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "BEFORE YOUR NEXT TRADE",
+     "items": [
+      "Set your stop BEFORE you enter",
+      "Stop hit? Close it. Never move it",
+      "One loss is small. Wait for the next setup",
+      "Stay in the game for the big chance"
+     ]
+    }
+   ],
+   "vo": "So on your next gold trade. First, set your stop before you enter. Second, if it's hit, close it, never move it. Third, take the small loss and wait for the next clean setup. That's how you stay in the game.",
+   "hold": 1.0
+  },
+  {
+   "theme": "dark",
+   "head": "SAVE *THIS*",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE THIS",
+     "sub": "Send it to a trader who never cuts a loss"
+    }
+   ],
+   "vo": "Save this, and send it to the friend who never cuts a losing trade.",
+   "hold": 0.8
+  }
+ ]
+}

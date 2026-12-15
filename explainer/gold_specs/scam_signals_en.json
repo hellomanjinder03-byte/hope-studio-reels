@@ -1,0 +1,116 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "seed": 7,
+ "foot": "Education only. Always check a broker is regulated.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "YOUR GOLD SIGNAL GROUP *IS LYING*",
+   "show": [
+    {
+     "type": "big",
+     "text": "SCAM?",
+     "col": "red",
+     "count": false,
+     "sub": "3 signs to check in 30 seconds"
+    }
+   ],
+   "vo": "That gold signal group your friend joined? Here are three signs it's a scam. Check it in thirty seconds."
+  },
+  {
+   "theme": "light",
+   "head": "SIGN 1: *GUARANTEES*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "IF THEY SAY THIS",
+     "rows": [
+      [
+       "100% ACCURATE",
+       "RED FLAG"
+      ],
+      [
+       "500 PIPS DAILY",
+       "RED FLAG"
+      ],
+      [
+       "NO LOSS SYSTEM",
+       "RED FLAG"
+      ]
+     ]
+    }
+   ],
+   "vo": "Sign one, guarantees. A hundred percent accurate. Five hundred pips daily. No loss system. Nobody on earth can promise that in gold. Not banks, not funds. Nobody."
+  },
+  {
+   "theme": "light",
+   "head": "SIGN 2: ONLY *WINS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "WHAT THEY POST",
+     "rows": [
+      [
+       "WINS SHOWN",
+       "24"
+      ],
+      [
+       "LOSSES SHOWN",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "vo": "Sign two, they only post wins. Every real trader loses, often. If you never see a loss, the losses are being deleted."
+  },
+  {
+   "theme": "light",
+   "head": "SIGN 3: SEND US *MONEY*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "THEY ASK YOU TO",
+     "items": [
+      "Send money to an \"account manager\"",
+      "Share your login or OTP",
+      "Pay a fee to withdraw profit"
+     ]
+    }
+   ],
+   "vo": "Sign three, they ask for your money or your login. Send funds to an account manager. Share your password or O T P. Pay a fee to withdraw your profit. That's the trap."
+  },
+  {
+   "theme": "light",
+   "head": "BEFORE YOU JOIN *ANY* GROUP",
+   "show": [
+    {
+     "type": "rules",
+     "title": "CHECK THIS",
+     "items": [
+      "Ask for 3 months of ALL trades",
+      "No one can guarantee profit",
+      "Never send money to a person",
+      "Never share your login or OTP"
+     ]
+    }
+   ],
+   "vo": "So before you join any group. Ask for three months of all trades, losses too. Remember no one can guarantee profit. Never send money to a person. And never, ever share your login.",
+   "hold": 1.0
+  },
+  {
+   "theme": "dark",
+   "head": "SEND *THIS*",
+   "show": [
+    {
+     "type": "save",
+     "text": "SEND THIS",
+     "sub": "To a friend in a signal group"
+    }
+   ],
+   "vo": "Send this to a friend who's in a signal group. It could save their account.",
+   "hold": 0.8
+  }
+ ]
+}

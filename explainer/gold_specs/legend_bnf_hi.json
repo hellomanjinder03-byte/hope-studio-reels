@@ -1,0 +1,124 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "seed": 7,
+ "foot": "Figures reports ke hisaab se. Purana result future ki guarantee nahi.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "SHURU KIYA *$13,600* SE",
+   "show": [
+    {
+     "type": "big",
+     "text": "$13,600",
+     "col": "gold",
+     "count": true,
+     "sub": "Part time job ki savings, Japan, 2000"
+    }
+   ],
+   "vo": "साल दो हज़ार में, जापान के एक बाईस साल के लड़के ने तेरह हज़ार छह सौ डॉलर से ट्रेडिंग शुरू की। ये उसकी पार्ट टाइम जॉब की सेविंग्स थी।"
+  },
+  {
+   "theme": "dark",
+   "head": "8 SAAL *BAAD*",
+   "show": [
+    {
+     "type": "big",
+     "text": "$153M",
+     "col": "green",
+     "count": true,
+     "sub": "Reports ke hisaab se, 2008 tak"
+    }
+   ],
+   "vo": "आठ साल बाद, रिपोर्ट्स के हिसाब से ये लगभग एक सौ तिरेपन मिलियन डॉलर हो गया। उसका नाम है ताकाशी कोतेगावा। ट्रेडर्स उसे बी एन एफ बुलाते हैं।"
+  },
+  {
+   "theme": "light",
+   "head": "J COM WALI *SUBAH*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "8 DECEMBER 2005",
+     "rows": [
+      [
+       "BROKER KO BECHNA THA",
+       "1 SHARE"
+      ],
+      [
+       "BROKER NE TYPE KIYA",
+       "610,000 SHARE"
+      ],
+      [
+       "PRICE",
+       "SIRF ¥1"
+      ]
+     ]
+    }
+   ],
+   "vo": "दिसंबर दो हज़ार पाँच। एक बड़े ब्रोकर को बस एक शेयर बेचना था। लेकिन गलती से टाइप हो गया, छह लाख दस हज़ार शेयर, सिर्फ़ एक येन में। मार्केट में पैनिक फैल गया।"
+  },
+  {
+   "theme": "light",
+   "head": "SAB DARE, *USNE KHARIDA*",
+   "show": [
+    {
+     "type": "big",
+     "text": "¥2 BILLION",
+     "col": "green",
+     "count": false,
+     "sub": "Us subah ka reported profit"
+    }
+   ],
+   "vo": "सब डर गए, लेकिन उसने खरीदा। उसने दो बिलियन येन से ज़्यादा का प्रॉफिट रिपोर्ट किया। लगभग सत्रह मिलियन डॉलर, लंच से पहले।"
+  },
+  {
+   "theme": "light",
+   "head": "ASLI *LESSON* YE HAI",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "BAHUT CHHOTE LOSS",
+      "+ KUCH BADE WIN",
+      "= GROWTH"
+     ],
+     "col": "green"
+    }
+   ],
+   "vo": "लेकिन सीख वो लकी दिन नहीं है। सीख ये है। जीत तुम्हारे हाथ में नहीं, लेकिन हर लॉस को छोटा रखना तुम्हारे हाथ में है। ताकि जब बड़ा मौका आए, तब तुम गेम में बचे रहो।"
+  },
+  {
+   "theme": "light",
+   "head": "GOLD PE *AISE* USE KARO",
+   "show": [
+    {
+     "type": "rules",
+     "title": "AGLE TRADE SE PEHLE",
+     "items": [
+      "Entry se PEHLE stop lagao",
+      "Stop hit? Band karo. Kabhi mat hilao",
+      "Ek loss chhota hai. Agla setup wait karo",
+      "Bade mauke tak game mein raho"
+     ]
+    }
+   ],
+   "vo": "तो अपने अगले गोल्ड ट्रेड पर। पहला, एंट्री से पहले स्टॉप लगाओ। दूसरा, स्टॉप हिट हुआ तो ट्रेड बंद करो, कभी स्टॉप मत हिलाओ। तीसरा, छोटा लॉस लो और अगले साफ़ सेटअप का इंतज़ार करो। ऐसे ही गेम में बचे रहते हैं।",
+   "hold": 1.0
+  },
+  {
+   "theme": "dark",
+   "head": "SAVE *KARO*",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE KARO",
+     "sub": "Us dost ko bhejo jo loss kabhi nahi kaatta"
+    }
+   ],
+   "vo": "इसे सेव करो, और उस दोस्त को भेजो जो कभी लॉस नहीं काटता।",
+   "hold": 0.8
+  }
+ ]
+}

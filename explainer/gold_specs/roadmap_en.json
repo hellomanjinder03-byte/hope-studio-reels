@@ -1,0 +1,166 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "seed": 7,
+ "foot": "Education only. Demo first, always.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "GOLD TRADING *ROADMAP*",
+   "show": [
+    {
+     "type": "big",
+     "text": "6 STEPS",
+     "col": "gold",
+     "count": false,
+     "sub": "From zero to your first real gold trade"
+    }
+   ],
+   "vo": "If I had to learn gold trading from zero again, this is the exact order I'd do it in. Six steps. Save this."
+  },
+  {
+   "theme": "light",
+   "head": "STEP 1: THE *BASICS*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "LEARN THESE 3 WORDS",
+     "rows": [
+      [
+       "LOT",
+       "How much gold"
+      ],
+      [
+       "PIP",
+       "Smallest step"
+      ],
+      [
+       "SPREAD",
+       "Broker's cut"
+      ]
+     ]
+    }
+   ],
+   "vo": "Step one, the basics. Learn three words. Lot is how much gold you hold. Pip is the smallest price step. Spread is what the broker takes on every trade."
+  },
+  {
+   "theme": "light",
+   "head": "STEP 2: *RISK* FIRST",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "$1,000 ACCOUNT",
+      "x 1%",
+      "= $10 MAX LOSS"
+     ],
+     "col": "red"
+    }
+   ],
+   "vo": "Step two, risk, before any strategy. Never lose more than one percent on one trade. On a thousand dollar account, that's ten dollars."
+  },
+  {
+   "theme": "light",
+   "head": "STEP 3: KEY *LEVELS*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "MARK THESE EVERY MORNING",
+     "rows": [
+      [
+       "YESTERDAY'S HIGH",
+       "Line 1"
+      ],
+      [
+       "YESTERDAY'S LOW",
+       "Line 2"
+      ],
+      [
+       "ASIA SESSION RANGE",
+       "Box"
+      ]
+     ]
+    }
+   ],
+   "vo": "Step three, levels. Every morning, mark yesterday's high, yesterday's low, and the Asia session range. Gold reacts at these again and again."
+  },
+  {
+   "theme": "light",
+   "head": "STEP 4: *ONE* SETUP",
+   "show": [
+    {
+     "type": "rules",
+     "title": "MASTER ONE THING",
+     "items": [
+      "Pick ONE setup only",
+      "Write its exact rules",
+      "Ignore every other setup"
+     ]
+    }
+   ],
+   "vo": "Step four, pick one setup. Just one. Write its exact rules, and ignore everything else for now."
+  },
+  {
+   "theme": "light",
+   "head": "STEP 5 AND 6: *PROVE IT*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "THEN",
+     "rows": [
+      [
+       "STEP 5",
+       "30 DEMO TRADES"
+      ],
+      [
+       "STEP 6",
+       "LIVE AT 0.01 LOT"
+      ],
+      [
+       "AFTER THAT",
+       "GROW SLOWLY"
+      ]
+     ]
+    }
+   ],
+   "vo": "Step five, take thirty trades on demo and write every one down. Step six, go live with the smallest lot, point zero one. Only then grow slowly."
+  },
+  {
+   "theme": "light",
+   "head": "THE FULL *ROADMAP*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "SCREENSHOT THIS",
+     "items": [
+      "1. Lot, pip, spread",
+      "2. Risk 1% max",
+      "3. Mark key levels",
+      "4. Master ONE setup",
+      "5. 30 demo trades",
+      "6. Live at 0.01 lot"
+     ]
+    }
+   ],
+   "vo": "So, the full roadmap. Basics. Risk. Levels. One setup. Thirty demo trades. Then live, small. Most people skip straight to step six. That's why they quit.",
+   "hold": 1.2
+  },
+  {
+   "theme": "dark",
+   "head": "SAVE *THIS*",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE THIS",
+     "sub": "Send it to a friend starting gold trading"
+    }
+   ],
+   "vo": "Save this, and send it to a friend who's just starting.",
+   "hold": 0.8
+  }
+ ]
+}

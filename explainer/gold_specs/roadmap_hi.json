@@ -1,0 +1,166 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "seed": 7,
+ "foot": "Sirf education. Pehle hamesha demo.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "GOLD TRADING *ROADMAP*",
+   "show": [
+    {
+     "type": "big",
+     "text": "6 STEPS",
+     "col": "gold",
+     "count": false,
+     "sub": "Zero se pehle real gold trade tak"
+    }
+   ],
+   "vo": "अगर मुझे गोल्ड ट्रेडिंग फिर से ज़ीरो से सीखनी हो, तो मैं बिल्कुल इसी ऑर्डर में सीखूँगा। छह स्टेप्स। इसे सेव कर लो।"
+  },
+  {
+   "theme": "light",
+   "head": "STEP 1: *BASICS*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "YE 3 WORD SEEKHO",
+     "rows": [
+      [
+       "LOT",
+       "Kitna gold"
+      ],
+      [
+       "PIP",
+       "Sabse chhota step"
+      ],
+      [
+       "SPREAD",
+       "Broker ka hissa"
+      ]
+     ]
+    }
+   ],
+   "vo": "स्टेप एक, बेसिक्स। तीन शब्द सीखो। लॉट मतलब तुम कितना गोल्ड पकड़े हो। पिप मतलब प्राइस का सबसे छोटा स्टेप। स्प्रेड वो है जो ब्रोकर हर ट्रेड पर लेता है।"
+  },
+  {
+   "theme": "light",
+   "head": "STEP 2: PEHLE *RISK*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "$1,000 ACCOUNT",
+      "x 1%",
+      "= $10 MAX LOSS"
+     ],
+     "col": "red"
+    }
+   ],
+   "vo": "स्टेप दो, किसी भी स्ट्रेटेजी से पहले रिस्क। एक ट्रेड में कभी एक परसेंट से ज़्यादा मत गँवाओ। हज़ार डॉलर के अकाउंट पर, बस दस डॉलर।"
+  },
+  {
+   "theme": "light",
+   "head": "STEP 3: KEY *LEVELS*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "ROZ SUBAH MARK KARO",
+     "rows": [
+      [
+       "KAL KA HIGH",
+       "Line 1"
+      ],
+      [
+       "KAL KA LOW",
+       "Line 2"
+      ],
+      [
+       "ASIA SESSION RANGE",
+       "Box"
+      ]
+     ]
+    }
+   ],
+   "vo": "स्टेप तीन, लेवल्स। रोज़ सुबह कल का हाई, कल का लो, और एशिया सेशन की रेंज मार्क करो। गोल्ड इन लेवल्स पर बार बार रिएक्ट करता है।"
+  },
+  {
+   "theme": "light",
+   "head": "STEP 4: SIRF *EK* SETUP",
+   "show": [
+    {
+     "type": "rules",
+     "title": "EK CHEEZ MASTER KARO",
+     "items": [
+      "Sirf EK setup chuno",
+      "Uske exact rules likho",
+      "Baaki sab ignore karo"
+     ]
+    }
+   ],
+   "vo": "स्टेप चार, एक सेटअप चुनो। बस एक। उसके एग्ज़ैक्ट रूल्स लिखो, और अभी के लिए बाकी सब इग्नोर करो।"
+  },
+  {
+   "theme": "light",
+   "head": "STEP 5 AUR 6: *PROVE KARO*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "PHIR",
+     "rows": [
+      [
+       "STEP 5",
+       "30 DEMO TRADES"
+      ],
+      [
+       "STEP 6",
+       "LIVE 0.01 LOT PE"
+      ],
+      [
+       "USKE BAAD",
+       "DHEERE BADHAO"
+      ]
+     ]
+    }
+   ],
+   "vo": "स्टेप पाँच, डेमो पर तीस ट्रेड लो और हर एक लिखो। स्टेप छह, सबसे छोटे लॉट, पॉइंट ज़ीरो वन से लाइव जाओ। उसके बाद ही धीरे धीरे बढ़ाओ।"
+  },
+  {
+   "theme": "light",
+   "head": "POORA *ROADMAP*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "SCREENSHOT LE LO",
+     "items": [
+      "1. Lot, pip, spread",
+      "2. Risk max 1%",
+      "3. Key levels mark karo",
+      "4. EK setup master karo",
+      "5. 30 demo trades",
+      "6. Live 0.01 lot pe"
+     ]
+    }
+   ],
+   "vo": "तो ये रहा पूरा रोडमैप। बेसिक्स। रिस्क। लेवल्स। एक सेटअप। तीस डेमो ट्रेड। फिर छोटे से लाइव। ज़्यादातर लोग सीधे स्टेप छह पर कूद जाते हैं। इसीलिए छोड़ देते हैं।",
+   "hold": 1.2
+  },
+  {
+   "theme": "dark",
+   "head": "SAVE *KARO*",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE KARO",
+     "sub": "Us dost ko bhejo jo gold trading shuru kar raha hai"
+    }
+   ],
+   "vo": "इसे सेव करो, और उस दोस्त को भेजो जो अभी शुरू कर रहा है।",
+   "hold": 0.8
+  }
+ ]
+}
