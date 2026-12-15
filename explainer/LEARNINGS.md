@@ -87,6 +87,8 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   5. ONE SCREEN ROADMAP (the_wolf.trader roadmap: 481K views, 13K shares, 2.8%). Numbered steps, screenshot ending.
   6. DAY N SERIES (money monk "Day 8 stop loss" 495K views) = our Aman series. Keep it daily.
   Pure definition lessons ("what is timeframe") get views but under 0.4% share rate: use them less.
+- 15 Dec owner review: first screens looked like every other AI reel; hooks buried the payoff. Fixed with hooks.py
+  (paper, terminal phone, slab) and payoff first scripts. See HOOK RULES in GOLD_RUNBOOK.md.
 - DO: end every reel by naming WHO to send it to ("send this to the friend who never cuts a loss"), not just "save".
 - DO: 1 in 3 lessons uses format 1, 2 or 4 above; the rest are cheat sheets or roadmaps; Aman daily on top.
 

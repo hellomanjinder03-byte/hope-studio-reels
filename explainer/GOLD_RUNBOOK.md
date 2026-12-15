@@ -21,6 +21,16 @@ so you don't lose it." HI vo "मैं स्टेप बाय स्टे�
 ताकि ये खो ना जाए।" cap "Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do,
 taaki ye kho na jaaye." You may vary the wording a little so it does not sound copy pasted, but keep all three parts:
 promise to explain, save, send to yourself or a friend. The ending still names WHO to send it to.
+HOOK RULES (owner, 15 Dec 2026, every gold reel):
+* PAYOFF FIRST: the first sentence states the result or the number ("He turned $13,600 into $153 million...",
+  "This group promises 500 pips a day, zero losses..."), then opens a gap ("one rule most traders break"), then the
+  early share line. Never start with backstory ("In the year 2000...").
+* NO generic first screen: never the old dark screen with one glowing number. Beat 1 uses "hook" (hooks.py), chosen
+  by topic: "paper" (newspaper front page) for trader stories; "terminal" (with "phone": true for chats or groups)
+  for scams, warnings and chart setups; "slab" (bold gold) for money numbers, rules and roadmaps ("dots": N for steps).
+  Every element must appear on a spoken word ("at"), and the payoff must be on screen in the first second.
+* MOCKUPS AND GRAPHICS: show the thing being talked about: a drawn scene (bedroom_scene style illustration, never a
+  real person's face or a news photo), a phone chat, a broker screen, Aman reacting. More graphics, fewer plain cards.
 TOPIC RULE: read the SHARE FORMATS list in LEARNINGS.md and pick topics from it: at least 1 of each day's lessons
 must be a protect your money check, a legend trader story, or a myth buster; the rest cheat sheets or roadmaps.
 
