@@ -192,7 +192,7 @@ def _term_bg():
 
 
 TCOL = {"green": (184, 255, 44, 255), "red": (255, 64, 84, 255), "white": (240, 242, 250, 255),
-        "grey": (120, 140, 190, 255), "gold": (255, 196, 40, 255)}
+        "grey": (120, 140, 190, 255), "gold": (255, 196, 40, 255), "blue": (90, 150, 255, 255)}
 
 
 def terminal(beat, h, lt, dur):
@@ -417,3 +417,100 @@ def phone_frame(w=640, h=900):
     d.rounded_rectangle([16, 16, w - 16, h - 16], 58, fill=(236, 229, 221, 255))
     d.rounded_rectangle([w / 2 - 70, 30, w / 2 + 70, 58], 14, fill=(30, 32, 40, 255))
     return im
+
+
+# ----------------------------------------------------------------- chartplay: the idea happening on a big chart
+def chartplay(beat, h, lt, dur):
+    """Full screen live chart that SHOWS the concept in the first seconds (owner, 15 Dec: "show it practically").
+    h: {"style":"chartplay","title_before":["CEILING","red"],"title_after":["FLOOR","green"],"pre":"WATCH THIS",
+        "level":103.0,"level_before":["CEILING","red"],"level_after":["FLOOR","green"],"flip_at":"brk",
+        "pools":true, "pool_label":"STOPS", "hit_at":"sweep", "hit_label":"STOPS HIT", "end_at":"end", "run":0.75}
+    The reel's own "path" candles are drawn (beat["_hc"] is set by explain.render_explain)."""
+    hc = beat.get("_hc")
+    im = _term_bg()
+    if not hc:
+        return im
+    candles, meta = hc["candles"], hc["meta"]
+    ch = G.Chart(candles, (60, 620, 1020, 1470))
+    d = ImageDraw.Draw(im)
+    n_end = meta.get(h.get("end_at", "end"), len(candles) - 1) + 1
+    run = h.get("run", 0.75) * max(2.5, dur)
+    k = n_end * min(1.0, lt / run) if lt > 0 else 0.0
+    k = max(1.0, k)
+    flip_i = meta.get(h.get("flip_at", ""), 10 ** 6)
+    if h.get("flip_at") == "auto" and h.get("level") is not None:
+        flip_i = next((i for i, cd in enumerate(candles) if cd[3] > h["level"] + 0.4), 10 ** 6) - 1
+    hit_i = meta.get(h.get("hit_at", ""), 10 ** 6)
+    flipped = k > flip_i + 1
+    hit = k > hit_i + 0.6
+    # light grid
+    for g in range(5):
+        yy = ch.y0 + (ch.y1 - ch.y0) * g / 4
+        d.line([(ch.x0, yy), (ch.x1, yy)], fill=(22, 30, 60, 255), width=2)
+    # level line (red ceiling / green floor / blue low)
+    lv = h.get("level")
+    if lv is not None:
+        ly = ch.y(lv)
+        lab, col = (h.get("level_after") if flipped and h.get("level_after") else h.get("level_before", ["LEVEL", "red"]))
+        c = TCOL.get(col, TCOL["red"])
+        d.line([(ch.x0, ly), (ch.x1, ly)], fill=c, width=8)
+        f = _font("black", 40)
+        tw = d.textlength(lab, font=f) + 44
+        d.rounded_rectangle([ch.x0 + 10, ly - 78, ch.x0 + 10 + tw, ly - 22], 16, fill=c)
+        d.text((ch.x0 + 32, ly - 50), lab, font=f, fill=(8, 10, 20, 255), anchor="lm")
+        if flipped and lt < 99:
+            # flash on the moment it flips
+            pass
+    # stop pools under the level that burst when hit
+    if h.get("pools") and lv is not None:
+        rg = random.Random(4)
+        ly = ch.y(lv)
+        if not hit:
+            for j in range(16):
+                x = ch.x0 + 60 + rg.random() * (ch.x1 - ch.x0 - 120)
+                y = ly + 30 + rg.random() * 60
+                d.ellipse([x - 14, y - 14, x + 14, y + 14], fill=(255, 64, 84, 230))
+            if h.get("pool_label"):
+                d.text((ch.x1 - 20, ly + 130), h["pool_label"], font=_font("black", 36), fill=TCOL["red"], anchor="rm")
+        else:
+            th = k - hit_i - 0.6
+            for j in range(16):
+                x = ch.x0 + 60 + rg.random() * (ch.x1 - ch.x0 - 120)
+                y = ly + 30 + rg.random() * 60
+                r = 11 + 40 * min(1, th / 0.8)
+                a = int(220 * max(0, 1 - th / 0.8))
+                if a > 0:
+                    d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 64, 84, a), width=4)
+    ch.draw(d, k, grid=False)
+    # tags on each touch ("REJECTED") once price has reached them
+    for nm in h.get("touches", []):
+        ti = meta.get(nm)
+        if ti is not None and k > ti + 0.8:
+            tx, ty = ch.x(ti), ch.y(candles[ti][1])
+            _slam(im, h.get("touch_label", "REJECTED"), "black", 40, min(900, max(180, tx)), ty - 120, TCOL["red"], (k - ti - 0.8) / 0.8)
+            d = ImageDraw.Draw(im)
+    # glowing dot on the newest candle
+    i_last = min(len(candles) - 1, int(k))
+    px, py = ch.x(i_last), ch.y(candles[i_last][3])
+    d.ellipse([px - 12, py - 12, px + 12, py + 12], fill=(255, 255, 255, 255))
+    # event pills
+    if hit and h.get("hit_label"):
+        hx, hy = ch.x(hit_i), ch.y(candles[hit_i][2])
+        _slam(im, h["hit_label"], "black", 60, min(860, max(220, hx)), min(1450, hy + 80), TCOL["red"], (k - hit_i - 0.6) / 1.2)
+    if flipped and h.get("flip_label"):
+        fx = ch.x(flip_i)
+        _slam(im, h["flip_label"], "black", 56, min(860, max(220, fx)), ch.y0 + 30, TCOL["green"], (k - flip_i - 1) / 1.2)
+    # headline at the top switches when the event happens
+    pre = h.get("pre")
+    if pre:
+        ImageDraw.Draw(im).text((540, 330), pre, font=_font("bold", 40), fill=TCOL["grey"], anchor="mm")
+    tb = h.get("title_before", ["", "white"]); ta = h.get("title_after") or tb
+    ev = flipped or hit
+    t, col = (ta if ev else tb)
+    ev_i = flip_i + 1 if flipped else hit_i + 0.6
+    p = (k - ev_i) / 1.0 if ev else min(1.0, lt / 0.3)
+    _slam(im, t, "anton", 150, 540, 450, TCOL.get(col, TCOL["white"]), max(0.01, p) if ev else 1.0)
+    return im
+
+
+STYLES["chartplay"] = chartplay

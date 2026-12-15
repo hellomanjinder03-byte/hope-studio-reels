@@ -668,6 +668,11 @@ def render_explain(spec, voice):
                 bt["_k0"] = k
                 dr = next(c for c in bt["show"] if c["type"] == "chart").get("draw")
                 k = (meta[dr] + 1) if isinstance(dr, str) else (dr or len(candles))
+    if spec.get("path"):
+        hcands, hmeta = G.path_candles(spec["path"], spec.get("seed", 4))
+        for _, _, bt, _, _ in spans:
+            if bt.get("hook", {}).get("style") == "chartplay":
+                bt["_hc"] = {"candles": hcands, "meta": hmeta}
     fr = S.Frame()
     prev = {}
     keys = []

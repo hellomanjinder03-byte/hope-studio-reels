@@ -53,38 +53,41 @@
    "theme": "dark",
    "head": "",
    "show": [],
+   "vo": "See this line? Gold hit it again and again and fell every time. Then it broke through, and the same line started holding price up. Here's why, in plain words. Save this, or send it to a friend, so you don't lose it.",
    "hook": {
-    "style": "terminal",
-    "tag": "XAUUSD  ·  LEVEL 103",
-    "lines": [
-     [
-      "103 = CEILING",
-      "red"
-     ],
-     [
-      "PRICE BREAKS ABOVE",
-      "white"
-     ],
-     [
-      "103 = FLOOR",
-      "green"
-     ]
+    "style": "chartplay",
+    "pre": "WATCH THIS LEVEL ON GOLD",
+    "title_before": [
+     "CEILING",
+     "red"
     ],
-    "big": "FLIP",
-    "big_col": "green",
-    "sub": "Yesterday's ceiling, today's floor",
-    "chart": false,
-    "at": {
-     "line1": "turn",
-     "line2": "floor",
-     "big": "unsee"
-    }
-   },
-   "vo": "Watch this ceiling on gold turn into a floor. Once you see it, you can't unsee it. Save this, or send it to a friend, so you don't lose it."
+    "title_after": [
+     "NOW A FLOOR",
+     "green"
+    ],
+    "level": 103.0,
+    "level_before": [
+     "CEILING",
+     "red"
+    ],
+    "level_after": [
+     "FLOOR",
+     "green"
+    ],
+    "flip_at": "auto",
+    "flip_label": "BREAKOUT",
+    "end_at": "end",
+    "run": 0.85,
+    "touches": [
+     "t1",
+     "t2"
+    ],
+    "touch_label": "REJECTED"
+   }
   },
   {
    "theme": "light",
-   "head": "THE *CEILING*",
+   "head": "A *CEILING*",
    "show": [
     {
      "type": "chart",
@@ -98,11 +101,33 @@
      ]
     }
    ],
-   "vo": "Price keeps hitting one level and falling back. Sellers are waiting there every single time. That's resistance."
+   "vo": "Think of this line like the ceiling of a room. Price keeps bumping its head on it and falling back down."
   },
   {
    "theme": "light",
-   "head": "BUYERS *BREAK* IT",
+   "head": "WHY IT *FALLS*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AT THIS LINE",
+     "rows": [
+      [
+       "MANY PEOPLE",
+       "WANT TO SELL"
+      ],
+      [
+       "THEIR SELLING",
+       "PUSHES PRICE DOWN"
+      ]
+     ]
+    }
+   ],
+   "vo": "Why does it fall? Because lots of people are waiting to sell at that exact price. Every time gold gets there, their selling pushes it back down."
+  },
+  {
+   "theme": "light",
+   "head": "IT *BREAKS*",
    "accent": "blue",
    "show": [
     {
@@ -123,12 +148,33 @@
      }
     }
    ],
-   "vo": "Then buyers finally push through it. And now everyone who sold at that level is losing money."
+   "vo": "Then one day there are more buyers than sellers, and price finally pushes through the ceiling. That's a breakout."
   },
   {
    "theme": "light",
-   "head": "WHO BUYS *HERE*?",
-   "accent": "blue",
+   "head": "THE SELLERS ARE *LOSING*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "PEOPLE WHO SOLD AT THE LINE",
+     "rows": [
+      [
+       "PRICE WENT UP",
+       "THEY ARE LOSING"
+      ],
+      [
+       "THEY WANT OUT",
+       "THEY BUY BACK"
+      ]
+     ]
+    }
+   ],
+   "vo": "Now think about the people who sold at that line. Price went up, so they are losing money. Many of them just want out at the price they sold, so they buy back there."
+  },
+  {
+   "theme": "light",
+   "head": "BUYERS *WAIT* HERE",
+   "accent": "green",
    "show": [
     {
      "type": "chart",
@@ -144,40 +190,16 @@
       {
        "at": 103.0,
        "side": "above",
-       "label": "BUY ORDERS"
+       "label": "BUYERS WAITING"
       }
      ]
     }
    ],
-   "vo": "So many of those sellers buy back near that price to get out. And buyers who missed the move wait there too."
+   "vo": "And traders who missed the first move are waiting at the same line, hoping for a second chance. So now lots of buyers sit right there."
   },
   {
    "theme": "light",
    "head": "NOW IT'S A *FLOOR*",
-   "accent": "green",
-   "show": [
-    {
-     "type": "chart",
-     "draw": "retest",
-     "levels": [
-      {
-       "at": 103.0,
-       "label": "FLOOR",
-       "col": "green"
-      }
-     ],
-     "mark": {
-      "at": "retest",
-      "label": "RETEST HOLDS",
-      "col": "green"
-     }
-    }
-   ],
-   "vo": "Price comes back to test the level, and the old ceiling holds it up. That's support."
-  },
-  {
-   "theme": "light",
-   "head": "CEILING *=* FLOOR",
    "accent": "green",
    "show": [
     {
@@ -189,10 +211,15 @@
        "label": "FLOOR",
        "col": "green"
       }
-     ]
+     ],
+     "mark": {
+      "at": "retest",
+      "label": "BUYERS CATCH IT",
+      "col": "green"
+     }
     }
    ],
-   "vo": "Yesterday's ceiling is today's floor. That's the whole idea, and it shows up on gold every week."
+   "vo": "So when price comes back down to the old ceiling, all those buyers catch it, and it bounces up. The ceiling has become the floor."
   },
   {
    "theme": "light",
@@ -203,17 +230,34 @@
      "title": "WATCH FOR THIS",
      "rows": [
       [
-       "FALLS BACK UNDER",
-       "FAILED BREAK"
+       "FALLS BACK BELOW",
+       "FAKE BREAKOUT"
       ],
       [
        "A LEVEL IS",
-       "A ZONE"
+       "A ZONE, NOT A LINE"
       ]
      ]
     }
    ],
-   "vo": "Where it fails. Not every test holds. If price falls back under the level, the breakout failed. And a level is a zone, not one exact line."
+   "vo": "Where it fails. Sometimes price falls back below the line and stays there. Then the breakout was fake, so never trust it blindly."
+  },
+  {
+   "theme": "light",
+   "head": "REMEMBER *THIS*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "CEILING BECOMES FLOOR",
+     "items": [
+      "Price breaks above the ceiling",
+      "Price comes back to the same line",
+      "It holds? Now it's a floor"
+     ]
+    }
+   ],
+   "hold": 0.6,
+   "vo": "So remember this. A broken ceiling often becomes a floor. Wait for price to come back and hold there before you trust it."
   },
   {
    "theme": "dark",
@@ -222,21 +266,23 @@
     {
      "type": "save",
      "text": "SEND THIS",
-     "sub": "To a friend who trades gold"
+     "sub": "To a friend learning gold"
     }
    ],
    "hold": 0.6,
-   "vo": "Follow for the next one, and send this to a friend who trades gold."
+   "vo": "Follow for the next one, and send this to a friend who's learning to trade gold."
   }
  ],
  "voice_files": [
-  "media/gold_voice/ceiling_floor_en_0.mp3",
-  "media/gold_voice/ceiling_floor_en_1.mp3",
-  "media/gold_voice/ceiling_floor_en_2.mp3",
-  "media/gold_voice/ceiling_floor_en_3.mp3",
-  "media/gold_voice/ceiling_floor_en_4.mp3",
-  "media/gold_voice/ceiling_floor_en_5.mp3",
-  "media/gold_voice/ceiling_floor_en_6.mp3",
-  "media/gold_voice/ceiling_floor_en_7.mp3"
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
  ]
 }

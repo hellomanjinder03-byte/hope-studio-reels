@@ -53,38 +53,56 @@
    "theme": "dark",
    "head": "",
    "show": [],
+   "vo": "Your stop loss got hit, and then gold shot straight up without you. It happens to almost everyone, and it's not bad luck. Here's what's really going on, in plain words. Save this, or send it to a friend, so you don't lose it.",
    "hook": {
-    "style": "terminal",
-    "tag": "XAUUSD  ·  YOUR TRADE",
-    "lines": [
-     [
-      "YOUR STOP: HIT",
-      "red"
-     ],
-     [
-      "THEN PRICE: FLIES UP",
-      "green"
-     ],
-     [
-      "YOU: OUT OF THE TRADE",
-      "white"
-     ]
+    "style": "chartplay",
+    "pre": "YOUR STOP IS UNDER THIS LOW",
+    "title_before": [
+     "WATCH YOUR STOP",
+     "white"
     ],
-    "big": "SWEPT",
-    "big_col": "red",
-    "sub": "It wasn't bad luck",
-    "chart": false,
-    "at": {
-     "line1": "straight",
-     "line2": "without",
-     "big": "luck"
-    }
-   },
-   "vo": "Price hit your stop, then went straight back up without you. That wasn't bad luck. Save this, or send it to a friend, so you don't lose it."
+    "title_after": [
+     "SWEPT",
+     "red"
+    ],
+    "level": 100.0,
+    "level_before": [
+     "LOW 100",
+     "blue"
+    ],
+    "pools": true,
+    "pool_label": "YOUR STOPS",
+    "hit_at": "sweep",
+    "hit_label": "STOPS HIT",
+    "end_at": "end",
+    "run": 0.8
+   }
   },
   {
    "theme": "light",
-   "head": "WHERE YOUR *STOP* WAS",
+   "head": "WHAT IS A *STOP LOSS*?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "YOUR STOP LOSS",
+     "rows": [
+      [
+       "IT IS",
+       "AN AUTO EXIT"
+      ],
+      [
+       "IT SELLS",
+       "WHEN PRICE DROPS"
+      ]
+     ]
+    }
+   ],
+   "vo": "First, a stop loss is an automatic exit. You tell your broker: if price falls to this level, close my trade for me."
+  },
+  {
+   "theme": "light",
+   "head": "THE *OBVIOUS* LOW",
    "show": [
     {
      "type": "chart",
@@ -92,7 +110,25 @@
      "levels": [
       {
        "at": 100.0,
-       "label": "OBVIOUS LOW",
+       "label": "THE LOW",
+       "col": "blue"
+      }
+     ]
+    }
+   ],
+   "vo": "Now look at this low. Price bounced here twice, so it looks like a safe floor. That's why most traders put their stop loss just below it."
+  },
+  {
+   "theme": "light",
+   "head": "STOPS *PILE UP*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "pre",
+     "levels": [
+      {
+       "at": 100.0,
+       "label": "THE LOW",
        "col": "blue"
       }
      ],
@@ -105,55 +141,29 @@
      ]
     }
    ],
-   "vo": "Your stop sat just under the obvious low, right next to almost everybody else's stop."
+   "vo": "So hundreds of stop losses end up sitting in the same spot, just under the low. Each one is a sell order, waiting to fire."
   },
   {
    "theme": "light",
-   "head": "WHAT A STOP *REALLY* IS",
+   "head": "A *BIG* BUYER",
    "accent": "blue",
    "show": [
     {
      "type": "cards",
-     "title": "YOUR STOP LOSS",
+     "title": "THE BIG BUYER",
      "rows": [
       [
-       "IT IS",
-       "SELL ORDER"
+       "HE WANTS",
+       "TO BUY A LOT"
       ],
       [
-       "IT FIRES",
-       "YOUR PRICE"
+       "HE NEEDS",
+       "MANY SELLERS"
       ]
      ]
     }
    ],
-   "vo": "Quick reminder. A stop loss is simply an order that sells for you when price drops to your level."
-  },
-  {
-   "theme": "light",
-   "head": "LOW AT *100*",
-   "accent": "blue",
-   "show": [
-    {
-     "type": "chart",
-     "draw": "pre",
-     "levels": [
-      {
-       "at": 100.0,
-       "label": "LOW 100",
-       "col": "blue"
-      }
-     ],
-     "pools": [
-      {
-       "at": 100.0,
-       "side": "below",
-       "label": "STOPS AT 99"
-      }
-     ]
-    }
-   ],
-   "vo": "Say the low is at one hundred, and all those stops are waiting just under it, at ninety nine."
+   "vo": "Now imagine a big trader who wants to buy a lot of gold. To buy a lot, he needs a lot of people selling to him at the same time."
   },
   {
    "theme": "light",
@@ -165,35 +175,18 @@
      "levels": [
       {
        "at": 100.0,
-       "label": "LOW 100",
+       "label": "THE LOW",
        "col": "blue"
       }
      ],
      "mark": {
       "at": "sweep",
-      "label": "POKES TO 99",
+      "label": "STOPS FIRE HERE",
       "col": "red"
      }
     }
    ],
-   "vo": "Price pokes down to ninety nine, and every one of those stops sells at the same moment."
-  },
-  {
-   "theme": "light",
-   "head": "WHO *BUYS* THEM?",
-   "accent": "blue",
-   "show": [
-    {
-     "type": "equation",
-     "parts": [
-      "PILE OF STOPS",
-      "= PILE OF SELLERS",
-      "= BIG BUYER'S CHANCE"
-     ],
-     "col": "green"
-    }
-   ],
-   "vo": "Every sale needs a buyer. And to a big buyer, a pile of stops is a pile of sellers to buy from."
+   "vo": "So price dips just under the low. All those stop losses fire at once and sell. And the big trader buys everything they sell."
   },
   {
    "theme": "light",
@@ -206,35 +199,35 @@
      "levels": [
       {
        "at": 100.0,
-       "label": "LOW 100",
+       "label": "THE LOW",
        "col": "blue"
       }
      ],
      "mark": {
       "at": "sweep",
-      "label": "CLOSED BACK ABOVE",
+      "label": "PRICE SHOOTS UP",
       "col": "green"
      }
     }
    ],
-   "vo": "The candle closes back above one hundred. Your stop sold near the bottom, and price climbed without you. That's a sweep."
+   "vo": "Once the selling is over, price shoots back up. Your stop sold near the bottom, and you watched the move happen without you. That's called a sweep."
   },
   {
    "theme": "light",
-   "head": "HOW TO *TELL*",
+   "head": "HOW TO *SPOT* IT",
    "show": [
     {
      "type": "rules",
-     "title": "AFTER THE DIP",
+     "title": "WATCH THE CANDLE CLOSE",
      "items": [
-      "Closes back ABOVE the low = sweep",
-      "Closes BELOW the low = real break",
-      "Real break? Your stop did its job"
+      "Dips under the low",
+      "Closes back ABOVE = sweep",
+      "Closes BELOW = real break"
      ]
     }
    ],
    "hold": 0.6,
-   "vo": "So here's how to tell. A dip under the low, then a close back above it, is a sweep. A close below it means the low really broke, and your stop did its job."
+   "vo": "How do you spot it? Price dips under the low, but the candle closes back above it. If the candle closes below the low, it's a real break, and your stop did its job."
   },
   {
    "theme": "light",
@@ -255,7 +248,7 @@
      ]
     }
    ],
-   "vo": "Where it fails. You only know which one it was after the candle closes. While price is falling, they look exactly the same."
+   "vo": "Where it fails. You only know after the candle closes. While price is falling, a sweep and a real break look exactly the same."
   },
   {
    "theme": "dark",
@@ -268,19 +261,19 @@
     }
    ],
    "hold": 0.6,
-   "vo": "Follow for the next one, and send this to the friend who keeps getting stopped out."
+   "vo": "Follow for the next one, and send this to the friend whose stop always gets hit."
   }
  ],
  "voice_files": [
-  "media/gold_voice/stop_sweep_en_0.mp3",
-  "media/gold_voice/stop_sweep_en_1.mp3",
-  "media/gold_voice/stop_sweep_en_2.mp3",
-  "media/gold_voice/stop_sweep_en_3.mp3",
-  "media/gold_voice/stop_sweep_en_4.mp3",
-  "media/gold_voice/stop_sweep_en_5.mp3",
-  "media/gold_voice/stop_sweep_en_6.mp3",
-  "media/gold_voice/stop_sweep_en_7.mp3",
-  "media/gold_voice/stop_sweep_en_8.mp3",
-  "media/gold_voice/stop_sweep_en_9.mp3"
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
  ]
 }

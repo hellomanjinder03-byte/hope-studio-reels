@@ -21,6 +21,13 @@ so you don't lose it." HI vo "मैं स्टेप बाय स्टे�
 ताकि ये खो ना जाए।" cap "Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do,
 taaki ye kho na jaaye." You may vary the wording a little so it does not sound copy pasted, but keep all three parts:
 promise to explain, save, send to yourself or a friend. The ending still names WHO to send it to.
+BEGINNER TEST (owner, 15 Dec 2026, top rule): before voicing, read the script as someone who knows only a little
+trading. Every term is explained in plain words the first time (a stop loss = "an automatic exit"), every "why"
+is answered (who is buying, who is selling, why they do it), use one everyday comparison (a ceiling in a room),
+and the screen shows exactly what the voice says at that moment. If any line only gives information without
+making it understood, rewrite it. Clarity beats length: 60 to 95 s is fine when it is needed.
+The hook must SHOW the idea happening (hooks.py "chartplay": the concept plays out on a live chart), never just
+numbers or text.
 STRICT SCRIPT RULES (owner, 15 Dec 2026, from @wot.daily: a new page whose sweep reel got 13,501 views while our
 sweep reel got about 150 on the same idea; their support and resistance reel got 110,789 views and 641 shares):
 * LENGTH (revised 15 Dec after the owner rejected the 35 to 49 s cuts): aim for 45 to 65 s; technical deep dives may
