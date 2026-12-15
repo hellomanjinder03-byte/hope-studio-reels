@@ -1,5 +1,13 @@
 # XAU Explained: lesson bank
 
+## MAKE NEXT (owner picked, 15 Dec 2026)
+* Support and resistance flip: "Yesterday's ceiling is today's floor" on a gold chart. Reference @wot.daily
+  (https://www.instagram.com/reel/Dg7nfC4iXoq/, 28 s, 2.4K likes). Our own version, quick tip format, 25 to 35 s:
+  payoff first ("Gold broke this level... and the same line saved the next trade"), early share line, chart shows
+  price capped under the line, break, retest from above, hold; then the fail case (falls back under = failed
+  breakout); punchline ending. Note that a level is a zone, not one exact price. Use the terminal hook look.
+
+
 Audience: traders who already trade gold and know candles, stop loss and support and resistance, but keep losing for reasons they cannot see yet.
 Every reel = one concept, in simple words, with the deep "why" behind it and a rule they can use today.
 

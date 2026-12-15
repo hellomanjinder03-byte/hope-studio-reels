@@ -8,7 +8,7 @@
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "Most traders blow two accounts before they learn this order. Here's the whole gold trading path in six steps, so you don't have to. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "vo": "Most traders blow two accounts before they learn this order. Here it is, in six steps. Save this, or send it to a friend, so you don't lose it.",
    "hook": {
     "style": "slab",
     "pill": "MOST TRADERS SKIP THIS",
@@ -17,8 +17,8 @@
     "line2": "SO YOU DON'T BLOW 2 ACCOUNTS",
     "at": {
      "pill": "most",
-     "line1": "whole",
-     "line2": "have"
+     "line1": "here",
+     "line2": "save"
     },
     "dots": 6
    }
@@ -47,7 +47,7 @@
      ]
     }
    ],
-   "vo": "Step one, the basics. Learn three words. Lot is how much gold you hold. Pip is the smallest price step. Spread is what the broker takes on every trade."
+   "vo": "One. Learn three words. Lot, pip, and spread."
   },
   {
    "theme": "light",
@@ -64,7 +64,7 @@
      "col": "red"
     }
    ],
-   "vo": "Step two, risk, before any strategy. Never lose more than one percent on one trade. On a thousand dollar account, that's ten dollars."
+   "vo": "Two. Never risk more than one percent. On a thousand dollars, that's ten."
   },
   {
    "theme": "light",
@@ -82,15 +82,11 @@
       [
        "YESTERDAY'S LOW",
        "Line 2"
-      ],
-      [
-       "ASIA SESSION RANGE",
-       "Box"
       ]
      ]
     }
    ],
-   "vo": "Step three, levels. Every morning, mark yesterday's high, yesterday's low, and the Asia session range. Gold reacts at these again and again."
+   "vo": "Three. Every morning, mark yesterday's high and low."
   },
   {
    "theme": "light",
@@ -106,7 +102,7 @@
      ]
     }
    ],
-   "vo": "Step four, pick one setup. Just one. Write its exact rules, and ignore everything else for now."
+   "vo": "Four. Pick one setup. Just one."
   },
   {
    "theme": "light",
@@ -132,11 +128,11 @@
      ]
     }
    ],
-   "vo": "Step five, take thirty trades on demo and write every one down. Step six, go live with the smallest lot, point zero one. Only then grow slowly."
+   "vo": "Five. Thirty demo trades. Six. Go live at point zero one."
   },
   {
    "theme": "light",
-   "head": "THE FULL *ROADMAP*",
+   "head": "WHERE IT *FAILS*",
    "show": [
     {
      "type": "rules",
@@ -151,8 +147,8 @@
      ]
     }
    ],
-   "vo": "So, the full roadmap. Basics. Risk. Levels. One setup. Thirty demo trades. Then live, small. Most people skip straight to step six. That's why they quit.",
-   "hold": 1.2
+   "vo": "Where it fails. Most people start at step six. That's why they quit.",
+   "hold": 0.8
   },
   {
    "theme": "dark",
@@ -164,18 +160,18 @@
      "sub": "Send it to a friend starting gold trading"
     }
    ],
-   "vo": "Save this, and send it to a friend who's just starting.",
-   "hold": 0.8
+   "vo": "Follow for the next one. And send this to a friend who's just starting.",
+   "hold": 0.6
   }
  ],
  "voice_files": [
-  "media/gold_voice/roadmap_en_v3b0_0.mp3",
-  "media/gold_voice/roadmap_en_1.mp3",
-  "media/gold_voice/roadmap_en_2.mp3",
-  "media/gold_voice/roadmap_en_3.mp3",
-  "media/gold_voice/roadmap_en_4.mp3",
-  "media/gold_voice/roadmap_en_5.mp3",
-  "media/gold_voice/roadmap_en_6.mp3",
-  "media/gold_voice/roadmap_en_7.mp3"
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
  ]
 }

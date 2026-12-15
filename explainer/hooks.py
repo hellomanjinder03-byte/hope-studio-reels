@@ -9,7 +9,7 @@ so the screen moves the moment the voice says it. Text is plain strings (Hinglis
 
 paper    {"style":"paper","mast":"THE TRADER TIMES","edition":"TOKYO EDITION","kicker":"BEDROOM TRADER TURNS",
           "big1":"$13,600","join":"INTO","big2":"$153 MILLION","stamp":"ONE RULE.", "at":{"big1":"13,600",...}}
-terminal {"style":"terminal","tag":"VIP GOLD SIGNALS · 4,812 MEMBERS","lines":[["100% ACCURATE","green"],...],
+terminal {"style":"terminal","tag":"LIVE · SCAM CHECK","group":"100% PROFIT KINGS","lines":[["100% ACCURATE","green"],...],
           "big":"SCAM","big_col":"red","sub":"...","chart":false,"at":{...}}
 slab     {"style":"slab","pill":"MOST TRADERS SKIP THIS","big":"6 STEPS","line1":"...","line2":"...","at":{...}}
 """
@@ -212,8 +212,8 @@ def terminal(beat, h, lt, dur):
         pd = ImageDraw.Draw(ph)
         pd.rectangle([16, 70, ph.width - 16, 170], fill=(28, 94, 84, 255))
         pd.ellipse([40, 92, 96, 148], fill=(245, 183, 0, 255))
-        pd.text((68, 120), "VIP", font=_font("black", 20), fill=(20, 20, 20, 255), anchor="mm")
-        pd.text((116, 104), h.get("group", "VIP GOLD SIGNALS"), font=_font("bold", 30), fill=(255, 255, 255, 255), anchor="lm")
+        pd.text((68, 120), h.get("badge", "$$"), font=_font("black", 20), fill=(20, 20, 20, 255), anchor="mm")
+        pd.text((116, 104), h.get("group", "100% PROFIT KINGS"), font=_font("bold", 30), fill=(255, 255, 255, 255), anchor="lm")
         pd.text((116, 140), h.get("members", "4,812 members"), font=_font("semi", 22), fill=(200, 230, 222, 255), anchor="lm")
         y = 200
         for i, (txt_, col) in enumerate(lines):
