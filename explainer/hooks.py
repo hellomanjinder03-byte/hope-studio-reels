@@ -1,0 +1,391 @@
+"""Animated first screens for gold reels (owner, 15 Dec 2026: the old dark screen with a big glowing number looked
+like every other AI reel). Three looks, picked by topic:
+  paper     newspaper front page, for trader stories      (headline prints in, red stamp slams)
+  terminal  trading terminal, for scams, charts, warnings  (lines type in, big word slams, optional P&L line)
+  slab      solid gold slab, for money numbers, roadmaps   (huge number slams, stripes slide, last line flashes red)
+
+A beat uses one with "hook": {...}. Every element appears on a spoken word ("at": a word from the voice line),
+so the screen moves the moment the voice says it. Text is plain strings (Hinglish Roman for Hindi reels).
+
+paper    {"style":"paper","mast":"THE TRADER TIMES","edition":"TOKYO EDITION","kicker":"BEDROOM TRADER TURNS",
+          "big1":"$13,600","join":"INTO","big2":"$153 MILLION","stamp":"ONE RULE.", "at":{"big1":"13,600",...}}
+terminal {"style":"terminal","tag":"VIP GOLD SIGNALS · 4,812 MEMBERS","lines":[["100% ACCURATE","green"],...],
+          "big":"SCAM","big_col":"red","sub":"...","chart":false,"at":{...}}
+slab     {"style":"slab","pill":"MOST TRADERS SKIP THIS","big":"6 STEPS","line1":"...","line2":"...","at":{...}}
+"""
+import math, random
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import goldreel as G
+
+W, H = 1080, 1920
+_F = G.FONT if hasattr(G, "FONT") else None
+_cache = {}
+
+
+def _font(kind, size):
+    key = (kind, size)
+    if key not in _cache:
+        _cache[key] = G.font(kind, size)
+    return _cache[key]
+
+
+def ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def back(x):
+    """ease out with a small overshoot, for slams"""
+    x = max(0.0, min(1.0, x))
+    c1, c3 = 1.9, 2.9
+    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+
+
+def _when(beat, h, name, default):
+    k = (h.get("at") or {}).get(name)
+    if k:
+        kk = k.lower()
+        for w, t in beat.get("_wt", []):
+            if kk in w:
+                return t
+    return default
+
+
+def _fit(d, text, kind, size, maxw):
+    while size > 30:
+        f = _font(kind, size)
+        if d.textlength(text, font=f) <= maxw:
+            return f
+        size -= 4
+    return _font(kind, size)
+
+
+def _slam(im, text, kind, size, cx, cy, col, p, maxw=980, shadow=None):
+    """Draw text scaled from 1.5x to 1x with overshoot, fading in. p in 0..1."""
+    if p <= 0:
+        return
+    d0 = ImageDraw.Draw(im)
+    f = _fit(d0, text, kind, size, maxw)
+    bb = d0.textbbox((0, 0), text, font=f, anchor="lt")
+    tw, th = bb[2] - bb[0] + 40, bb[3] - bb[1] + 40
+    layer = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    if shadow:
+        ld.text((20 + 6, 20 + 8), text, font=f, fill=shadow, anchor="lt")
+    ld.text((20, 20), text, font=f, fill=col, anchor="lt")
+    s = 1.5 - 0.5 * back(p)
+    s = max(0.2, s)
+    a = min(1.0, p * 3)
+    lay = layer.resize((max(1, int(tw * s)), max(1, int(th * s))), Image.BICUBIC)
+    if a < 1:
+        al = lay.getchannel("A").point(lambda v: int(v * a))
+        lay.putalpha(al)
+    im.alpha_composite(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)))
+
+
+def _shake(t0, lt, amp=14):
+    """screen shake right after a slam lands"""
+    dt = lt - t0
+    if dt < 0 or dt > 0.25:
+        return 0, 0
+    k = (1 - dt / 0.25)
+    return int(amp * k * math.sin(dt * 90)), int(amp * k * math.cos(dt * 70))
+
+
+# ----------------------------------------------------------------- paper
+def _paper_bg():
+    if "paper_bg" not in _cache:
+        random.seed(11)
+        im = Image.new("RGB", (W, H), (241, 236, 226))
+        px = im.load()
+        for _ in range(140000):
+            x, y = random.randrange(W), random.randrange(H)
+            c = random.randint(212, 236)
+            px[x, y] = (c, c - 4, c - 12)
+        d = ImageDraw.Draw(im)
+        for x in (70, W - 70):
+            d.line([(x, 380), (x, 1500)], fill=(200, 194, 182), width=2)
+        _cache["paper_bg"] = im.convert("RGBA")
+    return _cache["paper_bg"].copy()
+
+
+def paper(beat, h, lt, dur):
+    im = _paper_bg()
+    d = ImageDraw.Draw(im)
+    ink, red = (22, 20, 20, 255), (200, 30, 40, 255)
+    # masthead slides down
+    p = ease(lt / 0.35)
+    y0 = int(270 + 20 * (1 - p))
+    d.rectangle([50, y0, W - 50, y0 + 10], fill=ink)
+    mast = h.get("mast", "THE TRADER TIMES") + "  ·  " + h.get("edition", "")
+    f = _font("bold", 30)
+    d.text((540, y0 + 45), mast, font=f, fill=ink, anchor="mm")
+    d.rectangle([50, y0 + 78, W - 50, y0 + 84], fill=ink)
+    t_k = _when(beat, h, "kicker", 0.15)
+    t_1 = _when(beat, h, "big1", 0.6)
+    t_j = _when(beat, h, "join", t_1 + 0.5)
+    t_2 = _when(beat, h, "big2", t_1 + 1.0)
+    t_s = _when(beat, h, "stamp", t_2 + 1.2)
+    # kicker types in letter by letter
+    k = h.get("kicker", "")
+    n = int(len(k) * ease((lt - t_k) / 0.5)) if lt > t_k else 0
+    if n:
+        d.text((540, 470), k[:n], font=_fit(d, k, "anton", 86, 960), fill=ink, anchor="mm")
+    _slam(im, h.get("big1", ""), "anton", 210, 540, 640, ink, (lt - t_1) / 0.35, shadow=(0, 0, 0, 40))
+    if lt > t_j:
+        _slam(im, h.get("join", ""), "anton", 66, 540, 800, ink, (lt - t_j) / 0.25)
+    _slam(im, h.get("big2", ""), "anton", 170, 540, 940, red, (lt - t_2) / 0.35, shadow=(0, 0, 0, 40))
+    # halftone "front page photo": our drawn bedroom trader scene, prints in from the top
+    if lt > t_2:
+        if "paper_photo" not in _cache:
+            _cache["paper_photo"] = halftone(bedroom_scene())
+        ph = _cache["paper_photo"]
+        p = ease((lt - t_2) / 0.7)
+        rows = int(ph.height * p)
+        if rows > 0:
+            im.alpha_composite(ph.crop((0, 0, ph.width, rows)), (90, 1040))
+        dd = ImageDraw.Draw(im)
+        dd.rectangle([90, 1040, 90 + ph.width, 1040 + ph.height], outline=(22, 20, 20, 255), width=3)
+        if p >= 1:
+            dd.text((90, 1040 + ph.height + 14), h.get("caption", "Illustration"), font=_font("semi", 24), fill=(90, 86, 80, 255))
+    # stamp slams, rotated, with shake
+    st = h.get("stamp")
+    if st and lt > t_s:
+        p = (lt - t_s) / 0.3
+        f = _font("anton", 110)
+        tw = int(ImageDraw.Draw(im).textlength(st, font=f)) + 100
+        lay = Image.new("RGBA", (tw, 190), (0, 0, 0, 0))
+        ldd = ImageDraw.Draw(lay)
+        ldd.rounded_rectangle([6, 6, tw - 6, 184], 20, outline=red, width=11)
+        ldd.text((tw / 2, 95), st, font=f, fill=red, anchor="mm")
+        lay = lay.rotate(-8, expand=True, resample=Image.BICUBIC)
+        s = max(0.3, 1.6 - 0.6 * back(p))
+        lay = lay.resize((int(lay.width * s), int(lay.height * s)), Image.BICUBIC)
+        if p < 0.33:
+            lay.putalpha(lay.getchannel("A").point(lambda v: int(v * p * 3)))
+        im.alpha_composite(lay, (int(700 - lay.width / 2), int(1330 - lay.height / 2)))
+        dx, dy = _shake(t_s + 0.3, lt)
+        if dx or dy:
+            im = _offset(im, dx, dy, (241, 236, 226, 255))
+    return im
+
+
+def _offset(im, dx, dy, fill):
+    out = Image.new("RGBA", im.size, fill)
+    out.alpha_composite(im, (dx, dy)) if dx >= 0 and dy >= 0 else out.paste(im, (dx, dy))
+    return out
+
+
+# ----------------------------------------------------------------- terminal
+def _term_bg():
+    if "term_bg" not in _cache:
+        im = Image.new("RGB", (W, H), (7, 11, 26))
+        d = ImageDraw.Draw(im)
+        for x in range(0, W, 60):
+            d.line([(x, 0), (x, H)], fill=(15, 21, 44))
+        for y in range(0, H, 60):
+            d.line([(0, y), (W, y)], fill=(15, 21, 44))
+        for y in range(0, H, 4):
+            d.line([(0, y), (W, y)], fill=(9, 13, 30))
+        _cache["term_bg"] = im.convert("RGBA")
+    return _cache["term_bg"].copy()
+
+
+TCOL = {"green": (184, 255, 44, 255), "red": (255, 64, 84, 255), "white": (240, 242, 250, 255),
+        "grey": (120, 140, 190, 255), "gold": (255, 196, 40, 255)}
+
+
+def terminal(beat, h, lt, dur):
+    im = _term_bg()
+    d = ImageDraw.Draw(im)
+    # header bar with blinking live dot
+    d.rectangle([60, 290, W - 60, 356], fill=(16, 24, 52))
+    if int(lt * 2) % 2 == 0:
+        d.ellipse([84, 311, 108, 335], fill=TCOL["red"])
+    d.text((126, 323), h.get("tag", ""), font=_font("semi", 30), fill=TCOL["grey"], anchor="lm")
+    lines = h.get("lines", [])
+    if h.get("phone"):
+        # phone mockup with a signal group chat: messages pop in on spoken words
+        if "phone" not in _cache:
+            _cache["phone"] = phone_frame()
+        ph = _cache["phone"].copy()
+        pd = ImageDraw.Draw(ph)
+        pd.rectangle([16, 70, ph.width - 16, 170], fill=(28, 94, 84, 255))
+        pd.ellipse([40, 92, 96, 148], fill=(245, 183, 0, 255))
+        pd.text((68, 120), "VIP", font=_font("black", 20), fill=(20, 20, 20, 255), anchor="mm")
+        pd.text((116, 104), h.get("group", "VIP GOLD SIGNALS"), font=_font("bold", 30), fill=(255, 255, 255, 255), anchor="lm")
+        pd.text((116, 140), h.get("members", "4,812 members"), font=_font("semi", 22), fill=(200, 230, 222, 255), anchor="lm")
+        y = 200
+        for i, (txt_, col) in enumerate(lines):
+            t0 = _when(beat, h, f"line{i}", 0.2 + i * 0.6)
+            if lt < t0:
+                break
+            p = back((lt - t0) / 0.3)
+            f = _font("black", 38)
+            tw = pd.textlength(txt_, font=f)
+            bw, bh = tw + 60, 86
+            bub = Image.new("RGBA", (int(bw), bh), (0, 0, 0, 0))
+            bd = ImageDraw.Draw(bub)
+            bd.rounded_rectangle([0, 0, bw - 1, bh - 1], 24, fill=(255, 255, 255, 255))
+            tc = {"green": (20, 150, 70, 255), "red": (210, 40, 60, 255)}.get(col, (30, 30, 30, 255))
+            bd.text((30, bh / 2), txt_, font=f, fill=tc, anchor="lm")
+            sc = max(0.1, min(1.15, p))
+            bub = bub.resize((max(1, int(bw * sc)), max(1, int(bh * sc))), Image.BICUBIC)
+            ph.alpha_composite(bub, (40, int(y + (bh - bub.height) / 2)))
+            y += 110
+        im.alpha_composite(ph, (int(540 - ph.width / 2), 390))
+    else:
+        y = 420
+        for i, (txt_, col) in enumerate(lines):
+            t0 = _when(beat, h, f"line{i}", 0.2 + i * 0.6)
+            if lt < t0:
+                break
+            n = int(len(txt_) * ease((lt - t0) / 0.35))
+            a = ease((lt - t0) / 0.2)
+            d.rounded_rectangle([80, y, W - 80, y + 96], 20, fill=(18, 26, 56, int(255 * a)), outline=(34, 46, 92, 255), width=2)
+            d.text((112, y + 48), txt_[:n], font=_font("black", 50), fill=TCOL.get(col, TCOL["white"]), anchor="lm")
+            y += 120
+    # optional P&L line drawing up from the bottom
+    if h.get("chart"):
+        t0 = _when(beat, h, "chart", 0.3)
+        if lt > t0:
+            random.seed(5)
+            pts, v = [], 0
+            for i in range(64):
+                v += random.uniform(-0.5, 1.0) + i * 0.03
+                pts.append((80 + i * 14.7, 1560 - v * 6))
+            m = max(2, int(len(pts) * ease((lt - t0) / 1.2)))
+            d.line(pts[:m], fill=TCOL["green"], width=7)
+            ex, ey = pts[m - 1]
+            d.ellipse([ex - 12, ey - 12, ex + 12, ey + 12], fill=TCOL["green"])
+    big = h.get("big")
+    if big:
+        t_b = _when(beat, h, "big", 1.6)
+        p = (lt - t_b) / 0.3
+        if p > 0:
+            col = TCOL.get(h.get("big_col", "red"))
+            # glow
+            gl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            _slam(gl, big, "anton", 260, 540, 1180, col, p)
+            g2 = gl.filter(ImageFilter.GaussianBlur(22))
+            im.alpha_composite(g2)
+            im.alpha_composite(gl)
+            sub = h.get("sub")
+            if sub and p > 1:
+                ImageDraw.Draw(im).text((540, 1360), sub, font=_font("bold", 44), fill=TCOL["white"], anchor="mm")
+            dx, dy = _shake(t_b + 0.3, lt)
+            if dx or dy:
+                im = _offset(im, dx, dy, (7, 11, 26, 255))
+    return im
+
+
+# ----------------------------------------------------------------- slab
+GOLDC, GOLD2, BLACK, RED = (245, 183, 0, 255), (236, 172, 0, 255), (15, 15, 15, 255), (200, 20, 30, 255)
+
+
+def slab(beat, h, lt, dur):
+    im = Image.new("RGBA", (W, H), GOLDC)
+    d = ImageDraw.Draw(im)
+    off = (lt * 60) % 70
+    for i in range(-H, W + 140, 70):
+        x = i + off
+        d.polygon([(x, 250), (x + 35, 250), (x + 35 + 600, H), (x + 600, H)], fill=GOLD2)
+    t_p = _when(beat, h, "pill", 0.1)
+    t_b = _when(beat, h, "big", 0.5)
+    t_1 = _when(beat, h, "line1", t_b + 0.8)
+    t_2 = _when(beat, h, "line2", t_1 + 0.8)
+    pill = h.get("pill")
+    if pill and lt > t_p:
+        p = ease((lt - t_p) / 0.3)
+        f = _fit(d, pill, "bold", 44, 760)
+        tw = d.textlength(pill, font=f) + 90
+        x0 = 540 - tw / 2
+        d.rounded_rectangle([x0, 330 - 30 * (1 - p), x0 + tw, 420 - 30 * (1 - p)], 45, fill=BLACK)
+        d.text((540, 375 - 30 * (1 - p)), pill, font=f, fill=GOLDC, anchor="mm")
+    _slam(im, h.get("big", ""), "anton", 330, 540, 640, BLACK, (lt - t_b) / 0.32, shadow=(120, 80, 0, 90))
+    if lt > t_1:
+        p = ease((lt - t_1) / 0.3)
+        f = _fit(d, h.get("line1", ""), "anton", 76, 940)
+        d.text((540, 900 + 30 * (1 - p)), h.get("line1", ""), font=f, fill=BLACK, anchor="mm")
+        d.rectangle([90 + 450 * (1 - p), 990, W - 90 - 450 * (1 - p), 998], fill=BLACK)
+    if lt > t_2:
+        col = RED if int((lt - t_2) * 4) % 2 == 0 or lt - t_2 > 1.0 else BLACK
+        f = _fit(d, h.get("line2", ""), "anton", 76, 940)
+        _slam(im, h.get("line2", ""), "anton", 76, 540, 1080, col, (lt - t_2) / 0.25)
+    dx, dy = _shake(t_b + 0.32, lt)
+    if dx or dy:
+        im = _offset(im, dx, dy, GOLDC)
+    return im
+
+
+STYLES = {"paper": paper, "terminal": terminal, "slab": slab}
+
+
+def draw(beat, lt, dur):
+    h = beat["hook"]
+    return STYLES[h["style"]](beat, h, lt, dur)
+
+
+# ----------------------------------------------------------------- illustrations (our own drawings, no real faces)
+def bedroom_scene(w=900, h=420):
+    """A young trader seen from behind at a desk with 3 chart monitors, city window. Drawn, not a photo."""
+    im = Image.new("RGB", (w, h), (30, 30, 34))
+    d = ImageDraw.Draw(im)
+    for y in range(h):
+        c = int(26 + 20 * y / h)
+        d.line([(0, y), (w, y)], fill=(c, c, c + 4))
+    # window with city lights
+    d.rectangle([40, 30, 260, 230], fill=(60, 64, 80))
+    random.seed(7)
+    for _ in range(70):
+        x, y = random.randint(48, 252), random.randint(110, 222)
+        d.rectangle([x, y, x + 5, y + 7], fill=(235, 230, 200))
+    for bx, bh in ((60, 120), (110, 90), (160, 140), (210, 100)):
+        d.rectangle([bx, 230 - bh, bx + 40, 230], fill=(40, 42, 55))
+    d.line([(150, 30), (150, 230)], fill=(20, 20, 24), width=6); d.line([(40, 130), (260, 130)], fill=(20, 20, 24), width=6)
+    # desk
+    d.rectangle([0, 330, w, h], fill=(18, 18, 20))
+    # monitors
+    for i, (x0, y0) in enumerate(((300, 70), (500, 50), (700, 80))):
+        d.rectangle([x0, y0, x0 + 185, y0 + 125], fill=(10, 10, 12))
+        d.rectangle([x0 + 8, y0 + 8, x0 + 177, y0 + 117], fill=(235, 235, 235))
+        random.seed(20 + i)
+        cx, v = x0 + 16, 0
+        for k in range(14):
+            o = v; v += random.uniform(-14, 18)
+            top, bot = sorted((y0 + 80 - o * 0.5, y0 + 80 - v * 0.5))
+            col = (40, 40, 40) if v > o else (150, 150, 150)
+            d.rectangle([cx, max(y0 + 14, top), cx + 6, min(y0 + 110, bot + 3)], fill=col)
+            cx += 11
+        d.rectangle([x0 + 82, y0 + 125, x0 + 102, y0 + 160], fill=(12, 12, 14))
+        d.rectangle([x0 + 55, 325, x0 + 130, 333], fill=(12, 12, 14))
+    # person from behind: chair, shoulders, head
+    d.rounded_rectangle([470, 250, 690, h + 40], 40, fill=(8, 8, 10))
+    d.ellipse([520, 150, 640, 280], fill=(12, 12, 14))
+    d.rounded_rectangle([455, 255, 705, 420], 70, fill=(14, 14, 16))
+    return im
+
+
+def halftone(img, cell=9, ink=(22, 20, 20), paper_rgb=(241, 236, 226)):
+    g = img.convert("L")
+    w, h = g.size
+    out = Image.new("RGBA", (w, h), paper_rgb + (255,))
+    d = ImageDraw.Draw(out)
+    px = g.load()
+    for y in range(0, h, cell):
+        for x in range(0, w, cell):
+            v = px[min(w - 1, x + cell // 2), min(h - 1, y + cell // 2)]
+            r = (1 - v / 255) * cell * 0.62
+            if r > 0.4:
+                cx, cy = x + cell / 2, y + cell / 2
+                d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=ink)
+    return out
+
+
+def phone_frame(w=640, h=900):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w, h], 70, fill=(30, 32, 40, 255))
+    d.rounded_rectangle([16, 16, w - 16, h - 16], 58, fill=(236, 229, 221, 255))
+    d.rounded_rectangle([w / 2 - 70, 30, w / 2 + 70, 58], 14, fill=(30, 32, 40, 255))
+    return im

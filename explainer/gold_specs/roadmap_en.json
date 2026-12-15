@@ -6,17 +6,22 @@
  "beats": [
   {
    "theme": "dark",
-   "head": "GOLD TRADING *ROADMAP*",
-   "show": [
-    {
-     "type": "big",
-     "text": "6 STEPS",
-     "col": "gold",
-     "count": false,
-     "sub": "From zero to your first real gold trade"
+   "head": "",
+   "show": [],
+   "vo": "Most traders blow two accounts before they learn this order. Here's the whole gold trading path in six steps, so you don't have to. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "hook": {
+    "style": "slab",
+    "pill": "MOST TRADERS SKIP THIS",
+    "big": "6 STEPS",
+    "line1": "THE WHOLE GOLD TRADING PATH",
+    "line2": "SO YOU DON'T BLOW 2 ACCOUNTS",
+    "at": {
+     "pill": "most",
+     "big": "six",
+     "line1": "whole",
+     "line2": "have"
     }
-   ],
-   "vo": "If I had to learn gold trading from zero again, this is the exact order I'd do it in. Six steps. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it."
+   }
   },
   {
    "theme": "light",
@@ -164,7 +169,7 @@
   }
  ],
  "voice_files": [
-  "media/gold_voice/roadmap_en_h_0.mp3",
+  null,
   "media/gold_voice/roadmap_en_1.mp3",
   "media/gold_voice/roadmap_en_2.mp3",
   "media/gold_voice/roadmap_en_3.mp3",

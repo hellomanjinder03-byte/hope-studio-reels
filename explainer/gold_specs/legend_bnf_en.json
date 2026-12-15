@@ -6,32 +6,53 @@
  "beats": [
   {
    "theme": "dark",
-   "head": "HE STARTED WITH *$13,600*",
-   "show": [
-    {
-     "type": "big",
-     "text": "$13,600",
-     "col": "gold",
-     "count": true,
-     "sub": "Part time job savings, Japan, 2000"
+   "head": "",
+   "show": [],
+   "vo": "He turned thirteen thousand six hundred dollars into a hundred and fifty three million. From his bedroom. In eight years. And it came down to one rule most traders break every single day. I'll break it down. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "hook": {
+    "style": "paper",
+    "mast": "THE TRADER TIMES",
+    "edition": "TOKYO EDITION",
+    "kicker": "BEDROOM TRADER TURNS",
+    "big1": "$13,600",
+    "join": "INTO",
+    "big2": "$153 MILLION",
+    "stamp": "ONE RULE.",
+    "caption": "Illustration. Takashi Kotegawa, known as BNF",
+    "at": {
+     "kicker": "turned",
+     "big1": "thirteen",
+     "join": "into",
+     "big2": "fifty",
+     "stamp": "rule"
     }
-   ],
-   "vo": "In the year 2000, a 22 year old in Japan started trading with thirteen thousand six hundred dollars. His savings from part time jobs. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
-   "hold": 0.3
+   }
   },
   {
-   "theme": "dark",
-   "head": "8 YEARS *LATER*",
+   "theme": "light",
+   "head": "WHO IS *BNF*?",
+   "accent": "blue",
    "show": [
     {
-     "type": "big",
-     "text": "$153M",
-     "col": "green",
-     "count": true,
-     "sub": "Widely reported, by 2008"
+     "type": "cards",
+     "title": "TAKASHI KOTEGAWA",
+     "rows": [
+      [
+       "STARTED",
+       "2000, AGE 22"
+      ],
+      [
+       "MONEY",
+       "$13,600"
+      ],
+      [
+       "BY 2008",
+       "~$153M"
+      ]
+     ]
     }
    ],
-   "vo": "Eight years later, it was reported at around a hundred and fifty three million dollars. His name is Takashi Kotegawa. Traders call him B N F."
+   "vo": "His name is Takashi Kotegawa. Traders call him B N F. He started in 2000, at 22, with savings from part time jobs."
   },
   {
    "theme": "light",
@@ -123,8 +144,8 @@
   }
  ],
  "voice_files": [
-  "media/gold_voice/legend_bnf_en_h_0.mp3",
-  "media/gold_voice/legend_bnf_en_1.mp3",
+  null,
+  null,
   "media/gold_voice/legend_bnf_en_2.mp3",
   "media/gold_voice/legend_bnf_en_3.mp3",
   "media/gold_voice/legend_bnf_en_4.mp3",

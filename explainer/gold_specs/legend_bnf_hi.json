@@ -6,33 +6,55 @@
  "beats": [
   {
    "theme": "dark",
-   "head": "SHURU KIYA *$13,600* SE",
-   "show": [
-    {
-     "type": "big",
-     "text": "$13,600",
-     "col": "gold",
-     "count": true,
-     "sub": "Part time job ki savings, Japan, 2000"
+   "head": "",
+   "show": [],
+   "vo": "इसने तेरह हज़ार छह सौ डॉलर को एक सौ तिरेपन मिलियन डॉलर बना दिया। अपने बेडरूम से। आठ साल में। और इसके पीछे था एक रूल, जो ज़्यादातर ट्रेडर्स रोज़ तोड़ते हैं। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "cap": "Isne 13,600 dollar ko 153 million dollar bana diya. Apne bedroom se. 8 saal mein. Aur iske peeche tha ek rule, jo zyada tar traders roz todte hain. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye.",
+   "hook": {
+    "style": "paper",
+    "mast": "THE TRADER TIMES",
+    "edition": "TOKYO EDITION",
+    "kicker": "BEDROOM SE TRADER NE",
+    "big1": "$13,600",
+    "join": "KO BANAYA",
+    "big2": "$153 MILLION",
+    "stamp": "EK RULE.",
+    "caption": "Illustration. Takashi Kotegawa, jinhe BNF kehte hain",
+    "at": {
+     "kicker": "isne",
+     "big1": "13,600",
+     "join": "ko",
+     "big2": "153",
+     "stamp": "rule"
     }
-   ],
-   "vo": "साल दो हज़ार में, जापान के एक बाईस साल के लड़के ने तेरह हज़ार छह सौ डॉलर से ट्रेडिंग शुरू की। ये उसकी पार्ट टाइम जॉब की सेविंग्स थी। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
-   "cap": "Saal 2000 mein, Japan ke ek 22 saal ke ladke ne 13,600 dollar se trading shuru ki. Ye uski part time job ki savings thi. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+   }
   },
   {
-   "theme": "dark",
-   "head": "8 SAAL *BAAD*",
+   "theme": "light",
+   "head": "KAUN HAI *BNF*?",
+   "accent": "blue",
    "show": [
     {
-     "type": "big",
-     "text": "$153M",
-     "col": "green",
-     "count": true,
-     "sub": "Reports ke hisaab se, 2008 tak"
+     "type": "cards",
+     "title": "TAKASHI KOTEGAWA",
+     "rows": [
+      [
+       "SHURU",
+       "2000, UMAR 22"
+      ],
+      [
+       "PAISA",
+       "$13,600"
+      ],
+      [
+       "2008 TAK",
+       "~$153M"
+      ]
+     ]
     }
    ],
-   "vo": "आठ साल बाद, रिपोर्ट्स के हिसाब से ये लगभग एक सौ तिरेपन मिलियन डॉलर हो गया। उसका नाम है ताकाशी कोतेगावा। ट्रेडर्स उसे बी एन एफ बुलाते हैं।",
-   "cap": "8 saal baad, reports ke hisaab se ye lagbhag 153 million dollar ho gaya. Uska naam hai Takashi Kotegawa. Traders use BNF bulaate hain."
+   "vo": "उसका नाम है ताकाशी कोतेगावा। ट्रेडर्स उसे बी एन एफ बुलाते हैं। उसने साल दो हज़ार में, बाईस साल की उम्र में, पार्ट टाइम जॉब की सेविंग्स से शुरू किया।",
+   "cap": "Uska naam hai Takashi Kotegawa. Traders use BNF bulaate hain. Usne saal 2000 mein, 22 saal ki umar mein, part time job ki savings se shuru kiya."
   },
   {
    "theme": "light",
@@ -129,8 +151,8 @@
   }
  ],
  "voice_files": [
-  "media/gold_voice/legend_bnf_hi_h_0.mp3",
-  "media/gold_voice/legend_bnf_hi_1.mp3",
+  null,
+  null,
   "media/gold_voice/legend_bnf_hi_2.mp3",
   "media/gold_voice/legend_bnf_hi_3.mp3",
   "media/gold_voice/legend_bnf_hi_4.mp3",

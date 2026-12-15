@@ -6,18 +6,23 @@
  "beats": [
   {
    "theme": "dark",
-   "head": "GOLD TRADING *ROADMAP*",
-   "show": [
-    {
-     "type": "big",
-     "text": "6 STEPS",
-     "col": "gold",
-     "count": false,
-     "sub": "Zero se pehle real gold trade tak"
+   "head": "",
+   "show": [],
+   "vo": "ज़्यादातर ट्रेडर्स ये ऑर्डर सीखने से पहले दो अकाउंट उड़ा देते हैं। ये रहा गोल्ड ट्रेडिंग का पूरा रास्ता, छह स्टेप्स में, ताकि तुम्हें ना उड़ाने पड़ें। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "cap": "Zyada tar traders ye order seekhne se pehle 2 account uda dete hain. Ye raha gold trading ka poora raasta, 6 steps mein, taaki tumhe na udaane padein. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye.",
+   "hook": {
+    "style": "slab",
+    "pill": "ZYADA TAR LOG SKIP KARTE HAIN",
+    "big": "6 STEPS",
+    "line1": "GOLD TRADING KA POORA RASTA",
+    "line2": "TAAKI 2 ACCOUNT NA UDEIN",
+    "at": {
+     "pill": "zyada",
+     "big": "6",
+     "line1": "poora",
+     "line2": "taaki"
     }
-   ],
-   "vo": "अगर मुझे गोल्ड ट्रेडिंग फिर से ज़ीरो से सीखनी हो, तो मैं बिल्कुल इसी ऑर्डर में सीखूँगा। छह स्टेप्स। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
-   "cap": "Agar mujhe gold trading phir se zero se seekhni ho, toh main bilkul isi order mein seekhunga. 6 steps. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+   }
   },
   {
    "theme": "light",
@@ -172,7 +177,7 @@
   }
  ],
  "voice_files": [
-  "media/gold_voice/roadmap_hi_h_0.mp3",
+  null,
   "media/gold_voice/roadmap_hi_1.mp3",
   "media/gold_voice/roadmap_hi_2.mp3",
   "media/gold_voice/roadmap_hi_3.mp3",

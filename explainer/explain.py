@@ -655,9 +655,21 @@ def render_explain(spec, voice):
         s0, e0, bt, dur, cap = spans[idx]
         lt = tt - s0
         theme = bt.get("theme", "light")
+        if bt.get("hook"):
+            import hooks
+            im = hooks.draw(bt, lt, e0 - s0)
+            handle = spec.get("handle") or G.HANDLES.get(spec.get("lang", "en"), "")
+            txt(im, handle, 24, 540, 1612, (120, 120, 126), "bold", alpha=0.7)
+            return im
         (bg_dark if theme == "dark" else bg_light)(fr.ctx, tt)
         prev_keys = keys[idx - 1] if idx > 0 and spans[idx - 1][2].get("theme", "light") == theme else set()
         im = draw_components(fr, bt, lt, e0 - s0, prev_keys, theme)
+        # slow push in on the content so no scene ever sits still (owner: more animation)
+        z = 1 + 0.035 * ease(lt / max(0.5, e0 - s0))
+        if z > 1.001:
+            zw, zh = int(W * z), int(H * z)
+            big_ = im.resize((zw, zh), Image.BILINEAR)
+            im = big_.crop(((zw - W) // 2, (zh - H) // 2 + int(40 * (z - 1)), (zw - W) // 2 + W, (zh - H) // 2 + int(40 * (z - 1)) + H))
         top_text(im, bt, lt, bt["_words"], theme)
         if spec.get("foot") and theme == "light":
             txt(im, spec["foot"], 26, 540, 1452, (140, 138, 144), "bold")

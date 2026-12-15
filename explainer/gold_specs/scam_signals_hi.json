@@ -6,19 +6,40 @@
  "beats": [
   {
    "theme": "dark",
-   "head": "SIGNAL GROUP *SCAM* HAI?",
-   "show": [
-    {
-     "type": "big",
-     "text": "SCAM?",
-     "col": "red",
-     "count": false,
-     "sub": "30 second mein 3 sign check karo"
+   "head": "",
+   "show": [],
+   "vo": "ये ग्रुप रोज़ पाँच सौ पिप्स का वादा करता है। हर दिन। ज़ीरो लॉस। बस यही एक लाइन बताती है कि ये स्कैम है। मैं तीन साइन दिखाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "cap": "Ye group roz 500 pips ka vaada karta hai. Har din. Zero loss. Bas yahi ek line batati hai ki ye scam hai. Main 3 sign dikhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye.",
+   "hook": {
+    "style": "terminal",
+    "phone": true,
+    "tag": "LIVE  ·  SCAM CHECK",
+    "group": "VIP GOLD SIGNALS",
+    "members": "4,812 members",
+    "lines": [
+     [
+      "ROZ +500 PIPS",
+      "green"
+     ],
+     [
+      "HAR DIN ZERO LOSS",
+      "green"
+     ],
+     [
+      "VIP JOIN: $299",
+      "red"
+     ]
+    ],
+    "big": "SCAM",
+    "big_col": "red",
+    "sub": "30 second mein 3 sign check karo",
+    "at": {
+     "line0": "500",
+     "line1": "zero",
+     "line2": "line",
+     "big": "scam"
     }
-   ],
-   "vo": "जो गोल्ड सिग्नल ग्रुप तुम्हारे दोस्त ने जॉइन किया है? ये रहे तीन साइन कि वो स्कैम है। तीस सेकंड में चेक करो। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
-   "cap": "Jo gold signal group tumhare dost ne join kiya hai? Ye rahe 3 sign ki wo scam hai. 30 second mein check karo. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye.",
-   "hold": 0.3
+   }
   },
   {
    "theme": "light",
@@ -121,7 +142,7 @@
   }
  ],
  "voice_files": [
-  "media/gold_voice/scam_signals_hi_h_0.mp3",
+  null,
   "media/gold_voice/scam_signals_hi_1.mp3",
   "media/gold_voice/scam_signals_hi_2.mp3",
   "media/gold_voice/scam_signals_hi_3.mp3",
