@@ -1,0 +1,46 @@
+{
+ "engine": 3,
+ "series": "AI for business",
+ "voice": "bm_george:0.5+bm_fable:0.5",
+ "lang": "en-gb",
+ "speed": 1.15,
+ "pitch": 0.97,
+ "music_style": "pop",
+ "music_volume": 0.14,
+ "caption": "20 Google reviews answered with one prompt. Copy your new reviews, paste them into the free Claude app and ask for a short, warm reply to each one using the customer's name. Read every reply, then post it on your Google profile. Google says replying shows customers you value their feedback. Send this to whoever looks after your reviews. Comment REPLY and I'll send you the exact prompt. Follow first so the DM reaches you. #dubaibusiness #googlereviews #claudeai #smallbusinessuae #aitools",
+ "sources": [
+  "https://support.google.com/business/answer/3474050 (Manage customer reviews: 'When you reply to their reviews, you show them that you value their feedback'; Google checks every reply against its policies; checked 15 Dec 2026)",
+  "https://claude.com/pricing (Claude Free plan, $0, 'Free for everyone'; checked 15 Dec 2026)",
+  "Pasting text and asking for replies is a plain prompt any chatbot can do; no other feature claims. The reel, caption and DM tell owners to read every reply before posting."
+ ],
+ "scenes": [
+  {"formula": ["reviews","+","ai","=","2b50"], "head": {"style":"badge","lines":["20 Replies, 1 Prompt"]},
+   "visual": {"kind":"connect","a":"reviews","b":"ai","at":"paste","label":"Reviews in"},
+   "host": [{"at":"paste","pose":"point"},{"at":"every","pose":"up","face":"wow"}],
+   "pops": [{"e":"1f92f","at":"every","x":880,"y":600}],
+   "vo": "Twenty Google reviews with no reply? Paste them into Claude, and every one gets answered."},
+  {"formula": ["reviews","+","ai","=","2b50"], "head": {"style":"title","lines":["Paste your *reviews*"]},
+   "visual": {"kind":"chat","app":"Claude","greet":"How can I help you today?","file":"new reviews.txt","file_sub":"20 reviews","file_at":"paste","prompt":"Write a short, warm reply to each review using their name","prompt_at":"type"},
+   "host": [{"at":"open","pose":"present"},{"at":"type","pose":"point"}],
+   "vo": "Open Claude, paste your new reviews, and type: write a short, warm reply to each one, using their name."},
+  {"formula": ["reviews","+","ai","=","2b50"], "head": {"style":"title","lines":["Then *watch*"]},
+   "visual": {"kind":"chat","app":"Claude","instant":true,"file":"new reviews.txt","prompt":"Write a short, warm reply to each review using their name","replies":[
+     {"e":"2b50","t":"Sara, 5 stars","s":"Thank you Sara! See you at your next facial","at":"sara"},
+     {"e":"1f60d","t":"Omar, 5 stars","s":"Welcome back Omar, glad you loved the cut","at":"omar"},
+     {"e":"1f914","t":"Priya, 3 stars","s":"Sorry about the wait, Priya. Message us, we will fix it","at":"priya"}]},
+   "host": [{"at":"watch","pose":"present","face":"happy"},{"at":"sorry","pose":"up","face":"wow"}],
+   "pops": [{"e":"1f525","at":"sorry","x":930,"y":640}],
+   "vo": "Then watch. Sara gets a thank you. Omar gets a welcome back. Priya waited too long? A sorry, and a fix."},
+  {"formula": ["reviews","+","ai","=","2b50"], "head": {"style":"badge","lines":["20 Replies Done"]},
+   "visual": {"kind":"cards","n":8,"cols":4,"from":0,"to":20,"label":"reviews answered","at":"twenty","end_at":"send",
+     "states":[["Replied","#C6F432"],["Thanked","#9FB0FF"],["Fixed","#7CE38B"]]},
+   "host": [{"at":"twenty","pose":"both","face":"happy"},{"at":"send","pose":"point"}],
+   "pops": [{"e":"2705","at":"post","x":930,"y":700}],
+   "vo": "Twenty replies, one prompt. Read each one, then post it. Send this to whoever runs your reviews."},
+  {"head": {"style":"title","lines":["Comment *REPLY*"]},
+   "visual": {"kind":"comment","word":"REPLY","type_at":"comment","dm_at":"send","follow_at":"follow","dm":"sent you the prompt",
+     "others":[{"u":"glow.salon.dxb","t":"REPLY"},{"u":"marina.dental.care","t":"REPLY"}]},
+   "host": [{"at":"comment","pose":"point"},{"at":"follow","pose":"wave","face":"happy"}],
+   "vo": "Comment reply, and I'll send you the exact prompt. Follow first, so the DM reaches you."}
+ ]
+}
