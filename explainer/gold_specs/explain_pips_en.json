@@ -1,0 +1,239 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "path": [
+  {
+   "start": 100
+  },
+  {
+   "n": 5,
+   "to": 99.4,
+   "name": "pre",
+   "noise": 0.25
+  },
+  {
+   "n": 1,
+   "to": 99.8,
+   "name": "entry",
+   "noise": 0.05
+  },
+  {
+   "n": 7,
+   "to": 104.8,
+   "name": "exit",
+   "noise": 0.45
+  },
+  {
+   "n": 3,
+   "to": 104.3,
+   "name": "end",
+   "noise": 0.3
+  }
+ ],
+ "seed": 6,
+ "foot": "Most platforms: 1 pip = $0.10 on gold. Check yours.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "50 PIPS = *HOW MUCH*?",
+   "show": [
+    {
+     "type": "big",
+     "text": "50",
+     "col": "gold",
+     "count": true,
+     "sub": "pips = $5, $50 or $500?"
+    },
+    {
+     "type": "aman",
+     "x": 540,
+     "y": 1460,
+     "s": 0.5,
+     "pose": "scratch",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "Someone says gold moved fifty pips. Is that five dollars, fifty, or five hundred?"
+  },
+  {
+   "theme": "light",
+   "head": "WHAT IS A *PIP*?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "ONE PIP = A TINY STEP",
+     "rows": [
+      [
+       "GOLD MOVES $0.10",
+       "1 PIP"
+      ],
+      [
+       "GOLD MOVES $1",
+       "10 PIPS"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "A pip is just a tiny step in the price. On most gold charts, one pip is a ten cent move. So a one dollar move is ten pips."
+  },
+  {
+   "theme": "light",
+   "head": "50 PIPS = *$5* MOVE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "50 PIPS",
+      "x $0.10 EACH",
+      "= $5 MOVE"
+     ],
+     "col": "blue"
+    }
+   ],
+   "vo": "So fifty pips, times ten cents, is a five dollar move in price. That's not your money yet."
+  },
+  {
+   "theme": "light",
+   "head": "NOW ADD YOUR *LOT*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "A $5 MOVE PAYS YOU",
+     "rows": [
+      [
+       "0.01 LOT",
+       "$5"
+      ],
+      [
+       "0.1 LOT",
+       "$50"
+      ],
+      [
+       "1 LOT",
+       "$500"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "Your money depends on your lot size, from part one. On that five dollar move, point zero one lot makes five dollars. Point one lot makes fifty. One lot makes five hundred."
+  },
+  {
+   "theme": "light",
+   "head": "AMAN'S *50 PIPS*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "exit",
+     "measure": {
+      "from": "entry",
+      "to": "exit",
+      "text": "+50 PIPS",
+      "col": "green"
+     }
+    }
+   ],
+   "vo": "Here's Aman's trade. He bought point one lot, and gold went up fifty pips, from here to here."
+  },
+  {
+   "theme": "light",
+   "head": "THAT'S *$50*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "$5 MOVE",
+      "x $10 PER DOLLAR",
+      "= +$50"
+     ],
+     "col": "green"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "excited",
+     "at": 0.1
+    }
+   ],
+   "vo": "A five dollar move, times ten dollars for every dollar at point one lot. Aman made fifty dollars, not five hundred."
+  },
+  {
+   "theme": "light",
+   "head": "PIPS TO *DOLLARS*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "TURN PIPS INTO MONEY",
+     "items": [
+      "Pips / 10 = gold's $ move",
+      "e.g. 50 pips / 10 = $5",
+      "Times what your lot pays per $1",
+      "e.g. $5 x $10 (0.1 lot) = $50"
+     ]
+    }
+   ],
+   "vo": "So here's the simple rule. First, divide the pips by ten to get the dollar move. Fifty pips is five dollars. Second, multiply by what your lot pays per dollar. At point one lot that's ten, so fifty dollars.",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "GOLD BASICS *PART 2*",
+   "show": [
+    {
+     "type": "series",
+     "part": 2,
+     "of": 5,
+     "label": "SAVE THIS, FOLLOW FOR PART 3"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "Save this, and send it to the friend who still thinks pips are dollars. Follow for part three.",
+   "hold": 0.8
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_pips_en_0.mp3",
+  "media/gold_voice/explain_pips_en_1.mp3",
+  "media/gold_voice/explain_pips_en_2.mp3",
+  "media/gold_voice/explain_pips_en_3.mp3",
+  "media/gold_voice/explain_pips_en_4.mp3",
+  "media/gold_voice/explain_pips_en_5.mp3",
+  "media/gold_voice/explain_pips_en_6.mp3",
+  "media/gold_voice/explain_pips_en_7.mp3"
+ ]
+}

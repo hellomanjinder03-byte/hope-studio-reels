@@ -19,6 +19,7 @@ Components (dicts with "type"):
   series   {"part": 1, "of": 5, "label": "GOLD BASICS"}
   rules    {"title": "...", "items": [...]}
   save     {"text": "SAVE THIS", "sub": "Send it to a friend who trades too big"}
+  aman     {"x": 870, "y": 1400, "s": 0.3, "pose": "idle"|"point"|"shrug"|"cheer"|"think"|"scratch", "expr": "happy"|"confused"|"worried"|"shocked"|"excited"|"proud"}
 """
 import json, math
 import cairocffi as cairo
@@ -185,7 +186,7 @@ def rich_line(im, s, size, cx, cy, base, accent, kind="black", alpha=1.0):
         acc = not acc
     f = F(kind, size); d = ImageDraw.Draw(im)
     tw = sum(d.textlength(p, font=f) for p, _ in parts)
-    while tw > 960 and size > 50:
+    while tw > 900 and size > 50:
         size -= 4; f = F(kind, size); tw = sum(d.textlength(p, font=f) for p, _ in parts)
     x = cx - tw / 2
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
@@ -255,7 +256,12 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
         if e < 0:
             continue
         ty = c["type"]
-        if ty == "goldbar":
+        if ty == "aman":
+            # Aman reacts in a corner: {"type": "aman", "x": 870, "y": 1400, "s": 0.3, "pose": "idle", "expr": "happy"}
+            k = eob(min(1, e / 0.45)) if e < 0.45 else 1.0
+            S.aman(ctx, c.get("x", 870), c.get("y", 1400) + (1 - k) * 25, c.get("s", 0.3), c.get("pose", "idle"),
+                   c.get("expr", "happy"), lt, blink_seed=0.9)
+        elif ty == "goldbar":
             k = eob(e / 0.5)
             gold_bar(ctx, 540, 820 + (1 - k) * 160, 1.15 * (0.7 + 0.3 * k), lt, a=min(1, e / 0.25))
         elif ty == "coins":
@@ -411,7 +417,7 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             if e > 0.8:
                 G.paste_center(im, S.pill_img("TODAY", WHITE, BLUE, 30, 20), x0 + (x1 - x0) * (n - 1) / (of - 1), y - 70, scale=eob((e - 0.8) / 0.3))
             if e > 1.4 and n < of:
-                G.paste_center(im, S.pill_img("NEXT: FOLLOW", WHITE, INK, 30, 20), x0 + (x1 - x0) * n / (of - 1) + 40, y + 125, scale=eob((e - 1.4) / 0.3))
+                G.paste_center(im, S.pill_img("NEXT: FOLLOW", WHITE, INK, 30, 20), min(800, x0 + (x1 - x0) * n / (of - 1) + 40), y + 125, scale=eob((e - 1.4) / 0.3))
         elif ty == "rules":
             items = c["items"]; nn = len(items)
             Dn = max(0.5, D - 0.8)
@@ -531,7 +537,7 @@ def render_explain(spec, voice):
         im = draw_components(fr, bt, lt, e0 - s0, prev_keys, theme)
         top_text(im, bt, lt, bt["_words"], theme)
         if spec.get("foot") and theme == "light":
-            txt(im, spec["foot"], 26, 540, 1420, (140, 138, 144), "bold")
+            txt(im, spec["foot"], 26, 540, 1452, (140, 138, 144), "bold")
         # dark -> light: paper wipes up from the bottom
         if idx > 0 and spans[idx - 1][2].get("theme", "light") != theme and lt < 0.35:
             p = ease(lt / 0.35)

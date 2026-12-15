@@ -1,0 +1,226 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "path": [
+  {
+   "start": 101
+  },
+  {
+   "n": 6,
+   "to": 102.6,
+   "name": "pre",
+   "noise": 0.35
+  },
+  {
+   "n": 1,
+   "to": 102.4,
+   "name": "entry",
+   "noise": 0.05
+  },
+  {
+   "n": 6,
+   "to": 97.4,
+   "name": "stop",
+   "noise": 0.4
+  },
+  {
+   "n": 2,
+   "to": 98.0,
+   "name": "end",
+   "noise": 0.2
+  }
+ ],
+ "seed": 3,
+ "foot": "Example numbers. Education only.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "5 TRADES, *HALF* GONE",
+   "show": [
+    {
+     "type": "big",
+     "text": "-$500",
+     "col": "red",
+     "count": true,
+     "sub": "Aman's $1,000 account, 5 losses"
+    },
+    {
+     "type": "aman",
+     "x": 540,
+     "y": 1460,
+     "s": 0.5,
+     "pose": "idle",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "Aman lost half his thousand dollar account in just five trades. Each trade was simply too big."
+  },
+  {
+   "theme": "light",
+   "head": "WHAT IS *RISK*?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AMAN'S SETUP",
+     "rows": [
+      [
+       "ACCOUNT",
+       "$1,000"
+      ],
+      [
+       "RISK PER TRADE",
+       "$100"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "Risk is the money you lose if your stop loss gets hit. Aman had one thousand dollars, and risked one hundred on every trade."
+  },
+  {
+   "theme": "light",
+   "head": "THE *1%* RULE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "$1,000 ACCOUNT",
+      "x 1%",
+      "= $10 MAX RISK"
+     ],
+     "col": "blue"
+    }
+   ],
+   "vo": "The one percent rule says: never risk more than one percent of your account on one trade. One percent of one thousand is ten dollars."
+  },
+  {
+   "theme": "light",
+   "head": "5 LOSSES, *2 WAYS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "SAME 5 LOSSES IN A ROW",
+     "rows": [
+      [
+       "RISK $100 EACH",
+       "-$500",
+       "down"
+      ],
+      [
+       "RISK $10 EACH",
+       "-$50",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "Losing five in a row happens to every trader. Risking one hundred each, that's five hundred gone. Risking ten each, just fifty."
+  },
+  {
+   "theme": "light",
+   "head": "AMAN'S NEXT *TRADE*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "stop",
+     "measure": {
+      "from": "entry",
+      "to": "stop",
+      "text": "STOP $5.00",
+      "col": "red"
+     }
+    }
+   ],
+   "vo": "Now Aman's next trade. His stop loss is five dollars below his entry, from here to here."
+  },
+  {
+   "theme": "light",
+   "head": "SO, *0.02* LOT",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "$10 RISK / $5 STOP",
+      "= $2 PER $1 MOVE",
+      "= 0.02 LOT"
+     ],
+     "col": "blue"
+    }
+   ],
+   "vo": "Ten dollars of risk, divided by a five dollar stop, is two dollars for every dollar gold moves. From part one, that's point zero two lot."
+  },
+  {
+   "theme": "light",
+   "head": "THE *1%* ROUTINE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "BEFORE EVERY TRADE",
+     "items": [
+      "Account x 1% = max risk",
+      "e.g. $1,000 x 1% = $10",
+      "Risk / stop = $ per $1 move",
+      "e.g. $10 / $5 = $2 = 0.02 lot"
+     ]
+    }
+   ],
+   "vo": "So before every trade, do this. First, take one percent of your account. For Aman, ten dollars. Second, divide it by your stop distance. Ten divided by five is two dollars per dollar, which is point zero two lot.",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "GOLD BASICS *PART 3*",
+   "show": [
+    {
+     "type": "series",
+     "part": 3,
+     "of": 5,
+     "label": "SAVE THIS, FOLLOW FOR PART 4"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "Save this, and send it to the friend who goes big to win it all back fast. Follow for part four.",
+   "hold": 0.8
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_onepercent_en_0.mp3",
+  "media/gold_voice/explain_onepercent_en_1.mp3",
+  "media/gold_voice/explain_onepercent_en_2.mp3",
+  "media/gold_voice/explain_onepercent_en_3.mp3",
+  "media/gold_voice/explain_onepercent_en_4.mp3",
+  "media/gold_voice/explain_onepercent_en_5.mp3",
+  "media/gold_voice/explain_onepercent_en_6.mp3",
+  "media/gold_voice/explain_onepercent_en_7.mp3"
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "path": [
+  {
+   "start": 100.2
+  },
+  {
+   "n": 6,
+   "to": 99.7,
+   "name": "pre",
+   "noise": 0.12
+  },
+  {
+   "n": 1,
+   "to": 99.85,
+   "name": "entry",
+   "noise": 0.03
+  },
+  {
+   "n": 5,
+   "to": 100.85,
+   "name": "target",
+   "noise": 0.1
+  },
+  {
+   "n": 3,
+   "to": 100.6,
+   "name": "end",
+   "noise": 0.08
+  }
+ ],
+ "seed": 8,
+ "foot": "Example prices. Spreads vary by broker.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "RED IN *1 SECOND*?",
+   "show": [
+    {
+     "type": "big",
+     "text": "-$3",
+     "col": "red",
+     "count": true,
+     "sub": "1 second after Aman's entry"
+    },
+    {
+     "type": "aman",
+     "x": 540,
+     "y": 1460,
+     "s": 0.5,
+     "pose": "idle",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "vo": "One second after Aman clicked buy, he was already down three dollars. And gold didn't even move."
+  },
+  {
+   "theme": "light",
+   "head": "GOLD HAS *2* PRICES",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "EXAMPLE PRICES",
+     "rows": [
+      [
+       "YOU BUY AT",
+       "4,000.30"
+      ],
+      [
+       "YOU SELL AT",
+       "4,000.00"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "Your broker always shows two prices. You buy at the higher one, the ask. You sell at the lower one, the bid."
+  },
+  {
+   "theme": "light",
+   "head": "THE GAP = *SPREAD*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "BUY 4,000.30",
+      "SELL 4,000.00",
+      "SPREAD = $0.30"
+     ],
+     "col": "blue"
+    }
+   ],
+   "vo": "The gap between them is the spread. Here it's thirty cents. It's the broker's fee, and you pay it the moment you enter."
+  },
+  {
+   "theme": "light",
+   "head": "WHY YOU START *RED*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "A $0.30 SPREAD COSTS",
+     "rows": [
+      [
+       "0.01 LOT",
+       "-$0.30",
+       "down"
+      ],
+      [
+       "0.1 LOT",
+       "-$3",
+       "down"
+      ],
+      [
+       "1 LOT",
+       "-$30",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "Remember part one: point one lot pays ten dollars per dollar. So a thirty cent spread costs Aman three dollars the second he enters."
+  },
+  {
+   "theme": "light",
+   "head": "AMAN'S *$1* TARGET",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "target",
+     "measure": {
+      "from": "entry",
+      "to": "target",
+      "text": "+$1.00",
+      "col": "green"
+     }
+    }
+   ],
+   "vo": "Now look at Aman's plan. His target was only one dollar away, from here to here."
+  },
+  {
+   "theme": "light",
+   "head": "SPREAD ATE *30%*",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "TARGET +$10",
+      "SPREAD $3",
+      "= 30% GONE"
+     ],
+     "col": "red"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "At point one lot, that target pays ten dollars. The spread already took three, almost a third, before the trade even started."
+  },
+  {
+   "theme": "light",
+   "head": "BEFORE YOU *CLICK*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "CHECK THE SPREAD",
+     "items": [
+      "Spread = buy price minus sell",
+      "Cost = spread x your $ per $1",
+      "e.g. $0.30 x $10 = $3 (0.1 lot)",
+      "Skip entries in big news minutes"
+     ]
+    }
+   ],
+   "vo": "So before you click: First, check the spread, the buy price minus the sell price. Second, your cost: the spread times what your lot pays per dollar. For Aman, three dollars. Third, skip entries in big news minutes, when spreads can get much wider.",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "GOLD BASICS *PART 4*",
+   "show": [
+    {
+     "type": "series",
+     "part": 4,
+     "of": 5,
+     "label": "SAVE THIS, FOLLOW FOR PART 5"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "Save this, and send it to the friend who scalps tiny one dollar moves. Follow for part five.",
+   "hold": 0.8
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_spread_en_0.mp3",
+  "media/gold_voice/explain_spread_en_1.mp3",
+  "media/gold_voice/explain_spread_en_2.mp3",
+  "media/gold_voice/explain_spread_en_3.mp3",
+  "media/gold_voice/explain_spread_en_4.mp3",
+  "media/gold_voice/explain_spread_en_5.mp3",
+  "media/gold_voice/explain_spread_en_6.mp3",
+  "media/gold_voice/explain_spread_en_7.mp3"
+ ]
+}

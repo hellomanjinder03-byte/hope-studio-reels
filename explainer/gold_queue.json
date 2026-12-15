@@ -96,5 +96,65 @@
    }
   },
   "posted": {}
+ },
+ {
+  "id": "explain_pips",
+  "sha": "13b6c6a4ff055f4e6887f020aace4fa26042fba1",
+  "pages": {
+   "xau": {
+    "video": "xau/explain_pips.mp4",
+    "caption": "Gold moved 50 pips. Is that $5, $50 or $500? 👇\n\nA pip is a tiny step in price. On most gold charts 1 pip = a $0.10 move, so $1 = 10 pips and 50 pips = a $5 move. Pips are price, not money. Your lot size turns them into dollars. Aman used 0.1 lot, so his 50 pips paid $50.\n\nPips to dollars in 2 steps:\n1. Pips / 10 = gold's dollar move (50 pips = $5)\n2. Times what your lot pays per $1 ($5 x $10 at 0.1 lot = $50)\n3. Check your broker's pip size, some platforms differ\n\nGold Basics part 2. Save this and send it to the friend who still thinks pips are dollars. Follow for part 3.\n\n#xauusd #goldtrading #pips #forextrading #tradingforbeginners #learntrading #daytrading #riskmanagement\n\nEducation only, not financial advice."
+   },
+   "xauhi": {
+    "video": "xauhi/explain_pips.mp4",
+    "caption": "Gold 50 pips hila. Matlab $5, $50 ya $500? 👇\n\nPip price ka ek chhota sa step hai. Zyada tar gold charts pe 1 pip = $0.10 ki move, toh $1 = 10 pips aur 50 pips = $5 ki move. Pips price hain, paisa nahi. Lot size unhe dollar banata hai. Aman ne 0.1 lot liya, toh 50 pips = $50.\n\nPips se dollar, 2 step mein:\n1. Pips / 10 = gold ki dollar move (50 pips = $5)\n2. Guna tumhara lot har $1 pe kitna deta hai ($5 x $10, 0.1 lot pe = $50)\n3. Apne broker ka pip size check karo, kuch platforms alag hote hain\n\nGold Basics part 2. Save karo aur us dost ko bhejo jo pips ko dollar samajhta hai. Part 3 ke liye follow karo.\n\n#xauusd #goldtrading #tradinghindi #pips #forextradingindia #tradingforbeginners #learntrading #stockmarketindia\n\nSirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "explain_onepercent",
+  "sha": "13b6c6a4ff055f4e6887f020aace4fa26042fba1",
+  "pages": {
+   "xau": {
+    "video": "xau/explain_onepercent.mp4",
+    "caption": "5 trades. Half the account gone. Here's the rule that stops it 👇\n\nRisk is the money you lose if your stop loss gets hit. Aman risked $100 of his $1,000 on every trade, so 5 losses in a row cost him $500. With the 1% rule he risks $10 a trade, and the same 5 losses cost just $50.\n\nThe 1% routine before every trade:\n1. Account x 1% = max risk ($1,000 x 1% = $10)\n2. Risk / stop distance = $ per $1 move ($10 / $5 = $2)\n3. $2 per $1 move = 0.02 lot\n\nGold Basics part 3. Save this and send it to the friend who goes big to win it all back. Follow for part 4.\n\n#xauusd #goldtrading #riskmanagement #onepercentrule #forextrading #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
+   },
+   "xauhi": {
+    "video": "xauhi/explain_onepercent.mp4",
+    "caption": "5 trades. Aadha account gaya. Ye rule bachata hai 👇\n\nRisk woh paisa hai jo stop loss hit hone pe jaata hai. Aman apne $1,000 mein se har trade pe $100 risk karta tha, toh lagatar 5 loss = $500 gaye. 1% rule ke saath woh har trade pe $10 risk karta, aur wahi 5 loss sirf $50 ke hote.\n\nHar trade se pehle 1% routine:\n1. Account x 1% = max risk ($1,000 x 1% = $10)\n2. Risk / stop ki doori = har $1 move pe $ ($10 / $5 = $2)\n3. Har $1 pe $2 = 0.02 lot\n\nGold Basics part 3. Save karo aur us dost ko bhejo jo loss wapas laane ke liye bada lot lagata hai. Part 4 ke liye follow karo.\n\n#xauusd #goldtrading #tradinghindi #riskmanagement #forextradingindia #tradingforbeginners #learntrading #stockmarketindia\n\nSirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "explain_spread",
+  "sha": "13b6c6a4ff055f4e6887f020aace4fa26042fba1",
+  "pages": {
+   "xau": {
+    "video": "xau/explain_spread.mp4",
+    "caption": "Why is your trade red 1 second after you enter? 👇\n\nYour broker shows 2 prices: you buy at the higher one (ask) and sell at the lower one (bid). The gap is the spread, the broker's fee, paid the moment you enter. A $0.30 spread at 0.1 lot costs $3 straight away. On a $1 target, that is almost a third of the profit gone.\n\nBefore you click:\n1. Spread = buy price minus sell price\n2. Cost = spread x what your lot pays per $1 ($0.30 x $10 = $3)\n3. Skip entries in big news minutes, spreads can get much wider\n\nGold Basics part 4. Save this and send it to the friend who scalps tiny $1 moves. Follow for part 5.\n\nExample prices, spreads vary by broker.\n\n#xauusd #goldtrading #spread #forextrading #scalping #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
+   },
+   "xauhi": {
+    "video": "xauhi/explain_spread.mp4",
+    "caption": "Entry ke 1 second baad hi trade red kyun? 👇\n\nBroker 2 price dikhata hai: buy upar wale pe (ask), sell neeche wale pe (bid). Beech ka gap spread hai, broker ki fees, jo entry lete hi lagti hai. 0.1 lot pe $0.30 spread = turant $3. $1 ke target pe, ye profit ka lagbhag ek tihai hai.\n\nClick se pehle:\n1. Spread = buy price minus sell price\n2. Kharcha = spread x tumhara lot har $1 pe kitna deta hai ($0.30 x $10 = $3)\n3. Badi news ke minute mein entry mat lo, spread bahut badh sakta hai\n\nGold Basics part 4. Save karo aur us dost ko bhejo jo $1 ki chhoti moves scalp karta hai. Part 5 ke liye follow karo.\n\nExample prices, spread broker pe depend karta hai.\n\n#xauusd #goldtrading #tradinghindi #spread #forextradingindia #scalping #tradingforbeginners #stockmarketindia\n\nSirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "explain_twoloss",
+  "sha": "13b6c6a4ff055f4e6887f020aace4fa26042fba1",
+  "pages": {
+   "xau": {
+    "video": "xau/explain_twoloss.mp4",
+    "caption": "The trade that cost the most wasn't a bad setup. It was an angry one 👇\n\nRevenge trading means jumping into a bigger trade right after a loss, just to win it back. Aman lost $10, then $10, then quadrupled his lot and lost $40. Two normal losses cost $20. One angry trade cost $40. With the 2 loss rule his day ends at $20 lost, not $60.\n\nMy 2 loss rule:\n1. Never raise your lot to win a loss back\n2. 2 losses today? Stop trading ($10 + $10 = done)\n3. Write down why, come back tomorrow\n\nGold Basics part 5, series complete. Save all five and send this to the friend who doubles up after a loss.\n\n#xauusd #goldtrading #tradingpsychology #revengetrading #riskmanagement #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
+   },
+   "xauhi": {
+    "video": "xauhi/explain_twoloss.mp4",
+    "caption": "Sabse mehenga trade bura setup nahi tha. Gusse wala trade tha 👇\n\nRevenge trading matlab loss ke turant baad bada trade lena, bas paisa wapas laane ke liye. Aman ne $10 khoye, phir $10, phir 4 guna lot lagaya aur $40 gaye. 2 normal loss = $20. 1 gusse wala trade = $40. 2 loss rule ke saath din $20 pe khatam, $60 pe nahi.\n\nMera 2 loss rule:\n1. Loss wapas laane ke liye kabhi lot mat badhao\n2. Aaj 2 loss? Trading band ($10 + $10 = bas)\n3. Kyun hua likho, kal wapas aao\n\nGold Basics part 5, series poori. Paanchon save karo aur ise us dost ko bhejo jo loss ke baad double lagata hai.\n\n#xauusd #goldtrading #tradinghindi #tradingpsychology #revengetrading #forextradingindia #tradingforbeginners #stockmarketindia\n\nSirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
  }
 ]

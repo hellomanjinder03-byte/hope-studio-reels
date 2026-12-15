@@ -1,0 +1,234 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "path": [
+  {
+   "start": 101
+  },
+  {
+   "n": 6,
+   "to": 102.6,
+   "name": "pre",
+   "noise": 0.35
+  },
+  {
+   "n": 1,
+   "to": 102.4,
+   "name": "entry",
+   "noise": 0.05
+  },
+  {
+   "n": 6,
+   "to": 97.4,
+   "name": "stop",
+   "noise": 0.4
+  },
+  {
+   "n": 2,
+   "to": 98.0,
+   "name": "end",
+   "noise": 0.2
+  }
+ ],
+ "seed": 3,
+ "foot": "Example numbers. Sirf education ke liye.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "5 TRADES, *AADHA* GAYA",
+   "show": [
+    {
+     "type": "big",
+     "text": "-$500",
+     "col": "red",
+     "count": true,
+     "sub": "Aman ka $1,000 account, 5 loss"
+    },
+    {
+     "type": "aman",
+     "x": 540,
+     "y": 1460,
+     "s": 0.5,
+     "pose": "idle",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "cap": "Aman ne apne 1000 dollar account ka aadha sirf 5 trades mein kho diya. Har trade bas bahut bada tha.",
+   "vo": "अमन ने अपने एक हज़ार डॉलर अकाउंट का आधा सिर्फ़ पाँच ट्रेड्स में खो दिया। हर ट्रेड बस बहुत बड़ा था।"
+  },
+  {
+   "theme": "light",
+   "head": "RISK *KYA* HAI?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AMAN KA SETUP",
+     "rows": [
+      [
+       "ACCOUNT",
+       "$1,000"
+      ],
+      [
+       "RISK HAR TRADE",
+       "$100"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "cap": "Risk woh paisa hai jo stop loss hit hone pe jaata hai. Aman ke paas 1000 dollar the, aur wo har trade pe 100 dollar risk karta tha.",
+   "vo": "रिस्क वो पैसा है जो स्टॉप लॉस हिट होने पर जाता है। अमन के पास एक हज़ार डॉलर थे, और वो हर ट्रेड पर सौ डॉलर रिस्क करता था।"
+  },
+  {
+   "theme": "light",
+   "head": "*1%* WALA RULE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "$1,000 ACCOUNT",
+      "x 1%",
+      "= $10 MAX RISK"
+     ],
+     "col": "blue"
+    }
+   ],
+   "cap": "1 percent rule kehta hai: ek trade pe account ka 1 percent se zyada risk mat karo. 1000 ka 1 percent hai 10 dollar.",
+   "vo": "वन परसेंट रूल कहता है: एक ट्रेड पर अकाउंट का एक परसेंट से ज़्यादा रिस्क मत करो। एक हज़ार का एक परसेंट है दस डॉलर।"
+  },
+  {
+   "theme": "light",
+   "head": "5 LOSS, *2 TAREEKE*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "WAHI 5 LOSS LAGATAR",
+     "rows": [
+      [
+       "RISK $100 HAR BAAR",
+       "-$500",
+       "down"
+      ],
+      [
+       "RISK $10 HAR BAAR",
+       "-$50",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "cap": "Lagatar 5 loss har trader ke saath hote hain. 100 dollar risk pe, 500 dollar gaye. 10 dollar risk pe, sirf 50.",
+   "vo": "लगातार पाँच लॉस हर ट्रेडर के साथ होते हैं। सौ डॉलर रिस्क पर, पाँच सौ डॉलर गए। दस डॉलर रिस्क पर, सिर्फ़ पचास।"
+  },
+  {
+   "theme": "light",
+   "head": "AMAN KA AGLA *TRADE*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "stop",
+     "measure": {
+      "from": "entry",
+      "to": "stop",
+      "text": "STOP $5.00",
+      "col": "red"
+     }
+    }
+   ],
+   "cap": "Ab Aman ka agla trade. Uska stop loss entry se 5 dollar neeche hai, yahan se yahan tak.",
+   "vo": "अब अमन का अगला ट्रेड। उसका स्टॉप लॉस एंट्री से पाँच डॉलर नीचे है, यहाँ से यहाँ तक।"
+  },
+  {
+   "theme": "light",
+   "head": "TOH *0.02* LOT",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "$10 RISK / $5 STOP",
+      "= $2 HAR $1 MOVE",
+      "= 0.02 LOT"
+     ],
+     "col": "blue"
+    }
+   ],
+   "cap": "10 dollar risk, divide 5 dollar stop, matlab gold ke har dollar pe 2 dollar. Part 1 se, yaani 0.02 lot.",
+   "vo": "दस डॉलर रिस्क, डिवाइड पाँच डॉलर स्टॉप, मतलब गोल्ड के हर डॉलर पर दो डॉलर। पार्ट वन से, यानी पॉइंट ज़ीरो टू लॉट।"
+  },
+  {
+   "theme": "light",
+   "head": "*1%* ROUTINE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "HAR TRADE SE PEHLE",
+     "items": [
+      "Account x 1% = max risk",
+      "e.g. $1,000 x 1% = $10",
+      "Risk / stop = $ har $1 move",
+      "e.g. $10 / $5 = $2 = 0.02 lot"
+     ]
+    }
+   ],
+   "cap": "Toh har trade se pehle ye karo. Pehla, account ka 1 percent nikalo. Aman ke liye 10 dollar. Doosra, use stop ki doori se divide karo. 10 divide 5 matlab har dollar pe 2 dollar, yaani 0.02 lot.",
+   "vo": "तो हर ट्रेड से पहले ये करो। पहला, अकाउंट का एक परसेंट निकालो। अमन के लिए दस डॉलर। दूसरा, उसे स्टॉप की दूरी से डिवाइड करो। दस डिवाइड पाँच मतलब हर डॉलर पर दो डॉलर, यानी पॉइंट ज़ीरो टू लॉट।",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "GOLD BASICS *PART 3*",
+   "show": [
+    {
+     "type": "series",
+     "part": 3,
+     "of": 5,
+     "label": "SAVE KARO, PART 4 KE LIYE FOLLOW"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "cap": "Ise save karo, aur us dost ko bhejo jo loss jaldi wapas laane ke liye bada lot lagata hai. Part 4 ke liye follow karo.",
+   "vo": "इसे सेव करो, और उस दोस्त को भेजो जो लॉस जल्दी वापस लाने के लिए बड़ा लॉट लगाता है। पार्ट फ़ोर के लिए फ़ॉलो करो।",
+   "hold": 0.8
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_onepercent_hi_0.mp3",
+  "media/gold_voice/explain_onepercent_hi_1.mp3",
+  "media/gold_voice/explain_onepercent_hi_2.mp3",
+  "media/gold_voice/explain_onepercent_hi_3.mp3",
+  "media/gold_voice/explain_onepercent_hi_4.mp3",
+  "media/gold_voice/explain_onepercent_hi_5.mp3",
+  "media/gold_voice/explain_onepercent_hi_6.mp3",
+  "media/gold_voice/explain_onepercent_hi_7.mp3"
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "path": [
+  {
+   "start": 100
+  },
+  {
+   "n": 5,
+   "to": 99.4,
+   "name": "pre",
+   "noise": 0.25
+  },
+  {
+   "n": 1,
+   "to": 99.8,
+   "name": "entry",
+   "noise": 0.05
+  },
+  {
+   "n": 7,
+   "to": 104.8,
+   "name": "exit",
+   "noise": 0.45
+  },
+  {
+   "n": 3,
+   "to": 104.3,
+   "name": "end",
+   "noise": 0.3
+  }
+ ],
+ "seed": 6,
+ "foot": "Zyada tar platforms: gold pe 1 pip = $0.10. Apna check karo.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "50 PIPS = *KITNA*?",
+   "show": [
+    {
+     "type": "big",
+     "text": "50",
+     "col": "gold",
+     "count": true,
+     "sub": "pips = $5, $50 ya $500?"
+    },
+    {
+     "type": "aman",
+     "x": 540,
+     "y": 1460,
+     "s": 0.5,
+     "pose": "scratch",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "cap": "Kisi ne kaha gold 50 pips hila. Matlab 5 dollar, 50, ya 500?",
+   "vo": "किसी ने कहा गोल्ड पचास पिप्स हिला। मतलब पाँच डॉलर, पचास, या पाँच सौ?"
+  },
+  {
+   "theme": "light",
+   "head": "PIP *KYA* HAI?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "1 PIP = CHHOTA SA STEP",
+     "rows": [
+      [
+       "GOLD $0.10 HILA",
+       "1 PIP"
+      ],
+      [
+       "GOLD $1 HILA",
+       "10 PIPS"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "cap": "Pip bas price ka ek chhota sa step hai. Zyada tar gold charts pe, 1 pip matlab 10 cent ki move. Toh 1 dollar ki move matlab 10 pips.",
+   "vo": "पिप बस प्राइस का एक छोटा सा स्टेप है। ज़्यादातर गोल्ड चार्ट्स पर, एक पिप मतलब दस सेंट की मूव। तो एक डॉलर की मूव मतलब दस पिप्स।"
+  },
+  {
+   "theme": "light",
+   "head": "50 PIPS = *$5* MOVE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "50 PIPS",
+      "x $0.10 HAR PIP",
+      "= $5 MOVE"
+     ],
+     "col": "blue"
+    }
+   ],
+   "cap": "Toh 50 pips, guna 10 cent, matlab price mein 5 dollar ki move. Ye abhi tumhara paisa nahi.",
+   "vo": "तो पचास पिप्स, गुणा दस सेंट, मतलब प्राइस में पाँच डॉलर की मूव। ये अभी तुम्हारा पैसा नहीं।"
+  },
+  {
+   "theme": "light",
+   "head": "AB LOT *JODO*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "$5 KI MOVE PE KAMAI",
+     "rows": [
+      [
+       "0.01 LOT",
+       "$5"
+      ],
+      [
+       "0.1 LOT",
+       "$50"
+      ],
+      [
+       "1 LOT",
+       "$500"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "cap": "Tumhara paisa lot size pe depend karta hai, Part 1 yaad hai? 5 dollar ki move pe 0.01 lot se 5 dollar. 0.1 lot se 50. 1 lot se 500.",
+   "vo": "तुम्हारा पैसा लॉट साइज़ पर डिपेंड करता है, पार्ट वन याद है? पाँच डॉलर की मूव पर पॉइंट ज़ीरो वन लॉट से पाँच डॉलर। पॉइंट वन लॉट से पचास। एक लॉट से पाँच सौ।"
+  },
+  {
+   "theme": "light",
+   "head": "AMAN KE *50 PIPS*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "exit",
+     "measure": {
+      "from": "entry",
+      "to": "exit",
+      "text": "+50 PIPS",
+      "col": "green"
+     }
+    }
+   ],
+   "cap": "Ye raha Aman ka trade. Usne 0.1 lot buy kiya, aur gold yahan se yahan tak 50 pips upar gaya.",
+   "vo": "ये रहा अमन का ट्रेड। उसने पॉइंट वन लॉट बाय किया, और गोल्ड यहाँ से यहाँ तक पचास पिप्स ऊपर गया।"
+  },
+  {
+   "theme": "light",
+   "head": "YAANI *$50*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "$5 MOVE",
+      "x $10 HAR DOLLAR",
+      "= +$50"
+     ],
+     "col": "green"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "excited",
+     "at": 0.1
+    }
+   ],
+   "cap": "5 dollar ki move, guna 10 dollar har dollar pe, 0.1 lot pe. Aman ne 50 dollar kamaye, 500 nahi.",
+   "vo": "पाँच डॉलर की मूव, गुणा दस डॉलर हर डॉलर पर, पॉइंट वन लॉट पर। अमन ने पचास डॉलर कमाए, पाँच सौ नहीं।"
+  },
+  {
+   "theme": "light",
+   "head": "PIPS SE *DOLLAR*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "PIPS KO PAISE MEIN BADLO",
+     "items": [
+      "Pips / 10 = gold ki $ move",
+      "e.g. 50 pips / 10 = $5",
+      "Phir guna lot ka $ har $1 pe",
+      "e.g. $5 x $10 (0.1 lot) = $50"
+     ]
+    }
+   ],
+   "cap": "Toh simple rule ye hai. Pehla, pips ko 10 se divide karo, dollar move mil jayegi. 50 pips matlab 5 dollar. Doosra, use guna karo jitna tumhara lot har dollar pe deta hai. 0.1 lot pe 10, toh 50 dollar.",
+   "vo": "तो सिंपल रूल ये है। पहला, पिप्स को दस से डिवाइड करो, डॉलर मूव मिल जाएगी। पचास पिप्स मतलब पाँच डॉलर। दूसरा, उसे गुणा करो जितना तुम्हारा लॉट हर डॉलर पर देता है। पॉइंट वन लॉट पर दस, तो पचास डॉलर।",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "GOLD BASICS *PART 2*",
+   "show": [
+    {
+     "type": "series",
+     "part": 2,
+     "of": 5,
+     "label": "SAVE KARO, PART 3 KE LIYE FOLLOW"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "cap": "Ise save karo, aur us dost ko bhejo jo abhi bhi pips ko dollar samajhta hai. Part 3 ke liye follow karo.",
+   "vo": "इसे सेव करो, और उस दोस्त को भेजो जो अभी भी पिप्स को डॉलर समझता है। पार्ट थ्री के लिए फ़ॉलो करो।",
+   "hold": 0.8
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_pips_hi_0.mp3",
+  "media/gold_voice/explain_pips_hi_1.mp3",
+  "media/gold_voice/explain_pips_hi_2.mp3",
+  "media/gold_voice/explain_pips_hi_3.mp3",
+  "media/gold_voice/explain_pips_hi_4.mp3",
+  "media/gold_voice/explain_pips_hi_5.mp3",
+  "media/gold_voice/explain_pips_hi_6.mp3",
+  "media/gold_voice/explain_pips_hi_7.mp3"
+ ]
+}

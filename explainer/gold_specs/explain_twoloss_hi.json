@@ -1,0 +1,230 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "foot": "Example numbers. Sirf education ke liye.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "$60 *KAISE* GAYE?",
+   "show": [
+    {
+     "type": "big",
+     "text": "-$60",
+     "col": "red",
+     "count": true,
+     "sub": "2 loss, phir 1 gusse wala trade"
+    },
+    {
+     "type": "aman",
+     "x": 540,
+     "y": 1460,
+     "s": 0.5,
+     "pose": "idle",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "cap": "Aman ne aaj 60 dollar khoye. Pehle 2 loss normal the. Teesra trade, gusse wala, asli nuksaan wahi tha.",
+   "vo": "अमन ने आज साठ डॉलर खोए। पहले दो लॉस नॉर्मल थे। तीसरा ट्रेड, गुस्से वाला, असली नुकसान वही था।"
+  },
+  {
+   "theme": "light",
+   "head": "*REVENGE* TRADING?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "REVENGE TRADING MATLAB",
+     "rows": [
+      [
+       "LOSS HUA",
+       "GUSSA"
+      ],
+      [
+       "AGLA TRADE",
+       "BADA LOT"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "cap": "Revenge trading matlab loss ke turant baad ek bada trade lena, bas paisa wapas laane ke liye. Asal mein gussa button daba raha hai.",
+   "vo": "रिवेंज ट्रेडिंग मतलब लॉस के तुरंत बाद एक बड़ा ट्रेड लेना, बस पैसा वापस लाने के लिए। असल में गुस्सा बटन दबा रहा है।"
+  },
+  {
+   "theme": "light",
+   "head": "AMAN KA *DIN*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "HAR BAAR STOP $5 DOOR",
+     "rows": [
+      [
+       "TRADE 1: 0.02 LOT",
+       "-$10",
+       "down"
+      ],
+      [
+       "TRADE 2: 0.02 LOT",
+       "-$10",
+       "down"
+      ],
+      [
+       "TRADE 3: 0.08 LOT",
+       "-$40",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "cap": "Trade 1, 0.02 lot, normal 10 dollar loss. Trade 2, phir 10. Phir gussa aaya aur 4 guna lot lagaya. Trade 3 mein 40 gaye.",
+   "vo": "ट्रेड वन, पॉइंट ज़ीरो टू लॉट, नॉर्मल दस डॉलर लॉस। ट्रेड टू, फिर दस। फिर गुस्सा आया और चार गुना लॉट लगाया। ट्रेड थ्री में चालीस गए।"
+  },
+  {
+   "theme": "light",
+   "head": "GUSSA *SABSE* MEHENGA",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "2 LOSS: $20",
+      "GUSSE WALA: $40",
+      "= -$60 DIN"
+     ],
+     "col": "red"
+    }
+   ],
+   "cap": "2 normal loss ka kharcha 20 dollar. Ek gusse wale trade ka 40, dono milake ka double.",
+   "vo": "दो नॉर्मल लॉस का खर्चा बीस डॉलर। एक गुस्से वाले ट्रेड का चालीस, दोनों मिलाकर का डबल।"
+  },
+  {
+   "theme": "light",
+   "head": "*2 LOSS* RULE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "big",
+     "text": "2",
+     "col": "blue",
+     "sub": "loss aaj = chart band karo"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "proud",
+     "at": 0.1
+    }
+   ],
+   "cap": "Toh ye rule bahut disciplined traders use karte hain. Ek din mein 2 loss, aur bas. Chart band karo. Kal fresh aao.",
+   "vo": "तो ये रूल बहुत डिसिप्लिन्ड ट्रेडर्स यूज़ करते हैं। एक दिन में दो लॉस, और बस। चार्ट बंद करो। कल फ़्रेश आओ।"
+  },
+  {
+   "theme": "light",
+   "head": "RULE KE *SAATH*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AMAN KA DIN",
+     "rows": [
+      [
+       "RULE NAHI",
+       "-$60",
+       "down"
+      ],
+      [
+       "2 LOSS RULE",
+       "-$20",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "cap": "Wahi din rule ke saath. Aman 60 ki jagah sirf 20 dollar khota. Yaani 40 dollar bach gaye, achhe din ke liye.",
+   "vo": "वही दिन रूल के साथ। अमन साठ की जगह सिर्फ़ बीस डॉलर खोता। यानी चालीस डॉलर बच गए, अच्छे दिन के लिए।"
+  },
+  {
+   "theme": "light",
+   "head": "*2 LOSS* KE BAAD",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "MERA 2 LOSS RULE",
+     "items": [
+      "Loss wapas laane ko lot mat badhao",
+      "Aaj 2 loss? Trading band",
+      "e.g. $10 + $10 gaye = aaj bas",
+      "Kyun hua likho, kal wapas aao"
+     ]
+    }
+   ],
+   "cap": "Toh simple rule ye hai. Pehla, loss wapas laane ke liye kabhi lot mat badhao. Doosra, din mein 2 loss ke baad ruk jao. Aman ke liye 10 plus 10, bas. Teesra, likho kyun loss hua, aur kal wapas aao.",
+   "vo": "तो सिंपल रूल ये है। पहला, लॉस वापस लाने के लिए कभी लॉट मत बढ़ाओ। दूसरा, दिन में दो लॉस के बाद रुक जाओ। अमन के लिए दस प्लस दस, बस। तीसरा, लिखो क्यों लॉस हुआ, और कल वापस आओ।",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "GOLD BASICS *PART 5*",
+   "show": [
+    {
+     "type": "series",
+     "part": 5,
+     "of": 5,
+     "label": "SAVE KARO, GOLD BASICS POORI"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "proud",
+     "at": 0.1
+    }
+   ],
+   "cap": "Gold Basics poori hui. Paanchon save karo, aur ise us dost ko bhejo jo loss ke baad double lagata hai. Agli series ke liye follow karo.",
+   "vo": "गोल्ड बेसिक्स पूरी हुई। पाँचों सेव करो, और इसे उस दोस्त को भेजो जो लॉस के बाद डबल लगाता है। अगली सीरीज़ के लिए फ़ॉलो करो।",
+   "hold": 0.8
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_twoloss_hi_0.mp3",
+  "media/gold_voice/explain_twoloss_hi_1.mp3",
+  "media/gold_voice/explain_twoloss_hi_2.mp3",
+  "media/gold_voice/explain_twoloss_hi_3.mp3",
+  "media/gold_voice/explain_twoloss_hi_4.mp3",
+  "media/gold_voice/explain_twoloss_hi_5.mp3",
+  "media/gold_voice/explain_twoloss_hi_6.mp3",
+  "media/gold_voice/explain_twoloss_hi_7.mp3"
+ ]
+}

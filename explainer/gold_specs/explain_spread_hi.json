@@ -1,0 +1,248 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "path": [
+  {
+   "start": 100.2
+  },
+  {
+   "n": 6,
+   "to": 99.7,
+   "name": "pre",
+   "noise": 0.12
+  },
+  {
+   "n": 1,
+   "to": 99.85,
+   "name": "entry",
+   "noise": 0.03
+  },
+  {
+   "n": 5,
+   "to": 100.85,
+   "name": "target",
+   "noise": 0.1
+  },
+  {
+   "n": 3,
+   "to": 100.6,
+   "name": "end",
+   "noise": 0.08
+  }
+ ],
+ "seed": 8,
+ "foot": "Example prices. Spread broker pe depend karta hai.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "1 SECOND MEIN *LOSS*?",
+   "show": [
+    {
+     "type": "big",
+     "text": "-$3",
+     "col": "red",
+     "count": true,
+     "sub": "Aman ki entry ke 1 second baad"
+    },
+    {
+     "type": "aman",
+     "x": 540,
+     "y": 1460,
+     "s": 0.5,
+     "pose": "idle",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "cap": "Aman ne buy dabaya, aur 1 second baad hi wo 3 dollar loss mein tha. Aur gold hila bhi nahi.",
+   "vo": "अमन ने बाय दबाया, और एक सेकंड बाद ही वो तीन डॉलर लॉस में था। और गोल्ड हिला भी नहीं।"
+  },
+  {
+   "theme": "light",
+   "head": "GOLD KE *2* PRICE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "EXAMPLE PRICES",
+     "rows": [
+      [
+       "TUM BUY KARTE HO",
+       "4,000.30"
+      ],
+      [
+       "TUM SELL KARTE HO",
+       "4,000.00"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "cap": "Tumhara broker hamesha 2 price dikhata hai. Upar wala price buy ka hai, use ask kehte hain. Neeche wala sell ka hai, use bid kehte hain.",
+   "vo": "तुम्हारा ब्रोकर हमेशा दो प्राइस दिखाता है। ऊपर वाला प्राइस बाय का है, उसे आस्क कहते हैं। नीचे वाला सेल का है, उसे बिड कहते हैं।"
+  },
+  {
+   "theme": "light",
+   "head": "GAP = *SPREAD*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "BUY 4,000.30",
+      "SELL 4,000.00",
+      "SPREAD = $0.30"
+     ],
+     "col": "blue"
+    }
+   ],
+   "cap": "Dono ke beech ka gap hai spread. Yahan 30 cent. Ye broker ki fees hai, jo entry lete hi lag jaati hai.",
+   "vo": "दोनों के बीच का गैप है स्प्रेड। यहाँ तीस सेंट। ये ब्रोकर की फ़ीस है, जो एंट्री लेते ही लग जाती है।"
+  },
+  {
+   "theme": "light",
+   "head": "ISLIYE START *RED*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "$0.30 SPREAD KA KHARCHA",
+     "rows": [
+      [
+       "0.01 LOT",
+       "-$0.30",
+       "down"
+      ],
+      [
+       "0.1 LOT",
+       "-$3",
+       "down"
+      ],
+      [
+       "1 LOT",
+       "-$30",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "cap": "Part 1 yaad karo: 0.1 lot har dollar pe 10 dollar deta hai. Toh 30 cent ka spread Aman ko entry pe hi 3 dollar ka padta hai.",
+   "vo": "पार्ट वन याद करो: पॉइंट वन लॉट हर डॉलर पर दस डॉलर देता है। तो तीस सेंट का स्प्रेड अमन को एंट्री पर ही तीन डॉलर का पड़ता है।"
+  },
+  {
+   "theme": "light",
+   "head": "AMAN KA *$1* TARGET",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "target",
+     "measure": {
+      "from": "entry",
+      "to": "target",
+      "text": "+$1.00",
+      "col": "green"
+     }
+    }
+   ],
+   "cap": "Ab Aman ka plan dekho. Uska target sirf 1 dollar door tha, yahan se yahan tak.",
+   "vo": "अब अमन का प्लान देखो। उसका टारगेट सिर्फ़ एक डॉलर दूर था, यहाँ से यहाँ तक।"
+  },
+  {
+   "theme": "light",
+   "head": "*30%* SPREAD MEIN",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "TARGET +$10",
+      "SPREAD $3",
+      "= 30% GAYA"
+     ],
+     "col": "red"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "cap": "0.1 lot pe wo target 10 dollar deta. Spread ne pehle hi 3 le liye. Profit ka lagbhag ek tihai, trade shuru hone se pehle hi gaya.",
+   "vo": "पॉइंट वन लॉट पर वो टारगेट दस डॉलर देता। स्प्रेड ने पहले ही तीन ले लिए। प्रॉफ़िट का लगभग एक तिहाई, ट्रेड शुरू होने से पहले ही गया।"
+  },
+  {
+   "theme": "light",
+   "head": "CLICK SE *PEHLE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "SPREAD CHECK KARO",
+     "items": [
+      "Spread = buy price minus sell",
+      "Kharcha = spread x $ har $1",
+      "e.g. $0.30 x $10 = $3 (0.1 lot)",
+      "Badi news ke minute: entry nahi"
+     ]
+    }
+   ],
+   "cap": "Toh click se pehle 3 cheezein check karo. Pehla, spread: buy price minus sell price. Doosra, kharcha: spread guna tumhara lot har dollar pe kitna deta hai. Aman ke liye 3 dollar. Teesra, badi news ke minute mein entry mat lo, tab spread bahut badh sakta hai.",
+   "vo": "तो क्लिक से पहले तीन चीज़ें चेक करो। पहला, स्प्रेड: बाय प्राइस माइनस सेल प्राइस। दूसरा, खर्चा: स्प्रेड गुणा तुम्हारा लॉट हर डॉलर पर कितना देता है। अमन के लिए तीन डॉलर। तीसरा, बड़ी न्यूज़ के मिनट में एंट्री मत लो, तब स्प्रेड बहुत बढ़ सकता है।",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "GOLD BASICS *PART 4*",
+   "show": [
+    {
+     "type": "series",
+     "part": 4,
+     "of": 5,
+     "label": "SAVE KARO, PART 5 KE LIYE FOLLOW"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "cap": "Ise save karo, aur us dost ko bhejo jo 1 dollar ki chhoti moves scalp karta hai. Part 5 ke liye follow karo.",
+   "vo": "इसे सेव करो, और उस दोस्त को भेजो जो एक डॉलर की छोटी मूव्स स्कैल्प करता है। पार्ट फ़ाइव के लिए फ़ॉलो करो।",
+   "hold": 0.8
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_spread_hi_0.mp3",
+  "media/gold_voice/explain_spread_hi_1.mp3",
+  "media/gold_voice/explain_spread_hi_2.mp3",
+  "media/gold_voice/explain_spread_hi_3.mp3",
+  "media/gold_voice/explain_spread_hi_4.mp3",
+  "media/gold_voice/explain_spread_hi_5.mp3",
+  "media/gold_voice/explain_spread_hi_6.mp3",
+  "media/gold_voice/explain_spread_hi_7.mp3"
+ ]
+}

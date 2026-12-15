@@ -1,0 +1,222 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "foot": "Example numbers. Education only.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "WHY DID I LOSE *$60*?",
+   "show": [
+    {
+     "type": "big",
+     "text": "-$60",
+     "col": "red",
+     "count": true,
+     "sub": "2 losses, then 1 angry trade"
+    },
+    {
+     "type": "aman",
+     "x": 540,
+     "y": 1460,
+     "s": 0.5,
+     "pose": "idle",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "Aman lost sixty dollars today. The first two losses were normal. The third trade, the angry one, did the real damage."
+  },
+  {
+   "theme": "light",
+   "head": "*REVENGE* TRADING?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "REVENGE TRADING MEANS",
+     "rows": [
+      [
+       "YOU LOSE",
+       "ANGRY"
+      ],
+      [
+       "NEXT TRADE",
+       "BIGGER LOT"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "Revenge trading means jumping into a bigger trade right after a loss, just to win the money back. Really, it's anger pressing the button."
+  },
+  {
+   "theme": "light",
+   "head": "AMAN'S *DAY*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "STOP $5 AWAY EACH TIME",
+     "rows": [
+      [
+       "TRADE 1: 0.02 LOT",
+       "-$10",
+       "down"
+      ],
+      [
+       "TRADE 2: 0.02 LOT",
+       "-$10",
+       "down"
+      ],
+      [
+       "TRADE 3: 0.08 LOT",
+       "-$40",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "Trade one, point zero two lot, a normal ten dollar loss, his one percent. Trade two, another ten. Then he got angry and used four times the lot. Trade three lost forty."
+  },
+  {
+   "theme": "light",
+   "head": "ANGER COST *MOST*",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "2 LOSSES: $20",
+      "ANGRY TRADE: $40",
+      "= -$60 DAY"
+     ],
+     "col": "red"
+    }
+   ],
+   "vo": "Two normal losses cost twenty dollars. One angry trade cost forty, twice both losses together."
+  },
+  {
+   "theme": "light",
+   "head": "THE *2 LOSS* RULE",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "big",
+     "text": "2",
+     "col": "blue",
+     "sub": "losses today = close the chart"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "proud",
+     "at": 0.1
+    }
+   ],
+   "vo": "So here's a rule many disciplined traders use. Two losses in one day, and you stop. Close the chart. Come back tomorrow, fresh."
+  },
+  {
+   "theme": "light",
+   "head": "SAME DAY, *WITH* RULE",
+   "accent": "green",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AMAN'S DAY",
+     "rows": [
+      [
+       "NO RULE",
+       "-$60",
+       "down"
+      ],
+      [
+       "2 LOSS RULE",
+       "-$20",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "Same day with the rule. Aman loses twenty dollars instead of sixty. That's forty dollars he keeps for a better day."
+  },
+  {
+   "theme": "light",
+   "head": "AFTER *2 LOSSES*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "MY 2 LOSS RULE",
+     "items": [
+      "Never raise your lot to win it back",
+      "2 losses today? Stop trading",
+      "e.g. $10 + $10 lost = done today",
+      "Write why, come back tomorrow"
+     ]
+    }
+   ],
+   "vo": "So here's the simple rule. First, never raise your lot to win a loss back. Second, after two losses in a day, you stop. For Aman, ten plus ten, done. Third, write down why you lost, and come back tomorrow.",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "GOLD BASICS *PART 5*",
+   "show": [
+    {
+     "type": "series",
+     "part": 5,
+     "of": 5,
+     "label": "SAVE THIS, GOLD BASICS COMPLETE"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "proud",
+     "at": 0.1
+    }
+   ],
+   "vo": "Gold Basics complete. Save all five, and send this to the friend who doubles up after a loss. Follow for the next series.",
+   "hold": 0.8
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_twoloss_en_0.mp3",
+  "media/gold_voice/explain_twoloss_en_1.mp3",
+  "media/gold_voice/explain_twoloss_en_2.mp3",
+  "media/gold_voice/explain_twoloss_en_3.mp3",
+  "media/gold_voice/explain_twoloss_en_4.mp3",
+  "media/gold_voice/explain_twoloss_en_5.mp3",
+  "media/gold_voice/explain_twoloss_en_6.mp3",
+  "media/gold_voice/explain_twoloss_en_7.mp3"
+ ]
+}
