@@ -42,6 +42,19 @@ WHITE = (255, 255, 255)
 COLS = {"red": RED, "green": GREEN, "gold": GOLD, "ink": INK, "blue": BLUE}
 
 
+DY = 170          # content block sits lower, right under the headline (owner: text was too high)
+TOP_Y, HEAD_Y = 470, 640
+
+
+def word_time(bt, key):
+    """Beat-local time when a word containing `key` is spoken (case-insensitive), else None."""
+    k = key.lower()
+    for w, t in bt.get("_wt", []):
+        if k in w:
+            return t
+    return None
+
+
 def ease(x):
     return G.ease(max(0.0, min(1.0, x)))
 
@@ -285,11 +298,16 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
     times = []
     for i, c in enumerate(shows):
         key = json.dumps(c, sort_keys=True)
+        wt = word_time(beat, c["on"]) if isinstance(c.get("on"), str) else None
         if key in prev_keys:
             times.append(-10.0)  # already on screen in the previous beat: no entrance
+        elif wt is not None:
+            times.append(max(0.0, wt - 0.1))
         else:
             times.append(c.get("at", 0.15 + i * min(0.8, D * 0.5 / max(1, len(shows)))))
-    # ---- cairo layer
+    # ---- cairo layer (content block shifted down by DY)
+    ctx.save(); ctx.translate(0, DY)
+    maps = {}
     for c, t0 in zip(shows, times):
         e = lt - t0
         if e < 0:
@@ -337,11 +355,21 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             card(ctx, 90, 700, 900, 360, a=min(1, e / 0.25))
         elif ty == "strait":
             strait(ctx, e, c, lt)
+        elif ty == "map":
+            import worldmap as WM
+            stt = []
+            for j, st_ in enumerate(c.get("steps", [])):
+                w_ = word_time(beat, st_["on"]) if st_.get("on") else None
+                stt.append((w_ - t0 - 0.05) if w_ is not None else st_.get("at", 0.4 + j * 0.8))
+            card(ctx, 60, 600, 960, 640, a=min(1, e / 0.25))
+            maps[id(c)] = (WM.draw_map(ctx, c, e, stt, (60, 600, 1020, 1240), lt), stt)
         elif ty == "rules":
             pass
         elif ty == "save":
             card(ctx, 190, 760, 700, 300, r=40, a=min(1, e / 0.25))
-    im = fr.pil()
+    ctx.restore()
+    base = fr.pil()
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # content layer, pasted DY lower at the end
     # ---- PIL layer (text, numbers, chart)
     for c, t0 in zip(shows, times):
         e = lt - t0
@@ -456,8 +484,10 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
         elif ty == "equation":
             parts = c["parts"]
             col = COLS.get(c.get("col", "red"), RED)
+            ons = c.get("on_each") or []
             for i, p in enumerate(parts):
-                ei = e - 0.2 - i * 0.7
+                wt_ = word_time(beat, ons[i]) if i < len(ons) else None
+                ei = (lt - wt_ + 0.05) if wt_ is not None else (e - 0.2 - i * 0.7)
                 if ei < 0:
                     continue
                 last = i == len(parts) - 1
@@ -495,12 +525,25 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             k = sum(1 for i in range(nn) if lt >= 0.35 + Dn * (0.1 + 0.85 * i / nn))
             cardim = light_rules(c["title"], items, k if lt < Dn + 0.5 else None)
             G.paste_center(im, cardim, 540, 900 + (1 - eob(e / 0.45)) * 160, alpha=min(1, e / 0.25))
+        elif ty == "map" and id(c) in maps:
+            import worldmap as WM
+            P, stt = maps[id(c)]
+            def _t(im_, s_, size, x, y, col, a):
+                lay2 = Image.new("RGBA", im_.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay2)
+                f2 = F("black", size)
+                d2.text((x, y), s_, font=f2, fill=WHITE + (int(230 * a),), anchor="mm", stroke_width=5, stroke_fill=WHITE + (int(200 * a),))
+                d2.text((x, y), s_, font=f2, fill=col + (int(255 * a),), anchor="mm")
+                im_.alpha_composite(lay2)
+            def _p(im_, s_, col, x, y, sc):
+                G.paste_center(im_, S.pill_img(s_, WHITE, col, 32, 22), x, y, scale=max(0.01, sc))
+            WM.map_labels(im, c, e, stt, P, _t, _p)
         elif ty == "save":
             k = eob(e / 0.4)
             txt(im, c.get("text", "SAVE THIS"), 96, 540, 870, INK, "black", alpha=min(1, e / 0.25))
             if c.get("sub"):
                 txt(im, c["sub"], 38, 540, 980, (110, 108, 116), "bold", alpha=ease((e - 0.4) / 0.3))
-    return im
+    base.alpha_composite(im.crop((0, 0, W, H - DY)), (0, DY))
+    return base
 
 
 def light_rules(title, items, shown=None, w=940):
@@ -543,7 +586,7 @@ def top_text(im, beat, lt, words_t, theme):
     f = F("bold", 44)
     if chunk:
         lines = wrap(chunk["w"], f, 900)
-        y = 330
+        y = TOP_Y
         idx = 0
         d = ImageDraw.Draw(im)
         for ln in lines:
@@ -557,7 +600,7 @@ def top_text(im, beat, lt, words_t, theme):
     head = beat.get("head")
     if head:
         a = ease(lt / 0.3)
-        rich_line(im, head, 92, 540, 470, ink, RED if beat.get("accent", "red") == "red" else COLS[beat["accent"]], "black", alpha=a)
+        rich_line(im, head, 92, 540, HEAD_Y, ink, RED if beat.get("accent", "red") == "red" else COLS[beat["accent"]], "black", alpha=a)
 
 
 # ------------------------------------------------------------------ main
@@ -582,6 +625,7 @@ def render_explain(spec, voice):
             cw = words[i:i + 7]; cts = ts[i:i + 7]
             chunks.append({"w": cw, "ts": cts, "s": cts[0], "e": (ts[i + 7] if i + 7 < len(ts) else voice_start + dur)})
         bt["_words"] = chunks
+        bt["_wt"] = [(w.lower().strip(".,?!'\"").replace("\u2019", ""), tt_) for w, tt_ in zip(words, ts)]
     if spec.get("path"):
         candles, meta = G.path_candles(spec["path"], spec.get("seed", 4))
         ch = G.Chart(candles, (110, 690, 970, 1200))

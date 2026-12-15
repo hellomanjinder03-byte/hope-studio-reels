@@ -23,9 +23,58 @@
    "head": "THE STRAIT OF *HORMUZ*",
    "show": [
     {
-     "type": "strait",
-     "fire": 5,
-     "tag": "5 TANKERS ON FIRE"
+     "type": "map",
+     "view": [
+      44,
+      20,
+      64,
+      32
+     ],
+     "from": [
+      -20,
+      -15,
+      160,
+      72
+     ],
+     "steps": [
+      {
+       "on": "Strait",
+       "pin": [
+        56.4,
+        26.5
+       ],
+       "label": "STRAIT OF HORMUZ",
+       "col": "red"
+      },
+      {
+       "on": "Iran",
+       "hl": [
+        "IRN"
+       ],
+       "col": "orange",
+       "label": "IRAN",
+       "label_at": [
+        54,
+        31
+       ]
+      },
+      {
+       "on": "five",
+       "pin": [
+        56.6,
+        26.2
+       ],
+       "fire": 5,
+       "label": "5 TANKERS ON FIRE",
+       "col": "red",
+       "dy": 150
+      },
+      {
+       "on": "prices",
+       "badge": "OIL PRICES ROSE NEXT DAY",
+       "col": "red"
+      }
+     ]
     }
    ],
    "vo": "This is the Strait of Hormuz. On Sunday, Iran's Revolutionary Guard navy said five oil tankers caught fire after hitting mines here. Oil prices rose the next day."
@@ -36,11 +85,110 @@
    "accent": "blue",
    "show": [
     {
-     "type": "big",
-     "text": "20M",
-     "col": "blue",
-     "count": true,
-     "sub": "barrels of oil a day go through it"
+     "type": "map",
+     "view": [
+      44,
+      20,
+      64,
+      32
+     ],
+     "steps": [
+      {
+       "on": "twenty",
+       "badge": "20 MILLION BARRELS A DAY",
+       "col": "ink"
+      },
+      {
+       "on": "Saudi",
+       "hl": [
+        "SAU"
+       ],
+       "col": "gold",
+       "label": "SAUDI ARABIA",
+       "label_at": [
+        47,
+        24
+       ]
+      },
+      {
+       "on": "Iraq",
+       "hl": [
+        "IRQ"
+       ],
+       "col": "orange",
+       "label": "IRAQ",
+       "label_at": [
+        45.5,
+        31.5
+       ]
+      },
+      {
+       "on": "Kuwait",
+       "hl": [
+        "KWT"
+       ],
+       "col": "gold",
+       "label": "KUWAIT",
+       "label_at": [
+        48,
+        29.6
+       ]
+      },
+      {
+       "on": "Qatar",
+       "hl": [
+        "QAT"
+       ],
+       "col": "orange",
+       "label": "QATAR",
+       "label_at": [
+        51.2,
+        24.9
+       ],
+       "size": 22
+      },
+      {
+       "on": "UAE",
+       "hl": [
+        "ARE"
+       ],
+       "col": "gold",
+       "label": "UAE",
+       "label_at": [
+        54.3,
+        23.4
+       ]
+      },
+      {
+       "on": "Iran",
+       "hl": [
+        "IRN"
+       ],
+       "col": "orange",
+       "label": "IRAN",
+       "label_at": [
+        54,
+        31
+       ]
+      },
+      {
+       "on": "routes",
+       "arrow": [
+        [
+         50,
+         27.5
+        ],
+        [
+         60,
+         24.5
+        ]
+       ],
+       "col": "blue",
+       "label": "ONE WAY OUT",
+       "flow": true,
+       "dy": -20
+      }
+     ]
     }
    ],
    "vo": "Why does one strait matter so much? Because about twenty million barrels of oil pass through it every day, from Saudi Arabia, Iraq, Kuwait, Qatar, the UAE and Iran. And there are very few other routes."
@@ -51,17 +199,67 @@
    "accent": "blue",
    "show": [
     {
-     "type": "cards",
-     "title": "OIL THROUGH HORMUZ, 2025",
-     "rows": [
-      [
-       "GOES TO ASIA",
-       "80%"
-      ],
-      [
-       "CRUDE TO CHINA + INDIA",
-       "44%"
-      ]
+     "type": "map",
+     "view": [
+      38,
+      -2,
+      132,
+      50
+     ],
+     "from": [
+      44,
+      20,
+      64,
+      32
+     ],
+     "steps": [
+      {
+       "on": "east",
+       "arrow": [
+        [
+         56.5,
+         26
+        ],
+        [
+         112,
+         31
+        ]
+       ],
+       "col": "blue",
+       "label": "80% TO ASIA",
+       "flow": true,
+       "dy": -80,
+       "dx": -160
+      },
+      {
+       "on": "China",
+       "hl": [
+        "CHN"
+       ],
+       "col": "red",
+       "label": "CHINA",
+       "label_at": [
+        103,
+        35
+       ]
+      },
+      {
+       "on": "India",
+       "hl": [
+        "IND"
+       ],
+       "col": "orange",
+       "label": "INDIA",
+       "label_at": [
+        78.5,
+        22
+       ]
+      },
+      {
+       "on": "forty",
+       "badge": "CHINA + INDIA: 44% OF THE CRUDE",
+       "col": "red"
+      }
      ]
     }
    ],
@@ -79,7 +277,13 @@
       "OIL PRICE RISES",
       "YOU PAY MORE"
      ],
-     "col": "red"
+     "col": "red",
+     "on_each": [
+      "Ships",
+      "Supply",
+      "prices",
+      "pay"
+     ]
     }
    ],
    "vo": "So here's the chain. Ships stop. Supply drops. Oil prices rise. And you pay more, for petrol, flights, and even food."
