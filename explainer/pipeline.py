@@ -203,8 +203,11 @@ def story_post(page, video_url=None, sid=None, wait=150):
     """Owner asked 14 Dec 2026: every new reel also goes to the page's Story (same video, AI label on).
     Run it in its own cell. If it returns ("STORY WAIT", sid), call story_post(page, sid=sid) again."""
     acc, igid, _ = ACC[page]
-    if not sid and video_url:
-        video_url = story_url(video_url)
+    if not sid:
+        video_url = story_url(video_url or "")
+        if not video_url:
+            return ("STORY SKIP: no _story.mp4 teaser next to the reel. Make it with explainer/teaser.py, "
+                    "commit it, then call story_post again. Never post the full reel to Stories.",)
     if not sid:
         cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": AI_LABEL(igid), "media_type": "STORIES",
                                                        "video_url": video_url}, acc)
@@ -226,16 +229,19 @@ def story_post(page, video_url=None, sid=None, wait=150):
 
 
 def story_url(video_url):
-    """Stories reject videos over 60 s. Renders now also write <name>_story.mp4 (full video if 58 s or less,
-    otherwise a 20 s teaser). Use that sibling when it exists, else the original url."""
-    if video_url.endswith(".mp4") and not video_url.endswith("_story.mp4"):
+    """Owner rule (15 Dec 2026): a Story NEVER shows the full reel, only the teaser <name>_story.mp4 that the
+    renderers write (teaser.py: opening hook plus a "watch the full video on our page" card).
+    Returns the teaser url, or None if it is missing (then the Story is skipped, never the full reel)."""
+    if video_url.endswith("_story.mp4"):
+        return video_url
+    if video_url.endswith(".mp4"):
         alt = video_url[:-4] + "_story.mp4"
         try:
             if requests.head(alt, timeout=15, allow_redirects=True).status_code == 200:
                 return alt
         except Exception:
             pass
-    return video_url
+    return None
 
 
 def reel_story(page, cid, video_url=None):

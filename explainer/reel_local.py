@@ -57,5 +57,7 @@ import shutil
 chk = out[:-4] + "_check.jpg"
 shutil.copy(sheet, chk)
 print("REEL", path)
+import teaser
+print("STORY", teaser.make_teaser(path, lang))  # commit this file too; Stories only ever get the teaser
 print("CHECK", chk)
 print("CREDITS", " | ".join(dict.fromkeys(credits)))

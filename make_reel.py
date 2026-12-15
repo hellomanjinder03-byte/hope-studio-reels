@@ -267,3 +267,6 @@ def main(spec_path, out_path):
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "explainer"))
+    import teaser
+    teaser.make_teaser(os.path.abspath(sys.argv[2]), "en")  # Story teaser: commit <name>_story.mp4 too
