@@ -21,6 +21,18 @@ so you don't lose it." HI vo "मैं स्टेप बाय स्टे�
 ताकि ये खो ना जाए।" cap "Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do,
 taaki ye kho na jaaye." You may vary the wording a little so it does not sound copy pasted, but keep all three parts:
 promise to explain, save, send to yourself or a friend. The ending still names WHO to send it to.
+STRICT SCRIPT RULES (owner, 15 Dec 2026, from @wot.daily: a new page whose sweep reel got 13,501 views while our
+sweep reel got about 150 on the same idea; their support and resistance reel got 110,789 views and 641 shares):
+* LENGTH: 25 to 45 s. Hard cap 50 s (Hindi too). About 100 to 120 words in total. If it's longer, cut it.
+* LINE 1 = the viewer's own pain or the payoff in plain words, max 10 words, no jargon ("Price hit your stop, then
+  went straight back up." not "See these equal lows on gold?").
+* SHORT LINES: max 12 words per sentence, one fact per sentence, and the screen changes on every sentence.
+* TOY NUMBERS FIRST: explain with simple round numbers ("the low is at 100, price pokes to 99") before any gold price.
+* WHERE IT FAILS: every lesson has a short honest "Where it fails" beat (when the idea does not work). It builds
+  trust and gets saves. Never promise or hype ("then gold flies and you're in" is banned).
+* ONE IDEA per reel. Teach the mechanism (who is buying, who is selling, why), not a list of tips.
+* SIGN OFF is always the same: "Follow for the next one." plus who to send it to. Keep the early save line short:
+  "Save this, or send it to a friend, so you don't lose it."
 HOOK RULES (owner, 15 Dec 2026, every gold reel):
 * PAYOFF FIRST: the first sentence states the result or the number ("He turned $13,600 into $153 million...",
   "This group promises 500 pips a day, zero losses..."), then opens a gap ("one rule most traders break"), then the
