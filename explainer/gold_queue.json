@@ -138,8 +138,24 @@
   "posted": {}
  },
  {
+  "id": "legend_bnf",
+  "sha": "fb72012d0cc49ad077abb04a7bbf139615232a67",
+  "series": "share_formats",
+  "pages": {
+   "xau": {
+    "video": "xau/legend_bnf.mp4",
+    "caption": "He started with $13,600. Eight years later it was reported at around $153 million 👇\n\nTakashi Kotegawa, known as BNF, began trading in Japan in 2000 with part time job savings. In December 2005 a broker typo offered 610,000 shares at ¥1 each. While the market panicked, he bought, and reported over ¥2 billion profit that morning.\n\nBut the lesson isn't the lucky day. It's staying in the game:\n1. Set your stop BEFORE you enter\n2. Stop hit? Close it. Never move it\n3. Take the small loss, wait for the next clean setup\n\nSave this, and send it to the friend who never cuts a loss.\n\n#xauusd #goldtrading #bnf #takashikotegawa #tradingpsychology #riskmanagement #daytrading #tradingstory\n\nFigures as widely reported. Education only, not financial advice."
+   },
+   "xauhi": {
+    "video": "xauhi/legend_bnf.mp4",
+    "caption": "$13,600 se shuru kiya. 8 saal baad reports ke hisaab se lagbhag $153 million 👇\n\nTakashi Kotegawa, jinhe BNF bulaate hain, ne 2000 mein part time job ki savings se trading shuru ki. December 2005 mein ek broker ki typing galti se 610,000 share sirf ¥1 mein bikne lage. Sab dar gaye, usne khareeda, aur us subah ¥2 billion se zyada profit report kiya.\n\nLekin asli seekh lucky din nahi. Asli seekh hai game mein bache rehna:\n1. Entry se PEHLE stop lagao\n2. Stop hit? Band karo. Kabhi mat hilao\n3. Chhota loss lo, agle saaf setup ka wait karo\n\nSave karo, aur us dost ko bhejo jo loss kabhi nahi kaatta.\n\n#xauusd #goldtrading #tradinghindi #bnf #tradingpsychology #riskmanagement #stockmarketindia #tradingstory\n\nFigures reports ke hisaab se. Sirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
+ },
+ {
   "id": "explain_onepercent",
-  "sha": "13b6c6a4ff055f4e6887f020aace4fa26042fba1",
+  "sha": "fb72012d0cc49ad077abb04a7bbf139615232a67",
   "pages": {
    "xau": {
     "video": "xau/explain_onepercent.mp4",
@@ -154,7 +170,7 @@
  },
  {
   "id": "explain_spread",
-  "sha": "13b6c6a4ff055f4e6887f020aace4fa26042fba1",
+  "sha": "fb72012d0cc49ad077abb04a7bbf139615232a67",
   "pages": {
    "xau": {
     "video": "xau/explain_spread.mp4",
@@ -169,7 +185,7 @@
  },
  {
   "id": "explain_twoloss",
-  "sha": "13b6c6a4ff055f4e6887f020aace4fa26042fba1",
+  "sha": "fb72012d0cc49ad077abb04a7bbf139615232a67",
   "pages": {
    "xau": {
     "video": "xau/explain_twoloss.mp4",
