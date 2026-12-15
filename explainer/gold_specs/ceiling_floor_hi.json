@@ -284,15 +284,15 @@
   }
  ],
  "voice_files": [
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null
+  "media/gold_voice/ceiling_floor_hi_b_0.mp3",
+  "media/gold_voice/ceiling_floor_hi_b_1.mp3",
+  "media/gold_voice/ceiling_floor_hi_b_2.mp3",
+  "media/gold_voice/ceiling_floor_hi_b_3.mp3",
+  "media/gold_voice/ceiling_floor_hi_b_4.mp3",
+  "media/gold_voice/ceiling_floor_hi_b_5.mp3",
+  "media/gold_voice/ceiling_floor_hi_b_6.mp3",
+  "media/gold_voice/ceiling_floor_hi_b_7.mp3",
+  "media/gold_voice/ceiling_floor_hi_b_8.mp3",
+  "media/gold_voice/ceiling_floor_hi_b_9.mp3"
  ]
 }
