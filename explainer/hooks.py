@@ -163,7 +163,7 @@ def paper(beat, h, lt, dur):
         lay = lay.resize((int(lay.width * s), int(lay.height * s)), Image.BICUBIC)
         if p < 0.33:
             lay.putalpha(lay.getchannel("A").point(lambda v: int(v * p * 3)))
-        im.alpha_composite(lay, (int(700 - lay.width / 2), int(1330 - lay.height / 2)))
+        im.alpha_composite(lay, (int(330 - lay.width / 2), int(1215 - lay.height / 2)))
         dx, dy = _shake(t_s + 0.3, lt)
         if dx or dy:
             im = _offset(im, dx, dy, (241, 236, 226, 255))
@@ -291,7 +291,7 @@ def slab(beat, h, lt, dur):
         x = i + off
         d.polygon([(x, 250), (x + 35, 250), (x + 35 + 600, H), (x + 600, H)], fill=GOLD2)
     t_p = _when(beat, h, "pill", 0.1)
-    t_b = _when(beat, h, "big", 0.5)
+    t_b = _when(beat, h, "big", 0.25)
     t_1 = _when(beat, h, "line1", t_b + 0.8)
     t_2 = _when(beat, h, "line2", t_1 + 0.8)
     pill = h.get("pill")
@@ -312,6 +312,28 @@ def slab(beat, h, lt, dur):
         col = RED if int((lt - t_2) * 4) % 2 == 0 or lt - t_2 > 1.0 else BLACK
         f = _fit(d, h.get("line2", ""), "anton", 76, 940)
         _slam(im, h.get("line2", ""), "anton", 76, 540, 1080, col, (lt - t_2) / 0.25)
+    n = h.get("dots", 0)
+    if n:
+        # a winding path with n numbered stops that light up one by one
+        d = ImageDraw.Draw(im)
+        pts = []
+        for i in range(n):
+            x = 160 + i * (760 / (n - 1))
+            y = 1330 + (70 if i % 2 else -40)
+            pts.append((x, y))
+        t0 = t_b + 0.4
+        prog = ease((lt - t0) / 2.2) if lt > t0 else 0
+        k = prog * (n - 1)
+        for i in range(n - 1):
+            f_ = max(0.0, min(1.0, k - i))
+            if f_ > 0:
+                (x1, y1), (x2, y2) = pts[i], pts[i + 1]
+                d.line([(x1, y1), (x1 + (x2 - x1) * f_, y1 + (y2 - y1) * f_)], fill=BLACK, width=10)
+        for i, (x, y) in enumerate(pts):
+            on = k >= i - 0.01 and lt > t0
+            r = 46
+            d.ellipse([x - r, y - r, x + r, y + r], fill=BLACK if on else GOLD2, outline=BLACK, width=6)
+            d.text((x, y), str(i + 1), font=_font("anton", 52), fill=GOLDC if on else BLACK, anchor="mm")
     dx, dy = _shake(t_b + 0.32, lt)
     if dx or dy:
         im = _offset(im, dx, dy, GOLDC)
@@ -332,10 +354,10 @@ def bedroom_scene(w=900, h=420):
     im = Image.new("RGB", (w, h), (30, 30, 34))
     d = ImageDraw.Draw(im)
     for y in range(h):
-        c = int(26 + 20 * y / h)
+        c = int(185 - 40 * y / h)
         d.line([(0, y), (w, y)], fill=(c, c, c + 4))
     # window with city lights
-    d.rectangle([40, 30, 260, 230], fill=(60, 64, 80))
+    d.rectangle([40, 30, 260, 230], fill=(70, 74, 92))
     random.seed(7)
     for _ in range(70):
         x, y = random.randint(48, 252), random.randint(110, 222)
@@ -344,7 +366,7 @@ def bedroom_scene(w=900, h=420):
         d.rectangle([bx, 230 - bh, bx + 40, 230], fill=(40, 42, 55))
     d.line([(150, 30), (150, 230)], fill=(20, 20, 24), width=6); d.line([(40, 130), (260, 130)], fill=(20, 20, 24), width=6)
     # desk
-    d.rectangle([0, 330, w, h], fill=(18, 18, 20))
+    d.rectangle([0, 330, w, h], fill=(95, 80, 70))
     # monitors
     for i, (x0, y0) in enumerate(((300, 70), (500, 50), (700, 80))):
         d.rectangle([x0, y0, x0 + 185, y0 + 125], fill=(10, 10, 12))

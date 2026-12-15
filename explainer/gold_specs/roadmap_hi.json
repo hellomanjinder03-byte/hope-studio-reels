@@ -18,10 +18,10 @@
     "line2": "TAAKI 2 ACCOUNT NA UDEIN",
     "at": {
      "pill": "zyada",
-     "big": "6",
      "line1": "poora",
      "line2": "taaki"
-    }
+    },
+    "dots": 6
    }
   },
   {
