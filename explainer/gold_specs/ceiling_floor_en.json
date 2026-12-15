@@ -79,10 +79,9 @@
     "end_at": "end",
     "run": 0.85,
     "touches": [
-     "t1",
      "t2"
     ],
-    "touch_label": "REJECTED"
+    "touch_label": "REJECTED 2X"
    }
   },
   {
@@ -117,8 +116,8 @@
        "WANT TO SELL"
       ],
       [
-       "THEIR SELLING",
-       "PUSHES PRICE DOWN"
+       "SELLING",
+       "PUSHES IT DOWN"
       ]
      ]
     }

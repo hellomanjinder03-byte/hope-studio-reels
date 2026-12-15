@@ -80,10 +80,9 @@
     "end_at": "end",
     "run": 0.85,
     "touches": [
-     "t1",
      "t2"
     ],
-    "touch_label": "WAAPAS GIRA"
+    "touch_label": "2 BAAR GIRA"
    }
   },
   {
@@ -116,11 +115,11 @@
      "rows": [
       [
        "BAHUT LOG",
-       "BECHNA CHAHTE HAIN"
+       "BECHNA CHAHTE"
       ],
       [
-       "UNKI BIKRI",
-       "PRICE GIRAATI HAI"
+       "BIKRI",
+       "NEECHE DHAKELTI"
       ]
      ]
     }

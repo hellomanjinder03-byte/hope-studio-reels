@@ -456,8 +456,9 @@ def chartplay(beat, h, lt, dur):
         d.line([(ch.x0, ly), (ch.x1, ly)], fill=c, width=8)
         f = _font("black", 40)
         tw = d.textlength(lab, font=f) + 44
-        d.rounded_rectangle([ch.x0 + 10, ly - 78, ch.x0 + 10 + tw, ly - 22], 16, fill=c)
-        d.text((ch.x0 + 32, ly - 50), lab, font=f, fill=(8, 10, 20, 255), anchor="lm")
+        lx = ch.x1 - 10 - tw if h.get("label_side") == "right" else ch.x0 + 10
+        d.rounded_rectangle([lx, ly - 78, lx + tw, ly - 22], 16, fill=c)
+        d.text((lx + 22, ly - 50), lab, font=f, fill=(8, 10, 20, 255), anchor="lm")
         if flipped and lt < 99:
             # flash on the moment it flips
             pass

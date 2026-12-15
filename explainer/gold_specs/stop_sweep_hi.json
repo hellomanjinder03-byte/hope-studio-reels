@@ -76,7 +76,8 @@
     "hit_at": "sweep",
     "hit_label": "STOPS HIT",
     "end_at": "end",
-    "run": 0.8
+    "run": 0.8,
+    "label_side": "right"
    }
   },
   {
@@ -94,7 +95,7 @@
       ],
       [
        "BECHTA HAI",
-       "JAB PRICE GIRE"
+       "PRICE GIRE TOH"
       ]
      ]
     }
