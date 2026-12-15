@@ -160,13 +160,13 @@
   }
  ],
  "voice_files": [
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null
+  "media/gold_voice/legend_bnf_en_t_0.mp3",
+  "media/gold_voice/legend_bnf_en_t_1.mp3",
+  "media/gold_voice/legend_bnf_en_t_2.mp3",
+  "media/gold_voice/legend_bnf_en_t_3.mp3",
+  "media/gold_voice/legend_bnf_en_t_4.mp3",
+  "media/gold_voice/legend_bnf_en_t_5.mp3",
+  "media/gold_voice/legend_bnf_en_t_6.mp3",
+  "media/gold_voice/legend_bnf_en_t_7.mp3"
  ]
 }
