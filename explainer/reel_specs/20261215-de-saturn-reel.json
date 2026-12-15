@@ -1,0 +1,30 @@
+{
+ "page": "de",
+ "media_dir": "20261215-de-saturn-reel",
+ "scenes": [
+  {
+   "photo": 0,
+   "focus": 0.5,
+   "head": "Saturn: nur 1 von 160 bleibt",
+   "vo": "Saturn macht dicht. Nur ein Markt bleibt übrig."
+  },
+  {
+   "photo": 1,
+   "focus": 0.4,
+   "head": "Einst fast 160 Märkte",
+   "vo": "Schick das einem Freund oder dir selbst, damit du es nicht verlierst. Früher gab es fast hundertsechzig Saturn Märkte."
+  },
+  {
+   "photo": 2,
+   "focus": 0.4,
+   "head": "Letzte Märkte zu im Frühjahr",
+   "vo": "Karlsruhe, Düsseldorf und Köln Porz machen im Frühjahr zu."
+  },
+  {
+   "photo": 3,
+   "focus": 0.5,
+   "head": "Nur der Alexanderplatz bleibt",
+   "vo": "Nur am Berliner Alexanderplatz bleibt Saturn. Der Grund: Kaum jemand sah noch einen Unterschied zu MediaMarkt."
+  }
+ ]
+}
