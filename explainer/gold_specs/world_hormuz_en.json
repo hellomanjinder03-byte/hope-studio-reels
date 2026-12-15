@@ -129,5 +129,15 @@
    "vo": "Follow World Decoded for the world, explained simply. And send this to someone who keeps asking why petrol is so expensive.",
    "hold": 0.8
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/world_hormuz_en_0.mp3",
+  "media/gold_voice/world_hormuz_en_1.mp3",
+  "media/gold_voice/world_hormuz_en_2.mp3",
+  "media/gold_voice/world_hormuz_en_3.mp3",
+  "media/gold_voice/world_hormuz_en_4.mp3",
+  "media/gold_voice/world_hormuz_en_5.mp3",
+  "media/gold_voice/world_hormuz_en_6.mp3",
+  "media/gold_voice/world_hormuz_en_7.mp3"
  ]
 }

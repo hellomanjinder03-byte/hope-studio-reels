@@ -332,7 +332,7 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
         elif ty == "chart":
             card(ctx, 60, 600, 960, 640, a=min(1, e / 0.25))
         elif ty == "equation":
-            card(ctx, 90, 640, 900, 560, a=min(1, e / 0.25))
+            card(ctx, 90, 640, 900, 120 + len(c["parts"]) * 150, a=min(1, e / 0.25))
         elif ty == "series":
             card(ctx, 90, 700, 900, 360, a=min(1, e / 0.25))
         elif ty == "strait":
