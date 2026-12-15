@@ -9,18 +9,218 @@
    "head": "WHY THIS SEA SETS YOUR *PETROL PRICE*",
    "show": [
     {
-     "type": "big",
-     "text": "20%",
-     "col": "red",
-     "count": true,
-     "sub": "of the world's oil passes one strait"
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      54.6,
+      24.6,
+      58.6,
+      28.4
+     ],
+     "from": [
+      50,
+      21.5,
+      63,
+      31
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "pin": [
+        56.45,
+        26.5
+       ],
+       "label": "STRAIT OF HORMUZ",
+       "col": "red",
+       "dy": -10
+      },
+      {
+       "at": 0.0,
+       "arrow": [
+        [
+         54.4,
+         26.15
+        ],
+        [
+         55.6,
+         26.4
+        ],
+        [
+         56.35,
+         26.62
+        ],
+        [
+         56.9,
+         26.35
+        ],
+        [
+         57.6,
+         25.6
+        ]
+       ],
+       "col": "gold",
+       "flow": true,
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "on": "fifth",
+       "badge": "20% OF THE WORLD'S OIL",
+       "col": "red",
+       "badge_y": 1180
+      },
+      {
+       "on": "fire",
+       "pin": [
+        56.7,
+        26.25
+       ],
+       "fire": 5,
+       "label": "TANKERS ON FIRE",
+       "col": "red",
+       "dy": 150
+      }
+     ],
+     "places": [
+      [
+       "IRAN",
+       [
+        56.9,
+        27.3
+       ]
+      ],
+      [
+       "UAE",
+       [
+        55.4,
+        24.9
+       ]
+      ],
+      [
+       "OMAN",
+       [
+        57.6,
+        24.4
+       ]
+      ],
+      [
+       "PERSIAN GULF",
+       [
+        55.2,
+        26.3
+       ]
+      ],
+      [
+       "GULF OF OMAN",
+       [
+        57.9,
+        25.4
+       ]
+      ]
+     ]
     }
    ],
-   "vo": "One narrow strip of sea carries about a fifth of the world's oil. And on Sunday, it caught fire again."
+   "vo": "This is the Strait of Hormuz. About a fifth of the world's oil passes through here. And on Sunday, it caught fire again."
   },
   {
    "theme": "light",
-   "head": "THE STRAIT OF *HORMUZ*",
+   "head": "HOW *NARROW* IS IT?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      55.2,
+      25.5,
+      58.0,
+      27.4
+     ],
+     "from": [
+      52.5,
+      23.4,
+      60.5,
+      29.4
+     ],
+     "steps": [
+      {
+       "on": "thirty",
+       "measure": [
+        [
+         56.35,
+         26.95
+        ],
+        [
+         56.3,
+         26.36
+        ]
+       ],
+       "label": "39 KM",
+       "col": "red",
+       "dx": -170
+      },
+      {
+       "on": "lanes",
+       "arrow": [
+        [
+         57.5,
+         26.38
+        ],
+        [
+         56.9,
+         26.55
+        ],
+        [
+         56.35,
+         26.66
+        ],
+        [
+         55.7,
+         26.6
+        ]
+       ],
+       "col": "blue",
+       "flow": true,
+       "label": "IN: 3.7 KM",
+       "dx": 60,
+       "dy": -110,
+       "bend": 0.03
+      },
+      {
+       "on": "lanes",
+       "arrow": [
+        [
+         55.7,
+         26.5
+        ],
+        [
+         56.35,
+         26.56
+        ],
+        [
+         56.85,
+         26.45
+        ],
+        [
+         57.5,
+         26.22
+        ]
+       ],
+       "col": "gold",
+       "flow": true,
+       "label": "OUT: 3.7 KM",
+       "dx": -40,
+       "dy": 110,
+       "bend": 0.03
+      }
+     ]
+    }
+   ],
+   "vo": "And it's tiny. At its narrowest, the strait is just thirty nine kilometres wide. The tanker lanes are only three point seven kilometres wide each way."
+  },
+  {
+   "theme": "light",
+   "head": "WHAT *HAPPENED*",
    "show": [
     {
      "type": "map",
@@ -30,17 +230,11 @@
       64,
       32
      ],
-     "from": [
-      -20,
-      -15,
-      160,
-      72
-     ],
      "steps": [
       {
-       "on": "Strait",
+       "at": 0.2,
        "pin": [
-        56.4,
+        56.45,
         26.5
        ],
        "label": "STRAIT OF HORMUZ",
@@ -77,7 +271,7 @@
      ]
     }
    ],
-   "vo": "This is the Strait of Hormuz. On Sunday, Iran's Revolutionary Guard navy said five oil tankers caught fire after hitting mines here. Oil prices rose the next day."
+   "vo": "On Sunday, Iran's Revolutionary Guard navy said five oil tankers caught fire after hitting mines here. Oil prices rose the next day."
   },
   {
    "theme": "light",
@@ -335,8 +529,9 @@
   }
  ],
  "voice_files": [
-  "media/gold_voice/world_hormuz_en_0.mp3",
-  "media/gold_voice/world_hormuz_en_1.mp3",
+  null,
+  null,
+  null,
   "media/gold_voice/world_hormuz_en_2.mp3",
   "media/gold_voice/world_hormuz_en_3.mp3",
   "media/gold_voice/world_hormuz_en_4.mp3",

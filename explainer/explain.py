@@ -301,6 +301,8 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
         wt = word_time(beat, c["on"]) if isinstance(c.get("on"), str) else None
         if key in prev_keys:
             times.append(-10.0)  # already on screen in the previous beat: no entrance
+        elif c.get("full"):
+            times.append(0.0)
         elif wt is not None:
             times.append(max(0.0, wt - 0.1))
         else:
@@ -361,8 +363,11 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             for j, st_ in enumerate(c.get("steps", [])):
                 w_ = word_time(beat, st_["on"]) if st_.get("on") else None
                 stt.append((w_ - t0 - 0.05) if w_ is not None else st_.get("at", 0.4 + j * 0.8))
-            card(ctx, 60, 600, 960, 640, a=min(1, e / 0.25))
-            maps[id(c)] = (WM.draw_map(ctx, c, e, stt, (60, 600, 1020, 1240), lt), stt)
+            if c.get("full"):
+                maps[id(c)] = (WM.draw_map(ctx, c, max(e, 0.0), stt, (0, -DY, W, H - DY), lt), stt)
+            else:
+                card(ctx, 60, 600, 960, 640, a=min(1, e / 0.25))
+                maps[id(c)] = (WM.draw_map(ctx, c, e, stt, (60, 600, 1020, 1240), lt), stt)
         elif ty == "rules":
             pass
         elif ty == "save":
@@ -531,8 +536,11 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             def _t(im_, s_, size, x, y, col, a):
                 lay2 = Image.new("RGBA", im_.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay2)
                 f2 = F("black", size)
-                d2.text((x, y), s_, font=f2, fill=WHITE + (int(230 * a),), anchor="mm", stroke_width=5, stroke_fill=WHITE + (int(200 * a),))
-                d2.text((x, y), s_, font=f2, fill=col + (int(255 * a),), anchor="mm")
+                if c.get("dark"):
+                    d2.text((x, y), s_, font=f2, fill=WHITE + (int(255 * a),), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0, int(200 * a)))
+                else:
+                    d2.text((x, y), s_, font=f2, fill=WHITE + (int(230 * a),), anchor="mm", stroke_width=5, stroke_fill=WHITE + (int(200 * a),))
+                    d2.text((x, y), s_, font=f2, fill=col + (int(255 * a),), anchor="mm")
                 im_.alpha_composite(lay2)
             def _p(im_, s_, col, x, y, sc):
                 G.paste_center(im_, S.pill_img(s_, WHITE, col, 32, 22), x, y, scale=max(0.01, sc))
