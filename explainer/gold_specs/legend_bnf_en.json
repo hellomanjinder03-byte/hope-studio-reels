@@ -120,5 +120,14 @@
    "vo": "Save this, and send it to the friend who never cuts a losing trade.",
    "hold": 0.8
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/legend_bnf_en_0.mp3",
+  "media/gold_voice/legend_bnf_en_1.mp3",
+  "media/gold_voice/legend_bnf_en_2.mp3",
+  "media/gold_voice/legend_bnf_en_3.mp3",
+  "media/gold_voice/legend_bnf_en_4.mp3",
+  "media/gold_voice/legend_bnf_en_5.mp3",
+  "media/gold_voice/legend_bnf_en_6.mp3"
  ]
 }

@@ -162,5 +162,15 @@
    "vo": "इसे सेव करो, और उस दोस्त को भेजो जो अभी शुरू कर रहा है।",
    "hold": 0.8
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/roadmap_hi_0.mp3",
+  "media/gold_voice/roadmap_hi_1.mp3",
+  "media/gold_voice/roadmap_hi_2.mp3",
+  "media/gold_voice/roadmap_hi_3.mp3",
+  "media/gold_voice/roadmap_hi_4.mp3",
+  "media/gold_voice/roadmap_hi_5.mp3",
+  "media/gold_voice/roadmap_hi_6.mp3",
+  "media/gold_voice/roadmap_hi_7.mp3"
  ]
 }
