@@ -8,7 +8,7 @@
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "This group promises 500 pips a day. Zero losses. That line alone tells you it's a scam. Save this, or send it to a friend, so you don't lose it.",
+   "vo": "This group promises five hundred pips a day. Every day. Zero losses. That one line is exactly how you know it's a scam. I'll show you three signs. Save this, or send it to yourself or a friend right now, so you don't lose it.",
    "hook": {
     "style": "terminal",
     "phone": true,
@@ -64,7 +64,7 @@
      ]
     }
    ],
-   "vo": "Sign one. Guarantees. Nobody can promise profit in gold. Not banks. Nobody."
+   "vo": "Sign one, guarantees. A hundred percent accurate. Five hundred pips daily. No loss system. Nobody on earth can promise that in gold. Not banks, not funds. Nobody."
   },
   {
    "theme": "light",
@@ -85,7 +85,7 @@
      ]
     }
    ],
-   "vo": "Sign two. They only post wins. Real traders lose often. Missing losses were deleted."
+   "vo": "Sign two, they only post wins. Every real trader loses, often. If you never see a loss, the losses are being deleted."
   },
   {
    "theme": "light",
@@ -101,7 +101,7 @@
      ]
     }
    ],
-   "vo": "Sign three. They want your money or your login. That's the trap."
+   "vo": "Sign three, they ask for your money or your login. Send funds to an account manager. Share your password or O T P. Pay a fee to withdraw your profit. That's the trap."
   },
   {
    "theme": "light",
@@ -118,12 +118,12 @@
      ]
     }
    ],
-   "vo": "Before you join, ask for three months of all trades. Losses too. Where it fails: honest isn't the same as profitable.",
-   "hold": 0.6
+   "vo": "So before you join any group. Ask for three months of all trades, losses too. Remember no one can guarantee profit. Never send money to a person. And never, ever share your login.",
+   "hold": 1.0
   },
   {
    "theme": "dark",
-   "head": "FOLLOW FOR *MORE*",
+   "head": "SEND *THIS*",
    "show": [
     {
      "type": "save",
@@ -131,16 +131,16 @@
      "sub": "To a friend in a signal group"
     }
    ],
-   "vo": "Follow for the next one. And send this to a friend in a signal group.",
-   "hold": 0.6
+   "vo": "Send this to a friend who's in a signal group. It could save their account.",
+   "hold": 0.8
   }
  ],
  "voice_files": [
-  "media/gold_voice/scam_signals_en_t_0.mp3",
-  "media/gold_voice/scam_signals_en_t_1.mp3",
-  "media/gold_voice/scam_signals_en_t_2.mp3",
-  "media/gold_voice/scam_signals_en_t_3.mp3",
-  "media/gold_voice/scam_signals_en_t_4.mp3",
-  "media/gold_voice/scam_signals_en_t_5.mp3"
+  "media/gold_voice/scam_signals_en_v3b0_0.mp3",
+  "media/gold_voice/scam_signals_en_1.mp3",
+  "media/gold_voice/scam_signals_en_2.mp3",
+  "media/gold_voice/scam_signals_en_3.mp3",
+  "media/gold_voice/scam_signals_en_4.mp3",
+  "media/gold_voice/scam_signals_en_5.mp3"
  ]
 }

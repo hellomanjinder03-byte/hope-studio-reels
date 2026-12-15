@@ -8,8 +8,8 @@
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "ये ग्रुप रोज़ पाँच सौ पिप्स का वादा करता है। ज़ीरो लॉस। बस यही लाइन बताती है कि ये स्कैम है। इसे सेव करो, या किसी दोस्त को भेजो, ताकि खो ना जाए।",
-   "cap": "Ye group roz 500 pips ka vaada karta hai. Zero loss. Bas yahi line batati hai ki ye scam hai. Ise save karo, ya kisi dost ko bhejo, taaki kho na jaaye.",
+   "vo": "ये ग्रुप रोज़ पाँच सौ पिप्स का वादा करता है। हर दिन। ज़ीरो लॉस। बस यही एक लाइन बताती है कि ये स्कैम है। मैं तीन साइन दिखाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "cap": "Ye group roz 500 pips ka vaada karta hai. Har din. Zero loss. Bas yahi ek line batati hai ki ye scam hai. Main 3 sign dikhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye.",
    "hook": {
     "style": "terminal",
     "phone": true,
@@ -65,8 +65,8 @@
      ]
     }
    ],
-   "vo": "साइन एक। गारंटी। गोल्ड में प्रॉफिट का वादा कोई नहीं कर सकता। ना बैंक। कोई नहीं।",
-   "cap": "Sign ek. Guarantee. Gold mein profit ka vaada koi nahi kar sakta. Na bank. Koi nahi."
+   "vo": "साइन एक, गारंटी। सौ परसेंट एक्यूरेट। रोज़ पाँच सौ पिप्स। नो लॉस सिस्टम। गोल्ड में ये दुनिया में कोई प्रॉमिस नहीं कर सकता। ना बैंक, ना फंड। कोई नहीं।",
+   "cap": "Sign 1, guarantee. 100 percent accurate. Roz 500 pips. No loss system. Gold mein ye duniya mein koi promise nahi kar sakta. Na bank, na fund. Koi nahi."
   },
   {
    "theme": "light",
@@ -87,8 +87,8 @@
      ]
     }
    ],
-   "vo": "साइन दो। सिर्फ़ जीत पोस्ट करते हैं। असली ट्रेडर अक्सर हारते हैं। गायब लॉस डिलीट किए गए हैं।",
-   "cap": "Sign do. Sirf jeet post karte hain. Asli trader aksar haarte hain. Gaayab loss delete kiye gaye hain."
+   "vo": "साइन दो, वो सिर्फ़ जीत पोस्ट करते हैं। हर असली ट्रेडर हारता है, और अक्सर हारता है। अगर तुम्हें कभी लॉस दिखता ही नहीं, तो लॉस डिलीट किए जा रहे हैं।",
+   "cap": "Sign 2, wo sirf jeet post karte hain. Har asli trader haarta hai, aur aksar haarta hai. Agar tumhe kabhi loss dikhta hi nahi, toh loss delete kiye ja rahe hain."
   },
   {
    "theme": "light",
@@ -104,8 +104,8 @@
      ]
     }
    ],
-   "vo": "साइन तीन। उन्हें तुम्हारा पैसा या लॉगिन चाहिए। यही जाल है।",
-   "cap": "Sign teen. Unhe tumhara paisa ya login chahiye. Yahi jaal hai."
+   "vo": "साइन तीन, वो तुम्हारा पैसा या लॉगिन माँगते हैं। अकाउंट मैनेजर को पैसे भेजो। अपना पासवर्ड या ओ टी पी दो। प्रॉफिट निकालने के लिए फीस भरो। यही जाल है।",
+   "cap": "Sign 3, wo tumhara paisa ya login maangte hain. Account manager ko paise bhejo. Apna password ya OTP do. Profit nikaalne ke liye fees bharo. Yahi jaal hai."
   },
   {
    "theme": "light",
@@ -122,13 +122,13 @@
      ]
     }
    ],
-   "vo": "जॉइन करने से पहले, तीन महीने के सारे ट्रेड माँगो। लॉस भी। कहाँ फेल होता है: ईमानदार ग्रुप भी प्रॉफिटेबल हो, ज़रूरी नहीं।",
-   "cap": "Join karne se pehle, 3 mahine ke saare trade maango. Loss bhi. Kahan fail hota hai: imaandaar group bhi profitable ho, zaroori nahi.",
-   "hold": 0.6
+   "vo": "तो किसी भी ग्रुप को जॉइन करने से पहले। तीन महीने के सारे ट्रेड माँगो, लॉस भी। याद रखो प्रॉफिट की गारंटी कोई नहीं दे सकता। किसी इंसान को पैसे मत भेजो। और अपना लॉगिन कभी मत दो।",
+   "hold": 1.0,
+   "cap": "Toh kisi bhi group ko join karne se pehle. 3 mahine ke saare trade maango, loss bhi. Yaad rakho profit ki guarantee koi nahi de sakta. Kisi insaan ko paise mat bhejo. Aur apna login kabhi mat do."
   },
   {
    "theme": "dark",
-   "head": "FOLLOW *KARO*",
+   "head": "BHEJO *ISE*",
    "show": [
     {
      "type": "save",
@@ -136,17 +136,17 @@
      "sub": "Us dost ko jo signal group mein hai"
     }
    ],
-   "vo": "अगले के लिए फॉलो करो। और ये उस दोस्त को भेजो जो सिग्नल ग्रुप में है।",
-   "cap": "Agle ke liye follow karo. Aur ye us dost ko bhejo jo signal group mein hai.",
-   "hold": 0.6
+   "vo": "ये उस दोस्त को भेजो जो सिग्नल ग्रुप में है। इससे उसका अकाउंट बच सकता है।",
+   "hold": 0.8,
+   "cap": "Ye us dost ko bhejo jo signal group mein hai. Isse uska account bach sakta hai."
   }
  ],
  "voice_files": [
-  "media/gold_voice/scam_signals_hi_t_0.mp3",
-  "media/gold_voice/scam_signals_hi_t_1.mp3",
-  "media/gold_voice/scam_signals_hi_t_2.mp3",
-  "media/gold_voice/scam_signals_hi_t_3.mp3",
-  "media/gold_voice/scam_signals_hi_t_4.mp3",
-  "media/gold_voice/scam_signals_hi_t_5.mp3"
+  "media/gold_voice/scam_signals_hi_v3b0_0.mp3",
+  "media/gold_voice/scam_signals_hi_1.mp3",
+  "media/gold_voice/scam_signals_hi_2.mp3",
+  "media/gold_voice/scam_signals_hi_3.mp3",
+  "media/gold_voice/scam_signals_hi_4.mp3",
+  "media/gold_voice/scam_signals_hi_5.mp3"
  ]
 }

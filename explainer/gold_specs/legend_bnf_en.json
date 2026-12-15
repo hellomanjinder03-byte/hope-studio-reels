@@ -8,7 +8,7 @@
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "He turned 13,600 dollars into 153 million. From his bedroom. With one rule. Save this, or send it to a friend, so you don't lose it.",
+   "vo": "He turned thirteen thousand six hundred dollars into a hundred and fifty three million. From his bedroom. In eight years. And it came down to one rule most traders break every single day. I'll break it down. Save this, or send it to yourself or a friend right now, so you don't lose it.",
    "hook": {
     "style": "paper",
     "mast": "THE TRADER TIMES",
@@ -20,6 +20,10 @@
     "stamp": "ONE RULE.",
     "caption": "Illustration. Takashi Kotegawa, known as BNF",
     "at": {
+     "kicker": "turned",
+     "big1": "thirteen",
+     "join": "into",
+     "big2": "fifty",
      "stamp": "rule"
     }
    }
@@ -48,7 +52,7 @@
      ]
     }
    ],
-   "vo": "That's Takashi Kotegawa. Traders call him B N F."
+   "vo": "His name is Takashi Kotegawa. Traders call him B N F. He started in 2000, at 22, with savings from part time jobs."
   },
   {
    "theme": "light",
@@ -74,7 +78,7 @@
      ]
     }
    ],
-   "vo": "2005. A broker meant to sell one share. It typed six hundred ten thousand. At one yen each."
+   "vo": "December 2005. A big broker meant to sell one share. Instead, it typed sell six hundred and ten thousand shares, at one yen each. The market panicked."
   },
   {
    "theme": "light",
@@ -88,7 +92,7 @@
      "sub": "Over ¥2 billion, reported, in one morning"
     }
    ],
-   "vo": "Everyone panicked. He bought. Over two billion yen, by lunch."
+   "vo": "While everyone else froze, he bought. He reported a profit of over two billion yen. About seventeen million dollars, before lunch."
   },
   {
    "theme": "light",
@@ -105,7 +109,7 @@
      "col": "green"
     }
    ],
-   "vo": "But luck isn't the lesson. The lesson is surviving until it comes. Keep every loss small."
+   "vo": "But the lesson isn't the lucky day. It's this. You can't control the wins. You can only keep every loss small, so you're still in the game when the big chance shows up."
   },
   {
    "theme": "light",
@@ -115,58 +119,37 @@
      "type": "rules",
      "title": "BEFORE YOUR NEXT TRADE",
      "items": [
-      "Stop goes in BEFORE you enter",
-      "Stop hit? Close. Never move it",
-      "Small loss. Wait for the next setup"
+      "Set your stop BEFORE you enter",
+      "Stop hit? Close it. Never move it",
+      "One loss is small. Wait for the next setup",
+      "Stay in the game for the big chance"
      ]
     }
    ],
-   "vo": "On gold. Stop in before you enter. Hit? Close it. Never move it.",
-   "hold": 0.6
-  },
-  {
-   "theme": "light",
-   "head": "WHERE IT *FAILS*",
-   "show": [
-    {
-     "type": "cards",
-     "title": "THE HONEST PART",
-     "rows": [
-      [
-       "LUCKY DAYS",
-       "RARE"
-      ],
-      [
-       "SMALL LOSSES",
-       "MOST DAYS"
-      ]
-     ]
-    }
-   ],
-   "vo": "Where it fails. Most days there's no lucky break. Just small losses. That's the job."
+   "vo": "So on your next gold trade. First, set your stop before you enter. Second, if it's hit, close it, never move it. Third, take the small loss and wait for the next clean setup. That's how you stay in the game.",
+   "hold": 1.0
   },
   {
    "theme": "dark",
-   "head": "FOLLOW FOR *MORE*",
+   "head": "SAVE *THIS*",
    "show": [
     {
      "type": "save",
-     "text": "SEND THIS",
-     "sub": "To the friend who never cuts a loss"
+     "text": "SAVE THIS",
+     "sub": "Send it to a trader who never cuts a loss"
     }
    ],
-   "vo": "Follow for the next one. And send this to the friend who never cuts a loss.",
-   "hold": 0.6
+   "vo": "Save this, and send it to the friend who never cuts a losing trade.",
+   "hold": 0.8
   }
  ],
  "voice_files": [
-  "media/gold_voice/legend_bnf_en_t_0.mp3",
-  "media/gold_voice/legend_bnf_en_t_1.mp3",
-  "media/gold_voice/legend_bnf_en_t_2.mp3",
-  "media/gold_voice/legend_bnf_en_t_3.mp3",
-  "media/gold_voice/legend_bnf_en_t_4.mp3",
-  "media/gold_voice/legend_bnf_en_t_5.mp3",
-  "media/gold_voice/legend_bnf_en_t_6.mp3",
-  "media/gold_voice/legend_bnf_en_t_7.mp3"
+  "media/gold_voice/legend_bnf_en_v3b0_0.mp3",
+  "media/gold_voice/legend_bnf_en_v3b1_0.mp3",
+  "media/gold_voice/legend_bnf_en_2.mp3",
+  "media/gold_voice/legend_bnf_en_3.mp3",
+  "media/gold_voice/legend_bnf_en_4.mp3",
+  "media/gold_voice/legend_bnf_en_5.mp3",
+  "media/gold_voice/legend_bnf_en_6.mp3"
  ]
 }
