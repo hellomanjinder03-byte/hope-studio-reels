@@ -91,6 +91,8 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   reels still 2,000 to 3,000 views vs our 150 to 500): their scripts are shorter (28 to 51 s), sentences of 4 to 12
   words, the viewer's pain in line 1, toy numbers, an honest "Where it fails" beat, one fixed sign off. Ours were 60 to
   85 s with long sentences and hype. Rules now in STRICT SCRIPT RULES in GOLD_RUNBOOK.md.
+- 15 Dec owner rejected the tight 35 to 49 s cuts: a number in digits was misread by the voice, beats under 3 s
+  cut animations short, clipped sentences sounded choppy. Keep 45 to 65 s, numbers as words, full animations.
 - 15 Dec owner review: first screens looked like every other AI reel; hooks buried the payoff. Fixed with hooks.py
   (paper, terminal phone, slab) and payoff first scripts. See HOOK RULES in GOLD_RUNBOOK.md.
 - DO: end every reel by naming WHO to send it to ("send this to the friend who never cuts a loss"), not just "save".

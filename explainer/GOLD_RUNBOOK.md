@@ -23,16 +23,16 @@ taaki ye kho na jaaye." You may vary the wording a little so it does not sound c
 promise to explain, save, send to yourself or a friend. The ending still names WHO to send it to.
 STRICT SCRIPT RULES (owner, 15 Dec 2026, from @wot.daily: a new page whose sweep reel got 13,501 views while our
 sweep reel got about 150 on the same idea; their support and resistance reel got 110,789 views and 641 shares):
-* LENGTH: 25 to 45 s. Hard cap 50 s (Hindi too). About 100 to 120 words in total. If it's longer, cut it.
-  EXCEPTION (owner, 15 Dec): about 1 in 3 lessons is a TECHNICAL DEEP DIVE (liquidity, order blocks, fair value
-  gaps, sessions, risk maths). These may run up to 60 to 70 s and use the proper trading terms, but still define each
-  term in one short line the first time, keep sentences short, and keep the payoff first hook and Where it fails.
-  Mark them "depth": "technical" in the queue item so the daily review can compare tight vs technical.
-* A/B TEST running 16 Dec: scam_signals posts in the original longer style (62 s), legend_bnf and roadmap in the
-  tight style (about 40 s). The 16 Dec 23:07 check compares them; keep whichever wins.
+* LENGTH (revised 15 Dec after the owner rejected the 35 to 49 s cuts): aim for 45 to 65 s; technical deep dives may
+  run longer. Do NOT cut by chopping sentences into fragments: that made the voice choppy and broke the animations.
+* EVERY BEAT needs at least about 3 s of speech (9 or more words) so its cards, counters and checklists finish
+  animating before the next scene. Never a 5 word beat.
+* NUMBERS IN THE VOICE LINE ARE ALWAYS WRITTEN AS WORDS ("thirteen thousand six hundred dollars", not "13,600"),
+  because the voice misreads digits. Digits only in on screen text and in "cap".
+* NATURAL DELIVERY: speak like a person explaining to a friend, in flowing sentences. Short and clear, not clipped.
 * LINE 1 = the viewer's own pain or the payoff in plain words, max 10 words, no jargon ("Price hit your stop, then
   went straight back up." not "See these equal lows on gold?").
-* SHORT LINES: max 12 words per sentence, one fact per sentence, and the screen changes on every sentence.
+* CLEAR LINES: one fact per sentence, mostly under 15 words, but joined naturally so it flows when spoken.
 * TOY NUMBERS FIRST: explain with simple round numbers ("the low is at 100, price pokes to 99") before any gold price.
 * WHERE IT FAILS: every lesson has a short honest "Where it fails" beat (when the idea does not work). It builds
   trust and gets saves. Never promise or hype ("then gold flies and you're in" is banned).
