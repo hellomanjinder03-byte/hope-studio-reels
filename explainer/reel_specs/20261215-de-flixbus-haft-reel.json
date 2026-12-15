@@ -1,0 +1,10 @@
+{
+ "page": "de",
+ "media_dir": "20261215-de-flixbus-haft-reel",
+ "scenes": [
+  {"photo": 0, "focus": 0.5, "head": "2 Tote: Busfahrer jetzt in Haft", "vo": "Zwei Tote nach dem Flixbus Unfall. Jetzt sitzt der Fahrer in Haft."},
+  {"photo": 1, "focus": 0.5, "head": "A24 bei Hagenow, voller Schnee", "vo": "Sonntag früh kippte der Bus auf der verschneiten A vierundzwanzig bei Hagenow um."},
+  {"photo": 2, "focus": 0.5, "head": "27 Menschen verletzt", "vo": "Ein Fahrgast und der Ersatzfahrer starben. Siebenundzwanzig Menschen wurden verletzt."},
+  {"photo": 3, "focus": 0.5, "head": "Verdacht: zu schnell bei Schnee", "vo": "Der Fahrer soll zu schnell gewesen sein. Der Vorwurf: fahrlässige Tötung."}
+ ]
+}
