@@ -12,6 +12,11 @@ Git commits end with the session trailer the task gives you, if any.
 
 ## A. STUDIO run (once a day, makes the day's reels, posts nothing)
 
+RENDER RULE: render reels ONE AT A TIME. goldreel.py uses shared temp files, so two renders running at the same
+time overwrite each other and produce broken videos (happened 15 Dec). Check every mp4 with ffprobe before queuing.
+TOPIC RULE: read the SHARE FORMATS list in LEARNINGS.md and pick topics from it: at least 1 of each day's lessons
+must be a protect your money check, a legend trader story, or a myth buster; the rest cheat sheets or roadmaps.
+
 How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day. Each lesson = 1 English + 1 Hindi reel.
 PLUS ONE AMAN STORY EPISODE every day (next day number in order): follow explainer/AMAN_SERIES.md. Make the episode first.
 Queue it with "series": "aman" and "not_before": "<today> 17:00" so it posts in the evening, after the day's lessons.

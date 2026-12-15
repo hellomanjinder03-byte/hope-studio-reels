@@ -71,6 +71,25 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   we run it as the Aman series (AMAN_SERIES.md). Natural storyteller voice talking to "you" feels human.
 - TEST next: Aman day 1 episode with a saveable checklist at the end ("Save this before your next trade").
 
+- 15 Dec evening, 7 day totals (honest): xau 7 posts, 2,023 views, 10 shares, 31 saves, 39 followers; xauhi 7 posts,
+  1,573 views, 8 shares, 14 saves. The Aman trailer alone did 1,303 views, 27 saves, 10 shares on xau. Explainer
+  lessons sit at about 150 views on xau but 365 to 535 on xauhi (Hindi lessons travel further). Avg watch on
+  explainers 10 to 16 s, so the middle loses people: cut slow beats, keep one fact per beat.
+- SHARE FORMATS (reference research 15 Dec, 58 reels from @tradinggaintg, @the_wolf.trader, @the_money_monk01,
+  @dollarswithprasad, @tradingkitab, ranked by shares). What gets SENT, best first:
+  1. PROTECT YOUR MONEY news + action list (tradinggaintg gold loan auction: 5.6M views, 129K shares, 2.3% share rate).
+     A real, verified money threat + "do these 3 things today" + "send this to someone who has X". Our safe version:
+     scam checks, broker traps, fees, rules changes that cost traders money. Facts must be verified.
+  2. LEGEND TRADER STORY with numbers (BNF $13,600 to $153M: 2.7M views, 45K shares). Big counting number in the
+     first second, one dramatic moment, then the lesson applied to gold. Only widely reported figures, say "reported".
+  3. N THINGS CHEAT SHEET (5 candles: 1M views, 23K shares, 2.2%; "Which number was new for you? Comment 1 to 5").
+  4. MYTH BUSTER of a viral claim + 3 rules to save (3.4% share rate, the highest rate).
+  5. ONE SCREEN ROADMAP (the_wolf.trader roadmap: 481K views, 13K shares, 2.8%). Numbered steps, screenshot ending.
+  6. DAY N SERIES (money monk "Day 8 stop loss" 495K views) = our Aman series. Keep it daily.
+  Pure definition lessons ("what is timeframe") get views but under 0.4% share rate: use them less.
+- DO: end every reel by naming WHO to send it to ("send this to the friend who never cuts a loss"), not just "save".
+- DO: 1 in 3 lessons uses format 1, 2 or 4 above; the rest are cheat sheets or roadmaps; Aman daily on top.
+
 ## Hope Studio (hope)
 - 15 Dec, 6 reels in 7 days, 4 followers: views 8 to 41, 0 shares, 0 saves on all. Too little reach to judge topics yet.
 - The result first demo style (from 13 Dec) holds viewers better: menu in Arabic and English from one photo
