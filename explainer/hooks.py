@@ -121,14 +121,14 @@ def paper(beat, h, lt, dur):
     f = _font("bold", 30)
     d.text((540, y0 + 45), mast, font=f, fill=ink, anchor="mm")
     d.rectangle([50, y0 + 78, W - 50, y0 + 84], fill=ink)
-    t_k = _when(beat, h, "kicker", 0.15)
-    t_1 = _when(beat, h, "big1", 0.6)
-    t_j = _when(beat, h, "join", t_1 + 0.5)
-    t_2 = _when(beat, h, "big2", t_1 + 1.0)
+    t_k = _when(beat, h, "kicker", 0.0)
+    t_1 = _when(beat, h, "big1", 0.2)
+    t_j = _when(beat, h, "join", 0.5)
+    t_2 = _when(beat, h, "big2", 0.75)
     t_s = _when(beat, h, "stamp", t_2 + 1.2)
     # kicker types in letter by letter
     k = h.get("kicker", "")
-    n = int(len(k) * ease((lt - t_k) / 0.5)) if lt > t_k else 0
+    n = int(len(k) * ease((lt - t_k) / 0.25)) if lt >= t_k else 0
     if n:
         d.text((540, 470), k[:n], font=_fit(d, k, "anton", 86, 960), fill=ink, anchor="mm")
     _slam(im, h.get("big1", ""), "anton", 210, 540, 640, ink, (lt - t_1) / 0.35, shadow=(0, 0, 0, 40))
@@ -217,10 +217,10 @@ def terminal(beat, h, lt, dur):
         pd.text((116, 140), h.get("members", "4,812 members"), font=_font("semi", 22), fill=(200, 230, 222, 255), anchor="lm")
         y = 200
         for i, (txt_, col) in enumerate(lines):
-            t0 = _when(beat, h, f"line{i}", 0.2 + i * 0.6)
+            t0 = _when(beat, h, f"line{i}", 0.0 + i * 0.6)
             if lt < t0:
                 break
-            p = back((lt - t0) / 0.3)
+            p = 1.0 if i == 0 else back((lt - t0) / 0.3)
             f = _font("black", 38)
             tw = pd.textlength(txt_, font=f)
             bw, bh = tw + 60, 86
@@ -345,7 +345,13 @@ STYLES = {"paper": paper, "terminal": terminal, "slab": slab}
 
 def draw(beat, lt, dur):
     h = beat["hook"]
-    return STYLES[h["style"]](beat, h, lt, dur)
+    im = STYLES[h["style"]](beat, h, lt, dur)
+    # slow push in so the hook never sits still
+    z = 1 + 0.05 * ease(lt / max(1.0, dur))
+    if z > 1.001:
+        zw, zh = int(W * z), int(H * z)
+        im = im.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
+    return im
 
 
 # ----------------------------------------------------------------- illustrations (our own drawings, no real faces)
