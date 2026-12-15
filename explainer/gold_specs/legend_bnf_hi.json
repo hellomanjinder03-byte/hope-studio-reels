@@ -151,8 +151,8 @@
   }
  ],
  "voice_files": [
-  null,
-  null,
+  "media/gold_voice/legend_bnf_hi_v3b0_0.mp3",
+  "media/gold_voice/legend_bnf_hi_v3b1_0.mp3",
   "media/gold_voice/legend_bnf_hi_2.mp3",
   "media/gold_voice/legend_bnf_hi_3.mp3",
   "media/gold_voice/legend_bnf_hi_4.mp3",
