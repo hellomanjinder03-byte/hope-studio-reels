@@ -467,7 +467,7 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                 dm = ImageDraw.Draw(im)
                 dm.ellipse([cx_ - r_, cy_ - r_, cx_ + r_, cy_ + r_], outline=col + (255,), width=6)
                 if mk.get("label"):
-                    G.paste_center(im, S.pill_img(mk["label"], WHITE, col, 32, 22), min(860, max(220, cx_)), cy_ + (90 if mk.get("low", True) else -90), scale=eob((e - 0.6) / 0.3))
+                    G.paste_center(im, S.pill_img(mk["label"], WHITE, col, 32, 22), min(840, max(240, cx_)), cy_ - 95 if not mk.get("low", True) else max(ch.y0 + 50, cy_ - 95 - 60), scale=eob((e - 0.6) / 0.3))
             # order pools: glowing dots stacked just above a high or below a low ("these are the stop losses")
             for pi, pool in enumerate(c.get("pools", [])):
                 ep = e - 0.4 - pi * 0.6

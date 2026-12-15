@@ -58,12 +58,16 @@
     "tag": "XAUUSD  ·  TUMHARA TRADE",
     "lines": [
      [
-      "STOP LOSS HIT",
+      "TUMHARA STOP: HIT",
       "red"
      ],
      [
-      "PHIR PRICE UPAR UDA",
+      "PHIR PRICE: UPAR",
       "green"
+     ],
+     [
+      "TUM: TRADE SE BAHAR",
+      "white"
      ]
     ],
     "big": "SWEPT",
@@ -72,6 +76,7 @@
     "chart": false,
     "at": {
      "line1": "seedha",
+     "line2": "bina",
      "big": "badkismati"
     }
    },
@@ -115,11 +120,11 @@
      "rows": [
       [
        "YE HAI",
-       "EK SELL ORDER"
+       "SELL ORDER"
       ],
       [
        "CHALTA HAI",
-       "TUMHARE PRICE PE"
+       "TUMHARA PRICE"
       ]
      ]
     }
@@ -268,7 +273,7 @@
     {
      "type": "save",
      "text": "BHEJO ISE",
-     "sub": "Us dost ko jiska stop baar baar hit hota hai"
+     "sub": "Jiska stop baar baar hit hota hai"
     }
    ],
    "hold": 0.6,

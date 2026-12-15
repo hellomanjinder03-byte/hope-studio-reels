@@ -58,12 +58,16 @@
     "tag": "XAUUSD  ·  YOUR TRADE",
     "lines": [
      [
-      "STOP LOSS HIT",
+      "YOUR STOP: HIT",
       "red"
      ],
      [
-      "THEN PRICE FLIES UP",
+      "THEN PRICE: FLIES UP",
       "green"
+     ],
+     [
+      "YOU: OUT OF THE TRADE",
+      "white"
      ]
     ],
     "big": "SWEPT",
@@ -72,6 +76,7 @@
     "chart": false,
     "at": {
      "line1": "straight",
+     "line2": "without",
      "big": "luck"
     }
    },
@@ -113,11 +118,11 @@
      "rows": [
       [
        "IT IS",
-       "A SELL ORDER"
+       "SELL ORDER"
       ],
       [
        "IT FIRES",
-       "AT YOUR PRICE"
+       "YOUR PRICE"
       ]
      ]
     }
@@ -259,7 +264,7 @@
     {
      "type": "save",
      "text": "SEND THIS",
-     "sub": "To the friend who keeps getting stopped out"
+     "sub": "To a friend who gets stopped out"
     }
    ],
    "hold": 0.6,
