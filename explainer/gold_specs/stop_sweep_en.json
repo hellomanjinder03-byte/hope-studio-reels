@@ -69,11 +69,10 @@
     "big": "SWEPT",
     "big_col": "red",
     "sub": "It wasn't bad luck",
-    "chart": true,
+    "chart": false,
     "at": {
      "line1": "straight",
-     "big": "luck",
-     "chart": "price"
+     "big": "luck"
     }
    },
    "vo": "Price hit your stop, then went straight back up without you. That wasn't bad luck. Save this, or send it to a friend, so you don't lose it."
@@ -266,5 +265,17 @@
    "hold": 0.6,
    "vo": "Follow for the next one, and send this to the friend who keeps getting stopped out."
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/stop_sweep_en_0.mp3",
+  "media/gold_voice/stop_sweep_en_1.mp3",
+  "media/gold_voice/stop_sweep_en_2.mp3",
+  "media/gold_voice/stop_sweep_en_3.mp3",
+  "media/gold_voice/stop_sweep_en_4.mp3",
+  "media/gold_voice/stop_sweep_en_5.mp3",
+  "media/gold_voice/stop_sweep_en_6.mp3",
+  "media/gold_voice/stop_sweep_en_7.mp3",
+  "media/gold_voice/stop_sweep_en_8.mp3",
+  "media/gold_voice/stop_sweep_en_9.mp3"
  ]
 }

@@ -73,12 +73,11 @@
     "big": "FLIP",
     "big_col": "green",
     "sub": "Yesterday's ceiling, today's floor",
-    "chart": true,
+    "chart": false,
     "at": {
      "line1": "turn",
      "line2": "floor",
-     "big": "unsee",
-     "chart": "watch"
+     "big": "unsee"
     }
    },
    "vo": "Watch this ceiling on gold turn into a floor. Once you see it, you can't unsee it. Save this, or send it to a friend, so you don't lose it."
@@ -229,5 +228,15 @@
    "hold": 0.6,
    "vo": "Follow for the next one, and send this to a friend who trades gold."
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/ceiling_floor_en_0.mp3",
+  "media/gold_voice/ceiling_floor_en_1.mp3",
+  "media/gold_voice/ceiling_floor_en_2.mp3",
+  "media/gold_voice/ceiling_floor_en_3.mp3",
+  "media/gold_voice/ceiling_floor_en_4.mp3",
+  "media/gold_voice/ceiling_floor_en_5.mp3",
+  "media/gold_voice/ceiling_floor_en_6.mp3",
+  "media/gold_voice/ceiling_floor_en_7.mp3"
  ]
 }

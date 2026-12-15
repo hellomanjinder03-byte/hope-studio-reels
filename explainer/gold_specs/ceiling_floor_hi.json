@@ -73,12 +73,11 @@
     "big": "FLIP",
     "big_col": "green",
     "sub": "Kal ki chhat, aaj ka farsh",
-    "chart": true,
+    "chart": false,
     "at": {
      "line1": "farsh",
      "line2": "dikh",
-     "big": "hamesha",
-     "chart": "gold"
+     "big": "hamesha"
     }
    },
    "vo": "गोल्ड पर देखो ये छत कैसे फ़र्श बन जाती है। एक बार दिख गया, तो हमेशा दिखेगा। इसे सेव करो, या किसी दोस्त को भेजो, ताकि खो ना जाए।",
@@ -237,5 +236,15 @@
    "vo": "अगले के लिए फॉलो करो, और ये उस दोस्त को भेजो जो गोल्ड ट्रेड करता है।",
    "cap": "Agle ke liye follow karo, aur ye us dost ko bhejo jo gold trade karta hai."
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/ceiling_floor_hi_0.mp3",
+  "media/gold_voice/ceiling_floor_hi_1.mp3",
+  "media/gold_voice/ceiling_floor_hi_2.mp3",
+  "media/gold_voice/ceiling_floor_hi_3.mp3",
+  "media/gold_voice/ceiling_floor_hi_4.mp3",
+  "media/gold_voice/ceiling_floor_hi_5.mp3",
+  "media/gold_voice/ceiling_floor_hi_6.mp3",
+  "media/gold_voice/ceiling_floor_hi_7.mp3"
  ]
 }
