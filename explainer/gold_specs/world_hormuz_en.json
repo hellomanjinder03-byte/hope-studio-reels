@@ -529,9 +529,9 @@
   }
  ],
  "voice_files": [
-  null,
-  null,
-  null,
+  "media/gold_voice/world_hormuz_v3_0.mp3",
+  "media/gold_voice/world_hormuz_v3_1.mp3",
+  "media/gold_voice/world_hormuz_v3_2.mp3",
   "media/gold_voice/world_hormuz_en_2.mp3",
   "media/gold_voice/world_hormuz_en_3.mp3",
   "media/gold_voice/world_hormuz_en_4.mp3",
