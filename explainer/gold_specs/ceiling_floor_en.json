@@ -1,0 +1,233 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "seed": 6,
+ "path": [
+  {
+   "start": 100
+  },
+  {
+   "n": 4,
+   "to": 102.9,
+   "name": "t1",
+   "noise": 0.25
+  },
+  {
+   "n": 3,
+   "to": 100.9,
+   "noise": 0.25
+  },
+  {
+   "n": 3,
+   "to": 102.95,
+   "name": "t2",
+   "noise": 0.2
+  },
+  {
+   "n": 3,
+   "to": 101.2,
+   "noise": 0.25
+  },
+  {
+   "n": 5,
+   "to": 105.6,
+   "name": "brk",
+   "noise": 0.3
+  },
+  {
+   "n": 4,
+   "to": 103.15,
+   "name": "retest",
+   "noise": 0.2
+  },
+  {
+   "n": 6,
+   "to": 108,
+   "name": "end",
+   "noise": 0.3
+  }
+ ],
+ "foot": "Illustration, not live data. A level is a zone of prices.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "hook": {
+    "style": "terminal",
+    "tag": "XAUUSD  ·  LEVEL 103",
+    "lines": [
+     [
+      "103 = CEILING",
+      "red"
+     ],
+     [
+      "PRICE BREAKS ABOVE",
+      "white"
+     ],
+     [
+      "103 = FLOOR",
+      "green"
+     ]
+    ],
+    "big": "FLIP",
+    "big_col": "green",
+    "sub": "Yesterday's ceiling, today's floor",
+    "chart": true,
+    "at": {
+     "line1": "turn",
+     "line2": "floor",
+     "big": "unsee",
+     "chart": "watch"
+    }
+   },
+   "vo": "Watch this ceiling on gold turn into a floor. Once you see it, you can't unsee it. Save this, or send it to a friend, so you don't lose it."
+  },
+  {
+   "theme": "light",
+   "head": "THE *CEILING*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "t2",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "CEILING",
+       "col": "red"
+      }
+     ]
+    }
+   ],
+   "vo": "Price keeps hitting one level and falling back. Sellers are waiting there every single time. That's resistance."
+  },
+  {
+   "theme": "light",
+   "head": "BUYERS *BREAK* IT",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "brk",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "CEILING",
+       "col": "red"
+      }
+     ],
+     "mark": {
+      "at": "brk",
+      "label": "BREAKOUT",
+      "col": "green",
+      "low": false
+     }
+    }
+   ],
+   "vo": "Then buyers finally push through it. And now everyone who sold at that level is losing money."
+  },
+  {
+   "theme": "light",
+   "head": "WHO BUYS *HERE*?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "brk",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "CEILING",
+       "col": "red"
+      }
+     ],
+     "pools": [
+      {
+       "at": 103.0,
+       "side": "above",
+       "label": "BUY ORDERS"
+      }
+     ]
+    }
+   ],
+   "vo": "So many of those sellers buy back near that price to get out. And buyers who missed the move wait there too."
+  },
+  {
+   "theme": "light",
+   "head": "NOW IT'S A *FLOOR*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "retest",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "FLOOR",
+       "col": "green"
+      }
+     ],
+     "mark": {
+      "at": "retest",
+      "label": "RETEST HOLDS",
+      "col": "green"
+     }
+    }
+   ],
+   "vo": "Price comes back to test the level, and the old ceiling holds it up. That's support."
+  },
+  {
+   "theme": "light",
+   "head": "CEILING *=* FLOOR",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "end",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "FLOOR",
+       "col": "green"
+      }
+     ]
+    }
+   ],
+   "vo": "Yesterday's ceiling is today's floor. That's the whole idea, and it shows up on gold every week."
+  },
+  {
+   "theme": "light",
+   "head": "WHERE IT *FAILS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "WATCH FOR THIS",
+     "rows": [
+      [
+       "FALLS BACK UNDER",
+       "FAILED BREAK"
+      ],
+      [
+       "A LEVEL IS",
+       "A ZONE"
+      ]
+     ]
+    }
+   ],
+   "vo": "Where it fails. Not every test holds. If price falls back under the level, the breakout failed. And a level is a zone, not one exact line."
+  },
+  {
+   "theme": "dark",
+   "head": "FOLLOW FOR *MORE*",
+   "show": [
+    {
+     "type": "save",
+     "text": "SEND THIS",
+     "sub": "To a friend who trades gold"
+    }
+   ],
+   "hold": 0.6,
+   "vo": "Follow for the next one, and send this to a friend who trades gold."
+  }
+ ]
+}

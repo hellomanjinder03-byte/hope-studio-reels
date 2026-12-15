@@ -1,0 +1,241 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "seed": 6,
+ "path": [
+  {
+   "start": 100
+  },
+  {
+   "n": 4,
+   "to": 102.9,
+   "name": "t1",
+   "noise": 0.25
+  },
+  {
+   "n": 3,
+   "to": 100.9,
+   "noise": 0.25
+  },
+  {
+   "n": 3,
+   "to": 102.95,
+   "name": "t2",
+   "noise": 0.2
+  },
+  {
+   "n": 3,
+   "to": 101.2,
+   "noise": 0.25
+  },
+  {
+   "n": 5,
+   "to": 105.6,
+   "name": "brk",
+   "noise": 0.3
+  },
+  {
+   "n": 4,
+   "to": 103.15,
+   "name": "retest",
+   "noise": 0.2
+  },
+  {
+   "n": 6,
+   "to": 108,
+   "name": "end",
+   "noise": 0.3
+  }
+ ],
+ "foot": "Sirf illustration, live data nahi. Level ek zone hota hai.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "hook": {
+    "style": "terminal",
+    "tag": "XAUUSD  ·  LEVEL 103",
+    "lines": [
+     [
+      "103 = CHHAT",
+      "red"
+     ],
+     [
+      "PRICE UPAR TOD DETA HAI",
+      "white"
+     ],
+     [
+      "103 = FARSH",
+      "green"
+     ]
+    ],
+    "big": "FLIP",
+    "big_col": "green",
+    "sub": "Kal ki chhat, aaj ka farsh",
+    "chart": true,
+    "at": {
+     "line1": "farsh",
+     "line2": "dikh",
+     "big": "hamesha",
+     "chart": "gold"
+    }
+   },
+   "vo": "गोल्ड पर देखो ये छत कैसे फ़र्श बन जाती है। एक बार दिख गया, तो हमेशा दिखेगा। इसे सेव करो, या किसी दोस्त को भेजो, ताकि खो ना जाए।",
+   "cap": "Gold par dekho ye chhat kaise farsh ban jaati hai. Ek baar dikh gaya, toh hamesha dikhega. Ise save karo, ya kisi dost ko bhejo, taaki kho na jaaye."
+  },
+  {
+   "theme": "light",
+   "head": "YE HAI *CHHAT*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "t2",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "CHHAT",
+       "col": "red"
+      }
+     ]
+    }
+   ],
+   "vo": "प्राइस बार बार एक लेवल को छूता है और वापस गिरता है। वहाँ हर बार सेलर्स बैठे हैं। इसे रेज़िस्टेंस कहते हैं।",
+   "cap": "Price baar baar ek level ko chhoota hai aur vaapas girta hai. Wahan har baar sellers baithe hain. Ise resistance kehte hain."
+  },
+  {
+   "theme": "light",
+   "head": "BUYERS NE *TODA*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "brk",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "CHHAT",
+       "col": "red"
+      }
+     ],
+     "mark": {
+      "at": "brk",
+      "label": "BREAKOUT",
+      "col": "green",
+      "low": false
+     }
+    }
+   ],
+   "vo": "फिर आख़िरकार बायर्स उसे तोड़ देते हैं। और अब जिसने भी उस लेवल पर बेचा था, वो नुकसान में है।",
+   "cap": "Phir aakhirkaar buyers use tod dete hain. Aur ab jisne bhi us level par becha tha, wo nuksaan mein hai."
+  },
+  {
+   "theme": "light",
+   "head": "YAHAN *KAUN* KHAREEDTA HAI?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "brk",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "CHHAT",
+       "col": "red"
+      }
+     ],
+     "pools": [
+      {
+       "at": 103.0,
+       "side": "above",
+       "label": "BUY ORDERS"
+      }
+     ]
+    }
+   ],
+   "vo": "तो उनमें से बहुत लोग बाहर निकलने के लिए उसी प्राइस के पास वापस खरीदते हैं। और जो मूव मिस कर गए, वो भी वहीं इंतज़ार करते हैं।",
+   "cap": "Toh unmein se bahut log bahar nikalne ke liye usi price ke paas vaapas khareedte hain. Aur jo move miss kar gaye, wo bhi wahin intezaar karte hain."
+  },
+  {
+   "theme": "light",
+   "head": "AB YE *FARSH* HAI",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "retest",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "FARSH",
+       "col": "green"
+      }
+     ],
+     "mark": {
+      "at": "retest",
+      "label": "RETEST HOLD",
+      "col": "green"
+     }
+    }
+   ],
+   "vo": "प्राइस लेवल को टेस्ट करने वापस आता है, और पुरानी छत उसे थाम लेती है। इसे सपोर्ट कहते हैं।",
+   "cap": "Price level ko test karne vaapas aata hai, aur puraani chhat use thaam leti hai. Ise support kehte hain."
+  },
+  {
+   "theme": "light",
+   "head": "CHHAT *=* FARSH",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "end",
+     "levels": [
+      {
+       "at": 103.0,
+       "label": "FARSH",
+       "col": "green"
+      }
+     ]
+    }
+   ],
+   "vo": "कल की छत, आज का फ़र्श। बस यही पूरा आइडिया है, और ये गोल्ड पर हर हफ़्ते दिखता है।",
+   "cap": "Kal ki chhat, aaj ka farsh. Bas yahi poora idea hai, aur ye gold par har hafte dikhta hai."
+  },
+  {
+   "theme": "light",
+   "head": "KAHAN *FAIL* HOTA HAI",
+   "show": [
+    {
+     "type": "cards",
+     "title": "YE DHYAAN RAKHO",
+     "rows": [
+      [
+       "WAAPAS NEECHE",
+       "BREAK FAIL"
+      ],
+      [
+       "LEVEL HOTA HAI",
+       "EK ZONE"
+      ]
+     ]
+    }
+   ],
+   "vo": "कहाँ फेल होता है। हर टेस्ट टिकता नहीं। अगर प्राइस वापस लेवल के नीचे गिर गया, तो ब्रेकआउट फेल हो गया। और लेवल एक ज़ोन होता है, एक लाइन नहीं।",
+   "cap": "Kahan fail hota hai. Har test tikta nahi. Agar price vaapas level ke neeche gir gaya, toh breakout fail ho gaya. Aur level ek zone hota hai, ek line nahi."
+  },
+  {
+   "theme": "dark",
+   "head": "FOLLOW *KARO*",
+   "show": [
+    {
+     "type": "save",
+     "text": "BHEJO ISE",
+     "sub": "Us dost ko jo gold trade karta hai"
+    }
+   ],
+   "hold": 0.6,
+   "vo": "अगले के लिए फॉलो करो, और ये उस दोस्त को भेजो जो गोल्ड ट्रेड करता है।",
+   "cap": "Agle ke liye follow karo, aur ye us dost ko bhejo jo gold trade karta hai."
+  }
+ ]
+}

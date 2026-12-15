@@ -445,6 +445,29 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             k0 = beat.get("_k0", 0)
             k = k0 + (k1 - k0) * ease(e / max(0.4, D * 0.5))
             ch.draw(d, k, grid=False)
+            # levels: a solid labelled line at a price ({"at": 103.0, "label": "CEILING", "col": "red"})
+            for li, lv in enumerate(c.get("levels", [])):
+                el = e - 0.2 - li * 0.3
+                if el < 0:
+                    continue
+                pr = meta[lv["at"]] if isinstance(lv["at"], str) else float(lv["at"])
+                ly = ch.y(pr)
+                col = COLS.get(lv.get("col", "red"), RED)
+                pl = ease(el / 0.5)
+                dl_ = ImageDraw.Draw(im)
+                dl_.line([(ch.x0, ly), (ch.x0 + (ch.x1 - ch.x0) * pl, ly)], fill=col + (235,), width=6)
+                if lv.get("label") and el > 0.3:
+                    G.paste_center(im, S.pill_img(lv["label"], WHITE, col, 32, 22), ch.x0 + 150, ly - 46, scale=eob((el - 0.3) / 0.3))
+            mk = c.get("mark")
+            if mk and e > 0.6:
+                i_ = meta[mk["at"]]
+                cx_, cy_ = ch.x(i_), ch.y(candles[i_][2] if mk.get("low", True) else candles[i_][1])
+                col = COLS.get(mk.get("col", "green"), GREEN)
+                r_ = 34 + 6 * math.sin((e - 0.6) * 6)
+                dm = ImageDraw.Draw(im)
+                dm.ellipse([cx_ - r_, cy_ - r_, cx_ + r_, cy_ + r_], outline=col + (255,), width=6)
+                if mk.get("label"):
+                    G.paste_center(im, S.pill_img(mk["label"], WHITE, col, 32, 22), min(860, max(220, cx_)), cy_ + (90 if mk.get("low", True) else -90), scale=eob((e - 0.6) / 0.3))
             # order pools: glowing dots stacked just above a high or below a low ("these are the stop losses")
             for pi, pool in enumerate(c.get("pools", [])):
                 ep = e - 0.4 - pi * 0.6

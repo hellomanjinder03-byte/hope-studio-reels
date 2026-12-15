@@ -1,0 +1,280 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "seed": 6,
+ "path": [
+  {
+   "start": 103
+  },
+  {
+   "n": 4,
+   "to": 100.25,
+   "name": "l1",
+   "noise": 0.25
+  },
+  {
+   "n": 3,
+   "to": 102.2,
+   "noise": 0.25
+  },
+  {
+   "n": 3,
+   "to": 100.2,
+   "name": "l2",
+   "noise": 0.2
+  },
+  {
+   "n": 3,
+   "to": 101.8,
+   "noise": 0.25
+  },
+  {
+   "n": 2,
+   "to": 100.6,
+   "name": "pre",
+   "noise": 0.15
+  },
+  {
+   "wick": "down",
+   "to": 99.0,
+   "close": 100.9,
+   "name": "sweep"
+  },
+  {
+   "n": 6,
+   "to": 104.6,
+   "name": "end",
+   "noise": 0.3
+  }
+ ],
+ "foot": "Sirf illustration, live data nahi. Sirf education.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "hook": {
+    "style": "terminal",
+    "tag": "XAUUSD  ·  TUMHARA TRADE",
+    "lines": [
+     [
+      "STOP LOSS HIT",
+      "red"
+     ],
+     [
+      "PHIR PRICE UPAR UDA",
+      "green"
+     ]
+    ],
+    "big": "SWEPT",
+    "big_col": "red",
+    "sub": "Ye badkismati nahi thi",
+    "chart": true,
+    "at": {
+     "line1": "seedha",
+     "big": "badkismati",
+     "chart": "price"
+    }
+   },
+   "vo": "प्राइस ने तुम्हारा स्टॉप हिट किया, और फिर तुम्हारे बिना सीधा ऊपर चला गया। ये बदकिस्मती नहीं थी। इसे सेव करो, या किसी दोस्त को भेजो, ताकि खो ना जाए।",
+   "cap": "Price ne tumhara stop hit kiya, aur phir tumhare bina seedha upar chala gaya. Ye badkismati nahi thi. Ise save karo, ya kisi dost ko bhejo, taaki kho na jaaye."
+  },
+  {
+   "theme": "light",
+   "head": "TUMHARA *STOP* KAHAN THA",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "l2",
+     "levels": [
+      {
+       "at": 100.0,
+       "label": "SAAF LOW",
+       "col": "blue"
+      }
+     ],
+     "pools": [
+      {
+       "at": 100.0,
+       "side": "below",
+       "label": "STOP LOSSES"
+      }
+     ]
+    }
+   ],
+   "vo": "तुम्हारा स्टॉप उस साफ़ दिखने वाले लो के ठीक नीचे था, लगभग बाकी सबके स्टॉप के साथ।",
+   "cap": "Tumhara stop us saaf dikhne waale low ke theek neeche tha, lagbhag baaki sabke stop ke saath."
+  },
+  {
+   "theme": "light",
+   "head": "STOP *ASAL* MEIN KYA HAI",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "TUMHARA STOP LOSS",
+     "rows": [
+      [
+       "YE HAI",
+       "EK SELL ORDER"
+      ],
+      [
+       "CHALTA HAI",
+       "TUMHARE PRICE PE"
+      ]
+     ]
+    }
+   ],
+   "vo": "एक बात याद रखो। स्टॉप लॉस बस एक ऑर्डर है, जो प्राइस तुम्हारे लेवल तक गिरते ही तुम्हारे लिए बेच देता है।",
+   "cap": "Ek baat yaad rakho. Stop loss bas ek order hai, jo price tumhare level tak girte hi tumhare liye bech deta hai."
+  },
+  {
+   "theme": "light",
+   "head": "LOW *100* PAR",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "pre",
+     "levels": [
+      {
+       "at": 100.0,
+       "label": "LOW 100",
+       "col": "blue"
+      }
+     ],
+     "pools": [
+      {
+       "at": 100.0,
+       "side": "below",
+       "label": "STOPS 99 PAR"
+      }
+     ]
+    }
+   ],
+   "vo": "मान लो लो सौ पर है, और सारे स्टॉप उसके ठीक नीचे, निन्यानवे पर इंतज़ार कर रहे हैं।",
+   "cap": "Maan lo low 100 par hai, aur saare stop uske theek neeche, 99 par intezaar kar rahe hain."
+  },
+  {
+   "theme": "light",
+   "head": "SAARE STOP *HIT*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "sweep",
+     "levels": [
+      {
+       "at": 100.0,
+       "label": "LOW 100",
+       "col": "blue"
+      }
+     ],
+     "mark": {
+      "at": "sweep",
+      "label": "99 TAK AAYA",
+      "col": "red"
+     }
+    }
+   ],
+   "vo": "प्राइस निन्यानवे तक नीचे आता है, और वो सारे स्टॉप एक साथ बिक जाते हैं।",
+   "cap": "Price 99 tak neeche aata hai, aur wo saare stop ek saath bik jaate hain."
+  },
+  {
+   "theme": "light",
+   "head": "INHE *KAUN* KHAREEDTA HAI?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "STOPS KA DHER",
+      "= SELLERS KA DHER",
+      "= BADE BUYER KA MAUKA"
+     ],
+     "col": "green"
+    }
+   ],
+   "vo": "हर बिक्री को एक खरीदार चाहिए। और एक बड़े खरीदार के लिए, स्टॉप्स का ढेर मतलब बेचने वालों का ढेर।",
+   "cap": "Har bikri ko ek khareedar chahiye. Aur ek bade khareedar ke liye, stops ka dher matlab bechne waalon ka dher."
+  },
+  {
+   "theme": "light",
+   "head": "YE HAI *SWEEP*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "end",
+     "levels": [
+      {
+       "at": 100.0,
+       "label": "LOW 100",
+       "col": "blue"
+      }
+     ],
+     "mark": {
+      "at": "sweep",
+      "label": "WAAPAS UPAR BAND",
+      "col": "green"
+     }
+    }
+   ],
+   "vo": "कैंडल वापस सौ के ऊपर बंद होती है। तुम्हारा स्टॉप नीचे बिक गया, और प्राइस तुम्हारे बिना ऊपर चढ़ गया। इसे स्वीप कहते हैं।",
+   "cap": "Candle vaapas 100 ke upar band hoti hai. Tumhara stop neeche bik gaya, aur price tumhare bina upar chadh gaya. Ise sweep kehte hain."
+  },
+  {
+   "theme": "light",
+   "head": "AISE *PEHCHAANO*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "DIP KE BAAD",
+     "items": [
+      "Low ke UPAR close = sweep",
+      "Low ke NEECHE close = asli break",
+      "Asli break? Stop ne kaam kiya"
+     ]
+    }
+   ],
+   "hold": 0.6,
+   "vo": "तो पहचानो ऐसे। लो के नीचे डिप, फिर ऊपर क्लोज़, मतलब स्वीप। नीचे क्लोज़ मतलब लो सच में टूट गया, और तुम्हारे स्टॉप ने अपना काम किया।",
+   "cap": "Toh pehchaano aise. Low ke neeche dip, phir upar close, matlab sweep. Neeche close matlab low sach mein toot gaya, aur tumhare stop ne apna kaam kiya."
+  },
+  {
+   "theme": "light",
+   "head": "KAHAN *FAIL* HOTA HAI",
+   "show": [
+    {
+     "type": "cards",
+     "title": "SACH",
+     "rows": [
+      [
+       "GIRTE WAQT",
+       "DONO EK JAISE"
+      ],
+      [
+       "PATA CHALTA HAI",
+       "CLOSE KE BAAD"
+      ]
+     ]
+    }
+   ],
+   "vo": "कहाँ फेल होता है। ये तुम्हें कैंडल बंद होने के बाद ही पता चलता है। जब प्राइस गिर रहा होता है, दोनों बिल्कुल एक जैसे दिखते हैं।",
+   "cap": "Kahan fail hota hai. Ye tumhe candle band hone ke baad hi pata chalta hai. Jab price gir raha hota hai, dono bilkul ek jaise dikhte hain."
+  },
+  {
+   "theme": "dark",
+   "head": "FOLLOW *KARO*",
+   "show": [
+    {
+     "type": "save",
+     "text": "BHEJO ISE",
+     "sub": "Us dost ko jiska stop baar baar hit hota hai"
+    }
+   ],
+   "hold": 0.6,
+   "vo": "अगले के लिए फॉलो करो, और ये उस दोस्त को भेजो जिसका स्टॉप बार बार हिट होता है।",
+   "cap": "Agle ke liye follow karo, aur ye us dost ko bhejo jiska stop baar baar hit hota hai."
+  }
+ ]
+}
