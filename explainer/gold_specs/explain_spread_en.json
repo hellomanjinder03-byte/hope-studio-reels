@@ -54,7 +54,8 @@
      "at": 0.1
     }
    ],
-   "vo": "One second after Aman clicked buy, he was already down three dollars. And gold didn't even move."
+   "vo": "One second after Aman clicked buy, he was already down three dollars. And gold didn't even move. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "hold": 0.3
   },
   {
    "theme": "light",

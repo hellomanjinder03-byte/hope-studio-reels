@@ -16,7 +16,8 @@
      "sub": "3 signs to check in 30 seconds"
     }
    ],
-   "vo": "That gold signal group your friend joined? Here are three signs it's a scam. Check it in thirty seconds."
+   "vo": "That gold signal group your friend joined? Here are three signs it's a scam. Check it in thirty seconds. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "hold": 0.3
   },
   {
    "theme": "light",

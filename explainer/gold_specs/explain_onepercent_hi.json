@@ -54,8 +54,9 @@
      "at": 0.1
     }
    ],
-   "cap": "Aman ne apne 1000 dollar account ka aadha sirf 5 trades mein kho diya. Har trade bas bahut bada tha.",
-   "vo": "अमन ने अपने एक हज़ार डॉलर अकाउंट का आधा सिर्फ़ पाँच ट्रेड्स में खो दिया। हर ट्रेड बस बहुत बड़ा था।"
+   "cap": "Aman ne apne 1000 dollar account ka aadha sirf 5 trades mein kho diya. Har trade bas bahut bada tha. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye.",
+   "vo": "अमन ने अपने एक हज़ार डॉलर अकाउंट का आधा सिर्फ़ पाँच ट्रेड्स में खो दिया। हर ट्रेड बस बहुत बड़ा था। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "hold": 0.3
   },
   {
    "theme": "light",
