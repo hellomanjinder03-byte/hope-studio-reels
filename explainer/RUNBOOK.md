@@ -182,7 +182,7 @@ missed by the next run, post it too (wait about 15 minutes between them). Maximu
 
 ## REELS (2 a day per page: uk, nz, uae; de once its German voice download is allowed)
 
-Reels are how the pages reach non followers. Same topic rules as carousels (freshest, most shareable story,
+Reels are how the pages reach non followers. EARLY SHARE LINE (owner rule 15 Dec 2026, every reel): right after the hook scene, one short voice line asking viewers to send it to a friend or to themselves so they do not lose it (German: "Schick das einem Freund oder dir selbst, damit du es nicht verlierst."). Same topic rules as carousels (freshest, most shareable story,
 facts confirmed), but pick the single story of the moment people are most likely to SEND to a friend. It may
 be a story that also got a carousel, as long as the reel is not a copy of the slides. Never repeat a reel topic
 in posted.md (reels are logged with "reel" in the topic column).

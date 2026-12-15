@@ -14,7 +14,8 @@ reliable outlets; say "claims" when only one side reports something.
 ## Format every reel
 * A moving map in the first second, never a blank or text only screen.
 * Hook = one question with a number or people ("Why are 19 Indian sailors in danger 3,000 km from home?").
-* End on a cheat sheet card people can save, then a share line.
+* Right after the hook: "I'll explain exactly what's happening. Save this, or send it to yourself or a friend so you don't lose it." (Hindi: "Main poora samjhaata hoon. Ise save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye.") Owner rule, every reel.
+* End on a cheat sheet card people can save, then a share line naming who to send it to.
 
 ## Live topics as of 15 Dec 2026 (check they are still fresh before using)
 1. Hormuz angles: 19 Indian sailors on a tanker hit 13 Dec (Hindi); 144 ships a day before the war vs under a tenth now;

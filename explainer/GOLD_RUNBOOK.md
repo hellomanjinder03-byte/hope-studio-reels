@@ -14,6 +14,13 @@ Git commits end with the session trailer the task gives you, if any.
 
 RENDER RULE: render reels ONE AT A TIME. goldreel.py uses shared temp files, so two renders running at the same
 time overwrite each other and produce broken videos (happened 15 Dec). Check every mp4 with ffprobe before queuing.
+EARLY SHARE LINE (owner rule, 15 Dec 2026, EVERY reel, both languages, lessons and Aman episodes): beat 1 = the hook
+(the pain or the surprising number). Right after the hook, in the SAME first beat, say what you will explain and ask
+for the save or send: EN "I'll break it down step by step. Save this, or send it to yourself or a friend right now,
+so you don't lose it." HI vo "मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो,
+ताकि ये खो ना जाए।" cap "Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do,
+taaki ye kho na jaaye." You may vary the wording a little so it does not sound copy pasted, but keep all three parts:
+promise to explain, save, send to yourself or a friend. The ending still names WHO to send it to.
 TOPIC RULE: read the SHARE FORMATS list in LEARNINGS.md and pick topics from it: at least 1 of each day's lessons
 must be a protect your money check, a legend trader story, or a myth buster; the rest cheat sheets or roadmaps.
 

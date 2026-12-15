@@ -30,3 +30,6 @@ Scenes available: sky, room, jargon, board, together, climb, follow, chart, rule
 22 The trading journal          23 Revenge trading               24 Overtrading
 25 Your first trading plan      26 Backtesting                   27 Demo before live
 28 Prop firm rules              29 One full trade, start to end  30 Graduation: what next
+
+
+EARLY SHARE LINE (owner rule 15 Dec 2026): right after the opening hook of every episode, Aman or the narrator says "Save this, or send it to yourself or a friend, so you don't lose it" (Hindi: "Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye"). See GOLD_RUNBOOK.md.
