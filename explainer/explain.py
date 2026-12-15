@@ -520,8 +520,9 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                     continue
                 last = i == len(parts) - 1
                 k = eob(ei / 0.35)
-                G.paste_center(im, G.text_img([(p, col if last else INK)], F("black", 92 if last else 72), shadow=False),
-                               540, 760 + i * 150, scale=0.6 + 0.4 * k, alpha=min(1, ei / 0.2))
+                ti = G.text_img([(p, col if last else INK)], F("black", 92 if last else 72), shadow=False)
+                fit = min(1.0, 860 / max(1, ti.width))
+                G.paste_center(im, ti, 540, 760 + i * 150, scale=(0.6 + 0.4 * k) * fit, alpha=min(1, ei / 0.2))
         elif ty == "series":
             n, of = c.get("part", 1), c.get("of", 5)
             d = ImageDraw.Draw(im)
