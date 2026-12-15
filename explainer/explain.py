@@ -371,6 +371,29 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             k0 = beat.get("_k0", 0)
             k = k0 + (k1 - k0) * ease(e / max(0.4, D * 0.5))
             ch.draw(d, k, grid=False)
+            # order pools: glowing dots stacked just above a high or below a low ("these are the stop losses")
+            for pi, pool in enumerate(c.get("pools", [])):
+                ep = e - 0.4 - pi * 0.6
+                if ep < 0:
+                    continue
+                py = ch.y(meta[pool["at"]] if isinstance(pool["at"], str) else float(pool["at"]))
+                up = pool.get("side", "below") == "above"
+                col = GREEN if up else RED
+                n = int(18 * ease(ep / 0.9))
+                lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+                import random as _r
+                rg = _r.Random(pi * 13 + 5)
+                for j in range(n):
+                    x = ch.x0 + 40 + rg.random() * (ch.x1 - ch.x0 - 80)
+                    y = py + (-1 if up else 1) * (18 + rg.random() * 46)
+                    dl.ellipse([x - 9, y - 9, x + 9, y + 9], fill=col + (170,))
+                glowl = lay.filter(ImageFilter.GaussianBlur(7)); im.alpha_composite(glowl); im.alpha_composite(lay)
+                dd = ImageDraw.Draw(im)
+                xx = ch.x0
+                while xx < ch.x1:
+                    dd.line([(xx, py), (min(xx + 18, ch.x1), py)], fill=col + (255,), width=3); xx += 30
+                if pool.get("label") and ep > 0.5:
+                    G.paste_center(im, S.pill_img(pool["label"], WHITE, col, 30, 20), ch.x1 - 170, py + (-1 if up else 1) * 96, scale=eob((ep - 0.5) / 0.3))
             m = c.get("measure")
             if m and e > D * 0.35:
                 em = e - D * 0.35

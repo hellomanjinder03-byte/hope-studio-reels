@@ -65,6 +65,8 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   Clean chart, one pattern every ~8 s built candle by candle, a dashed box with tiny labels ("long wick", "small body"),
   a curved arrow showing what price did next, and a checklist of all patterns at the bottom that ticks as each is done.
   List reels like this are saved as cheat sheets: test "N patterns/rules in 1 reel" formats with a visible progress list.
+- TEACHING (owner reference 15 Dec, @tradingkitab): pain question, open loop promise paid off at the end, one line
+  definition, always answer why, invisible orders shown as dots, mid cliffhanger, numbered points, recap. See runbook.
 - IDEA (owner reference 14 Dec, @the_money_monk01 Raju series, 1.8M plays): story series with a relatable beginner;
   we run it as the Aman series (AMAN_SERIES.md). Natural storyteller voice talking to "you" feels human.
 - TEST next: Aman day 1 episode with a saveable checklist at the end ("Save this before your next trade").

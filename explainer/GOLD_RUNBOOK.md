@@ -28,6 +28,16 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
    CLARITY RULES (owner said the first draft was not clear): define every term before using it; one idea per beat;
    follow ONE example from the hook to the end (same trade, same numbers); use an everyday comparison; the rules beat is
    a worked example with real numbers, not a formula. 45 to 60 seconds is fine when it teaches clearly.
+   TEACHING MOVES that make explanations land (owner reference 15 Dec, @tradingkitab "Day 12: Liquidity"):
+   a) Open with the viewer's pain as a question, then "it's not bad luck" and an OPEN LOOP: "at the end I'll show it on
+      a real gold chart, so stay till the end". Then pay it off.
+   b) Define the idea in ONE line first ("Liquidity is simply the orders sitting above or below a level").
+   c) Always answer "why?" out loud: "Why? Because the people who sold have their stop just above that high."
+   d) Make the invisible visible: show stop losses as glowing dots pooled above highs / below lows (chart "pools").
+   e) A mini cliffhanger halfway: "But how do big players know where the most money sits? That's next."
+   f) Number things as you say them ("First... Second... Third...") and finish with a 3 line recap.
+   g) Real proof only with verified data: real dates and prices from a reliable source, labelled "past chart, not a signal";
+      otherwise say "example chart".
    Voice for BOTH languages: el_voice (ElevenLabs Brian), English too. Hindi: Devanagari "vo", Hinglish "cap" (shown in
    the top line), Hinglish heads and labels. Each lesson is part of a "Gold Basics" style series: set the series bar part.
    (The older "lesson" format below is kept only for reference.)
