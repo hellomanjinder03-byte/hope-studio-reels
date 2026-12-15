@@ -100,7 +100,7 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
 1. Workbench: `import requests; exec(requests.get("https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/explainer/pipeline.py").text); setup()`
 2. Load the queue: `requests.get("https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/explainer/gold_queue.json").json()`
    For each page in ["xau", "xauhi"]: the first item whose "posted" has no entry for that page.
-   Skip any item whose "not_before" (Asia/Dubai time) is still in the future; take the next due one.
+   Skip any item whose "not_before" (Asia/Dubai time) is still in the future; take the next due one. PRIORITY: if an item with "series": "aman" is due and unposted, post it FIRST (the daily episode must go out in the 17:47 slot even when lessons are waiting).
    URL = https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/<sha>/<video>
    `print(reel_container(page, caption, URL))` then `print(reel_finish(page, CID))` (call reel_finish again on WAIT).
    Then, in a NEW cell, `print(reel_story(page, CID, URL))` (ALWAYS pass the same video URL; a lost URL is why stories were skipped on 15 Dec) to share it to Stories. OWNER RULE: a Story NEVER shows the full reel (he wants viewers to visit the page). The render writes a short teaser `<name>_story.mp4` next to the reel (explainer/teaser.py: the hook, then a "watch the full video, tap our name above" card). Commit it with the reel; story_post only ever posts that teaser and skips the Story if it is missing (on STORY WAIT call `story_post(page, sid=SID)` again).
