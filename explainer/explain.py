@@ -133,6 +133,45 @@ def coin(ctx, cx, cy, r, a=1.0, flip=1.0):
     ctx.restore()
 
 
+def strait(ctx, e, c, t):
+    """Schematic Strait of Hormuz: Iran above, Arabian side below, ships flowing from the Gulf (left) to the sea (right).
+    c: {"fire": n ships on fire, "labels": [top, bottom, left, right]}"""
+    a = min(1, e / 0.3)
+    card(ctx, 60, 620, 960, 600, a=a)
+    ctx.save(); rr(ctx, 60, 620, 960, 600, 26); ctx.clip()
+    ctx.rectangle(60, 620, 960, 600); ctx.set_source_rgba(0.80, 0.89, 0.97, a); ctx.fill()
+    land = (0.93, 0.89, 0.80, a)
+    # north shore (Iran)
+    ctx.move_to(60, 620); ctx.line_to(1020, 620); ctx.line_to(1020, 760)
+    ctx.curve_to(860, 780, 720, 800, 600, 860); ctx.curve_to(520, 900, 420, 820, 300, 800)
+    ctx.curve_to(200, 780, 120, 800, 60, 790); ctx.close_path(); ctx.set_source_rgba(*land); ctx.fill()
+    # south shore (Musandam peninsula pointing up into the strait)
+    ctx.move_to(60, 1220); ctx.line_to(60, 1060); ctx.curve_to(240, 1040, 420, 1060, 520, 1010)
+    ctx.curve_to(560, 990, 580, 950, 610, 945); ctx.curve_to(650, 960, 660, 1020, 700, 1060)
+    ctx.curve_to(800, 1110, 900, 1080, 1020, 1100); ctx.line_to(1020, 1220); ctx.close_path()
+    ctx.set_source_rgba(*land); ctx.fill()
+    # shipping lane
+    ctx.set_source_rgba(0.2, 0.4, 0.8, 0.35 * a); ctx.set_line_width(4); ctx.set_dash([14, 12])
+    ctx.move_to(80, 930); ctx.curve_to(400, 930, 520, 900, 600, 905); ctx.curve_to(700, 910, 820, 960, 1000, 960); ctx.stroke(); ctx.set_dash([])
+    # ships
+    n = 7; fire = c.get("fire", 0)
+    for i in range(n):
+        u = ((t * 0.06) + i / n) % 1.0
+        if u < 0.5:
+            x = 80 + u / 0.5 * 520; y = 930 - 30 * math.sin(u / 0.5 * math.pi / 2)
+        else:
+            x = 600 + (u - 0.5) / 0.5 * 400; y = 905 + 55 * ((u - 0.5) / 0.5)
+        burning = i < fire and e > 1.0
+        ctx.save(); ctx.translate(x, y)
+        rr(ctx, -26, -9, 52, 18, 6); ctx.set_source_rgba(*((0.25, 0.25, 0.3) if not burning else (0.35, 0.2, 0.15)), a); ctx.fill()
+        if burning:
+            fl = 0.7 + 0.3 * math.sin(t * 12 + i)
+            for k, (r_, col) in enumerate(((22 * fl, (1, 0.55, 0.1)), (13 * fl, (1, 0.85, 0.3)))):
+                ctx.arc(0, -16 - k * 4, r_, 0, 2 * math.pi); ctx.set_source_rgba(*col, 0.85 * a); ctx.fill()
+        ctx.restore()
+    ctx.restore()
+
+
 def dashed_arrow(ctx, x0, y0, x1, y1, prog, col=BLUE):
     if prog <= 0:
         return
@@ -296,6 +335,8 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             card(ctx, 90, 640, 900, 560, a=min(1, e / 0.25))
         elif ty == "series":
             card(ctx, 90, 700, 900, 360, a=min(1, e / 0.25))
+        elif ty == "strait":
+            strait(ctx, e, c, lt)
         elif ty == "rules":
             pass
         elif ty == "save":
@@ -441,6 +482,13 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                 G.paste_center(im, S.pill_img("TODAY", WHITE, BLUE, 30, 20), x0 + (x1 - x0) * (n - 1) / (of - 1), y - 70, scale=eob((e - 0.8) / 0.3))
             if e > 1.4 and n < of:
                 G.paste_center(im, S.pill_img("NEXT: FOLLOW", WHITE, INK, 30, 20), min(800, x0 + (x1 - x0) * n / (of - 1) + 40), y + 125, scale=eob((e - 1.4) / 0.3))
+        elif ty == "strait":
+            labs = c.get("labels", ["IRAN", "OMAN", "PERSIAN GULF", "TO THE WORLD"])
+            for (lb, x, y, col) in ((labs[0], 300, 700, (120, 100, 70)), (labs[1], 820, 1160, (120, 100, 70)),
+                                    (labs[2], 210, 980, (40, 80, 150)), (labs[3], 880, 1010, (40, 80, 150))):
+                txt(im, lb, 30, x, y, col, "black", alpha=min(1, e / 0.4))
+            if c.get("tag") and e > 1.0:
+                G.paste_center(im, S.pill_img(c["tag"], WHITE, RED, 34, 24), 600, 1170 - 330, scale=eob((e - 1.0) / 0.35))
         elif ty == "rules":
             items = c["items"]; nn = len(items)
             Dn = max(0.5, D - 0.8)
@@ -567,7 +615,7 @@ def render_explain(spec, voice):
             prev_im = Image.new("RGBA", (W, H), (5, 5, 8, 255) if theme == "light" else PAPER + (255,))
             cut = int(H * (1 - p))
             im.paste(prev_im.crop((0, 0, W, cut)), (0, 0))
-        handle = G.HANDLES.get(spec.get("lang", "en"), "")
+        handle = spec.get("handle") or G.HANDLES.get(spec.get("lang", "en"), "")
         txt(im, handle, 24, 540, 1612, (150, 148, 152) if theme == "light" else (120, 120, 126), "bold", alpha=0.7)
         return im
 

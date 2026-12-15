@@ -1,0 +1,133 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "handle": "@worlddecoded",
+ "foot": "Sources: IEA, EIA, Reuters. Facts as of 15 Dec 2026.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "WHY THIS SEA SETS YOUR *PETROL PRICE*",
+   "show": [
+    {
+     "type": "big",
+     "text": "20%",
+     "col": "red",
+     "count": true,
+     "sub": "of the world's oil passes one strait"
+    }
+   ],
+   "vo": "One narrow strip of sea carries about a fifth of the world's oil. And on Sunday, it caught fire again."
+  },
+  {
+   "theme": "light",
+   "head": "THE STRAIT OF *HORMUZ*",
+   "show": [
+    {
+     "type": "strait",
+     "fire": 5,
+     "tag": "5 TANKERS ON FIRE"
+    }
+   ],
+   "vo": "This is the Strait of Hormuz. On Sunday, Iran's Revolutionary Guard navy said five oil tankers caught fire after hitting mines here. Oil prices rose the next day."
+  },
+  {
+   "theme": "light",
+   "head": "WHY IT *MATTERS*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "big",
+     "text": "20M",
+     "col": "blue",
+     "count": true,
+     "sub": "barrels of oil a day go through it"
+    }
+   ],
+   "vo": "Why does one strait matter so much? Because about twenty million barrels of oil pass through it every day, from Saudi Arabia, Iraq, Kuwait, Qatar, the UAE and Iran. And there are very few other routes."
+  },
+  {
+   "theme": "light",
+   "head": "WHERE THE OIL *GOES*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "OIL THROUGH HORMUZ, 2025",
+     "rows": [
+      [
+       "GOES TO ASIA",
+       "80%"
+      ],
+      [
+       "CRUDE TO CHINA + INDIA",
+       "44%"
+      ]
+     ]
+    }
+   ],
+   "vo": "And most of it goes east. About eighty percent goes to Asia, and China and India alone take forty four percent of the crude."
+  },
+  {
+   "theme": "light",
+   "head": "HOW IT REACHES *YOU*",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "SHIPS STOP",
+      "SUPPLY DROPS",
+      "OIL PRICE RISES",
+      "YOU PAY MORE"
+     ],
+     "col": "red"
+    }
+   ],
+   "vo": "So here's the chain. Ships stop. Supply drops. Oil prices rise. And you pay more, for petrol, flights, and even food."
+  },
+  {
+   "theme": "light",
+   "head": "THE BIG *PICTURE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "big",
+     "text": "#1",
+     "col": "ink",
+     "sub": "largest supply disruption in oil history (IEA)"
+    }
+   ],
+   "vo": "This all traces back to the war that began in February. The International Energy Agency called it the largest supply disruption in the history of the oil market."
+  },
+  {
+   "theme": "light",
+   "head": "WHAT TO *WATCH*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "WATCH THESE 3 THINGS",
+     "items": [
+      "Tanker traffic through Hormuz",
+      "The Brent oil price",
+      "Fuel prices where you live"
+     ]
+    }
+   ],
+   "vo": "So what should you watch? First, how many tankers get through Hormuz. Second, the Brent oil price. And third, fuel prices where you live. They usually move in that order.",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "",
+   "show": [
+    {
+     "type": "save",
+     "text": "SHARE THIS",
+     "sub": "With someone who asks why petrol keeps rising"
+    }
+   ],
+   "vo": "Follow World Decoded for the world, explained simply. And send this to someone who keeps asking why petrol is so expensive.",
+   "hold": 0.8
+  }
+ ]
+}
