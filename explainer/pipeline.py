@@ -203,6 +203,8 @@ def story_post(page, video_url=None, sid=None, wait=150):
     """Owner asked 14 Dec 2026: every new reel also goes to the page's Story (same video, AI label on).
     Run it in its own cell. If it returns ("STORY WAIT", sid), call story_post(page, sid=sid) again."""
     acc, igid, _ = ACC[page]
+    if not sid and video_url:
+        video_url = story_url(video_url)
     if not sid:
         cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": AI_LABEL(igid), "media_type": "STORIES",
                                                        "video_url": video_url}, acc)
@@ -223,10 +225,24 @@ def story_post(page, video_url=None, sid=None, wait=150):
     return ("STORY WAIT", sid)
 
 
-def reel_story(page, cid):
-    """Share a reel just published with reel_container/reel_finish to Stories (uses the same video url)."""
-    url = _REEL_URLS.get(str(cid))
-    return story_post(page, url) if url else ("STORY SKIP: url unknown, call story_post(page, video_url)",)
+def story_url(video_url):
+    """Stories reject videos over 60 s. Renders now also write <name>_story.mp4 (full video if 58 s or less,
+    otherwise a 20 s teaser). Use that sibling when it exists, else the original url."""
+    if video_url.endswith(".mp4") and not video_url.endswith("_story.mp4"):
+        alt = video_url[:-4] + "_story.mp4"
+        try:
+            if requests.head(alt, timeout=15, allow_redirects=True).status_code == 200:
+                return alt
+        except Exception:
+            pass
+    return video_url
+
+
+def reel_story(page, cid, video_url=None):
+    """Share a reel just published to Stories. ALWAYS pass video_url: workbench cells can lose memory between
+    calls, so the stored url is only a fallback (this is why gold stories were skipped on 15 Dec 2026)."""
+    url = video_url or _REEL_URLS.get(str(cid))
+    return story_post(page, url) if url else ("STORY SKIP: pass video_url, e.g. reel_story(page, CID, URL)",)
 
 
 def AI_LABEL(igid):

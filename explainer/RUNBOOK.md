@@ -222,7 +222,7 @@ surprising fact or number), and the first voice line says it in under 2 seconds.
    URL: https://cdn.jsdelivr.net/gh/hellomanjinder03-byte/hope-studio-reels@<commit sha>/<page>/<id>.mp4
    If reel_finish says ERROR, test the URL: jsDelivr refuses the reel-videos branch once it passes 50 MB
    ("Package size exceeded"). Then use https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/<commit sha>/<page>/<id>.mp4 (worked 14 Dec).
-5. Post (workbench): `print(reel_container(page, CAPTION, URL))` then `print(reel_finish(page, CID))`, then in a NEW cell `print(reel_story(page, CID))` to share it to Stories (owner asked 14 Dec; if it says STORY WAIT, call `story_post(page, sid=SID)` again)
+5. Post (workbench): `print(reel_container(page, CAPTION, URL))` then `print(reel_finish(page, CID))`, then in a NEW cell `print(reel_story(page, CID, URL))` (ALWAYS pass the same video URL; a lost URL is why stories were skipped on 15 Dec) to share it to Stories. Stories must be 60 s or less: commit the `_story.mp4` file the render writes next to the reel (story_post picks it up automatically); if it is missing and the reel is over 58 s, the story will fail (owner asked 14 Dec; if it says STORY WAIT, call `story_post(page, sid=SID)` again)
    (call reel_finish again if it says WAIT). Caption: same rules as carousel captions, plus a last line with
    the photo credits printed by reel_local.py ("Photos: ...").
    UAE: do NOT publish. Email the owner "[Emirates Explained] Approve reel: <headline>" with the caption and

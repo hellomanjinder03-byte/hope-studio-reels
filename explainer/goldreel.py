@@ -401,7 +401,22 @@ def render(spec, out, tmp="/tmp/goldreel"):
                  "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}",
                  "-movflags", "+faststart", out], timeout=600)
     print("REEL", out, round(total, 1), "s")
+    story_cut(out, total)
     return out
+
+
+def story_cut(out, total):
+    """Stories cap at 60 s: write <name>_story.mp4 (a copy if 58 s or less, else a 20 s teaser with fades).
+    Commit it next to the reel; pipeline.story_post picks it up automatically."""
+    FF = newsreel.ffmpeg()
+    so = out[:-4] + "_story.mp4"
+    if total <= 58:
+        newsreel.sh([FF, "-y", "-loglevel", "error", "-i", out, "-c", "copy", so], timeout=300)
+    else:
+        newsreel.sh([FF, "-y", "-loglevel", "error", "-i", out, "-t", "20", "-vf", "fade=t=out:st=19.3:d=0.7",
+                     "-af", "afade=t=out:st=19:d=1", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                     "-c:a", "aac", "-movflags", "+faststart", so], timeout=300)
+    print("STORY CUT", so)
 
 
 

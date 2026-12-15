@@ -91,7 +91,7 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
    Skip any item whose "not_before" (Asia/Dubai time) is still in the future; take the next due one.
    URL = https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/<sha>/<video>
    `print(reel_container(page, caption, URL))` then `print(reel_finish(page, CID))` (call reel_finish again on WAIT).
-   Then, in a NEW cell, `print(reel_story(page, CID))` to share it to Stories (on STORY WAIT call `story_post(page, sid=SID)` again).
+   Then, in a NEW cell, `print(reel_story(page, CID, URL))` (ALWAYS pass the same video URL; a lost URL is why stories were skipped on 15 Dec) to share it to Stories. Stories must be 60 s or less: commit the `_story.mp4` file the render writes next to the reel (story_post picks it up automatically); if it is missing and the reel is over 58 s, the story will fail (on STORY WAIT call `story_post(page, sid=SID)` again).
    On "ERR publish", check recent_posts(page) before retrying so nothing posts twice.
 3. Record each permalink in that item's "posted" (clone the repo in the shell, edit explainer/gold_queue.json, commit, push).
 4. Queue empty for a page: post nothing and say so. Never make or render reels in a poster run.
