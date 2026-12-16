@@ -49,6 +49,11 @@ el_voice_hi(..., voice="bunty"), NEVER Brian for Hindi). Accounts in pipeline.py
    above y 1500 (caption and username cover the bottom); never repeat the same words in the head and a card on
    one screen (the save beat head is "I'LL EXPLAIN *EVERYTHING*", the card says SAVE THIS); when a country is
    named in the hook, highlight it on the map, not just a dot.
+   OWNER (16 Dec): animations must SHOW the story: start the hook zoomed out on the whole country so people know
+   the map (camera keyframes: map "cams": [[0, wide_box], [3.3, close_box]]), draw the real river / route / border
+   being talked about ("river": [[lon,lat],...], "draw": seconds, drawn as animated water), then zoom in. The save beat
+   is ONE box with two words ("SAVE + SHARE" / "SAVE KARO, SHARE KARO") and no head, never SAVE THIS twice.
+   Hook accent word in gold on dark maps. Template: gold_specs/wd_ganga_{en,hi}.json (v3).
 3. Voice in the Composio workbench (session "wire"): el_voice("wd_<id>_en", lines), el_voice_hi("wd_<id>_hi", lines,
    voice="bunty"). voice_files in the spec = media/gold_voice/wd_<id>_<lang>_<i>.mp3. git pull.
 4. Render: python3 -c "import json,goldreel; goldreel.render(json.load(open(SPEC)), OUT, tmp='/tmp/gr_<lang>')"
