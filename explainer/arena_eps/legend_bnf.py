@@ -148,7 +148,7 @@ def b3(x):
     x.after.append(lambda: stamp(c, lab["typo"], PX + PW - 170, PY + 120, kty, DN, 56, 0.1))
     tc = ws("crashed", 0.75)
     if f > tc - 0.12:
-        prog = 5 + seg(f, tc - 0.04, tc + 0.12)
+        prog = 4 + seg(f, tc - 0.04, tc + 0.12)
         x.grow = CHM.draw(c, prog, ease(seg(f, tc - 0.12, tc - 0.04)))
     counter_box(c, 110, 236, 860, lab["shares"], "610,000" if bad else "1", DN if bad else WHITE, 1.0)
     x.aman = ["idle", "shocked"] if bad else ["idle", "happy"]
@@ -160,13 +160,13 @@ def b4(x):
     panel(c, PX, PY, PW, PH)
     lab = x.L["lab"]
     tb = ws("bought", 0.15)
-    prog = 6 + seg(f, tb + 0.02, tb + 0.22)
+    prog = 5 + seg(f, tb + 0.02, tb + 0.22)
     x.grow = CHM.draw(c, prog)
-    bx, by = CHM.lo_pt(5)
+    bx, by = CHM.lo_pt(4)
     kb = seg(f, tb, tb + 0.06)
     if kb > 0:
         c.arc(bx, CHM.y(575), 12, 0, 2 * math.pi); c.set_source_rgba(*GOLD, kb); c.fill()
-        pill(c, lab["bnfbuys"], bx + 140, CHM.y(575) + 10, kb, bg=GOLD, size=26)
+        pill(c, lab["bnfbuys"], bx - 170, CHM.y(575) + 10, kb, bg=GOLD, size=26)
     km = ease(seg(f, ws("million", 0.6) - 0.15, ws("million", 0.6) + 0.05))
     counter_box(c, 110, 236, 860, lab["made"], "+" + money(17e6 * km) if km > 0.02 else "+$0", UP, 1.0)
     kq = seg(f, ws("reportedly", 0.4), ws("reportedly", 0.4) + 0.06)
@@ -191,7 +191,7 @@ def b5(x):
         k = seg(f, tc - 0.04, tc + 0.1) if last else seg(f, 0.05 + i * 0.035, 0.09 + i * 0.035)
         if k <= 0:
             continue
-        hgt = (v * 20 if not last else 230) * eout(k)
+        hgt = (v * 30 if not last else 230) * eout(k)
         xx = PX + 110 + i * bw
         col = UP if v > 0 else DN
         rr(c, xx, base - max(hgt, 0), bw * 0.66, abs(hgt), 6); c.set_source_rgba(*col, 1); c.fill()
@@ -201,7 +201,7 @@ def b5(x):
             if v < 0:
                 xx = PX + 110 + i * bw + bw * 0.33
                 c.arc(xx, base + 34, 22 * eob(kl), 0, 2 * math.pi); c.set_line_width(4); c.set_source_rgba(*DN, 1); c.stroke()
-        pill(c, lab["small"], PX + 330, base + 110, kl, bg=DN, fg=WHITE, size=26)
+        pill(c, lab["small"], PX + 330, base - 120, kl, bg=DN, fg=WHITE, size=26)
     kc = seg(f, tc + 0.06, tc + 0.12)
     pill(c, lab["chance"], PX + PW - 190, PY + 50, kc, bg=UP, size=26)
     counter_box(c, 110, 236, 860, lab["rule"], lab["rulev"], GOLD, ease(seg(f, 0.03, 0.12)))
