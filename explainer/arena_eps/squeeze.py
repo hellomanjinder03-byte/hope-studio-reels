@@ -23,7 +23,7 @@ def stops(c, x, f, flip, fired, T):
         if burst >= 1:
             continue
         for j in range(5):
-            cx = CH.x(N0 + 1) + j * 92 + (r % 2) * 30
+            cx = CH.x(N0) + 40 + j * 80 + (r % 2) * 26
             if burst > 0:   # chips blow up into green sparks that fly into the candle
                 rnd = random.Random(r * 10 + j)
                 for q in range(4):
@@ -84,15 +84,16 @@ def b1(x):
             c.pop_group_to_source(); c.paint_with_alpha(clamp(vis - r))
     c.restore()
     kc = seg(f, ws("sellers", 0.15), ws("sellers", 0.15) + 0.06)
-    price_tile(x, 4001)
-    counter_box(c, 560, 236, 410, x.L["lab"]["stops"], str(int(25 * clamp(vis / 5))), DN, kc)
+    kt = ease(seg(f, 0.12, 0.2))
+    price_tile(x, 4001, kt)
+    counter_box(c, 560, 236, 410, x.L["lab"]["stops"], str(int(25 * clamp(vis / 5))), DN, min(kt, max(kc, kt)))
     x.bear = ["hold", "smug"]; x.aman = ["phone", "happy"]
 
 
 def stops_row(c, x, r, flip, burst):
     y = CH.y(ROWS[r])
     for j in range(5):
-        cx = CH.x(N0 + 1) + j * 92 + (r % 2) * 30
+        cx = CH.x(N0) + 40 + j * 80 + (r % 2) * 26
         ph = flip * 1.4 - j * 0.08
         sx = abs(math.cos(math.pi * clamp(ph)))
         showing_buy = ph > 0.5
@@ -114,7 +115,7 @@ def b2(x):
         stops_row(c, x, r, flip, 0)
     kw = seg(f, ws("wall", 0.8), ws("wall", 0.8) + 0.06)
     if kw > 0:   # bracket the wall
-        x0_, y0_, y1_ = CH.x(N0 + 1) - 60, CH.y(ROWS[-1]) - 26, CH.y(ROWS[0]) + 26
+        x0_, y0_, y1_ = CH.x(N0) - 10, CH.y(ROWS[-1]) - 26, CH.y(ROWS[0]) + 26
         c.move_to(x0_ + 14, y0_); c.line_to(x0_, y0_); c.line_to(x0_, y1_); c.line_to(x0_ + 14, y1_)
         c.set_line_width(5); c.set_source_rgba(*UP, kw); c.stroke()
         pill(c, x.L["lab"]["wall"], x0_ - 120, (y0_ + y1_) / 2, kw, bg=UP, size=24)
