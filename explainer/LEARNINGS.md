@@ -113,3 +113,16 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 - 2026-12-15: followers uk 1, nz 1, uae 0, de 4, xau 3, xauhi 2, hope 4. 7 day news reels 6,938 views vs 80 views from
   77 carousels. Top: de Lee Majors 2,132 views 4 shares 2 saves; de Serbia explosion 1,938 views. Gold early read:
   Aman trailer best (xau 4 shares, xauhi 2 saves). Hope demo reel skip down to 50%. Main change: reels only, no carousels.
+
+## WHY @wot.daily's SQUEEZE REEL FEELS SO DETAILED (studied 16 Dec 2026 23:35, 42 s, 291K views, 6.5K likes)
+Same length and about the same word count as ours (about 105 words). The difference is HOW each line is shown:
+1. SIMULATE, DON'T ILLUSTRATE: one living world where price is a physical object (a ball on a staircase of price bars)
+   pushed by buyers and sellers. Every sentence changes something on screen; nothing is a text card.
+2. LIVE NUMBERS: a scoreboard (shares to buy vs to sell, shares owed back) updates on every move, so the mechanism is
+   proven with numbers, not claimed.
+3. TINY LABELS GIVE CHARACTERS A LIFE: "day trader", "got a tip from a cousin", "it's overpriced", "the whale 1,000".
+4. CHAIN REACTION SHOWN STEP BY STEP: "out at price 103, 104, 105..." stacks up as each seller is forced out.
+5. HONEST DEPTH: a "where it fails" beat, plus nuance and an SEC warning in the caption.
+6. One cinematic dark style, few words on screen, the term ("SHORT = SOLD BORROWED SHARES") appears once, big.
+OUR GAP: we explain with cards, headlines and static charts while a narrator talks. They let the viewer WATCH the cause
+and the effect. Apply the principle in OUR OWN world (gold, Aman, Bull and Bear), never their ball and stick figures.
