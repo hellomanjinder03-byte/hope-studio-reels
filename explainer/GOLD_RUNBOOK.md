@@ -85,7 +85,7 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
    f) Number things as you say them ("First... Second... Third...") and finish with a 3 line recap.
    g) Real proof only with verified data: real dates and prices from a reliable source, labelled "past chart, not a signal";
       otherwise say "example chart".
-   Voice for BOTH languages: el_voice (ElevenLabs Brian), English too. Hindi: Devanagari "vo", Hinglish "cap" (shown in
+   Voice: English = el_voice (Brian). Hindi = el_voice_hi (see 2b, never Brian). Hindi: Devanagari "vo", Hinglish "cap" (shown in
    the top line), Hinglish heads and labels. Each lesson is part of a "Gold Basics" style series: set the series bar part.
    (The older "lesson" format below is kept only for reference.)
 2-old. Write each lesson as a spec. Study gold_specs/sweep_en.json and gold_specs/fake_breakout_en.json first and copy their style.
@@ -109,9 +109,12 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
    * Hindi spec: same chart and beats, "lang": "hi". "vo" in Devanagari (for the voice), "cap" in Hinglish Roman script
      (on screen), Hinglish title, notes and rules. Keep trading words in English (stop loss, wick, breakout, entry).
    * No buy or sell calls, no live price targets, no "guaranteed", no hyphens or dashes in any on screen text.
-2b. HINDI VOICE = ElevenLabs "Brian" (owner approved 14 Dec 2026; the local Hindi voice sounded bad, never use it).
+2b. HINDI VOICE (owner, 16 Dec 2026): NEVER Brian or any English voice for Hindi. Use el_voice_hi(name, lines, voice="bunty")
+   for quiz, hook and lesson reels, voice="viraj" for story reels (Aman series, legends). It runs on the owner's own
+   ElevenLabs account. Hindi lines = everyday spoken Hindi, trading words in English letters (buy, sell, candle, stop loss,
+   breakout, retest, setup, confirmation). No formal or bookish Hindi words.
    In the Composio workbench: exec pipeline.py (see section B step 1), then
-   `print(el_voice("<topic>_hi", [b["vo"] for b in spec["beats"]]))` with the Hindi spec's Devanagari lines. It pushes one
+   `print(el_voice_hi("<topic>_hi", [b["vo"] for b in spec["beats"]], voice="bunty"))` with the Hindi spec's Devanagari lines. It pushes one
    mp3 per beat to explainer/media/gold_voice/ and returns their paths. `git pull` in the shell, then set the Hindi spec's
    "voice_files" to that list. Costs about 5 cents a reel from the Composio wallet. English keeps the free local voice.
 3. Render each: `python3 goldreel.py gold_specs/<topic>_en.json /tmp/gold_out/<topic>_en.mp4` (about 2 to 3 minutes each,

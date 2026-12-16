@@ -47,10 +47,10 @@
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "यहाँ तुम बाय करोगे या सेल? पाँच सेकंड हैं। मेरे समझाने से पहले कमेंट में जवाब दो। इसे सेव करो, या किसी दोस्त को भेजो, ताकि खो ना जाए।",
-   "cap": "Yahan tum buy karoge ya sell? 5 second hain. Mere samjhaane se pehle comment mein jawaab do. Ise save karo, ya kisi dost ko bhejo, taaki kho na jaaye.",
+   "vo": "यहाँ आप buy करोगे या sell? आपके पास सिर्फ़ पाँच seconds हैं। Comment में जवाब दो, फिर मैं समझाता हूँ। इसे save कर लो, या किसी दोस्त को भेज दो, ताकि बाद में मिल जाए।",
+   "cap": "Yahan aap buy karoge ya sell? Aapke paas sirf 5 seconds hain. Comment mein jawaab do, phir main samjhaata hoon. Ise save kar lo, ya kisi dost ko bhej do, taaki baad mein mil jaaye.",
    "hook": {
-    "style": "chartplay",
+    "style": "platform",
     "pause_at": "hm",
     "countdown": 5,
     "draw_time": 2.6,
@@ -63,7 +63,50 @@
      "HANGING MAN",
      "red"
     ],
-    "reveal_label": "WARNING CANDLE"
+    "reveal_label": "WARNING CANDLE",
+    "symbol": "XAUUSD",
+    "tf": "15",
+    "base": 3900,
+    "scale": 20,
+    "seed": 11,
+    "tv_path": [
+     {
+      "start": 100.6
+     },
+     {
+      "n": 10,
+      "to": 100.4,
+      "noise": 0.22
+     },
+     {
+      "n": 5,
+      "to": 99.6,
+      "noise": 0.18,
+      "name": "swing"
+     },
+     {
+      "n": 8,
+      "to": 102.6,
+      "noise": 0.2
+     },
+     {
+      "n": 4,
+      "to": 101.9,
+      "noise": 0.15
+     },
+     {
+      "n": 9,
+      "to": 105.3,
+      "noise": 0.18,
+      "name": "run"
+     },
+     {
+      "wick": "down",
+      "to": 103.9,
+      "close": 105.6,
+      "name": "hm"
+     }
+    ]
    }
   },
   {
@@ -76,8 +119,8 @@
      "draw": "run"
     }
    ],
-   "vo": "इस कैंडल से पहले क्या हुआ, देखो। एक के बाद एक हरी कैंडल, नए हाई की तरफ़। साफ़ है, बायर्स कंट्रोल में हैं।",
-   "cap": "Is candle se pehle kya hua, dekho. Ek ke baad ek hari candle, naye high ki taraf. Saaf hai, buyers control mein hain."
+   "vo": "पहले देखो इस candle से पहले क्या हुआ। एक के बाद एक green candles, price लगातार ऊपर जा रहा है। मतलब buyers पूरे control में हैं।",
+   "cap": "Pehle dekho is candle se pehle kya hua. Ek ke baad ek green candles, price lagaataar upar ja raha hai. Matlab buyers poore control mein hain."
   },
   {
    "theme": "light",
@@ -94,8 +137,8 @@
      }
     }
    ],
-   "vo": "फिर ये कैंडल बनती है। ऊपर एक छोटी बॉडी, और नीचे एक लंबी विक लटकती हुई।",
-   "cap": "Phir ye candle banti hai. Upar ek chhoti body, aur neeche ek lambi wick latakti hui."
+   "vo": "फिर ये candle बनती है। ऊपर छोटी सी body, और नीचे एक लंबी wick लटक रही है।",
+   "cap": "Phir ye candle banti hai. Upar chhoti si body, aur neeche ek lambi wick latak rahi hai."
   },
   {
    "theme": "light",
@@ -117,8 +160,8 @@
      ]
     }
    ],
-   "vo": "ये लंबी विक एक कहानी बताती है। इस कैंडल के दौरान सेलर्स ने प्राइस को ज़ोर से नीचे धकेला, और बायर्स को लड़कर वापस ऊपर लाना पड़ा।",
-   "cap": "Ye lambi wick ek kahaani batati hai. Is candle ke dauraan sellers ne price ko zor se neeche dhakela, aur buyers ko ladkar vaapas upar laana pada."
+   "vo": "ये लंबी wick बताती है कि इस candle के अंदर sellers ने price को ज़ोर से नीचे गिराया, और buyers ने बड़ी मुश्किल से उसे वापस ऊपर खींचा।",
+   "cap": "Ye lambi wick batati hai ki is candle ke andar sellers ne price ko zor se neeche giraaya, aur buyers ne badi mushkil se use vaapas upar kheecha."
   },
   {
    "theme": "light",
@@ -139,8 +182,8 @@
      ]
     }
    ],
-   "vo": "यही रिकवरी ज़्यादातर लोगों को धोखा देती है। ये मज़बूत दिखती है, लेकिन ऊपर पहुँचकर भारी बिक्री एक चेतावनी है। इस कैंडल को हैंगिंग मैन कहते हैं।",
-   "cap": "Yahi recovery zyada tar logon ko dhokha deti hai. Ye mazboot dikhti hai, lekin upar pahunchkar bhaari bikri ek chetaavni hai. Is candle ko hanging man kehte hain."
+   "vo": "यहीं पर ज़्यादातर लोग धोखा खा जाते हैं। Candle strong दिखती है, लेकिन top पर इतनी selling आना एक warning है। इसे hanging man कहते हैं।",
+   "cap": "Yahin par zyaadatar log dhokha kha jaate hain. Candle strong dikhti hai, lekin top par itni selling aana ek warning hai. Ise hanging man kehte hain."
   },
   {
    "theme": "light",
@@ -157,8 +200,8 @@
     }
    ],
    "hold": 0.5,
-   "vo": "हैंगिंग मैन तभी माना जाएगा जब नीचे की विक बॉडी से कम से कम दोगुनी हो। बॉडी ऊपर हो, ऊपर लगभग कुछ नहीं। और ये एक साफ़ तेज़ी के बाद आए।",
-   "cap": "Hanging man tabhi maana jaayega jab neeche ki wick body se kam se kam doguni ho. Body upar ho, upar lagbhag kuch nahi. Aur ye ek saaf tezi ke baad aaye."
+   "vo": "Hanging man तभी माना जाएगा जब नीचे की wick body से कम से कम दो गुना लंबी हो, body ऊपर की तरफ़ हो, और ये एक clear rally के बाद आए।",
+   "cap": "Hanging man tabhi maana jaayega jab neeche ki wick body se kam se kam do guna lambi ho, body upar ki taraf ho, aur ye ek clear rally ke baad aaye."
   },
   {
    "theme": "light",
@@ -175,8 +218,8 @@
      }
     }
    ],
-   "vo": "लेकिन हैंगिंग मैन सिर्फ़ चेतावनी है, सिग्नल नहीं। अगली कैंडल के इसके लो के नीचे बंद होने का इंतज़ार करो। वही क्लोज़ तुम्हारा कन्फ़र्मेशन है।",
-   "cap": "Lekin hanging man sirf chetaavni hai, signal nahi. Agli candle ke iske low ke neeche band hone ka intezaar karo. Wahi close tumhara confirmation hai."
+   "vo": "लेकिन याद रखो, hanging man सिर्फ़ warning है, signal नहीं। अगली candle इसके low के नीचे close हो, उसका wait करो। वही आपका confirmation है।",
+   "cap": "Lekin yaad rakho, hanging man sirf warning hai, signal nahi. Agli candle iske low ke neeche close ho, uska wait karo. Wahi aapka confirmation hai."
   },
   {
    "theme": "light",
@@ -201,8 +244,8 @@
      ]
     }
    ],
-   "vo": "इस उदाहरण में, स्टॉप लॉस हैंगिंग मैन के हाई के ठीक ऊपर, और टारगेट पिछला स्विंग लो, जहाँ से तेज़ी शुरू हुई थी। प्राइस सीधा वहाँ पहुँचा।",
-   "cap": "Is udaaharan mein, stop loss hanging man ke high ke theek upar, aur target pichhla swing low, jahan se tezi shuru hui thi. Price seedha wahan pahuncha."
+   "vo": "इस example में stop loss hanging man के high के थोड़ा ऊपर, और target पिछला swing low, जहाँ से rally शुरू हुई थी। Price सीधा वहीं पहुँचा।",
+   "cap": "Is example mein stop loss hanging man ke high ke thoda upar, aur target pichhla swing low, jahan se rally shuru hui thi. Price seedha wahin pahuncha."
   },
   {
    "theme": "light",
@@ -223,8 +266,8 @@
      ]
     }
    ],
-   "vo": "कहाँ फेल होता है। अगर अगली कैंडल हैंगिंग मैन के ऊपर बंद हुई, तो चेतावनी खत्म, और तेज़ी जारी रह सकती है।",
-   "cap": "Kahan fail hota hai. Agar agli candle hanging man ke upar band hui, toh chetaavni khatam, aur tezi jaari reh sakti hai."
+   "vo": "ये fail कब होता है? अगर अगली candle hanging man के ऊपर close हो गई, तो warning cancel, और rally आगे चल सकती है।",
+   "cap": "Ye fail kab hota hai? Agar agli candle hanging man ke upar close ho gayi, toh warning cancel, aur rally aage chal sakti hai."
   },
   {
    "theme": "dark",
@@ -237,8 +280,8 @@
     }
    ],
    "hold": 0.6,
-   "vo": "अगले के लिए फॉलो करो, और अगली बार मेरे समझाने से पहले कमेंट में जवाब दो।",
-   "cap": "Agle ke liye follow karo, aur agli baar mere samjhaane se pehle comment mein jawaab do."
+   "vo": "ऐसे और quiz के लिए follow करो, और अगली बार explanation से पहले comment में अपना जवाब ज़रूर देना।",
+   "cap": "Aise aur quiz ke liye follow karo, aur agli baar explanation se pehle comment mein apna jawaab zaroor dena."
   }
  ]
 }

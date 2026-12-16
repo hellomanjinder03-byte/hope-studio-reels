@@ -376,7 +376,18 @@ def official_photo(image_url, by, title="", landing=None):
             "title": title[:80], "landing": landing or image_url}
 
 
-def el_voice(name, texts, voice_id="nPczCjzI2devNBz1zQrb"):
+HI_BUNTY = "FZkK3TvQ0pjyDmT8fzIW"   # native Hindi, punchy (owner picked 16 Dec 2026): quiz, hooks, short lessons
+HI_VIRAJ = "FmBhnvP58BK0vz65OOj7"   # native Hindi narrator (owner picked 16 Dec 2026): story reels, Aman series, legends
+EL_OWN = "elevenlabs_thram-anacid"  # owner's own ElevenLabs account (native Hindi voices only work here)
+
+
+def el_voice_hi(name, texts, voice="bunty"):
+    """HINDI VOICE (owner, 16 Dec 2026: Brian reading Hindi sounded bad; use a NATIVE Hindi voice).
+    voice: "bunty" (default) or "viraj". Write the lines as everyday spoken Hindi with trading words in English letters."""
+    return el_voice(name, texts, voice_id=HI_VIRAJ if voice == "viraj" else HI_BUNTY, account=EL_OWN)
+
+
+def el_voice(name, texts, voice_id="nPczCjzI2devNBz1zQrb", account=None):
     """ElevenLabs voice (Brian, owner approved 14 Dec 2026 for the Hindi gold page) for each line, pushed to
     explainer/media/gold_voice/<name>_<i>.mp3 on main. Paid from the Composio wallet (about $0.08 per 1,000
     characters). Returns the list of repo paths relative to explainer/, for the spec's "voice_files"."""
@@ -385,9 +396,10 @@ def el_voice(name, texts, voice_id="nPczCjzI2devNBz1zQrb"):
     for i, t in enumerate(texts):
         r, e = None, None
         for k in range(3):
-            r, e = run_composio_tool("ELEVENLABS_TEXT_TO_SPEECH", {
-                "voice_id": voice_id, "text": t, "model_id": "eleven_multilingual_v2",
-                "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True}})
+            _a = {"voice_id": voice_id, "text": t, "model_id": "eleven_multilingual_v2",
+                  "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True}}
+            r, e = (run_composio_tool("ELEVENLABS_TEXT_TO_SPEECH", _a, account=account) if account
+                    else run_composio_tool("ELEVENLABS_TEXT_TO_SPEECH", _a))
             if not e:
                 break
             time.sleep(3)

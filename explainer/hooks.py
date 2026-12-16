@@ -348,6 +348,8 @@ def draw(beat, lt, dur):
     im = STYLES[h["style"]](beat, h, lt, dur)
     # slow push in so the hook never sits still
     z = 1 + 0.05 * ease(lt / max(1.0, dur))
+    if h["style"] == "platform":
+        z = 1.0  # a real app screen does not zoom; and the price scale must stay fully on screen
     if z > 1.001:
         zw, zh = int(W * z), int(H * z)
         im = im.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
@@ -547,3 +549,133 @@ def chartplay(beat, h, lt, dur):
 
 
 STYLES["chartplay"] = chartplay
+
+
+# ---------------------------------------------------------------------------------------------
+# PLATFORM: a hook that looks like the trading app people already use (owner, 16 Dec: "use proper
+# charts ... something they have seen before"). Dark platform screen, price scale on the right,
+# time axis, OHLC readout, volume, last price tag, many candles. Quiz countdown built in.
+# h: {"style":"platform","tv_path":[...path segments...],"pause_at":"hm","countdown":5,"draw_time":2.6,
+#     "pre":"YOU HAVE 5 SECONDS","title_before":["BUY OR SELL?","white"],"title_after":["HANGING MAN","red"],
+#     "reveal_label":"WARNING CANDLE","symbol":"XAUUSD","tf":"15","base":3900,"scale":20}
+TV_BG = (19, 23, 34); TV_GRID = (42, 46, 57); TV_TXT = (178, 181, 190); TV_UP = (38, 166, 154); TV_DN = (239, 83, 80)
+
+
+def platform(beat, h, lt, dur):
+    im = Image.new("RGBA", (W, H), TV_BG + (255,))
+    d = ImageDraw.Draw(im)
+    candles, meta = G.path_candles(h["tv_path"], h.get("seed", 11))
+    base, sc = h.get("base", 3900.0), h.get("scale", 20.0)
+    P = lambda p: base + (p - 100.0) * sc
+    pi = meta[h["pause_at"]]
+    cs = candles[:pi + 1]
+    n = len(cs)
+    # timing: draw candles, then countdown, then reveal
+    t_draw = h.get("draw_time", 2.6)
+    k = max(1.0, n * min(1.0, lt / t_draw))
+    cd = h.get("countdown", 5)
+    cd_left = cd - (lt - t_draw - 0.2) if lt > t_draw + 0.2 else cd
+    revealed = cd_left <= 0
+    # layout
+    X0, X1, Y0, Y1 = 24, 930, 720, 1330          # price plot
+    VY0, VY1 = 1340, 1450                        # volume pane
+    slots = n + 4
+    sw = (X1 - X0) / slots
+    lo_ = min(c[2] for c in cs); hi_ = max(c[1] for c in cs)
+    pad = (hi_ - lo_) * 0.12; lo_ -= pad; hi_ += pad * 1.4
+    y = lambda p: Y1 - (p - lo_) / (hi_ - lo_) * (Y1 - Y0)
+    x = lambda i: X0 + sw * (i + 0.5)
+    # header
+    d.rectangle([0, 610, W, 700], fill=(23, 27, 38, 255))
+    d.line([(0, 700), (W, 700)], fill=TV_GRID, width=2)
+    sym = f'{h.get("symbol", "XAUUSD")} · {h.get("tf", "15")}'
+    d.text((28, 632), sym, font=_font("black", 34), fill=(230, 232, 240, 255))
+    i_cur = min(n - 1, int(math.ceil(k)) - 1)
+    o, hh, ll, c = cs[i_cur]
+    col = TV_UP if c >= o else TV_DN
+    fx = 28 + d.textlength(sym, font=_font("black", 34)) + 26
+    for lab, v in (("O", o), ("H", hh), ("L", ll), ("C", c)):
+        d.text((fx, 638), lab, font=_font("bold", 24), fill=TV_TXT); fx += 20
+        s = f"{P(v):,.2f}"
+        d.text((fx, 638), s, font=_font("bold", 24), fill=col); fx += d.textlength(s, font=_font("bold", 24)) + 16
+    d.text((28, 676), "Gold Spot / U.S. Dollar", font=_font("bold", 20), fill=(120, 123, 134, 255), anchor="lm")
+    # grid + price scale
+    step_p = 10.0 / sc  # 10 dollar steps
+    g = math.ceil(lo_ / step_p) * step_p
+    while g < hi_:
+        yy = y(g)
+        if Y0 + 10 < yy < Y1 - 10:
+            d.line([(X0, yy), (X1, yy)], fill=TV_GRID, width=1)
+            d.text((W - 14, yy), f"{P(g):,.2f}", font=_font("bold", 22), fill=TV_TXT, anchor="rm")
+        g += step_p
+    for i in range(4, slots, 8):
+        d.line([(x(i), Y0), (x(i), VY1)], fill=TV_GRID, width=1)
+        hrs = 8 + (i * 15) // 60; mins = (i * 15) % 60
+        d.text((x(i), 1478), f"{hrs:02d}:{mins:02d}", font=_font("bold", 22), fill=TV_TXT, anchor="mm")
+    d.line([(X1 + 8, Y0 - 20), (X1 + 8, VY1)], fill=TV_GRID, width=2)
+    d.line([(0, 1458), (W, 1458)], fill=TV_GRID, width=2)
+    # volume + candles
+    rv = random.Random(7)
+    vols = [abs(cc[3] - cc[0]) * 3 + (cc[1] - cc[2]) * 1.2 + rv.random() * 0.4 for cc in cs]
+    vmax = max(vols)
+    bw = max(4, sw * 0.68)
+    full = int(k)
+    for i in range(min(n, full + 1)):
+        o, hh, ll, c = cs[i]
+        if i == full:  # forming candle
+            f = k - full
+            if f <= 0.02:
+                break
+            c = o + (c - o) * f; hh = max(o, c) + (hh - max(cs[i][0], cs[i][3])) * f; ll = min(o, c) - (min(cs[i][0], cs[i][3]) - ll) * f
+        cl = TV_UP if c >= o else TV_DN
+        xc = x(i)
+        d.line([(xc, y(hh)), (xc, y(ll))], fill=cl, width=2)
+        t, b = y(max(o, c)), y(min(o, c))
+        d.rectangle([xc - bw / 2, t, xc + bw / 2, max(b, t + 2)], fill=cl)
+        vh = vols[i] / vmax * (VY1 - VY0) * (1 if i < full else k - full)
+        d.rectangle([xc - bw / 2, VY1 - vh, xc + bw / 2, VY1], fill=cl + (90,))
+    # last price line + tag
+    o, hh, ll, c = cs[i_cur]
+    if i_cur == full and k - full > 0.02:
+        c = o + (c - o) * (k - full)
+    cl = TV_UP if c >= o else TV_DN
+    ly = y(c)
+    for xx in range(X0, X1, 14):
+        d.line([(xx, ly), (xx + 7, ly)], fill=cl, width=2)
+    d.rectangle([X1 + 10, ly - 18, W, ly + 18], fill=cl)
+    d.text((W - 10, ly), f"{P(c):,.2f}", font=_font("black", 22), fill=(255, 255, 255, 255), anchor="rm")
+    # titles + countdown
+    if h.get("pre"):
+        d.text((540, 250), h["pre"], font=_font("bold", 40), fill=TCOL["grey"], anchor="mm")
+    tb = h.get("title_before", ["BUY OR SELL?", "white"]); ta = h.get("title_after") or tb
+    t_, c_ = ta if revealed else tb
+    _slam(im, t_, "anton", 150, 540, 390, TCOL.get(c_, TCOL["white"]), max(0.01, (-cd_left) / 0.5) if revealed else 1.0)
+    d = ImageDraw.Draw(im)
+    cx_, cy_, rr_ = 540, 540, 46
+    d.ellipse([cx_ - rr_, cy_ - rr_, cx_ + rr_, cy_ + rr_], outline=(52, 58, 76, 255), width=8)
+    frac = max(0.0, min(1.0, cd_left / cd))
+    if frac > 0:
+        d.arc([cx_ - rr_, cy_ - rr_, cx_ + rr_, cy_ + rr_], -90, -90 + 360 * frac, fill=TCOL["gold"], width=8)
+        d.text((cx_, cy_), str(int(math.ceil(cd_left))), font=_font("anton", 54), fill=TCOL["white"], anchor="mm")
+    else:
+        d.text((cx_, cy_), "0", font=_font("anton", 54), fill=TCOL["red"], anchor="mm")
+    if revealed:
+        o, hh, ll, c = cs[pi]
+        xc = x(pi)
+        d.rounded_rectangle([xc - 34, y(hh) - 22, xc + 34, y(ll) + 22], 30, outline=(255, 214, 0, 255), width=5)
+        if h.get("reveal_label"):
+            _slam(im, h["reveal_label"], "black", 56, 540, 1560, TCOL["red"], (-cd_left) / 0.5)
+            d = ImageDraw.Draw(im)
+            # label in the empty space up and left, arrow down to the middle of the wick
+            p_ = min(1.0, (-cd_left) / 0.5)
+            if p_ > 0.5:
+                wy = (y(min(o, c)) + y(ll)) / 2
+                lx, ly_ = xc - 300, Y0 + 30
+                d.line([(lx + 10, ly_ + 26), (xc - 4, wy)], fill=(255, 214, 0, 255), width=5)
+                tw = d.textlength("LONG WICK", font=_font("black", 34))
+                d.rounded_rectangle([lx - tw - 10, ly_ - 4, lx + 14, ly_ + 50], 14, fill=(255, 214, 0, 255))
+                d.text((lx + 2, ly_ + 23), "LONG WICK", font=_font("black", 34), fill=(19, 23, 34, 255), anchor="rm")
+    return im
+
+
+STYLES["platform"] = platform
