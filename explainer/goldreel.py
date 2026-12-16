@@ -276,7 +276,7 @@ def mix_audio(voice, ticks, total, tmp, seed=3, name=None):
         import zlib, re as _re
         base = _re.sub(r"_(en|hi)$", "", (name or "reel"))
         trk = os.path.join(mdir, lib[zlib.crc32(base.encode()) % len(lib)])
-        newsreel.sh([FF, "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", trk, "-t", f"{total + 1:.2f}",
+        newsreel.sh([newsreel.ffmpeg(), "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", trk, "-t", f"{total + 1:.2f}",
                      "-ar", "44100", "-ac", "2", mp], timeout=120)
         print("MUSIC", os.path.basename(trk))
         return vp, mp
