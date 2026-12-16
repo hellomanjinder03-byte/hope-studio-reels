@@ -34,7 +34,7 @@ Copy the structure of gold_specs/aman_day01_en.json exactly:
    Aman reacting (expr confused, then shocked, then happy). Always the hidden WHY in plain words.
 3. "rules" scene: 3 or 4 short items; the voice walks through them: "First... Second... Third...".
 4. "follow" scene: day = N+1, a one line teaser for tomorrow's topic, "Follow, so you don't miss Day N+1".
-Voice: natural storyteller, talks to "you", short sentences, 45 to 60 seconds. Hindi in Devanagari "vo" plus Hinglish
+Voice: natural storyteller, talks to "you", short sentences, 35 to 40 seconds (HARD CAP 40 s, see QA.md). Hindi in Devanagari "vo" plus Hinglish
 "cap", trading words in English. English voiced with el_voice (Brian), Hindi with el_voice_hi(..., voice="viraj") and "voice_files" set, like Day 1.
 Caption: "Day N of 30: <topic>" hook line, 2 lines of story, the rules, "Follow for Day N+1", education only line.
 Scenes available: sky, room, jargon, board, together, climb, follow, chart, rules (see story.py).

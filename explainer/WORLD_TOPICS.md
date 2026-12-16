@@ -1,3 +1,5 @@
+> OWNER RULE 16 Dec 22:54: every reel 40 s or less AND full value (every on screen term explained). See QA.md "VALUE + 40 SECONDS".
+
 > OWNER RULE 16 Dec 2026: every reel 40 s or less; the save + share line moves to the END (no early save line). See QA.md.
 
 # World Decoded topic plan (agreed 15 Dec 2026)

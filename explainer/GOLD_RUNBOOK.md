@@ -1,6 +1,6 @@
 > OWNER RULE 16 Dec 2026: every reel 40 s or less; the save + share line moves to the END (no early save line). See QA.md.
 > REWORK FIRST (owner, 16 Dec 22:05): every studio run, BEFORE making new reels, takes the next 3 unposted reels in
-> gold_queue.json that are over 45 s or still have the early save line (made before 16 Dec 22:00: stop_sweep,
+> gold_queue.json that are over 40 s or still have the early save line (made before 16 Dec 22:00: stop_sweep,
 > buy_or_sell_01, roadmap, explain_spread, explain_twoloss, explain_3numbers, explain_winrate, explain_gap,
 > explain_atrstop), tightens the script to about 100 words, removes the early save line, puts ONE "SAVE + SHARE" box
 > with the save line at the end, re voices (native Hindi voice), re renders, passes the QA.md gate, pushes and
@@ -38,7 +38,7 @@ The hook must SHOW the idea happening (hooks.py "chartplay": the concept plays o
 numbers or text.
 STRICT SCRIPT RULES (owner, 15 Dec 2026, from @wot.daily: a new page whose sweep reel got 13,501 views while our
 sweep reel got about 150 on the same idea; their support and resistance reel got 110,789 views and 641 shares):
-* LENGTH (revised 15 Dec after the owner rejected the 35 to 49 s cuts): aim for 45 to 65 s; technical deep dives may
+* LENGTH (revised 15 Dec after the owner rejected the 35 to 49 s cuts): OVERRIDDEN 16 Dec: HARD CAP 40 s, see QA.md (old note: aim for 45 to 65 s); technical deep dives may
   run longer. Do NOT cut by chopping sentences into fragments: that made the voice choppy and broke the animations.
 * EVERY BEAT needs at least about 3 s of speech (9 or more words) so its cards, counters and checklists finish
   animating before the next scene. Never a 5 word beat.
@@ -82,7 +82,7 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
    per row up/down icons, chart with a measure box, equation, rules, series bar). No bottom captions in this format.
    CLARITY RULES (owner said the first draft was not clear): define every term before using it; one idea per beat;
    follow ONE example from the hook to the end (same trade, same numbers); use an everyday comparison; the rules beat is
-   a worked example with real numbers, not a formula. 45 to 60 seconds is fine when it teaches clearly.
+   a worked example with real numbers, not a formula. keep it 40 s or less and still teach the full idea.
    TEACHING MOVES that make explanations land (owner reference 15 Dec, @tradingkitab "Day 12: Liquidity"):
    a) Open with the viewer's pain as a question, then "it's not bad luck" and an OPEN LOOP: "at the end I'll show it on
       a real gold chart, so stay till the end". Then pay it off.
