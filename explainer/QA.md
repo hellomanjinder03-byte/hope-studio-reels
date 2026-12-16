@@ -36,3 +36,10 @@ Write one line in the run summary: "QA passed: <what you checked and fixed>".
 * Space posts at least 3 hours apart per page; never several at the same minute (14 Dec batch of 3 did ~150 each).
 * Every run checks the last posts' reach: if a new reel shows reach under 10 after 2 hours, flag it to the owner
   (possible account restriction: he checks Settings > Account status > recommendation eligibility).
+
+## ORIGINALITY RULE (16 Dec 2026 review vs @wot.daily: their ceiling reel 180K views, our close remake 1.3K)
+Instagram ranks the original above close copies in recommendations (Mosseri 2022; repost rules tightened Apr 2026).
+References are for PRINCIPLES only (hook style, pacing, one world, objects, series). Never post a reel whose topic,
+format and story beats all match a recent reel by another creator, especially one that already went viral.
+Every reel needs its own angle: a gold specific example, our own character (Aman), our own story or data.
+Held for rework: crowd_squeeze (explainer/gold_held.json).
