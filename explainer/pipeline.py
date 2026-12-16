@@ -26,10 +26,12 @@ def _pick_base():
 B = _pick_base()  # persistent storage when it works, /tmp otherwise
 STATE = B + "/state.json"
 ACC = {
-    "uk": ("instagram_ough-chamma", "29979394868413045", "britexplained"),
+    "dt": ("instagram_ough-chamma", "29979394868413045", "darktruth.explained"),      # was britexplained
+    "dthi": ("instagram_inter-tshi", "29586520624313637", "darktruth.explainedhindi"),  # was kiwiexplained
+    "wd": ("instagram_rain-delict", "29467743496210849", "wor_lddecoded"),
+    "wdhi": ("instagram_hong-spiced", "29230775019947827", "worlddecodedhindi"),
     "uae": ("instagram_voile-uncall", "28853850970961316", "emiratesexplained"),
     "de": ("instagram_weeda-blader", "29409155158710973", "deutschlanderklaert"),
-    "nz": ("instagram_inter-tshi", "29586520624313637", "kiwiexplained"),
     "xau": ("instagram_vamp-cheth", "28427641153578633", "xauexplained"),
     "xauhi": ("instagram_doer-bande", "29461616033498526", "xauexplainedhindi"),
 }
