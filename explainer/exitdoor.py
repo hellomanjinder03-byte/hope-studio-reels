@@ -17,52 +17,31 @@ W, H, FPS = 1080, 1920, 30
 FLOOR = 1330
 DOOR_X0, DOOR_X1 = 70, 230
 BTN = (265, 1150)
-GX, GTOP, GBOT = 860, 660, 1300          # gauge tube centre x, top, bottom
+GX, GTOP, GBOT = 885, 700, 1300          # gauge tube centre x, top, bottom
 SKIN = [(0.84, 0.62, 0.47), (0.62, 0.42, 0.30), (0.93, 0.76, 0.62), (0.72, 0.52, 0.38), (0.88, 0.68, 0.52),
         (0.55, 0.37, 0.27)]
 JACK = [(0.30, 0.45, 0.80), (0.82, 0.40, 0.35), (0.40, 0.65, 0.50), (0.55, 0.40, 0.75), (0.90, 0.62, 0.25),
         (0.35, 0.35, 0.42)]
 HAIR = [(0.15, 0.12, 0.12), (0.35, 0.22, 0.12), (0.12, 0.10, 0.10), (0.55, 0.40, 0.20), (0.20, 0.16, 0.14),
         (0.10, 0.08, 0.08)]
-HOME = [330, 410, 490, 570, 650, 730]
+HOME = [345, 445, 545, 645, 745]
 
 TXT = {
     "en": {"handle": "@xauexplained", "hook": ["GOLD +$80 IN MINUTES", "THE BUYERS DIDN'T WANT GOLD"],
-           "save": "SAVE + SHARE", "savesub": "this trap catches beginners every week",
+           "save": "SAVE + SHARE", "savesub": "send it to a friend who trades gold",
            "room": "SOLD GOLD THEY DON'T OWN", "bet": "BET: GOLD FALLS", "exit": "EXIT", "btn": "BUY",
            "limit": "LIMIT", "stamp": "SHORT SQUEEZE", "empty": "NOBODY LEFT TO BUY", "gauge": "GOLD",
            "end1": "GOLD RIPS WITH NO NEWS?", "end2": "ASK WHO IS FORCED TO BUY", "follow": "FOLLOW",
            "note": "Illustration, not market data. Education only.",
-           "cap": ["Gold jumped eighty dollars in minutes, and the people buying didn't even want gold.",
-                   "Save this, or send it to a friend. This trap catches beginners every week.",
-                   "Rewind. These traders sold gold they don't own. They're betting it falls, so one day they must buy it back.",
-                   "Gold ticks up. The first trader's loss hits his limit. The only way out is this door, and the door says buy.",
-                   "His buy pushes gold higher. Now the next trader hits his limit, and he has to buy too.",
-                   "Every exit is a buy, and every buy forces the next exit. Everyone runs for the same door. That's a short squeeze.",
-                   "But when the room is empty, nobody is left buying, and price often falls right back.",
-                   "So when gold rips with no news, ask who is being forced to buy. Follow for more gold secrets."]},
+           "cap": ["Gold jumped eighty dollars in minutes, and the people buying didn't even want gold.", "Rewind. These traders sold gold they don't own. They're betting it falls, so one day they must buy it back.", "Gold ticks up. The first trader's loss hits his limit. The only way out is this door, and the door says buy.", "His buy pushes gold higher. Now the next trader hits his limit, and he has to buy too.", "Every exit is a buy, and every buy forces the next exit. Everyone runs for the same door. That's a short squeeze.", "But when the room is empty, nobody is left buying, and price often falls right back.", "So when gold rips with no news, ask who is being forced to buy. Save this, and send it to a friend who trades gold."]},
     "hi": {"handle": "@xauexplainedhindi", "hook": ["GOLD +$80 KUCH MINUTE MEIN", "KHAREEDNE WALE GOLD NAHI CHAHTE THE"],
-           "save": "SAVE + SHARE", "savesub": "ye trap har hafte beginners ko pakadta hai",
+           "save": "SAVE + SHARE", "savesub": "gold trader dost ko bhejo",
            "room": "BINA GOLD KE GOLD BECHA", "bet": "SHART: GOLD GIREGA", "exit": "EXIT", "btn": "BUY",
            "limit": "LIMIT", "stamp": "SHORT SQUEEZE", "empty": "KHAREEDNE KO KOI NAHI BACHA", "gauge": "GOLD",
            "end1": "BINA NEWS GOLD UDA?", "end2": "POOCHO KAUN MAJBOORI MEIN KHAREED RAHA HAI", "follow": "FOLLOW",
            "note": "Illustration, market data nahi. Sirf education.",
-           "cap": ["Gold kuch hi minute mein assi dollar upar gaya, aur jo log khareed rahe the, unhe gold chahiye hi nahi tha.",
-                   "Ise save karo, ya kisi dost ko bhejo. Ye trap har hafte beginners ko pakadta hai.",
-                   "Rewind. In traders ne wo gold becha jo unke paas hai hi nahi. Shart hai ki gold girega, isliye ek din inhe wapas khareedna hi padega.",
-                   "Gold thoda upar gaya. Pehle trader ka loss uski limit tak pahunch gaya. Bahar nikalne ka ek hi darwaza hai, aur us darwaze par likha hai buy.",
-                   "Uske buy se gold aur upar gaya. Ab agle trader ki limit hit hui, aur use bhi khareedna pada.",
-                   "Har exit ek buy hai, aur har buy agla exit karwata hai. Sab ek hi darwaze ki taraf bhaagte hain. Yahi hai short squeeze.",
-                   "Lekin jab kamra khaali ho jaata hai, to khareedne wala koi nahi bachta, aur price aksar wapas gir jaata hai.",
-                   "To jab bina news ke gold ude, poocho kaun majboori mein khareed raha hai. Aur gold ke aise secrets ke liye follow karo."],
-           "vo": ["गोल्ड कुछ ही मिनट में अस्सी डॉलर ऊपर गया, और जो लोग ख़रीद रहे थे, उन्हें गोल्ड चाहिए ही नहीं था।",
-                  "इसे सेव करो, या किसी दोस्त को भेजो। ये ट्रैप हर हफ़्ते बिगिनर्स को पकड़ता है।",
-                  "रिवाइंड। इन ट्रेडर्स ने वो गोल्ड बेचा जो उनके पास है ही नहीं। शर्त है कि गोल्ड गिरेगा, इसलिए एक दिन इन्हें वापस ख़रीदना ही पड़ेगा।",
-                  "गोल्ड थोड़ा ऊपर गया। पहले ट्रेडर का लॉस उसकी लिमिट तक पहुँच गया। बाहर निकलने का एक ही दरवाज़ा है, और उस दरवाज़े पर लिखा है बाय।",
-                  "उसके बाय से गोल्ड और ऊपर गया। अब अगले ट्रेडर की लिमिट हिट हुई, और उसे भी ख़रीदना पड़ा।",
-                  "हर एग्ज़िट एक बाय है, और हर बाय अगला एग्ज़िट करवाता है। सब एक ही दरवाज़े की तरफ़ भागते हैं। यही है शॉर्ट स्क्वीज़।",
-                  "लेकिन जब कमरा ख़ाली हो जाता है, तो ख़रीदने वाला कोई नहीं बचता, और प्राइस अक्सर वापस गिर जाता है।",
-                  "तो जब बिना न्यूज़ के गोल्ड उड़े, पूछो कौन मजबूरी में ख़रीद रहा है। और गोल्ड के ऐसे सीक्रेट्स के लिए फ़ॉलो करो।"]},
+           "cap": ["Gold kuch minute mein assi dollar upar gaya, aur khareedne walon ko gold chahiye hi nahi tha.", "Rewind. In traders ne wo gold becha jo unke paas hai hi nahi. Shart hai gold girega, to ek din wapas khareedna padega.", "Gold thoda upar gaya. Pehle trader ki limit hit hui. Bahar ka ek hi darwaza hai, aur us par likha hai buy.", "Uske buy se gold aur upar gaya. Ab agle ki limit hit hui, use bhi khareedna pada.", "Har exit ek buy hai, aur har buy agla exit. Sab ek hi darwaze ki taraf bhaage. Yahi hai short squeeze.", "Jab kamra khaali, to khareedne wala koi nahi, aur price aksar wapas girta hai.", "Bina news gold ude, to poocho kaun majboori mein khareed raha hai. Ise save karo, aur gold trader dost ko bhejo."],
+           "vo": ["गोल्ड कुछ मिनट में अस्सी डॉलर ऊपर गया, और ख़रीदने वालों को गोल्ड चाहिए ही नहीं था।", "रिवाइंड। इन ट्रेडर्स ने वो गोल्ड बेचा जो उनके पास है ही नहीं। शर्त है गोल्ड गिरेगा, तो एक दिन वापस ख़रीदना पड़ेगा।", "गोल्ड थोड़ा ऊपर गया। पहले ट्रेडर की लिमिट हिट हुई। बाहर का एक ही दरवाज़ा है, और उस पर लिखा है बाय।", "उसके बाय से गोल्ड और ऊपर गया। अब अगले की लिमिट हिट हुई, उसे भी ख़रीदना पड़ा।", "हर एग्ज़िट एक बाय है, और हर बाय अगला एग्ज़िट। सब एक ही दरवाज़े की तरफ़ भागे। यही है शॉर्ट स्क्वीज़।", "जब कमरा ख़ाली, तो ख़रीदने वाला कोई नहीं, और प्राइस अक्सर वापस गिरता है।", "बिना न्यूज़ गोल्ड उड़े, तो पूछो कौन मजबूरी में ख़रीद रहा है। इसे सेव करो, और गोल्ड ट्रेडर दोस्त को भेजो।"]},
 }
 
 
@@ -128,16 +107,16 @@ def trader(c, x, y, s, i, mood="calm", run=0.0, reach=0.0, alpha=1.0, ticket=Tru
 # ------------------------------------------------------------------ room, door, button, gauge
 def room(c, T, alarm=0.0, dim=0.0):
     c.set_source_rgb(0.97, 0.94, 0.88); c.paint()
-    for gx in range(0, W, 60):
+    for gx in range(-480, W + 500, 60):
         c.move_to(gx, 600); c.line_to(gx, FLOOR)
     c.set_source_rgba(0.3, 0.3, 0.4, 0.05); c.set_line_width(2); c.stroke()
-    c.rectangle(0, 1180, W, FLOOR - 1180); c.set_source_rgba(0.86, 0.80, 0.70, 1); c.fill()      # wainscot
-    c.move_to(0, 1180); c.line_to(W, 1180); c.set_source_rgba(*INK, 0.5); c.set_line_width(4); c.stroke()
-    c.rectangle(0, FLOOR, W, H - FLOOR); c.set_source_rgba(0.70, 0.56, 0.42, 1); c.fill()          # floor
-    for fx in range(0, W, 140):
+    c.rectangle(-500, 1180, W + 1000, FLOOR - 1180); c.set_source_rgba(0.86, 0.80, 0.70, 1); c.fill()      # wainscot
+    c.move_to(-500, 1180); c.line_to(W + 500, 1180); c.set_source_rgba(*INK, 0.5); c.set_line_width(4); c.stroke()
+    c.rectangle(-500, FLOOR, W + 1000, H - FLOOR + 400); c.set_source_rgba(0.70, 0.56, 0.42, 1); c.fill()          # floor
+    for fx in range(-500, W + 500, 140):
         c.move_to(fx, FLOOR); c.line_to(fx - 40, FLOOR + 90)
     c.set_source_rgba(0, 0, 0, 0.12); c.set_line_width(3); c.stroke()
-    c.move_to(0, FLOOR); c.line_to(W, FLOOR); c.set_source_rgba(*INK, 1); c.set_line_width(5); c.stroke()
+    c.move_to(-500, FLOOR); c.line_to(W + 500, FLOOR); c.set_source_rgba(*INK, 1); c.set_line_width(5); c.stroke()
     # alarm light on the ceiling, sweeping red when it goes off
     c.rectangle(500, 600, 80, 26); shape(c, (0.35, 0.35, 0.4), 4)
     on = alarm * (0.5 + 0.5 * math.sin(T * 14))
@@ -184,7 +163,7 @@ def gauge(c, T, lvl, shake=0.0, plus=None):
 def stamp(c, s, k, T):
     if k <= 0.01:
         return
-    c.save(); c.translate(560, 800); c.rotate(-0.08); c.scale(1.6 - 0.6 * min(1, k), 1.6 - 0.6 * min(1, k))
+    c.save(); c.translate(470, 820); c.rotate(-0.08); c.scale(1.6 - 0.6 * min(1, k), 1.6 - 0.6 * min(1, k))
     font(c, 78, anton=True); w = c.text_extents(s)[4]
     rr(c, -w / 2 - 30, -70, w + 60, 110, 14)
     c.set_source_rgba(0.95, 0.20, 0.25, 0.92 * min(1, k)); c.fill_preserve()
@@ -227,16 +206,16 @@ def draw_scene(c, b, f, tl, D, T):
     # the people
     ppl = []   # (x, mood, run, reach, alpha, ticket, shake)
     if b in (0, 1):
-        for i in range(6):   # crushed at the door, jostling
-            ppl.append((150 + i * 62 + 8 * math.sin(T * 9 + i * 2), "panic", T * 0.6 + i, 0.0, 1.0, False, 0))
+        for i in range(5):   # crushed at the door, jostling
+            ppl.append((150 + i * 72 + 8 * math.sin(T * 9 + i * 2), "panic", T * 0.6 + i, 0.0, 1.0, False, 0))
         swing = 0.6 + 0.3 * math.sin(T * 8); glow = 1.0
     elif b == 2:
-        for i in range(6):
+        for i in range(5):
             ppl.append((HOME[i], "smug", 0, 0, 1.0, True, 0))
     elif b in (3, 4):
         k = 0 if b == 3 else 1
         out_count = k
-        for i in range(6):
+        for i in range(5):
             if i < k:
                 continue
             if i == k:
@@ -256,23 +235,21 @@ def draw_scene(c, b, f, tl, D, T):
         if b == 4 and f > 0.8:
             plus = "+$20"
     elif b == 5:
-        for i in range(2, 6):
-            go = ease(seg(f, 0.05 + 0.05 * i, 0.5 + 0.05 * i))
-            x = HOME[i] + (150 + (i - 2) * 60 - HOME[i]) * go
+        for i in range(2, 5):
+            go = ease(seg(f, 0.05 + 0.07 * i, 0.5 + 0.07 * i))
+            x = HOME[i] + (160 + (i - 2) * 75 - HOME[i]) * go
             ppl.append((x + 8 * math.sin(T * 9 + i) * go, "panic", T * 1.6, 0.0, 1 - seg(f, 0.8 + 0.03 * i, 0.9 + 0.03 * i), False, 0))
         swing = 0.7 + 0.25 * math.sin(T * 9); glow = 1.0 if f > 0.2 else 0.0
         plus = "+$80" if f > 0.7 else ("+$50" if f > 0.45 else None)
     lvl = level_for(b, f, out_count)
     door(c, T, swing=swing, glow=glow)
     gauge(c, T, lvl, shake=(1.0 if alarm else 0.0) * 3, plus=plus if b not in (0, 1) else "+$80")
-    for (x, mood, run, reach, al, tk, sh), i in zip(ppl, range(len(ppl))):
-        idx = i if b not in (3, 4, 5) else [j for j in range(6)][len([1 for _ in range(0)])]  # colour index set below
     # draw back to front so the crowd at the door overlaps nicely
     for n, (x, mood, run, reach, al, tk, sh) in enumerate(ppl):
         colour = n if b in (0, 1, 2) else (n + (b - 3 + 0 if b in (3, 4) else 2) if b != 5 else n + 2)
         if b == 4:
             colour = n + 1
-        trader(c, x, FLOOR - 4, 0.56, colour, mood=mood, run=run, reach=reach, alpha=al, ticket=tk, shake=sh)
+        trader(c, x, FLOOR - 4, 0.74, colour, mood=mood, run=run, reach=reach, alpha=al, ticket=tk, shake=sh)
     # signs and stamps on the spoken words are set in render()
     return lvl
 
@@ -283,7 +260,7 @@ def render(lang, out, still=None):
     fs, ds = [], []
     i = 0
     while True:
-        p = os.path.join(HERE, "media", "gold_voice", f"exitdoor_{lang}_{i}.mp3")
+        p = os.path.join(HERE, "media", "gold_voice", f"exitdoor2_{lang}_{i}.mp3")
         if not os.path.exists(p):
             break
         o = subprocess.run([newsreel.ffmpeg(), "-i", p], capture_output=True, text=True).stderr
@@ -297,7 +274,9 @@ def render(lang, out, still=None):
     words = [word_times(l, d) for l, d in zip(LAB["cap"], ds)]
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
 
-    def wfrac(b, word, D, default):
+    MAP = [0, 2, 3, 4, 5, 6, 7]
+
+    def wfrac(pb, word, D, default):
         for t0, w in words[b]:
             if w.lower().strip(".,?!").startswith(word.lower()):
                 return t0 / D
@@ -306,20 +285,24 @@ def render(lang, out, still=None):
     def draw_at(T):
         b = max(0, sum(1 for s in starts if s <= T) - 1)
         tl = T - starts[b]; D = ds[b] + gap; f = max(0.0, min(1.0, tl / D))
+        pb = b; b = MAP[pb]
         # slow camera push on every beat (motion gate) + a hard shake in the squeeze
         z = 1.0 + 0.05 * f + (0.04 if b in (0, 5) else 0)
+        fx, fy = 540, 1000
+        if b == 0:   # hook: start tight on the crush at the door, pull out to reveal the gauge
+            q = ease(seg(tl, 0.0, 2.2)); z = 1.45 - 0.4 * q; fx = 330 + 210 * q; fy = 1150 - 150 * q
         sh = (6 * math.sin(T * 47) if (b == 0 or (b == 5 and f > 0.4)) else 0)
-        c.save(); c.translate(540 + sh, 1000); c.scale(z, z); c.translate(-540, -1000)
+        c.save(); c.translate(540 + sh, 1000); c.scale(z, z); c.translate(-fx, -fy)
         draw_scene(c, b, f, tl, D, T)
         if b == 2:
-            board(c, LAB["room"], 540, 760, eob(seg(f, wfrac(b, "sold" if lang == "en" else "becha", D, 0.2), wfrac(b, "sold" if lang == "en" else "becha", D, 0.2) + 0.08)), size=36)
-            board(c, LAB["bet"], 540, 860, eob(seg(f, wfrac(b, "betting" if lang == "en" else "shart", D, 0.5), wfrac(b, "betting" if lang == "en" else "shart", D, 0.5) + 0.08)), col=(0.95, 0.2, 0.25), fg=(1, 1, 1), size=32)
+            board(c, LAB["room"], 540, 760, eob(seg(f, wfrac(pb, "sold" if lang == "en" else "becha", D, 0.2), wfrac(pb, "sold" if lang == "en" else "becha", D, 0.2) + 0.08)), size=36)
+            board(c, LAB["bet"], 540, 860, eob(seg(f, wfrac(pb, "betting" if lang == "en" else "shart", D, 0.5), wfrac(pb, "betting" if lang == "en" else "shart", D, 0.5) + 0.08)), col=(0.95, 0.2, 0.25), fg=(1, 1, 1), size=32)
         if b == 3:
-            board(c, LAB["limit"], HOME[0], 880, eob(seg(f, 0.25, 0.33)), col=(0.95, 0.2, 0.25), fg=(1, 1, 1), size=30)
+            board(c, LAB["limit"], HOME[0], 900, eob(seg(f, 0.25, 0.33)), col=(0.95, 0.2, 0.25), fg=(1, 1, 1), size=30)
         if b == 4:
-            board(c, LAB["limit"], HOME[1], 880, eob(seg(f, 0.3, 0.38)), col=(0.95, 0.2, 0.25), fg=(1, 1, 1), size=30)
+            board(c, LAB["limit"], HOME[1], 900, eob(seg(f, 0.3, 0.38)), col=(0.95, 0.2, 0.25), fg=(1, 1, 1), size=30)
         if b == 5:
-            stamp(c, LAB["stamp"], eob(seg(f, wfrac(b, "short", D, 0.75), wfrac(b, "short", D, 0.75) + 0.06)) if True else 0, T)
+            stamp(c, LAB["stamp"], eob(seg(f, wfrac(pb, "short", D, 0.75), wfrac(pb, "short", D, 0.75) + 0.06)) if True else 0, T)
         if b == 6:
             board(c, LAB["empty"], 540, 820, eob(seg(f, 0.15, 0.25)), size=36)
         c.restore()
@@ -332,15 +315,15 @@ def render(lang, out, still=None):
                 text(c, LAB["end1"], 0, -40, 74, (1, 1, 1), anton=True, maxw=920)
                 text(c, LAB["end2"], 0, 60, 60, (1.0, 0.82, 0.3), anton=True, maxw=920)
                 c.restore()
-            kf = eob(seg(f, 0.55, 0.65))
+            kf = eob(seg(f, 0.75, 0.85))
             if kf > 0.01:
-                c.save(); c.translate(540, 1110); c.scale(kf, kf)
+                c.save(); c.translate(540, 1340); c.scale(kf * 0.8, kf * 0.8)
                 rr(c, -150, -48, 300, 96, 48); shape(c, BLUE, 4); text(c, LAB["follow"], 0, 14, 40, (1, 1, 1))
                 c.restore()
-        if b == 1:   # ONE box, two words (owner rule)
-            k = eob(seg(f, 0.04, 0.16))
+        if b == 7:   # ONE box, two words, at the END after the value (owner rules)
+            k = eob(seg(f, 0.5, 0.6))
             if k > 0.01:
-                c.save(); c.translate(540, 900); c.scale(k, k)
+                c.save(); c.translate(540, 1170); c.scale(k * 0.8, k * 0.8)
                 rr(c, -330, -95, 660, 190, 26); shape(c, (1, 1, 1), 5)
                 text(c, LAB["save"], 0, -8, 70, INK, anton=True)
                 text(c, LAB["savesub"], 0, 54, 28, (0.35, 0.35, 0.4), maxw=600)
@@ -351,8 +334,8 @@ def render(lang, out, still=None):
                 c.rectangle(0, yy, W, 10); c.set_source_rgba(0.1, 0.1, 0.15, 0.35 * a); c.fill()
             text(c, "REWIND", 540, 960, 90, (1, 1, 1), a, anton=True)
         # hook headline from frame 1 (payoff on screen)
-        if b <= 1:
-            ha = 1.0 if b == 0 else 1 - ease(seg(f, 0.85, 1.0))
+        if b == 0:
+            ha = 1 - ease(seg(f, 0.9, 1.0))
             for k2, (ln, col) in enumerate(zip(LAB["hook"], ((1, 1, 1), (1.0, 0.85, 0.25)))):
                 font(c, 84, anton=True); sz = 84
                 while c.text_extents(ln)[4] > 940:
@@ -362,11 +345,11 @@ def render(lang, out, still=None):
                 text(c, ln, 540, 294 + k2 * 106, sz, col, ha, anton=True)
         # caption chunk with the spoken word highlighted
         cur = 0
-        for n, (t0, w) in enumerate(words[b]):
+        for n, (t0, w) in enumerate(words[pb]):
             if tl >= t0:
                 cur = n
-        if tl < ds[b] + 0.1:
-            s0 = (cur // 5) * 5; chunk = words[b][s0:s0 + 5]
+        if tl < ds[pb] + 0.1:
+            s0 = (cur // 5) * 5; chunk = words[pb][s0:s0 + 5]
             font(c, 46); full = " ".join(w for _, w in chunk); tw = c.text_extents(full)[4]
             y = 520
             rr(c, 540 - tw / 2 - 26, y - 50, tw + 52, 70, 16); c.set_source_rgba(1, 1, 1, 0.94); c.fill()
