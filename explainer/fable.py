@@ -602,10 +602,9 @@ def render(story, lang, out, still=None):
                         break
                     sz -= 4
                 text(cx, line, 540, 290 + k * 108, sz, col, ha, font="Anton", bold=False)
-        if b == 1:
-            card(cx, L["save"], L["send"], 1330, E(seg(f, 0.05, 0.2)))
+        # owner rule 16 Dec 2026: no save card at the start; ONE save + share box at the END
         if b == 12:
-            card(cx, L["end1"], L["end2"], 1330, E(seg(f, 0.62, 0.75)))
+            card(cx, "SAVE + SHARE", L["send"], 1330, E(seg(f, 0.45, 0.58)))
         text(cx, HANDLE[lang], 540, 1880, 24, (0.75, 0.76, 0.8), 0.9, bold=False, shadow=False)
         surf.flush()
         return np.ndarray((H, W, 4), np.uint8, buffer=surf.get_data())

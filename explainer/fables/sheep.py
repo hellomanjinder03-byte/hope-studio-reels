@@ -8,32 +8,8 @@ WOOL_D = (0.62, 0.62, 0.60)
 FACE = (0.13, 0.12, 0.13)
 WATER = (0.05, 0.09, 0.13)
 
-EN = ["A lamb fell into the river. Fifty sheep stood on the bank and watched.",
-      "Save this. You will understand why at the end.",
-      "Every sheep saw her. Every sheep heard her cry.",
-      "Each one looked at the others, and thought, somebody else will help.",
-      "So nobody moved. Fifty sheep, and not one step.",
-      "Alone, any one of them would have run to help. Together, none of them did.",
-      "Psychologists have a name for this. The bystander effect.",
-      "The more people who see a problem, the less each one feels it is theirs to fix.",
-      "You think I am talking about sheep.",
-      "Someone in the group chat asks for help. Twenty people read it. Nobody replies.",
-      "Everyone thinks, someone closer will answer. Someone better.",
-      "Look closer. It is the same river bank. We are the flock, just holding phones.",
-      "Do not wait for somebody else. Be the one who moves. Send this to the friend who always shows up."]
-HI = ["Ek memna nadi mein gir gaya. Kinaare par pachaas bhedein khadi dekhti rahin.",
-      "Ise save kar lo. Aakhir mein samajh aayega kyun.",
-      "Har bhed ne use dekha. Har bhed ne uski pukaar suni.",
-      "Har ek ne baaki sab ki taraf dekha, aur socha, koi aur madad kar dega.",
-      "To koi nahi hila. Pachaas bhedein, aur ek bhi kadam nahi.",
-      "Akeli hoti, to koi bhi bhed bachaane daud padti. Saath mein, kisi ne kuch nahi kiya.",
-      "Psychology mein ise kehte hain, bystander effect.",
-      "Jitne zyada log ek problem dekhte hain, utna hi kam har ek ko lagta hai ki ye uski zimmedaari hai.",
-      "Tumhe lag raha hai main bhedon ki baat kar raha hoon.",
-      "Group chat mein koi madad maangta hai. Bees log padhte hain. Koi reply nahi karta.",
-      "Sab sochte hain, koi kareeb waala jawab de dega. Koi behtar.",
-      "Dhyaan se dekho. Ye wahi nadi ka kinaara hai. Hum wahi jhund hain, bas haath mein phone hai.",
-      "Kisi aur ka intezaar mat karo. Wo bano jo pehla kadam uthata hai. Ye us dost ko bhejo jo hamesha saath khada hota hai."]
+EN = ["A lamb fell in the river. Fifty sheep watched.", "Watch closely.", "Every sheep saw her. Every sheep heard her.", "Each one thought, somebody else will help.", "So nobody moved. Not one step.", "Alone, any of them would help. Together, none did.", "Psychologists call this the bystander effect.", "The more people watch, the less each one helps.", "Think this is about sheep?", "Your friend asks for help in the group chat. Twenty read it. Zero replies.", "Everyone thinks someone closer will answer.", "Same river bank. We are the flock, holding phones.", "Be the one who moves. Save this, and send it to a friend."]
+HI = ["Ek memna nadi mein gira. Pachaas bhedein dekhti rahin.", "Dhyaan se dekho.", "Sabne use dekha. Sabne uski pukaar suni.", "Har ek ne socha, koi aur madad karega.", "To koi nahi hila. Ek kadam bhi nahi.", "Akeli hoti to har bhed daudti. Saath mein, koi nahi.", "Psychology mein ise kehte hain bystander effect.", "Jitne zyada log dekhte hain, utni kam madad milti hai.", "Lagta hai ye bhedon ki baat hai?", "Group chat mein dost madad maangta hai. Bees log padhte hain. Zero reply.", "Sab sochte hain, koi kareeb waala jawab dega.", "Wahi kinaara. Hum wahi jhund hain, bas haath mein phone.", "Wo bano jo pehla kadam uthata hai. Ise save karo, aur dost ko bhejo."]
 TXT = {
     "en": dict(hook1="50 SHEEP WATCHED.", hook2="NOT ONE HELPED.", lid="en", save="SAVE THIS", send="SEND IT TO A FRIEND", pre="PSYCHOLOGISTS CALL IT", t1="BYSTANDER",
                t2="EFFECT", end1="SEND THIS TO THE FRIEND", end2="WHO ALWAYS SHOWS UP", els="SOMEONE ELSE WILL HELP",

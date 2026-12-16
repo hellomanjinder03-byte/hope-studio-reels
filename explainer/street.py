@@ -395,8 +395,9 @@ def st_end(c, cx, f, T, P, L, ws):
     k = eob(seg(f, 0.35, 0.45))
     if k > 0.01:
         press = 1 - 0.08 * max(0.0, math.sin((f - 0.6) * 18)) * (f > 0.6) * (f < 0.75)
-        c.save(); c.translate(cx + 210, GY - 300); c.scale(k * press, k * press)
-        rr(c, -130, -46, 260, 92, 46); shape(c, BLUE, 4)
+        c.save(); c.translate(cx + 200, GY - 300); c.scale(k * press, k * press)
+        font(c, 38); bw = c.text_extents(P.get("btn", "FOLLOW"))[4] + 70
+        rr(c, -bw / 2, -46, bw, 92, 46); shape(c, BLUE, 4)
         text(c, P.get("btn", "FOLLOW"), 0, 14, 38, (1, 1, 1))
         c.restore()
     kq = eob(seg(f, 0.15, 0.25))

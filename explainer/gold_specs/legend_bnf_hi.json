@@ -8,8 +8,8 @@
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "इसने तेरह हज़ार छह सौ डॉलर को एक सौ तिरेपन मिलियन डॉलर बना दिया। अपने बेडरूम से। आठ साल में। और इसके पीछे था एक रूल, जो ज़्यादातर ट्रेडर्स रोज़ तोड़ते हैं। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
-   "cap": "Isne 13,600 dollar ko 153 million dollar bana diya. Apne bedroom se. 8 saal mein. Aur iske peeche tha ek rule, jo zyada tar traders roz todte hain. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye.",
+   "vo": "तेरह हज़ार डॉलर से एक सौ तिरेपन मिलियन, अपने बेडरूम से। एक रूल ने ये किया।",
+   "cap": "13 hazaar dollar se 153 million, apne bedroom se. Ek rule ne ye kiya.",
    "hook": {
     "style": "paper",
     "mast": "THE TRADER TIMES",
@@ -53,8 +53,8 @@
      ]
     }
    ],
-   "vo": "उसका नाम है ताकाशी कोतेगावा। ट्रेडर्स उसे बी एन एफ बुलाते हैं। उसने साल दो हज़ार में, बाईस साल की उम्र में, पार्ट टाइम जॉब की सेविंग्स से शुरू किया।",
-   "cap": "Uska naam hai Takashi Kotegawa. Traders use BNF bulaate hain. Usne saal 2000 mein, 22 saal ki umar mein, part time job ki savings se shuru kiya."
+   "vo": "ताकाशी कोतेगावा, यानी बी एन एफ, ने बाईस साल में पार्ट टाइम सेविंग्स से शुरू किया।",
+   "cap": "Takashi Kotegawa, yaani BNF, ne 22 saal mein part time savings se shuru kiya."
   },
   {
    "theme": "light",
@@ -80,8 +80,8 @@
      ]
     }
    ],
-   "vo": "दिसंबर दो हज़ार पाँच। एक बड़े ब्रोकर को बस एक शेयर बेचना था। लेकिन गलती से टाइप हो गया, छह लाख दस हज़ार शेयर, सिर्फ़ एक येन में। मार्केट में पैनिक फैल गया।",
-   "cap": "December 2005. Ek bade broker ko bas ek share bechna tha. Lekin galti se type ho gaya, 6 lakh 10 hazaar share, sirf 1 yen mein. Market mein panic phail gaya."
+   "vo": "दो हज़ार पाँच में एक ब्रोकर को एक शेयर बेचना था, ग़लती से छह लाख दस हज़ार शेयर एक येन में टाइप हो गए।",
+   "cap": "2005 mein ek broker ko ek share bechna tha, galti se 6 lakh 10 hazaar share 1 yen mein type ho gaye."
   },
   {
    "theme": "light",
@@ -95,8 +95,8 @@
      "sub": "¥2 billion se zyada, reported, ek subah mein"
     }
    ],
-   "vo": "सब डर गए, लेकिन उसने खरीदा। उसने दो बिलियन येन से ज़्यादा का प्रॉफिट रिपोर्ट किया। लगभग सत्रह मिलियन डॉलर, लंच से पहले।",
-   "cap": "Sab dar gaye, lekin usne khareeda. Usne 2 billion yen se zyada ka profit report kiya. Lagbhag 17 million dollar, lunch se pehle."
+   "vo": "सब डर गए। उसने ख़रीदा, और लंच से पहले सत्रह मिलियन डॉलर का प्रॉफ़िट रिपोर्ट किया।",
+   "cap": "Sab dar gaye. Usne khareeda, aur lunch se pehle 17 million dollar ka profit report kiya."
   },
   {
    "theme": "light",
@@ -113,8 +113,8 @@
      "col": "green"
     }
    ],
-   "vo": "लेकिन सीख वो लकी दिन नहीं है। सीख ये है। जीत तुम्हारे हाथ में नहीं, लेकिन हर लॉस को छोटा रखना तुम्हारे हाथ में है। ताकि जब बड़ा मौका आए, तब तुम गेम में बचे रहो।",
-   "cap": "Lekin seekh wo lucky din nahi hai. Seekh ye hai. Jeet tumhare haath mein nahi, lekin har loss ko chhota rakhna tumhare haath mein hai. Taaki jab bada mauka aaye, tab tum game mein bache raho."
+   "vo": "लेकिन रूल लक नहीं था। हर लॉस छोटा रखो, ताकि मौका आए तब तुम गेम में रहो।",
+   "cap": "Lekin rule luck nahi tha. Har loss chhota rakho, taaki mauka aaye tab tum game mein raho."
   },
   {
    "theme": "light",
@@ -131,9 +131,9 @@
      ]
     }
    ],
-   "vo": "तो अपने अगले गोल्ड ट्रेड पर। पहला, एंट्री से पहले स्टॉप लगाओ। दूसरा, स्टॉप हिट हुआ तो ट्रेड बंद करो, कभी स्टॉप मत हिलाओ। तीसरा, छोटा लॉस लो और अगले साफ़ सेटअप का इंतज़ार करो। ऐसे ही गेम में बचे रहते हैं।",
+   "vo": "एंट्री से पहले स्टॉप लगाओ, कभी मत हिलाओ, और अगले साफ़ सेटअप का इंतज़ार करो।",
    "hold": 1.0,
-   "cap": "Toh apne agle gold trade par. Pehla, entry se pehle stop lagao. Doosra, stop hit hua toh trade band karo, kabhi stop mat hilao. Teesra, chhota loss lo aur agle saaf setup ka intezaar karo. Aise hi game mein bache rehte hain."
+   "cap": "Entry se pehle stop lagao, kabhi mat hilao, aur agle saaf setup ka intezaar karo."
   },
   {
    "theme": "dark",
@@ -151,12 +151,12 @@
   }
  ],
  "voice_files": [
-  "media/gold_voice/legend_bnf_hi_bunty_0.mp3",
-  "media/gold_voice/legend_bnf_hi_bunty_1.mp3",
-  "media/gold_voice/legend_bnf_hi_bunty_2.mp3",
-  "media/gold_voice/legend_bnf_hi_bunty_3.mp3",
-  "media/gold_voice/legend_bnf_hi_bunty_4.mp3",
-  "media/gold_voice/legend_bnf_hi_bunty_5.mp3",
-  "media/gold_voice/legend_bnf_hi_bunty_6.mp3"
+  "media/gold_voice/legend45_hi_0.mp3",
+  "media/gold_voice/legend45_hi_1.mp3",
+  "media/gold_voice/legend45_hi_2.mp3",
+  "media/gold_voice/legend45_hi_3.mp3",
+  "media/gold_voice/legend45_hi_4.mp3",
+  "media/gold_voice/legend45_hi_5.mp3",
+  "media/gold_voice/legend45_hi_6.mp3"
  ]
 }

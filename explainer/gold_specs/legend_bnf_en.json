@@ -8,7 +8,7 @@
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "He turned thirteen thousand six hundred dollars into a hundred and fifty three million. From his bedroom. In eight years. And it came down to one rule most traders break every single day. I'll break it down. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "vo": "Thirteen thousand dollars into a hundred and fifty three million, from his bedroom. One rule did it.",
    "hook": {
     "style": "paper",
     "mast": "THE TRADER TIMES",
@@ -52,7 +52,7 @@
      ]
     }
    ],
-   "vo": "His name is Takashi Kotegawa. Traders call him B N F. He started in 2000, at 22, with savings from part time jobs."
+   "vo": "Takashi Kotegawa, called B N F, started at 22 with part time savings."
   },
   {
    "theme": "light",
@@ -78,7 +78,7 @@
      ]
     }
    ],
-   "vo": "December 2005. A big broker meant to sell one share. Instead, it typed sell six hundred and ten thousand shares, at one yen each. The market panicked."
+   "vo": "In 2005 a broker meant to sell one share, and typed six hundred and ten thousand at one yen."
   },
   {
    "theme": "light",
@@ -92,7 +92,7 @@
      "sub": "Over ¥2 billion, reported, in one morning"
     }
    ],
-   "vo": "While everyone else froze, he bought. He reported a profit of over two billion yen. About seventeen million dollars, before lunch."
+   "vo": "Everyone froze. He bought, and reported seventeen million dollars before lunch."
   },
   {
    "theme": "light",
@@ -109,7 +109,7 @@
      "col": "green"
     }
    ],
-   "vo": "But the lesson isn't the lucky day. It's this. You can't control the wins. You can only keep every loss small, so you're still in the game when the big chance shows up."
+   "vo": "But the rule wasn't luck. Keep every loss small, so you're still there when the chance comes."
   },
   {
    "theme": "light",
@@ -126,7 +126,7 @@
      ]
     }
    ],
-   "vo": "So on your next gold trade. First, set your stop before you enter. Second, if it's hit, close it, never move it. Third, take the small loss and wait for the next clean setup. That's how you stay in the game.",
+   "vo": "Set your stop before you enter, never move it, and wait for the next clean setup.",
    "hold": 1.0
   },
   {
@@ -139,17 +139,17 @@
      "sub": "Send it to a trader who never cuts a loss"
     }
    ],
-   "vo": "Save this, and send it to the friend who never cuts a losing trade.",
+   "vo": "Save this, and send it to the friend who never cuts a loss.",
    "hold": 0.8
   }
  ],
  "voice_files": [
-  "media/gold_voice/legend_bnf_en_v3b0_0.mp3",
-  "media/gold_voice/legend_bnf_en_v3b1_0.mp3",
-  "media/gold_voice/legend_bnf_en_2.mp3",
-  "media/gold_voice/legend_bnf_en_3.mp3",
-  "media/gold_voice/legend_bnf_en_4.mp3",
-  "media/gold_voice/legend_bnf_en_5.mp3",
-  "media/gold_voice/legend_bnf_en_6.mp3"
+  "media/gold_voice/legend45_en_0.mp3",
+  "media/gold_voice/legend45_en_1.mp3",
+  "media/gold_voice/legend45_en_2.mp3",
+  "media/gold_voice/legend45_en_3.mp3",
+  "media/gold_voice/legend45_en_4.mp3",
+  "media/gold_voice/legend45_en_5.mp3",
+  "media/gold_voice/legend45_en_6.mp3"
  ]
 }
