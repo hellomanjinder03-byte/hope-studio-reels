@@ -53,3 +53,7 @@ Scenes available: sky, room, jargon, board, together, climb, follow, chart, rule
 
 
 EARLY SHARE LINE (owner rule 15 Dec 2026): right after the opening hook of every episode, Aman or the narrator says "Save this, or send it to yourself or a friend, so you don't lose it" (Hindi: "Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye"). See GOLD_RUNBOOK.md.
+
+## OPENING (perf check 16 Dec 2026): Aman Day 1 and Day 2 hold only 7 to 9 s on average, the lowest of all our reels.
+Open each new episode on the painful moment itself, moving: the chart doing the thing to Aman (price falling after he
+bought, the wick taking his stop) with the hook headline, then cut to Aman reacting. Never open on a still face.

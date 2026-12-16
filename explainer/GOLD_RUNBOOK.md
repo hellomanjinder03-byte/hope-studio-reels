@@ -64,6 +64,17 @@ HOOK RULES (owner, 15 Dec 2026, every gold reel):
   Every element must appear on a spoken word ("at"), and the payoff must be on screen in the first second.
 * MOCKUPS AND GRAPHICS: show the thing being talked about: a drawn scene (bedroom_scene style illustration, never a
   real person's face or a news photo), a phone chat, a broker screen, Aman reacting. More graphics, fewer plain cards.
+HOOK DATA (perf check 16 Dec 2026 23:07, reels 9 to 40 h old; views EN / HI, avg watch):
+  winners: crowd ceiling "watch a ceiling turn into a floor" 1325 / 133, 11.7 s (BUT a close copy of @wot.daily, so it
+  proves the format, not our hook); "$20 move, why did you lose more" 256 / 1193, 12.4 s; "50 pips, $5 $50 or $500?"
+  179 / 744; series trailer 1568; Day 1 1205 / 127. losers: scam signals "your friend's group might be a scam"
+  115 / 113, HI avg watch 2.9 s (instant swipe); Aman Day 2 130 / 117, 7.5 s at 9 h (too young, watch again).
+  LESSONS: (1) WATCH IT HAPPEN beats READ A WARNING. Frame 1 must show something moving toward a result (price
+  breaking, a number counting, money draining), with the payoff in the line ("Watch this group turn $500 into $40").
+  Never open on a warning or an accusation to read ("might be a scam", "you are doing it wrong"). (2) A concrete
+  money question with options ("$5, $50 or $500?") holds people: use it for every number lesson. (3) Breakouts land
+  on one language at random, so keep making both and never judge a topic on one page. (4) Proven topics and formats
+  are fine to reuse, but rebuild them as our own story (Aman, Bull and Bear), never as a copy.
 TOPIC RULE: read the SHARE FORMATS list in LEARNINGS.md and pick topics from it: at least 1 of each day's lessons
 must be a protect your money check, a legend trader story, or a myth buster; the rest cheat sheets or roadmaps.
 
