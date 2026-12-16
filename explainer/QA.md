@@ -28,3 +28,11 @@ summary rather than posting something weak.
    disclaimer; World Decoded neutral; Dark Truth no diagnoses or self harm content.
 8. Story teaser exists (<name>_story.mp4) and the AI label is on (reel_container does this).
 Write one line in the run summary: "QA passed: <what you checked and fixed>".
+
+## DISTRIBUTION RULES (from the 16 Dec data review: avg watch 7 to 16 s on 60 to 90 s reels)
+* Length: lessons and explainers 35 to 55 s; cut slow intros; the hook and payoff land in the first 2 seconds.
+* Never post two reels on the same topic on the same page within 48 hours (16 Dec: two "ceiling to floor" reels
+  the same day; the second, stronger one got 1,305 views, the first 170).
+* Space posts at least 3 hours apart per page; never several at the same minute (14 Dec batch of 3 did ~150 each).
+* Every run checks the last posts' reach: if a new reel shows reach under 10 after 2 hours, flag it to the owner
+  (possible account restriction: he checks Settings > Account status > recommendation eligibility).
