@@ -69,3 +69,15 @@ everyone thinks rocket, reverses, stop hit) -> "aakhir aisa hota kyun hai?" -> w
 (structure, sweep, strong close, volume, retest and hold) -> "har move catch karna zaroori nahi" -> CTA "comment BREAKOUT for part 2".
 Voice style to copy for HINDI: everyday Hindi with trading words kept in English (breakout, stop loss, candle, retest, setup).
 Make EN + HI in our own words, real platform style chart, "comment BREAKOUT for part 2" keyword CTA (drives comments).
+
+## REF STYLE (owner, 16 Dec): @wot.daily STICK FIGURE STORIES. Their 2 best: ceiling to floor 146,840 views (28.8 s),
+short squeeze 38,806 views (42.3 s). Owner wants this exact style remade in EN + HI with our branding.
+Look: dark navy night scene, crowds of black stick people with big round heads and white eyes. Sellers wear RED jackets,
+buyers GREEN jackets, one spiky haired hero = "price". Ceiling reel: price climbs a torn paper cliff, a metal bar = resistance,
+sellers stand on top; buyers smash through; sellers buy back; old bar becomes the floor (support); a real candle chart
+builds in a strip on the right in sync; mono uppercase labels (RESISTANCE, SUPPORT, SELLERS, MISSED THE MOVE, WHAT IF).
+Squeeze reel: gold ball = price pushed up a staircase of glowing price bars (numbers on each), top hat "whale",
+scoreboard "SHARES IN A HURRY  TO BUY vs TO SELL" + "SHARES OWED BACK" counter, pill labels.
+Script style: 50 to 90 words, very short sentences, one idea, "Where it fails" beat, ends "Follow for the next one".
+Our remake: same structure and storytelling, OUR OWN character design, drawings and words (never their artwork).
+Engine: explainer/crowd.py (cairo stick figure rigs).
