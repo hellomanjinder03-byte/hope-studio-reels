@@ -432,7 +432,7 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                             pass
                     k2 = eob((ei - 0.6) / 0.35)
                     fs2 = 58  # shrink long values so they never run into the dashed arrow
-                    while fs2 > 34 and ImageDraw.Draw(im).textlength(r, font=F("black", fs2)) > 290:
+                    while fs2 > 26 and ImageDraw.Draw(im).textlength(r, font=F("black", fs2)) > 300:
                         fs2 -= 2
                     txt(im, s, fs2,620 + (1 - k2) * 80 + 360, yy + 66, (RED if r.startswith("-") else GREEN if r.startswith("+") else BLUE), "black", alpha=min(1, (ei - 0.6) / 0.2), anchor="rm")
         elif ty == "chart":
