@@ -19,17 +19,17 @@ GREEN_I = 10
 SW0 = [(3, "LH"), (5, "LL"), (7, "LH"), (9, "LL")]
 
 UPC = legs_to_candles([4004, 4030, 4016, 4046, 4032, 4062], per_leg=[3, 2, 3, 2, 3], seed=5)
-CH1 = Chart(UPC, 3990, 4076, slots=14, axis=[4000, 4020, 4040, 4060])
+CH1 = Chart(UPC, 3972, 4078, slots=14, axis=[4000, 4020, 4040, 4060])
 SW1 = [(2, None), (4, "HL"), (7, "HH"), (9, "HL"), (12, "HH")]
 
 DNC = legs_to_candles([4062, 4036, 4050, 4020, 4034, 4004], per_leg=[3, 2, 3, 2, 3], seed=8)
-CH2 = Chart(DNC, 3990, 4076, slots=14, axis=[4000, 4020, 4040, 4060])
+CH2 = Chart(DNC, 3972, 4078, slots=14, axis=[4000, 4020, 4040, 4060])
 SW2 = [(2, None), (4, "LH"), (7, "LL"), (9, "LH"), (12, "LL")]
 
 MINI_UP = Chart(legs_to_candles([4000, 4024, 4012, 4036, 4026, 4050], per_leg=2, seed=11), 3990, 4058, slots=11,
-                rect=(PX + 50, PY + 120, 420, 300))
+                rect=(PX + 50, PY + 150, 420, 270))
 MINI_DN = Chart(legs_to_candles([4050, 4026, 4038, 4014, 4024, 4000], per_leg=2, seed=12), 3990, 4058, slots=11,
-                rect=(PX + 494, PY + 120, 420, 300))
+                rect=(PX + 494, PY + 150, 420, 270))
 
 
 def swing_tags(c, ch, sw, prog, a=1.0, base_t=None):
@@ -197,7 +197,7 @@ def b4(x):
     k0 = ease(seg(f, 0.0, 0.1))
     text(c, x.L["lab"]["rule"], 540, 300, 96, GOLD, k0, "anton")
     text(c, x.L["lab"]["rule2"], 540, 370, 36, WHITE, k0, "bold")
-    pill(c, x.L["lab"]["check"], 540, PY + 62, eob(seg(f, ws("check", 0.2), ws("check", 0.2) + 0.06)), bg=GOLD, size=32)
+    pill(c, x.L["lab"]["check"], 540, PY + 52, eob(seg(f, ws("check", 0.2), ws("check", 0.2) + 0.06)), bg=GOLD, size=32)
     MINI_UP.draw(c, 10 * seg(f, 0.02, 0.3)); MINI_DN.draw(c, 10 * seg(f, 0.02, 0.3))
     c.move_to(540, PY + 110); c.line_to(540, PY + PH - 30); c.set_source_rgba(1, 1, 1, 0.12); c.set_line_width(2); c.stroke()
     kl = seg(f, ws("lows", 0.35), ws("lows", 0.35) + 0.1)
@@ -209,10 +209,10 @@ def b4(x):
                 c.arc(lx, ly, 22 * eob(kk), 0, 2 * math.pi); c.set_line_width(5); c.set_source_rgba(*col, 1); c.stroke()
         dashed_path(c, lows, seg(f, ws("higher", 0.55), ws("higher", 0.55) + 0.1), col, 1, 5)
     kh = seg(f, ws("higher", 0.55) + 0.05, ws("higher", 0.55) + 0.12)
-    pill(c, x.L["lab"]["rising"], PX + 260, PY + PH - 34, kh, bg=UP, size=26)
-    _check(c, PX + 420, PY + 165, kh, UP)
+    pill(c, x.L["lab"]["rising"], PX + 260, PY + 118, kh, bg=UP, size=26)
+    _check(c, PX + 440, PY + 200, kh, UP)
     kw = seg(f, ws("wait", 0.85), ws("wait", 0.85) + 0.06)
-    pill(c, x.L["lab"]["falling"], PX + 704, PY + PH - 34, kh, bg=DN, fg=WHITE, size=26)
+    pill(c, x.L["lab"]["falling"], PX + 704, PY + 118, kh, bg=DN, fg=WHITE, size=26)
     x.after.append(lambda: stamp(c, x.L["lab"]["wait"], PX + 704, PY + 270, kw, DN, 70, 0.06))
     x.bull = ["point", "happy"]; x.bear = ["fold", "smug"]
     x.aman = ["idle", "confused"] if f < 0.5 else ["idle", "happy"]
