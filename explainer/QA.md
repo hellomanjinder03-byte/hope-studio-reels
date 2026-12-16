@@ -59,9 +59,11 @@ Held for rework: crowd_squeeze (explainer/gold_held.json).
 * Voices use calm=True (speed 0.92, steadier, a bit more expression) and at least 0.5 s between lines.
 * Listen check: if a line sounds rushed, cut words from it and re voice; never speed it up to fit.
 
-## VALUE + 40 SECONDS (owner, 16 Dec 2026, 22:54: "deliver value plus not go over 40 seconds and do all the other things simultaneously")
-* HARD CAP: every reel on every page is 40 s or less (replaces the 45 s rule). Check the rendered length before queueing.
+## VALUE + LENGTH (45 s cap) (owner, 16 Dec 2026, 22:54: "deliver value plus not go over 40 seconds and do all the other things simultaneously")
+* HARD CAP (final, owner 16 Dec 23:04 "do whatever is good for reach"): every reel on every page is 45 s or less.
+  Lessons (Aman, gold explainers, World Decoded) aim for 35 to 40 s; stories (fables, squeeze, legends) may use the full 45 s.
+  Length comes from the content: never cut the core lesson to save time, never pad. Check the rendered length before queueing.
 * Calm pace never means thin. Cut story padding, never the lesson: every term shown on screen (HH, HL, LH, LL, any label)
   must be said and explained in the voice. A beginner must leave with one rule they can use on a chart.
 * Script check before voicing: (1) the hook, (2) the full lesson in plain words, (3) one usable rule, (4) save + share at the end,
-  about 85 to 95 English words. If it does not fit 40 s, drop a side idea, not the core lesson.
+  about 85 to 95 English words. If it does not fit 45 s, drop a side idea, not the core lesson.
