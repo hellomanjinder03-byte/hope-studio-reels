@@ -174,3 +174,6 @@ RULES (the owner rejected the first version for these):
 
 ## POSTING VOLUME (owner, 16 Dec 2026)
 3 reels a day per gold page from 17 Dec: 11:47, 17:47 (Aman story) and 21:47. The studio makes 3 a day: the Aman episode, one crowd story and one lesson or quiz. Quality over volume.
+
+## QUALITY GATE (mandatory)
+Before queueing or posting ANY reel, pass every point in explainer/QA.md (run explainer/qa_sheet.py and check every frame). Never post a reel that fails it.

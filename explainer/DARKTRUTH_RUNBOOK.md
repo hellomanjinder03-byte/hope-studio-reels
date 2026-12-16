@@ -55,3 +55,6 @@ scapegoating (the herd blames the goat) | Pygmalion effect (the gardener who tal
 Dunning Kruger (the chick who thinks it can fly first) | anchoring (the elephant and the first price) |
 reciprocity trap | cognitive dissonance (the fox and the grapes, our own retelling) | Stockholm style loyalty
 (a dog loyal to the cruel owner) | Zeigarnik effect | Ben Franklin effect.
+
+## QUALITY GATE (mandatory)
+Before queueing or posting ANY reel, pass every point in explainer/QA.md (run explainer/qa_sheet.py and check every frame). Never post a reel that fails it.

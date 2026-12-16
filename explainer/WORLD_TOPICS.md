@@ -63,3 +63,6 @@ el_voice_hi(..., voice="bunty"), NEVER Brian for Hindi). Accounts in pipeline.py
 6. Post with reel_container (AI label automatic) + reel_finish, then reel_story in a NEW cell with the same URL.
    Caption: hook line + emoji, 2 short factual paragraphs, save line, send line, "Sources: ... Facts as of <date>.",
    8 hashtags. No hyphens or dashes anywhere. Log in explainer/worlddecoded_log.md (date, id, topic, both links).
+
+## QUALITY GATE (mandatory)
+Before queueing or posting ANY reel, pass every point in explainer/QA.md (run explainer/qa_sheet.py and check every frame). Never post a reel that fails it.

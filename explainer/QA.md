@@ -1,0 +1,22 @@
+# QUALITY GATE for every reel (owner, 16 Dec 2026: "make sure in future all the animations and videos are perfect")
+Applies to every page: XAU Explained, World Decoded, Dark Truth. A reel that has not passed this gate is never
+queued or posted. Fix and re render as many times as needed; if it still fails, skip the slot and say why in the run
+summary rather than posting something weak.
+
+1. Run `python3 explainer/qa_sheet.py <reel.mp4>` and open the sheet with the Read tool. Look at EVERY frame.
+   Red zones = Instagram's buttons (right), caption/username (bottom) and top bar, as on the owner's phone.
+2. Text: no text in a red zone; nothing touches the screen edges (keep 60 px margins); every label sits fully inside
+   its card or pill; no two labels overlap each other or the thing they point at; no word repeated on the same screen
+   (never "SAVE THIS" as head AND card); accent colours readable on their background (no red on gold, no blue on blue).
+3. Animation follows the words: each line's subject is on screen and moving when it is spoken (the river is drawn
+   when the river is mentioned, the crab climbs when it climbs, the price breaks when it breaks). No dead screens:
+   something moves in every beat.
+4. Maps: open zoomed out on the whole country/region so people recognise it, highlight every country named, draw the
+   river/route/border being discussed, then zoom in. Pins and labels inside x 80 to 880 and above y 1500.
+5. Hook: first frame is not blank or generic; the payoff (number/result) or the question is on screen in the first
+   second; the save + share line comes right after the hook, as ONE box with two words.
+6. Audio: native Hindi voice for Hindi (never Brian), music under the voice, no clipped or cut words at the end.
+7. Facts and rules: numbers match the sources; no hyphens or dashes anywhere; gold pages education only with the
+   disclaimer; World Decoded neutral; Dark Truth no diagnoses or self harm content.
+8. Story teaser exists (<name>_story.mp4) and the AI label is on (reel_container does this).
+Write one line in the run summary: "QA passed: <what you checked and fixed>".
