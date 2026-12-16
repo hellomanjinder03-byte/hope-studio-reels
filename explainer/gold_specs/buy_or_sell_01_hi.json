@@ -283,5 +283,17 @@
    "vo": "ऐसे और quiz के लिए follow करो, और अगली बार explanation से पहले comment में अपना जवाब ज़रूर देना।",
    "cap": "Aise aur quiz ke liye follow karo, aur agli baar explanation se pehle comment mein apna jawaab zaroor dena."
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/buy_or_sell_01_hi_bunty_0.mp3",
+  "media/gold_voice/buy_or_sell_01_hi_bunty_1.mp3",
+  "media/gold_voice/buy_or_sell_01_hi_bunty_2.mp3",
+  "media/gold_voice/buy_or_sell_01_hi_bunty_3.mp3",
+  "media/gold_voice/buy_or_sell_01_hi_bunty_4.mp3",
+  "media/gold_voice/buy_or_sell_01_hi_bunty_5.mp3",
+  "media/gold_voice/buy_or_sell_01_hi_bunty_6.mp3",
+  "media/gold_voice/buy_or_sell_01_hi_bunty_7.mp3",
+  "media/gold_voice/buy_or_sell_01_hi_bunty_8.mp3",
+  "media/gold_voice/buy_or_sell_01_hi_bunty_9.mp3"
  ]
 }

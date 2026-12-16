@@ -472,7 +472,37 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                 dm = ImageDraw.Draw(im)
                 dm.ellipse([cx_ - r_, cy_ - r_, cx_ + r_, cy_ + r_], outline=col + (255,), width=6)
                 if mk.get("label"):
-                    G.paste_center(im, S.pill_img(mk["label"], WHITE, col, 32, 22), min(840, max(240, cx_)), cy_ - 95 if not mk.get("low", True) else max(ch.y0 + 50, cy_ - 95 - 60), scale=eob((e - 0.6) / 0.3))
+                    # owner, 16 Dec: a label must NEVER cover the candle it points at. Put it in empty chart space
+                    # (no candle under it) and draw an arrow to the circle.
+                    pill = S.pill_img(mk["label"], WHITE, col, 32, 22)
+                    pw, ph = pill.size
+                    nvis = min(len(candles), int(k) + 1)
+                    def _clear(bx, by):
+                        x0_, x1_, y0_, y1_ = bx - pw / 2 - 12, bx + pw / 2 + 12, by - ph / 2 - 12, by + ph / 2 + 12
+                        if x0_ < ch.x0 or x1_ > ch.x1 or y0_ < ch.y0 + 40 or y1_ > ch.y1:
+                            return False
+                        if abs(bx - cx_) < r_ + pw / 2 and abs(by - cy_) < r_ + ph / 2:
+                            return False
+                        for j_ in range(nvis):
+                            xj = ch.x(j_)
+                            if x0_ - 10 < xj < x1_ + 10 and not (ch.y(candles[j_][2]) < y0_ or ch.y(candles[j_][1]) > y1_):
+                                return False
+                        return True
+                    best, bd = None, 1e18
+                    for by in range(int(ch.y0 + 40 + ph / 2 + 12), int(ch.y1 - ph / 2 - 12), 16):
+                        for bx in range(int(ch.x0 + pw / 2 + 12), int(ch.x1 - pw / 2 - 12), 16):
+                            dd_ = (bx - cx_) ** 2 + (by - cy_) ** 2
+                            if dd_ < bd and dd_ > (r_ + 40) ** 2 and _clear(bx, by):
+                                best, bd = (bx, by), dd_
+                    if best is None:
+                        best = (min(ch.x1 - pw / 2 - 10, max(ch.x0 + pw / 2 + 10, cx_ - 220)), ch.y1 - ph / 2 - 14)
+                    bx, by = best
+                    sc_ = eob((e - 0.6) / 0.3)
+                    if sc_ > 0.3:
+                        ex = min(max(cx_, bx - pw / 2), bx + pw / 2); ey = min(max(cy_, by - ph / 2), by + ph / 2)
+                        L_ = max(1.0, math.hypot(cx_ - ex, cy_ - ey))
+                        dm.line([(ex, ey), (cx_ - (cx_ - ex) / L_ * r_, cy_ - (cy_ - ey) / L_ * r_)], fill=col + (255,), width=5)
+                    G.paste_center(im, pill, bx, by, scale=sc_)
             # order pools: glowing dots stacked just above a high or below a low ("these are the stop losses")
             for pi, pool in enumerate(c.get("pools", [])):
                 ep = e - 0.4 - pi * 0.6
