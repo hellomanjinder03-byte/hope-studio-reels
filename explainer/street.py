@@ -465,7 +465,7 @@ def render(ep_id, lang, out, still=None):
     beats = EP["beats"]
     fs, ds = voice_files(ep_id, lang)
     assert len(ds) == len(beats), (len(ds), len(beats))
-    gap = 0.25
+    gap = 0.55   # breathing room between lines (owner: narration felt rushed)
     starts, tt = [], 0.15
     for d in ds:
         starts.append(tt); tt += d + gap

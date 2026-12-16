@@ -50,3 +50,11 @@ Held for rework: crowd_squeeze (explainer/gold_held.json).
 * NO save / share line at the start any more. Hook, then the value, then ONE "SAVE + SHARE" box with the voice
   line at the END, after the value. (Replaces the early share line rule in GOLD_RUNBOOK, AMAN_SERIES, WORLD_TOPICS,
   DARKTRUTH_RUNBOOK.)
+
+## NARRATION PACE (owner, 16 Dec 2026, 22:46: "sounds too over speedy, pushed just to deliver the speech")
+* Under 45 s is reached by saying LESS, never by talking faster. One idea per reel. Word budget about 80 to 90 words
+  in English (Hindi a little fewer) for a 40 s reel.
+* Write how a person talks to a friend: short natural sentences, contractions, a small question ("Here's what he
+  missed."), and "..." where a breath belongs. No lists of facts read in one breath.
+* Voices use calm=True (speed 0.92, steadier, a bit more expression) and at least 0.5 s between lines.
+* Listen check: if a line sounds rushed, cut words from it and re voice; never speed it up to fit.

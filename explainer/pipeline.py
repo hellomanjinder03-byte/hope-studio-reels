@@ -383,13 +383,15 @@ HI_VIRAJ = "FmBhnvP58BK0vz65OOj7"   # native Hindi narrator (owner picked 16 Dec
 EL_OWN = "elevenlabs_thram-anacid"  # owner's own ElevenLabs account (native Hindi voices only work here)
 
 
-def el_voice_hi(name, texts, voice="bunty"):
+def el_voice_hi(name, texts, voice="bunty", calm=True):
     """HINDI VOICE (owner, 16 Dec 2026: Brian reading Hindi sounded bad; use a NATIVE Hindi voice).
     voice: "bunty" (default) or "viraj". Write the lines as everyday spoken Hindi with trading words in English letters."""
-    return el_voice(name, texts, voice_id=HI_VIRAJ if voice == "viraj" else HI_BUNTY, account=EL_OWN)
+    return el_voice(name, texts, voice_id=HI_VIRAJ if voice == "viraj" else HI_BUNTY, account=EL_OWN, calm=calm)
 
 
-def el_voice(name, texts, voice_id="nPczCjzI2devNBz1zQrb", account=None):
+def el_voice(name, texts, voice_id="nPczCjzI2devNBz1zQrb", account=None, calm=True):
+    # calm=True (owner, 16 Dec 2026: narration "too over speedy, pushed just to deliver the speech"): a slower,
+    # more natural read (speed 0.92, more stable, a little more expression). Write "..." where a pause belongs.
     """ElevenLabs voice (Brian, owner approved 14 Dec 2026 for the Hindi gold page) for each line, pushed to
     explainer/media/gold_voice/<name>_<i>.mp3 on main. Paid from the Composio wallet (about $0.08 per 1,000
     characters). Returns the list of repo paths relative to explainer/, for the spec's "voice_files"."""
@@ -398,8 +400,11 @@ def el_voice(name, texts, voice_id="nPczCjzI2devNBz1zQrb", account=None):
     for i, t in enumerate(texts):
         r, e = None, None
         for k in range(3):
-            _a = {"voice_id": voice_id, "text": t, "model_id": "eleven_multilingual_v2",
-                  "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True}}
+            vs = ({"stability": 0.55, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True, "speed": 0.92}
+                  if calm else {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True})
+            if k == 2:
+                vs.pop("speed", None)   # last try without speed in case the connector rejects it
+            _a = {"voice_id": voice_id, "text": t, "model_id": "eleven_multilingual_v2", "voice_settings": vs}
             r, e = (run_composio_tool("ELEVENLABS_TEXT_TO_SPEECH", _a, account=account) if account
                     else run_composio_tool("ELEVENLABS_TEXT_TO_SPEECH", _a))
             if not e:
