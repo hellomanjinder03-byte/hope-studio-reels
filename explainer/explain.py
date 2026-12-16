@@ -576,9 +576,22 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
             WM.map_labels(im, c, e, stt, P, _t, _p)
         elif ty == "save":
             k = eob(e / 0.4)
-            txt(im, c.get("text", "SAVE THIS"), 96, 540, 870, INK, "black", alpha=min(1, e / 0.25))
+            # fit everything inside the 700 px card (190..890): 620 px usable
+            _md = ImageDraw.Draw(im)
+            _t = c.get("text", "SAVE THIS"); _fs = 96
+            while _fs > 56 and _md.textlength(_t, font=F("black", _fs)) > 620:
+                _fs -= 4
+            txt(im, _t, _fs, 540, 870, INK, "black", alpha=min(1, e / 0.25))
             if c.get("sub"):
-                txt(im, c["sub"], 38, 540, 980, (110, 108, 116), "bold", alpha=ease((e - 0.4) / 0.3))
+                _s = c["sub"]; _ss = 38
+                while _ss > 30 and _md.textlength(_s, font=F("bold", _ss)) > 620:
+                    _ss -= 2
+                if _md.textlength(_s, font=F("bold", _ss)) > 620:
+                    _ln = wrap(_s.split(), F("bold", _ss), 620)
+                    for _i, _l in enumerate(_ln[:2]):
+                        txt(im, _l if isinstance(_l, str) else " ".join(_l), _ss, 540, 962 + _i * (_ss + 8), (110, 108, 116), "bold", alpha=ease((e - 0.4) / 0.3))
+                else:
+                    txt(im, _s, _ss, 540, 980, (110, 108, 116), "bold", alpha=ease((e - 0.4) / 0.3))
     base.alpha_composite(im.crop((0, 0, W, H - DY)), (0, DY))
     return base
 
