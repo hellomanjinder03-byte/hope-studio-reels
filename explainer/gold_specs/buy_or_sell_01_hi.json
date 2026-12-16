@@ -1,0 +1,241 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "seed": 9,
+ "path": [
+  {
+   "start": 100
+  },
+  {
+   "n": 3,
+   "to": 100.9,
+   "noise": 0.2
+  },
+  {
+   "n": 3,
+   "to": 100.3,
+   "noise": 0.15,
+   "name": "swing"
+  },
+  {
+   "n": 7,
+   "to": 105.5,
+   "noise": 0.12,
+   "name": "run"
+  },
+  {
+   "wick": "down",
+   "to": 104.1,
+   "close": 105.62,
+   "name": "hm"
+  },
+  {
+   "n": 1,
+   "to": 103.9,
+   "name": "conf"
+  },
+  {
+   "n": 5,
+   "to": 100.4,
+   "noise": 0.2,
+   "name": "end"
+  }
+ ],
+ "foot": "Sirf illustration, live data nahi. Sirf education, signal nahi.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "यहाँ तुम बाय करोगे या सेल? पाँच सेकंड हैं। मेरे समझाने से पहले कमेंट में जवाब दो। इसे सेव करो, या किसी दोस्त को भेजो, ताकि खो ना जाए।",
+   "cap": "Yahan tum buy karoge ya sell? 5 second hain. Mere samjhaane se pehle comment mein jawaab do. Ise save karo, ya kisi dost ko bhejo, taaki kho na jaaye.",
+   "hook": {
+    "style": "chartplay",
+    "pause_at": "hm",
+    "countdown": 5,
+    "draw_time": 2.6,
+    "pre": "5 SECOND HAIN",
+    "title_before": [
+     "BUY YA SELL?",
+     "white"
+    ],
+    "title_after": [
+     "HANGING MAN",
+     "red"
+    ],
+    "reveal_label": "WARNING CANDLE"
+   }
+  },
+  {
+   "theme": "light",
+   "head": "BUYERS *CONTROL* MEIN",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "run"
+    }
+   ],
+   "vo": "इस कैंडल से पहले क्या हुआ, देखो। एक के बाद एक हरी कैंडल, नए हाई की तरफ़। साफ़ है, बायर्स कंट्रोल में हैं।",
+   "cap": "Is candle se pehle kya hua, dekho. Ek ke baad ek hari candle, naye high ki taraf. Saaf hai, buyers control mein hain."
+  },
+  {
+   "theme": "light",
+   "head": "PHIR *YE* CANDLE",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "hm",
+     "mark": {
+      "at": "hm",
+      "label": "LAMBI NEECHE WICK",
+      "col": "red"
+     }
+    }
+   ],
+   "vo": "फिर ये कैंडल बनती है। ऊपर एक छोटी बॉडी, और नीचे एक लंबी विक लटकती हुई।",
+   "cap": "Phir ye candle banti hai. Upar ek chhoti body, aur neeche ek lambi wick latakti hui."
+  },
+  {
+   "theme": "light",
+   "head": "WICK KA *MATLAB*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "IS EK CANDLE MEIN",
+     "rows": [
+      [
+       "LAMBI WICK",
+       "SELLERS NE MAARA"
+      ],
+      [
+       "BODY UPAR",
+       "BUYERS LADE"
+      ]
+     ]
+    }
+   ],
+   "vo": "ये लंबी विक एक कहानी बताती है। इस कैंडल के दौरान सेलर्स ने प्राइस को ज़ोर से नीचे धकेला, और बायर्स को लड़कर वापस ऊपर लाना पड़ा।",
+   "cap": "Ye lambi wick ek kahaani batati hai. Is candle ke dauraan sellers ne price ko zor se neeche dhakela, aur buyers ko ladkar vaapas upar laana pada."
+  },
+  {
+   "theme": "light",
+   "head": "YE HAI *HANGING MAN*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "DHOKHA KYUN DETI HAI",
+     "rows": [
+      [
+       "DIKHTI HAI",
+       "MAZBOOT"
+      ],
+      [
+       "ASAL MEIN",
+       "CHETAAVNI"
+      ]
+     ]
+    }
+   ],
+   "vo": "यही रिकवरी ज़्यादातर लोगों को धोखा देती है। ये मज़बूत दिखती है, लेकिन ऊपर पहुँचकर भारी बिक्री एक चेतावनी है। इस कैंडल को हैंगिंग मैन कहते हैं।",
+   "cap": "Yahi recovery zyada tar logon ko dhokha deti hai. Ye mazboot dikhti hai, lekin upar pahunchkar bhaari bikri ek chetaavni hai. Is candle ko hanging man kehte hain."
+  },
+  {
+   "theme": "light",
+   "head": "3 *RULES*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "ASLI HANGING MAN",
+     "items": [
+      "Neeche wick body se 2x",
+      "Body upar, upar wick bahut chhoti",
+      "Saaf tezi ke baad aaye"
+     ]
+    }
+   ],
+   "hold": 0.5,
+   "vo": "हैंगिंग मैन तभी माना जाएगा जब नीचे की विक बॉडी से कम से कम दोगुनी हो। बॉडी ऊपर हो, ऊपर लगभग कुछ नहीं। और ये एक साफ़ तेज़ी के बाद आए।",
+   "cap": "Hanging man tabhi maana jaayega jab neeche ki wick body se kam se kam doguni ho. Body upar ho, upar lagbhag kuch nahi. Aur ye ek saaf tezi ke baad aaye."
+  },
+  {
+   "theme": "light",
+   "head": "CONFIRMATION *KA WAIT*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "conf",
+     "mark": {
+      "at": "conf",
+      "label": "NEECHE CLOSE",
+      "col": "red"
+     }
+    }
+   ],
+   "vo": "लेकिन हैंगिंग मैन सिर्फ़ चेतावनी है, सिग्नल नहीं। अगली कैंडल के इसके लो के नीचे बंद होने का इंतज़ार करो। वही क्लोज़ तुम्हारा कन्फ़र्मेशन है।",
+   "cap": "Lekin hanging man sirf chetaavni hai, signal nahi. Agli candle ke iske low ke neeche band hone ka intezaar karo. Wahi close tumhara confirmation hai."
+  },
+  {
+   "theme": "light",
+   "head": "STOP AUR *TARGET*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "end",
+     "levels": [
+      {
+       "at": 105.95,
+       "label": "STOP",
+       "col": "red"
+      },
+      {
+       "at": 100.3,
+       "label": "TARGET",
+       "col": "green"
+      }
+     ]
+    }
+   ],
+   "vo": "इस उदाहरण में, स्टॉप लॉस हैंगिंग मैन के हाई के ठीक ऊपर, और टारगेट पिछला स्विंग लो, जहाँ से तेज़ी शुरू हुई थी। प्राइस सीधा वहाँ पहुँचा।",
+   "cap": "Is udaaharan mein, stop loss hanging man ke high ke theek upar, aur target pichhla swing low, jahan se tezi shuru hui thi. Price seedha wahan pahuncha."
+  },
+  {
+   "theme": "light",
+   "head": "KAHAN *FAIL* HOTA HAI",
+   "show": [
+    {
+     "type": "cards",
+     "title": "SACH",
+     "rows": [
+      [
+       "AGLI UPAR CLOSE",
+       "KOI SIGNAL NAHI"
+      ],
+      [
+       "TEZI",
+       "JAARI REH SAKTI"
+      ]
+     ]
+    }
+   ],
+   "vo": "कहाँ फेल होता है। अगर अगली कैंडल हैंगिंग मैन के ऊपर बंद हुई, तो चेतावनी खत्म, और तेज़ी जारी रह सकती है।",
+   "cap": "Kahan fail hota hai. Agar agli candle hanging man ke upar band hui, toh chetaavni khatam, aur tezi jaari reh sakti hai."
+  },
+  {
+   "theme": "dark",
+   "head": "FOLLOW *KARO*",
+   "show": [
+    {
+     "type": "save",
+     "text": "COMMENT KARO",
+     "sub": "Buy ya sell? Pehle batao"
+    }
+   ],
+   "hold": 0.6,
+   "vo": "अगले के लिए फॉलो करो, और अगली बार मेरे समझाने से पहले कमेंट में जवाब दो।",
+   "cap": "Agle ke liye follow karo, aur agli baar mere samjhaane se pehle comment mein jawaab do."
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "seed": 9,
+ "path": [
+  {
+   "start": 100
+  },
+  {
+   "n": 3,
+   "to": 100.9,
+   "noise": 0.2
+  },
+  {
+   "n": 3,
+   "to": 100.3,
+   "noise": 0.15,
+   "name": "swing"
+  },
+  {
+   "n": 7,
+   "to": 105.5,
+   "noise": 0.12,
+   "name": "run"
+  },
+  {
+   "wick": "down",
+   "to": 104.1,
+   "close": 105.62,
+   "name": "hm"
+  },
+  {
+   "n": 1,
+   "to": 103.9,
+   "name": "conf"
+  },
+  {
+   "n": 5,
+   "to": 100.4,
+   "noise": 0.2,
+   "name": "end"
+  }
+ ],
+ "foot": "Illustration, not live data. Education only, not a signal.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "Would you buy or sell here? You have five seconds. Comment your answer before I explain. Save this, or send it to a friend, so you don't lose it.",
+   "hook": {
+    "style": "chartplay",
+    "pause_at": "hm",
+    "countdown": 5,
+    "draw_time": 2.6,
+    "pre": "YOU HAVE 5 SECONDS",
+    "title_before": [
+     "BUY OR SELL?",
+     "white"
+    ],
+    "title_after": [
+     "HANGING MAN",
+     "red"
+    ],
+    "reveal_label": "WARNING CANDLE"
+   }
+  },
+  {
+   "theme": "light",
+   "head": "BUYERS IN *CONTROL*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "run"
+    }
+   ],
+   "vo": "Look at what came before this candle. Green candle after green candle, pushing into new highs. The buyers are clearly in control."
+  },
+  {
+   "theme": "light",
+   "head": "THEN *THIS* CANDLE",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "hm",
+     "mark": {
+      "at": "hm",
+      "label": "LONG LOWER WICK",
+      "col": "red"
+     }
+    }
+   ],
+   "vo": "Then this candle prints. It has a small body at the top, and a long wick hanging underneath it."
+  },
+  {
+   "theme": "light",
+   "head": "WHAT THE WICK *MEANS*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "INSIDE THIS ONE CANDLE",
+     "rows": [
+      [
+       "LONG WICK",
+       "SELLERS HIT HARD"
+      ],
+      [
+       "BODY AT TOP",
+       "BUYERS FOUGHT BACK"
+      ]
+     ]
+    }
+   ],
+   "vo": "That long wick tells a story. During this candle, sellers pushed price down hard, and buyers had to fight to drag it back up."
+  },
+  {
+   "theme": "light",
+   "head": "IT'S A *HANGING MAN*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "WHY IT FOOLS PEOPLE",
+     "rows": [
+      [
+       "IT LOOKS LIKE",
+       "STRENGTH"
+      ],
+      [
+       "IT REALLY IS",
+       "A WARNING"
+      ]
+     ]
+    }
+   ],
+   "vo": "That recovery is what fools most people. It looks strong, but heavy selling right at the top of a rise is a warning. This candle is called a hanging man."
+  },
+  {
+   "theme": "light",
+   "head": "THE 3 *RULES*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "A REAL HANGING MAN",
+     "items": [
+      "Lower wick at least 2x the body",
+      "Body at the top, tiny upper wick",
+      "Comes after a clear rise"
+     ]
+    }
+   ],
+   "hold": 0.5,
+   "vo": "To count as a hanging man, the lower wick must be at least twice the body. The body sits at the top with almost nothing above it. And it must come after a clear rise."
+  },
+  {
+   "theme": "light",
+   "head": "WAIT FOR *CONFIRMATION*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "conf",
+     "mark": {
+      "at": "conf",
+      "label": "CLOSES BELOW",
+      "col": "red"
+     }
+    }
+   ],
+   "vo": "But a hanging man is only a warning, not a signal. You wait for the next candle to close below its low. That close is your confirmation."
+  },
+  {
+   "theme": "light",
+   "head": "STOP AND *TARGET*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "end",
+     "levels": [
+      {
+       "at": 105.95,
+       "label": "STOP",
+       "col": "red"
+      },
+      {
+       "at": 100.3,
+       "label": "TARGET",
+       "col": "green"
+      }
+     ]
+    }
+   ],
+   "vo": "In this example, the stop loss goes just above the hanging man's high, and the target is the last swing low, where the rise began. Price went straight to it."
+  },
+  {
+   "theme": "light",
+   "head": "WHERE IT *FAILS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "THE HONEST PART",
+     "rows": [
+      [
+       "NEXT CLOSES UP",
+       "NO SIGNAL"
+      ],
+      [
+       "THE RISE",
+       "CAN CONTINUE"
+      ]
+     ]
+    }
+   ],
+   "vo": "Where it fails. If the next candle closes above the hanging man instead, the warning is cancelled, and the rise can keep going."
+  },
+  {
+   "theme": "dark",
+   "head": "FOLLOW FOR *MORE*",
+   "show": [
+    {
+     "type": "save",
+     "text": "COMMENT",
+     "sub": "Buy or sell? Say it first"
+    }
+   ],
+   "hold": 0.6,
+   "vo": "Follow for the next one, and next time, comment your answer before I explain it."
+  }
+ ]
+}

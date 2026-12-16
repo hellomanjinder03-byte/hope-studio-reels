@@ -431,12 +431,24 @@ def chartplay(beat, h, lt, dur):
     if not hc:
         return im
     candles, meta = hc["candles"], hc["meta"]
-    ch = G.Chart(candles, (60, 620, 1020, 1470))
+    if h.get("pause_at"):
+        ch = G.Chart(candles[:meta[h["pause_at"]] + 1], (60, 700, 1020, 1450))
+    else:
+        ch = G.Chart(candles, (60, 620, 1020, 1470))
     d = ImageDraw.Draw(im)
     n_end = meta.get(h.get("end_at", "end"), len(candles) - 1) + 1
     run = h.get("run", 0.75) * max(2.5, dur)
     k = n_end * min(1.0, lt / run) if lt > 0 else 0.0
     k = max(1.0, k)
+    cd_left = None
+    if h.get("pause_at"):
+        # quiz mode: draw up to the pause candle, freeze, count down, then reveal the answer title
+        n_end = meta[h["pause_at"]] + 1
+        t_draw = h.get("draw_time", 2.4)
+        k = max(1.0, n_end * min(1.0, lt / t_draw))
+        cd = h.get("countdown", 5)
+        t_cd0 = t_draw + 0.2
+        cd_left = cd - (lt - t_cd0) if lt > t_cd0 else cd
     flip_i = meta.get(h.get("flip_at", ""), 10 ** 6)
     if h.get("flip_at") == "auto" and h.get("level") is not None:
         flip_i = next((i for i, cd in enumerate(candles) if cd[3] > h["level"] + 0.4), 10 ** 6) - 1
@@ -491,9 +503,10 @@ def chartplay(beat, h, lt, dur):
             _slam(im, h.get("touch_label", "REJECTED"), "black", 40, min(900, max(180, tx)), ty - 120, TCOL["red"], (k - ti - 0.8) / 0.8)
             d = ImageDraw.Draw(im)
     # glowing dot on the newest candle
-    i_last = min(len(candles) - 1, int(k))
+    i_last = min(len(ch.c) - 1, max(0, int(math.ceil(k)) - 1))
     px, py = ch.x(i_last), ch.y(candles[i_last][3])
-    d.ellipse([px - 12, py - 12, px + 12, py + 12], fill=(255, 255, 255, 255))
+    if not h.get("pause_at"):
+        d.ellipse([px - 12, py - 12, px + 12, py + 12], fill=(255, 255, 255, 255))
     # event pills
     if hit and h.get("hit_label"):
         hx, hy = ch.x(hit_i), ch.y(candles[hit_i][2])
@@ -505,11 +518,30 @@ def chartplay(beat, h, lt, dur):
     pre = h.get("pre")
     if pre:
         ImageDraw.Draw(im).text((540, 330), pre, font=_font("bold", 40), fill=TCOL["grey"], anchor="mm")
+    if cd_left is not None:
+        # countdown ring top right
+        dd = ImageDraw.Draw(im)
+        cx_, cy_, rr_ = 900, 640, 62
+        dd.ellipse([cx_ - rr_, cy_ - rr_, cx_ + rr_, cy_ + rr_], outline=(40, 52, 96, 255), width=10)
+        frac = max(0.0, min(1.0, cd_left / h.get("countdown", 5)))
+        if frac > 0:
+            dd.arc([cx_ - rr_, cy_ - rr_, cx_ + rr_, cy_ + rr_], -90, -90 + 360 * frac, fill=TCOL["gold"], width=10)
+            dd.text((cx_, cy_), str(int(math.ceil(cd_left))), font=_font("anton", 70), fill=TCOL["white"], anchor="mm")
+        else:
+            dd.text((cx_, cy_), "0", font=_font("anton", 70), fill=TCOL["red"], anchor="mm")
+        hm_i = meta[h["pause_at"]]
+        if cd_left <= 0 and h.get("reveal_label"):
+            _slam(im, h["reveal_label"], "black", 52, 540, ch.y1 + 70, TCOL["red"], (-cd_left) / 0.5)
+            ImageDraw.Draw(im).ellipse([ch.x(hm_i) - 46, ch.y(candles[hm_i][1]) - 20, ch.x(hm_i) + 46, ch.y(candles[hm_i][2]) + 20], outline=TCOL["red"], width=6)
+        flipped = cd_left <= 0
+        flip_i = hm_i - 1 + (h.get("countdown", 5) - cd_left) * 0 if flipped else flip_i
     tb = h.get("title_before", ["", "white"]); ta = h.get("title_after") or tb
     ev = flipped or hit
     t, col = (ta if ev else tb)
     ev_i = flip_i + 1 if flipped else hit_i + 0.6
     p = (k - ev_i) / 1.0 if ev else min(1.0, lt / 0.3)
+    if cd_left is not None and flipped:
+        p = (-cd_left) / 0.5
     _slam(im, t, "anton", 150, 540, 450, TCOL.get(col, TCOL["white"]), max(0.01, p) if ev else 1.0)
     return im
 
