@@ -1,0 +1,112 @@
+{
+ "format": "story",
+ "series": "aman",
+ "day": 2,
+ "seed": 4,
+ "path": [
+  {
+   "start": 104.2
+  },
+  {
+   "n": 6,
+   "to": 100.6,
+   "name": "drop",
+   "noise": 0.25
+  },
+  {
+   "wick": "down",
+   "to": 98.0,
+   "close": 100.5,
+   "name": "w1"
+  },
+  {
+   "n": 5,
+   "to": 103.4,
+   "name": "rise",
+   "noise": 0.2
+  }
+ ],
+ "lang": "hi",
+ "beats": [
+  {
+   "scene": "room",
+   "name": "DAY 2",
+   "sub": "LAMBI WICK",
+   "pose": "phone",
+   "expr": "shocked",
+   "vo": "डे टू। गोल्ड तेज़ी से गिरा, और अमन ने बिल्कुल नीचे सेल कर दिया। कुछ मिनट बाद गोल्ड वापस ऊपर था, अमन के बिना। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "cap": "Day 2. Gold tezi se gira, aur Aman ne bilkul neeche sell kar diya. Kuch minute baad gold wapas upar tha, Aman ke bina. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+  },
+  {
+   "scene": "chart",
+   "draw": "drop",
+   "expr": "worried",
+   "tag": {
+    "at": "drop",
+    "text": "GIR RAHA HAI",
+    "col": "red"
+   },
+   "vo": "उसने ये देखा। लाल कैंडल के बाद लाल कैंडल, प्राइस एक सौ चार से फिसलकर लगभग सौ तक आ गया। अमन डर गया।",
+   "cap": "Usne ye dekha. Laal candle ke baad laal candle, price 104 se fisalkar lagbhag 100 tak aa gaya. Aman dar gaya."
+  },
+  {
+   "scene": "chart",
+   "draw": "w1",
+   "expr": "shocked",
+   "tag": {
+    "at": "w1",
+    "text": "LAMBI WICK",
+    "col": "gold"
+   },
+   "vo": "फिर एक कैंडल अट्ठानवे तक गिरी, और अमन ने वहीं सेल कर दिया। पर देखो वो कैंडल बंद कहाँ हुई। वापस सौ के पास, और पीछे छोड़ गई ये लंबी पतली विक।",
+   "cap": "Phir ek candle 98 tak giri, aur Aman ne wahin sell kar diya. Par dekho wo candle band kahan hui. Wapas 100 ke paas, aur peeche chhod gayi ye lambi patli wick."
+  },
+  {
+   "scene": "chart",
+   "draw": "w1",
+   "expr": "confused",
+   "pose": "think",
+   "level": {
+    "at": 98.0,
+    "label": "98",
+    "note": "BUYERS AA GAYE",
+    "above": true
+   },
+   "vo": "क्यों? अट्ठानवे पर बायर्स को सस्ता प्राइस दिखा, और वो ज़ोर से अंदर आए। सेलर्स ने प्राइस नीचे धकेला, बायर्स ने वापस ऊपर धकेल दिया। ये विक उसी लड़ाई का निशान है।",
+   "cap": "Kyun? 98 par buyers ko sasta price dikha, aur wo zor se andar aaye. Sellers ne price neeche dhakela, buyers ne wapas upar dhakel diya. Ye wick usi ladaai ka nishaan hai."
+  },
+  {
+   "scene": "chart",
+   "draw": "rise",
+   "expr": "happy",
+   "pose": "cheer",
+   "arrow": {
+    "at": "rise",
+    "dir": "up"
+   },
+   "vo": "सोचो एक बॉल ज़मीन पर ज़ोर से फेंकी। वो सीधी वापस उछलती है। उस विक के बाद बायर्स कंट्रोल में रहे, और प्राइस एक सौ तीन तक चढ़ गया।",
+   "cap": "Socho ek ball zameen par zor se phenki. Wo seedhi wapas uchhalti hai. Us wick ke baad buyers control mein rahe, aur price 103 tak chadh gaya."
+  },
+  {
+   "scene": "rules",
+   "title": "LAMBI WICK KAISE PADHO",
+   "items": [
+    "Lambi wick: price wapas dhakela gaya",
+    "Neeche wick: buyers jeete",
+    "Upar wick: sellers jeete",
+    "Akeli wick signal nahi hai"
+   ],
+   "vo": "तो लंबी विक ऐसे पढ़ो। पहला, लंबी विक मतलब प्राइस वहाँ गया और वापस धकेला गया। दूसरा, नीचे की लंबी विक मतलब बायर्स वो लड़ाई जीते। तीसरा, ऊपर की लंबी विक मतलब सेलर्स जीते। और चौथा, ये कहाँ फेल होता है: अकेली विक सिग्नल नहीं है, तो कैंडल बंद होने का इंतज़ार करो, और उसे उस लेवल पर देखो जो तुमने पहले से मार्क किया है।",
+   "hold": 1.2,
+   "cap": "Toh lambi wick aise padho. Pehla, lambi wick matlab price wahan gaya aur wapas dhakela gaya. Doosra, neeche ki lambi wick matlab buyers wo ladaai jeete. Teesra, upar ki lambi wick matlab sellers jeete. Aur chautha, ye kahan fail hota hai: akeli wick signal nahi hai, toh candle band hone ka intezaar karo, aur use us level par dekho jo tumne pehle se mark kiya hai."
+  },
+  {
+   "scene": "follow",
+   "card_top": "KAL",
+   "day": 3,
+   "vo": "कल अमन सीखेगा कि असली ट्रेंड कैसे पहचानें। इसे उस दोस्त को भेजो जो डरकर सेल कर देता है, और फॉलो कर लो, ताकि डे थ्री मिस ना हो।",
+   "hold": 1.0,
+   "cap": "Kal Aman seekhega ki asli trend kaise pehchaanein. Ise us dost ko bhejo jo darkar sell kar deta hai, aur follow kar lo, taaki Day 3 miss na ho."
+  }
+ ]
+}

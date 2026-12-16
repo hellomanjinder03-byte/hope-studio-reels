@@ -1,0 +1,282 @@
+{
+ "path": [
+  {
+   "start": 4001
+  },
+  {
+   "n": 5,
+   "to": 4004,
+   "name": "pre",
+   "noise": 1.3
+  },
+  {
+   "n": 1,
+   "to": 4005,
+   "name": "entry",
+   "noise": 0.2
+  },
+  {
+   "n": 2,
+   "to": 4004.2,
+   "name": "wig",
+   "noise": 0.6
+  },
+  {
+   "wick": "down",
+   "to": 4001.6,
+   "close": 4005.2,
+   "name": "hit"
+  },
+  {
+   "n": 6,
+   "to": 4013,
+   "name": "end",
+   "noise": 1.0
+  }
+ ],
+ "seed": 11,
+ "format": "explain",
+ "lang": "en",
+ "foot": "Example prices, not live data.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "Aman's stop was two dollars away. One normal wiggle hit it, and then gold went exactly where he expected, without him. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "hook": {
+    "style": "chartplay",
+    "pre": "AMAN'S STOP: $2 BELOW HIS ENTRY",
+    "title_before": [
+     "$2 STOP",
+     "white"
+    ],
+    "title_after": [
+     "STOPPED",
+     "red"
+    ],
+    "level": 4003,
+    "level_before": [
+     "STOP",
+     "red"
+    ],
+    "pools": false,
+    "hit_at": "hit",
+    "hit_label": "STOP HIT",
+    "end_at": "end",
+    "run": 0.55,
+    "label_side": "right"
+   },
+   "hold": 0.3
+  },
+  {
+   "theme": "light",
+   "head": "WHAT IS *NOISE*?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "EVERY CANDLE WIGGLES",
+     "rows": [
+      [
+       "UP AND DOWN",
+       "ALL DAY"
+      ],
+      [
+       "NO BIG REASON",
+       "JUST NOISE"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "Gold never moves in a straight line. Every candle wiggles up and down a few dollars, for no special reason. Traders call that normal wiggle noise."
+  },
+  {
+   "theme": "light",
+   "head": "MEASURE THE *WIGGLE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "ATR = AVERAGE CANDLE SIZE",
+     "rows": [
+      [
+       "CANDLE A",
+       "$3"
+      ],
+      [
+       "CANDLE B",
+       "$5"
+      ],
+      [
+       "AVERAGE (ATR)",
+       "$4"
+      ]
+     ]
+    }
+   ],
+   "vo": "You can measure it. ATR, the average true range, is simply the average size of recent candles. Most charts show it for you. Here, about four dollars."
+  },
+  {
+   "theme": "light",
+   "head": "$2 STOP, *$4* WIGGLE",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "hit",
+     "levels": [
+      {
+       "at": 4003,
+       "label": "STOP $2 AWAY",
+       "col": "red"
+      }
+     ],
+     "mark": {
+      "at": "hit",
+      "label": "NOISE",
+      "col": "red"
+     }
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "vo": "Now Aman's trade. His stop was two dollars away, but a normal candle here moves four. So one ordinary wiggle touched his stop, and he was out."
+  },
+  {
+   "theme": "light",
+   "head": "THE *FIX*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "cards",
+     "title": "STOP OUTSIDE THE NOISE",
+     "rows": [
+      [
+       "ATR",
+       "$4"
+      ],
+      [
+       "STOP = 1.5 x ATR",
+       "$6 AWAY",
+       "up"
+      ]
+     ]
+    }
+   ],
+   "vo": "The fix is to put your stop outside the noise. Many traders place it about one and a half times the ATR away. Four times one and a half is six dollars."
+  },
+  {
+   "theme": "light",
+   "head": "SAME *$12* RISK",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AMAN RISKS $12 EITHER WAY",
+     "rows": [
+      [
+       "$2 STOP, 0.06 LOT",
+       "$12"
+      ],
+      [
+       "$6 STOP, 0.02 LOT",
+       "$12",
+       "up"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "proud",
+     "at": 0.1
+    }
+   ],
+   "vo": "A wider stop doesn't mean more risk. Before, a two dollar stop at point zero six lot risked twelve dollars. Now, a six dollar stop at point zero two lot. Still twelve."
+  },
+  {
+   "theme": "light",
+   "head": "WHERE IT *FAILS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "ATR CHANGES ALL DAY",
+     "rows": [
+      [
+       "QUIET HOURS",
+       "SMALL ATR",
+       "up"
+      ],
+      [
+       "BIG NEWS",
+       "ATR JUMPS",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "Where it fails: ATR changes all day. In quiet hours it shrinks, and around big news it can jump, so check it again before every trade."
+  },
+  {
+   "theme": "light",
+   "head": "YOUR *ROUTINE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "STOP OUTSIDE THE NOISE",
+     "items": [
+      "Check ATR: e.g. $4",
+      "Stop 1.5 x ATR: $6 away",
+      "Risk / stop: $12 / $6 = $2",
+      "$2 per $1 = 0.02 lot"
+     ]
+    }
+   ],
+   "vo": "So here's the routine. First, check the ATR, say four dollars. Second, put your stop one and a half times that away, six dollars. Third, divide your risk by the stop. Twelve by six is two dollars per dollar, which is point zero two lot.",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "SURVIVAL KIT *PART 4*",
+   "show": [
+    {
+     "type": "series",
+     "part": 4,
+     "of": 6,
+     "label": "SAVE THIS, FOLLOW FOR PART 5"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "Save this, and send it to the friend whose stop always gets hit first. Follow for the next one.",
+   "hold": 0.8
+  }
+ ]
+}

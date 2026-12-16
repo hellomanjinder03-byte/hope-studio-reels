@@ -1,0 +1,279 @@
+{
+ "path": [
+  {
+   "start": 4004.5
+  },
+  {
+   "n": 6,
+   "to": 4000,
+   "name": "fri",
+   "noise": 0.9
+  },
+  {
+   "gap": 3986.2
+  },
+  {
+   "n": 1,
+   "to": 3985,
+   "name": "mon",
+   "noise": 0.05
+  },
+  {
+   "n": 4,
+   "to": 3988,
+   "name": "end",
+   "noise": 0.8
+  }
+ ],
+ "seed": 9,
+ "format": "explain",
+ "lang": "en",
+ "foot": "Example prices, not live data.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "Aman planned to lose five dollars, and he lost fifteen. Gold jumped right over his stop on Monday morning. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "hook": {
+    "style": "terminal",
+    "tag": "LIVE  ·  MONDAY OPEN",
+    "lines": [
+     [
+      "FRIDAY CLOSE   4,000",
+      "white"
+     ],
+     [
+      "AMAN'S STOP    3,995",
+      "gold"
+     ],
+     [
+      "MONDAY OPEN   3,985",
+      "red"
+     ]
+    ],
+    "big": "GAP",
+    "big_col": "red",
+    "sub": "Planned loss $5. Real loss $15.",
+    "at": {
+     "line0": "planned",
+     "line1": "five",
+     "line2": "fifteen",
+     "big": "jumped"
+    }
+   },
+   "hold": 0.3
+  },
+  {
+   "theme": "light",
+   "head": "WHAT IS A *GAP*?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "GOLD'S WEEK",
+     "rows": [
+      [
+       "FRIDAY NIGHT",
+       "CLOSES"
+      ],
+      [
+       "WEEKEND",
+       "NO TRADING"
+      ],
+      [
+       "MONDAY",
+       "OPENS AGAIN"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "Gold stops trading on Friday night and opens again on Monday. A gap is when Monday opens at a different price than Friday's close, with nothing traded in between."
+  },
+  {
+   "theme": "light",
+   "head": "MONDAY *JUMPS*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "mon",
+     "levels": [
+      {
+       "at": 3995,
+       "label": "STOP 3,995",
+       "col": "red"
+      }
+     ],
+     "measure": {
+      "from": "fri",
+      "to": "mon",
+      "text": "-$15.00",
+      "col": "red"
+     }
+    }
+   ],
+   "vo": "Here's Aman's trade. Gold closed Friday at four thousand. His stop loss, his automatic exit, sat five dollars lower. On Monday, gold opened straight at three thousand nine hundred and eighty five."
+  },
+  {
+   "theme": "light",
+   "head": "WHY THE STOP *SLIPPED*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "A STOP IS AN ORDER, NOT A WALL",
+     "rows": [
+      [
+       "STOP AT",
+       "3,995"
+      ],
+      [
+       "FIRST PRICE MONDAY",
+       "3,985"
+      ],
+      [
+       "AMAN EXITS AT",
+       "3,985",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "vo": "Why? A stop loss is an order, not a wall. It closes your trade at the first price available. On Monday, that first price was already ten dollars lower."
+  },
+  {
+   "theme": "light",
+   "head": "WHY DOES GOLD *GAP*?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "OVER THE WEEKEND",
+     "rows": [
+      [
+       "NEWS",
+       "KEEPS HAPPENING"
+      ],
+      [
+       "TRADERS",
+       "CAN'T TRADE"
+      ],
+      [
+       "MONDAY",
+       "PRICE JUMPS"
+      ]
+     ]
+    }
+   ],
+   "vo": "And why does gold gap at all? News keeps happening over the weekend, but nobody can trade. So on Monday, price jumps straight to where buyers and sellers now agree."
+  },
+  {
+   "theme": "light",
+   "head": "AMAN'S *REAL* LOSS",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "PLANNED: $5",
+      "GAP: $10 MORE",
+      "= -$15 LOSS"
+     ],
+     "col": "red"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "At point zero one lot, one dollar per dollar, Aman planned to lose five dollars. The gap added ten more. His real loss was fifteen, three times his plan."
+  },
+  {
+   "theme": "light",
+   "head": "TO BE *FAIR*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "MOST MONDAYS",
+     "rows": [
+      [
+       "NORMAL WEEKEND",
+       "SMALL GAP",
+       "up"
+      ],
+      [
+       "BIG NEWS WEEKEND",
+       "BIG GAP",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "To be fair, most Mondays open close to Friday's price. But after big weekend news, the gap can be huge, and no stop can stop it."
+  },
+  {
+   "theme": "light",
+   "head": "BEFORE THE *WEEKEND*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "MY WEEKEND RULE",
+     "items": [
+      "A stop can't stop a gap",
+      "Holding? Use a smaller lot",
+      "Plan for 3x: $5 plan, $15 OK?",
+      "Can't afford it? Close Friday"
+     ]
+    }
+   ],
+   "vo": "So here's the weekend rule. First, remember a stop can't protect you from a gap. Second, if you hold over the weekend, use a smaller lot. Third, plan as if the loss could be three times bigger, so a five dollar plan must survive fifteen. If it can't, close before Friday's end.",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "SURVIVAL KIT *PART 3*",
+   "show": [
+    {
+     "type": "series",
+     "part": 3,
+     "of": 6,
+     "label": "SAVE THIS, FOLLOW FOR PART 4"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "Save this, and send it to the friend who holds trades all weekend. Follow for the next one.",
+   "hold": 0.8
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "foot": "Example numbers. Education only.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "Aman won nine out of ten trades this week, and he still lost sixty dollars. The idea that a high win rate means profit is a myth. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "hook": {
+    "style": "slab",
+    "pill": "MYTH: HIGH WIN RATE = PROFIT",
+    "big": "90%",
+    "line1": "AMAN WON 9 OF 10 TRADES",
+    "line2": "AND STILL LOST $60",
+    "at": {
+     "pill": "aman",
+     "big": "nine",
+     "line1": "trades",
+     "line2": "still"
+    }
+   },
+   "hold": 0.3
+  },
+  {
+   "theme": "light",
+   "head": "WHAT IS *WIN RATE*?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AMAN'S WEEK",
+     "rows": [
+      [
+       "TRADES",
+       "10"
+      ],
+      [
+       "WINNERS",
+       "9"
+      ],
+      [
+       "WIN RATE",
+       "90%",
+       "up"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "excited",
+     "at": 0.1
+    }
+   ],
+   "vo": "Win rate is simply how many of your trades end in profit. Nine winners out of ten trades is a ninety percent win rate. Sounds amazing, right?"
+  },
+  {
+   "theme": "light",
+   "head": "THE 9 *WINS*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "9 WINS",
+      "x $10 EACH",
+      "= +$90"
+     ],
+     "col": "green"
+    }
+   ],
+   "vo": "Here's his week. Every win was small, because he took profit the moment he saw green. Nine wins times ten dollars is ninety dollars."
+  },
+  {
+   "theme": "light",
+   "head": "THE 1 *LOSS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "THE ONE LOSING TRADE",
+     "rows": [
+      [
+       "STOP LOSS",
+       "NONE"
+      ],
+      [
+       "HE JUST",
+       "HOPED"
+      ],
+      [
+       "LOSS",
+       "-$150",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "Then one trade went against him. He had no stop loss, no automatic exit, so he held and hoped it would come back. That one loss cost one hundred and fifty dollars."
+  },
+  {
+   "theme": "light",
+   "head": "THE *REAL* RESULT",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "WINS +$90",
+      "LOSS -$150",
+      "= -$60 WEEK"
+     ],
+     "col": "red"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "vo": "Ninety dollars of wins, minus one hundred and fifty of loss. Ninety percent wins, and the week still ends sixty dollars down."
+  },
+  {
+   "theme": "light",
+   "head": "SIZE BEATS *WIN RATE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "TRADER B, SAME WEEK",
+     "rows": [
+      [
+       "4 WINS x $30",
+       "+$120",
+       "up"
+      ],
+      [
+       "6 LOSSES x $10",
+       "-$60",
+       "down"
+      ],
+      [
+       "ONLY 40% WINS",
+       "+$60",
+       "up"
+      ]
+     ]
+    }
+   ],
+   "vo": "Now trader B. Only four wins out of ten, but each win made thirty dollars, and every loss was capped at ten by a stop. Forty percent wins, and still sixty dollars up."
+  },
+  {
+   "theme": "light",
+   "head": "WHERE IT *FAILS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "BIGGER WINS NEED",
+     "rows": [
+      [
+       "PATIENCE",
+       "TO HOLD"
+      ],
+      [
+       "NERVES",
+       "LOSS STREAKS"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "Where it fails: bigger wins need patience to hold, and a lower win rate means some losing streaks. If you can't sit through those, you'll break the plan."
+  },
+  {
+   "theme": "light",
+   "head": "CHECK YOUR *EDGE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "WIN RATE IS NOT ENOUGH",
+     "items": [
+      "Average win: e.g. $10",
+      "Average loss: e.g. $150",
+      "Loss 15x the win? Danger",
+      "A stop on every trade"
+     ]
+    }
+   ],
+   "vo": "So here's the check, with Aman's numbers. First, find your average win, ten dollars. Second, find your average loss, one hundred and fifty. Third, if one loss is fifteen times your win, a high win rate can't save you. And put a stop on every trade.",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "SURVIVAL KIT *PART 2*",
+   "show": [
+    {
+     "type": "series",
+     "part": 2,
+     "of": 6,
+     "label": "SAVE THIS, FOLLOW FOR PART 3"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "Save this, and send it to the friend who brags about his win rate. Follow for the next one.",
+   "hold": 0.8
+  }
+ ]
+}

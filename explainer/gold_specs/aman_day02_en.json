@@ -1,0 +1,105 @@
+{
+ "format": "story",
+ "series": "aman",
+ "day": 2,
+ "seed": 4,
+ "path": [
+  {
+   "start": 104.2
+  },
+  {
+   "n": 6,
+   "to": 100.6,
+   "name": "drop",
+   "noise": 0.25
+  },
+  {
+   "wick": "down",
+   "to": 98.0,
+   "close": 100.5,
+   "name": "w1"
+  },
+  {
+   "n": 5,
+   "to": 103.4,
+   "name": "rise",
+   "noise": 0.2
+  }
+ ],
+ "lang": "en",
+ "beats": [
+  {
+   "scene": "room",
+   "name": "DAY 2",
+   "sub": "LONG WICKS",
+   "pose": "phone",
+   "expr": "shocked",
+   "vo": "Day two. Gold dropped fast, and Aman sold right at the bottom. Minutes later, gold was back up without him. I'll break it down step by step. Save this, or send it to yourself or a friend, so you don't lose it."
+  },
+  {
+   "scene": "chart",
+   "draw": "drop",
+   "expr": "worried",
+   "tag": {
+    "at": "drop",
+    "text": "FALLING",
+    "col": "red"
+   },
+   "vo": "Here's what he saw. Red candle after red candle, price sliding from one hundred and four down to about one hundred. Aman got scared."
+  },
+  {
+   "scene": "chart",
+   "draw": "w1",
+   "expr": "shocked",
+   "tag": {
+    "at": "w1",
+    "text": "LONG WICK",
+    "col": "gold"
+   },
+   "vo": "Then one candle dived to ninety eight, and Aman sold there. But look where that candle closed. Back near one hundred, leaving this long thin wick."
+  },
+  {
+   "scene": "chart",
+   "draw": "w1",
+   "expr": "confused",
+   "pose": "think",
+   "level": {
+    "at": 98.0,
+    "label": "98",
+    "note": "BUYERS STEPPED IN",
+    "above": true
+   },
+   "vo": "Why? At ninety eight, buyers saw a cheap price and stepped in hard. Sellers pushed price down, buyers pushed it right back up. The wick is the footprint of that fight."
+  },
+  {
+   "scene": "chart",
+   "draw": "rise",
+   "expr": "happy",
+   "pose": "cheer",
+   "arrow": {
+    "at": "rise",
+    "dir": "up"
+   },
+   "vo": "Think of a ball thrown hard at the floor. It bounces straight back. After that wick, buyers stayed in control, and price climbed to one hundred and three."
+  },
+  {
+   "scene": "rules",
+   "title": "READ A LONG WICK",
+   "items": [
+    "Long wick: price got pushed back",
+    "Lower wick: buyers won the fight",
+    "Upper wick: sellers won the fight",
+    "One wick alone is not a signal"
+   ],
+   "vo": "So here's how to read a long wick. First, a long wick means price went there and got pushed back. Second, a long lower wick means buyers won that fight. Third, a long upper wick means sellers won. And fourth, where it fails: one wick alone is not a signal, so wait for the candle to close, and look for it at a level you already marked.",
+   "hold": 1.2
+  },
+  {
+   "scene": "follow",
+   "card_top": "TOMORROW",
+   "day": 3,
+   "vo": "Tomorrow, Aman learns how to spot a real trend. Send this to the friend who panic sells, and follow, so you don't miss Day 3.",
+   "hold": 1.0
+  }
+ ]
+}

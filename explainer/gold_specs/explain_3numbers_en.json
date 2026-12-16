@@ -1,0 +1,239 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "foot": "Example numbers. Most brokers: 0.01 lot = $1 per $1.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "Gold moved just ten dollars, and Aman lost three hundred. He skipped three numbers that take ten seconds to check. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "hook": {
+    "style": "slab",
+    "pill": "GOLD MOVED $10",
+    "big": "-$300",
+    "line1": "AMAN SKIPPED 3 NUMBERS",
+    "line2": "CHECK THEM BEFORE EVERY TRADE",
+    "dots": 3,
+    "at": {
+     "pill": "gold",
+     "big": "three",
+     "line1": "skipped",
+     "line2": "check"
+    }
+   },
+   "hold": 0.3
+  },
+  {
+   "theme": "light",
+   "head": "NUMBER 1: *STOP*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "EXAMPLE TRADE",
+     "rows": [
+      [
+       "AMAN BUYS AT",
+       "$4,000"
+      ],
+      [
+       "STOP LOSS AT",
+       "$3,990"
+      ],
+      [
+       "STOP DISTANCE",
+       "$10"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "Number one is your stop distance. A stop loss is an automatic exit, and the distance is how far it sits from your entry. Aman bought at four thousand, with his stop at three thousand nine hundred and ninety. That's ten dollars."
+  },
+  {
+   "theme": "light",
+   "head": "NUMBER 2: *YOUR LOT*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "EVERY $1 GOLD MOVES PAYS",
+     "rows": [
+      [
+       "0.01 LOT",
+       "$1"
+      ],
+      [
+       "0.1 LOT",
+       "$10"
+      ],
+      [
+       "0.3 LOT (AMAN)",
+       "$30",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "Number two is what your lot pays for every one dollar gold moves. A lot is simply how much gold you hold. Point zero one lot pays one dollar, point one pays ten. Aman used point three lot, so thirty dollars."
+  },
+  {
+   "theme": "light",
+   "head": "NUMBER 3: *RISK*",
+   "accent": "red",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "STOP $10",
+      "x $30 PER $1",
+      "= $300 AT RISK"
+     ],
+     "col": "red"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "vo": "Number three is your money at risk. Just multiply the first two numbers. Ten dollars of stop, times thirty dollars per dollar. Three hundred dollars, gone if the stop is hit."
+  },
+  {
+   "theme": "light",
+   "head": "WAY TOO *BIG*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AMAN'S $1,000 ACCOUNT",
+     "rows": [
+      [
+       "CAREFUL RISK (1%)",
+       "$10",
+       "up"
+      ],
+      [
+       "HIS RISK",
+       "$300",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "Aman's whole account was one thousand dollars. A careful trader risks about one percent per trade, so ten dollars. He risked thirty times that on one trade."
+  },
+  {
+   "theme": "light",
+   "head": "THE *FIX*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "RISK $10",
+      "/ STOP $10",
+      "= $1 PER $1 = 0.01 LOT"
+     ],
+     "col": "green"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "proud",
+     "at": 0.1
+    }
+   ],
+   "vo": "The fix is to work backwards. He wants to risk ten dollars, and his stop is ten dollars away. Ten divided by ten is one dollar per dollar, and that's point zero one lot."
+  },
+  {
+   "theme": "light",
+   "head": "WHERE IT *FAILS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "YOUR STOP CAN SLIP",
+     "rows": [
+      [
+       "NEWS SPIKE",
+       "WORSE EXIT",
+       "down"
+      ],
+      [
+       "MONDAY GAP",
+       "WORSE EXIT",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "Where it fails: in a fast news spike, or when gold opens with a gap on Monday, your stop can close at a worse price. So these numbers are your plan, not a promise."
+  },
+  {
+   "theme": "light",
+   "head": "BEFORE YOU *CLICK*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "3 NUMBERS, EVERY TRADE",
+     "items": [
+      "1. Stop distance: e.g. $10",
+      "2. Lot pays per $1: e.g. $1",
+      "3. Risk: $10 x $1 = $10",
+      "Over 1% of account? Cut the lot"
+     ]
+    }
+   ],
+   "vo": "So here's your cheat sheet. First, your stop distance, for Aman ten dollars. Second, what your lot pays per dollar, at point zero one lot that's one dollar. Third, multiply them, ten dollars at risk. And if that's more than one percent of your account, make the lot smaller.",
+   "hold": 1.0
+  },
+  {
+   "theme": "light",
+   "head": "SURVIVAL KIT *PART 1*",
+   "show": [
+    {
+     "type": "series",
+     "part": 1,
+     "of": 6,
+     "label": "SAVE THIS, FOLLOW FOR PART 2"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "Save this, and send it to the friend who trades without a stop. Follow for the next one.",
+   "hold": 0.8
+  }
+ ]
+}

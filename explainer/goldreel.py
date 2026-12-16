@@ -428,6 +428,8 @@ def path_candles(path, seed=4):
     for seg in path:
         if "start" in seg:
             p = float(seg["start"]); continue
+        if "gap" in seg:  # market closed: next candle opens at this price, nothing traded in between
+            p = float(seg["gap"]); continue
         nm = seg.get("name")
         if "wick" in seg:
             o, cl, x = p, float(seg.get("close", p)), float(seg["to"])

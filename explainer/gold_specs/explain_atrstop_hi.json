@@ -1,0 +1,291 @@
+{
+ "path": [
+  {
+   "start": 4001
+  },
+  {
+   "n": 5,
+   "to": 4004,
+   "name": "pre",
+   "noise": 1.3
+  },
+  {
+   "n": 1,
+   "to": 4005,
+   "name": "entry",
+   "noise": 0.2
+  },
+  {
+   "n": 2,
+   "to": 4004.2,
+   "name": "wig",
+   "noise": 0.6
+  },
+  {
+   "wick": "down",
+   "to": 4001.6,
+   "close": 4005.2,
+   "name": "hit"
+  },
+  {
+   "n": 6,
+   "to": 4013,
+   "name": "end",
+   "noise": 1.0
+  }
+ ],
+ "seed": 11,
+ "format": "explain",
+ "lang": "hi",
+ "foot": "Example prices, live data nahi.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "अमन का स्टॉप दो डॉलर दूर था। एक नॉर्मल हलचल ने उसे हिट कर दिया, और फिर गोल्ड ठीक वहीं गया जहाँ उसने सोचा था, उसके बिना। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "hook": {
+    "style": "chartplay",
+    "pre": "AMAN KA STOP: ENTRY SE $2 NEECHE",
+    "title_before": [
+     "$2 STOP",
+     "white"
+    ],
+    "title_after": [
+     "STOPPED",
+     "red"
+    ],
+    "level": 4003,
+    "level_before": [
+     "STOP",
+     "red"
+    ],
+    "pools": false,
+    "hit_at": "hit",
+    "hit_label": "STOP HIT",
+    "end_at": "end",
+    "run": 0.55,
+    "label_side": "right"
+   },
+   "hold": 0.3,
+   "cap": "Aman ka stop 2 dollar door tha. Ek normal halchal ne use hit kar diya, aur phir gold theek wahin gaya jahan usne socha tha, uske bina. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+  },
+  {
+   "theme": "light",
+   "head": "*NOISE* KYA HAI?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "HAR CANDLE HILTI HAI",
+     "rows": [
+      [
+       "UPAR NEECHE",
+       "POORA DIN"
+      ],
+      [
+       "KHAAS WAJAH NAHI",
+       "BAS NOISE"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "गोल्ड कभी सीधी लाइन में नहीं चलता। हर कैंडल कुछ डॉलर ऊपर नीचे हिलती है, बिना किसी ख़ास वजह के। ट्रेडर्स इस नॉर्मल हलचल को नॉइज़ कहते हैं।",
+   "cap": "Gold kabhi seedhi line mein nahi chalta. Har candle kuch dollar upar neeche hilti hai, bina kisi khaas wajah ke. Traders is normal halchal ko noise kehte hain."
+  },
+  {
+   "theme": "light",
+   "head": "HALCHAL *NAAPO*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "ATR = AVERAGE CANDLE SIZE",
+     "rows": [
+      [
+       "CANDLE A",
+       "$3"
+      ],
+      [
+       "CANDLE B",
+       "$5"
+      ],
+      [
+       "AVERAGE (ATR)",
+       "$4"
+      ]
+     ]
+    }
+   ],
+   "vo": "इसे नापा जा सकता है। ए टी आर, यानी एवरेज ट्रू रेंज, बस हाल की कैंडल्स का एवरेज साइज़ है। ज़्यादातर चार्ट इसे दिखाते हैं। यहाँ, लगभग चार डॉलर।",
+   "cap": "Ise naapa ja sakta hai. ATR, yaani average true range, bas haal ki candles ka average size hai. Zyada tar chart ise dikhate hain. Yahan, lagbhag 4 dollar."
+  },
+  {
+   "theme": "light",
+   "head": "$2 STOP, *$4* HALCHAL",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "hit",
+     "levels": [
+      {
+       "at": 4003,
+       "label": "STOP $2 AWAY",
+       "col": "red"
+      }
+     ],
+     "mark": {
+      "at": "hit",
+      "label": "NOISE",
+      "col": "red"
+     }
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "vo": "अब अमन का ट्रेड। उसका स्टॉप दो डॉलर दूर था, पर यहाँ एक नॉर्मल कैंडल चार डॉलर हिलती है। तो एक आम हलचल ने उसका स्टॉप छू लिया, और वो बाहर।",
+   "cap": "Ab Aman ka trade. Uska stop 2 dollar door tha, par yahan ek normal candle 4 dollar hilti hai. Toh ek aam halchal ne uska stop chhoo liya, aur wo bahar."
+  },
+  {
+   "theme": "light",
+   "head": "*ILAAJ*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "cards",
+     "title": "STOP NOISE KE BAHAR",
+     "rows": [
+      [
+       "ATR",
+       "$4"
+      ],
+      [
+       "STOP = 1.5 x ATR",
+       "$6 DOOR",
+       "up"
+      ]
+     ]
+    }
+   ],
+   "vo": "इसका इलाज है, स्टॉप को नॉइज़ के बाहर रखो। बहुत से ट्रेडर्स इसे ए टी आर का लगभग डेढ़ गुना दूर रखते हैं। चार का डेढ़ गुना, यानी छह डॉलर।",
+   "cap": "Iska ilaaj hai, stop ko noise ke bahar rakho. Bahut se traders ise ATR ka lagbhag dedh guna door rakhte hain. 4 ka dedh guna, yaani 6 dollar."
+  },
+  {
+   "theme": "light",
+   "head": "WAHI *$12* RISK",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "DONO TARAH $12 RISK",
+     "rows": [
+      [
+       "$2 STOP, 0.06 LOT",
+       "$12"
+      ],
+      [
+       "$6 STOP, 0.02 LOT",
+       "$12",
+       "up"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "proud",
+     "at": 0.1
+    }
+   ],
+   "vo": "चौड़ा स्टॉप मतलब ज़्यादा रिस्क नहीं। पहले, दो डॉलर का स्टॉप, पॉइंट ज़ीरो सिक्स लॉट पर, बारह डॉलर रिस्क। अब, छह डॉलर का स्टॉप, पॉइंट ज़ीरो टू लॉट पर। फिर भी बारह।",
+   "cap": "Chauda stop matlab zyada risk nahi. Pehle, 2 dollar ka stop, 0.06 lot par, 12 dollar risk. Ab, 6 dollar ka stop, 0.02 lot par. Phir bhi 12."
+  },
+  {
+   "theme": "light",
+   "head": "KAHAN *FAIL*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "ATR POORA DIN BADALTA",
+     "rows": [
+      [
+       "SHAANT GHANTE",
+       "CHHOTA ATR",
+       "up"
+      ],
+      [
+       "BADI NEWS",
+       "ATR UCHHLE",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "ये कहाँ फेल होता है: ए टी आर पूरे दिन बदलता है। शांत घंटों में छोटा हो जाता है, और बड़ी न्यूज़ के आसपास उछल सकता है, तो हर ट्रेड से पहले दोबारा चेक करो।",
+   "cap": "Ye kahan fail hota hai: ATR poore din badalta hai. Shaant ghanton mein chhota ho jaata hai, aur badi news ke aaspaas uchhal sakta hai, toh har trade se pehle dobara check karo."
+  },
+  {
+   "theme": "light",
+   "head": "AAPKA *ROUTINE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "STOP NOISE KE BAHAR",
+     "items": [
+      "ATR check: e.g. $4",
+      "Stop 1.5 x ATR: $6 door",
+      "Risk / stop: $12 / $6 = $2",
+      "$2 har $1 = 0.02 lot"
+     ]
+    }
+   ],
+   "vo": "तो रूटीन ये है। पहला, ए टी आर चेक करो, मान लो चार डॉलर। दूसरा, स्टॉप उसका डेढ़ गुना दूर रखो, छह डॉलर। तीसरा, अपने रिस्क को स्टॉप से भाग दो। बारह भाग छह, यानी दो डॉलर हर डॉलर पर, मतलब पॉइंट ज़ीरो टू लॉट।",
+   "hold": 1.0,
+   "cap": "Toh routine ye hai. Pehla, ATR check karo, maan lo 4 dollar. Doosra, stop uska dedh guna door rakho, 6 dollar. Teesra, apne risk ko stop se bhaag do. 12 bhaag 6, yaani 2 dollar har dollar par, matlab 0.02 lot."
+  },
+  {
+   "theme": "light",
+   "head": "SURVIVAL KIT *PART 4*",
+   "show": [
+    {
+     "type": "series",
+     "part": 4,
+     "of": 6,
+     "label": "SAVE KARO, PART 5 KE LIYE FOLLOW"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "इसे सेव करो, और उस दोस्त को भेजो जिसका स्टॉप हमेशा पहले हिट होता है। अगले के लिए फॉलो करो।",
+   "hold": 0.8,
+   "cap": "Ise save karo, aur us dost ko bhejo jiska stop hamesha pehle hit hota hai. Agle ke liye follow karo."
+  }
+ ]
+}

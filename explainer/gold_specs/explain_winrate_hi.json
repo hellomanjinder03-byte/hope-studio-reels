@@ -1,0 +1,250 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "foot": "Example numbers. Sirf education ke liye.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "अमन ने इस हफ़्ते दस में से नौ ट्रेड जीते, और फिर भी साठ डॉलर हार गया। हाई विन रेट मतलब प्रॉफ़िट, ये एक मिथ है। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "hook": {
+    "style": "slab",
+    "pill": "MYTH: HIGH WIN RATE = PROFIT",
+    "big": "90%",
+    "line1": "AMAN NE 10 MEIN 9 JEETE",
+    "line2": "PHIR BHI $60 HAARA",
+    "at": {
+     "pill": "अमन",
+     "big": "नौ",
+     "line1": "ट्रेड",
+     "line2": "फिर"
+    }
+   },
+   "hold": 0.3,
+   "cap": "Aman ne is hafte 10 mein se 9 trade jeete, aur phir bhi 60 dollar haar gaya. High win rate matlab profit, ye ek myth hai. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+  },
+  {
+   "theme": "light",
+   "head": "*WIN RATE* KYA HAI?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AMAN KA HAFTA",
+     "rows": [
+      [
+       "TRADES",
+       "10"
+      ],
+      [
+       "WINNERS",
+       "9"
+      ],
+      [
+       "WIN RATE",
+       "90%",
+       "up"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "excited",
+     "at": 0.1
+    }
+   ],
+   "vo": "विन रेट मतलब आपके कितने ट्रेड प्रॉफ़िट में बंद होते हैं। दस में से नौ विनर, यानी नब्बे परसेंट विन रेट। सुनने में कमाल लगता है, है ना?",
+   "cap": "Win rate matlab aapke kitne trade profit mein band hote hain. 10 mein se 9 winner, yaani 90 percent win rate. Sunne mein kamaal lagta hai, hai na?"
+  },
+  {
+   "theme": "light",
+   "head": "9 *JEET*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "9 JEET",
+      "x $10 HAR EK",
+      "= +$90"
+     ],
+     "col": "green"
+    }
+   ],
+   "vo": "ये रहा उसका हफ़्ता। हर जीत छोटी थी, क्योंकि जैसे ही हरा दिखा, उसने प्रॉफ़िट ले लिया। नौ जीत गुणा दस डॉलर, यानी नब्बे डॉलर।",
+   "cap": "Ye raha uska hafta. Har jeet chhoti thi, kyunki jaise hi hara dikha, usne profit le liya. 9 jeet guna 10 dollar, yaani 90 dollar."
+  },
+  {
+   "theme": "light",
+   "head": "1 *LOSS*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "WO EK LOSS WALA TRADE",
+     "rows": [
+      [
+       "STOP LOSS",
+       "NAHI"
+      ],
+      [
+       "BAS",
+       "UMMEED"
+      ],
+      [
+       "LOSS",
+       "-$150",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "फिर एक ट्रेड उल्टा गया। कोई स्टॉप लॉस नहीं था, कोई ऑटोमैटिक एग्ज़िट नहीं, तो वो होल्ड करता रहा और उम्मीद करता रहा। उस एक लॉस में एक सौ पचास डॉलर गए।",
+   "cap": "Phir ek trade ulta gaya. Koi stop loss nahi tha, koi automatic exit nahi, toh wo hold karta raha aur ummeed karta raha. Us ek loss mein 150 dollar gaye."
+  },
+  {
+   "theme": "light",
+   "head": "*ASLI* RESULT",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "JEET +$90",
+      "LOSS -$150",
+      "= -$60 HAFTA"
+     ],
+     "col": "red"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "vo": "नब्बे डॉलर की जीत, माइनस एक सौ पचास का लॉस। नब्बे परसेंट जीत, और हफ़्ता फिर भी साठ डॉलर नीचे।",
+   "cap": "90 dollar ki jeet, minus 150 ka loss. 90 percent jeet, aur hafta phir bhi 60 dollar neeche."
+  },
+  {
+   "theme": "light",
+   "head": "SIZE > *WIN RATE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "TRADER B, WAHI HAFTA",
+     "rows": [
+      [
+       "4 JEET x $30",
+       "+$120",
+       "up"
+      ],
+      [
+       "6 LOSS x $10",
+       "-$60",
+       "down"
+      ],
+      [
+       "SIRF 40% JEET",
+       "+$60",
+       "up"
+      ]
+     ]
+    }
+   ],
+   "vo": "अब ट्रेडर बी को देखो। दस में से सिर्फ़ चार जीत, पर हर जीत तीस डॉलर की, और हर लॉस स्टॉप से दस पर रुक गया। चालीस परसेंट जीत, और फिर भी साठ डॉलर ऊपर।",
+   "cap": "Ab trader B ko dekho. 10 mein se sirf 4 jeet, par har jeet 30 dollar ki, aur har loss stop se 10 par ruk gaya. 40 percent jeet, aur phir bhi 60 dollar upar."
+  },
+  {
+   "theme": "light",
+   "head": "KAHAN *FAIL*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "BADI JEET KE LIYE",
+     "rows": [
+      [
+       "SABR",
+       "HOLD KARNA"
+      ],
+      [
+       "HIMMAT",
+       "LOSS STREAK"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "ये कहाँ फेल होता है: बड़ी जीत के लिए होल्ड करने का सब्र चाहिए, और कम विन रेट मतलब कभी कभी लगातार लॉस। अगर वो नहीं झेल सकते, तो प्लान टूट जाएगा।",
+   "cap": "Ye kahan fail hota hai: badi jeet ke liye hold karne ka sabr chahiye, aur kam win rate matlab kabhi kabhi lagaataar loss. Agar wo nahi jhel sakte, toh plan toot jaayega."
+  },
+  {
+   "theme": "light",
+   "head": "APNA *EDGE* CHECK",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "WIN RATE KAAFI NAHI",
+     "items": [
+      "Average jeet: e.g. $10",
+      "Average loss: e.g. $150",
+      "Loss jeet ka 15x? Khatra",
+      "Har trade par stop"
+     ]
+    }
+   ],
+   "vo": "तो अमन के नंबर से ये चेक करो। पहला, अपनी एवरेज जीत निकालो, दस डॉलर। दूसरा, अपना एवरेज लॉस निकालो, एक सौ पचास। तीसरा, अगर एक लॉस आपकी जीत का पंद्रह गुना है, तो हाई विन रेट भी नहीं बचाएगा। और हर ट्रेड पर स्टॉप लगाओ।",
+   "hold": 1.0,
+   "cap": "Toh Aman ke number se ye check karo. Pehla, apni average jeet nikaalo, 10 dollar. Doosra, apna average loss nikaalo, 150. Teesra, agar ek loss aapki jeet ka 15 guna hai, toh high win rate bhi nahi bachayega. Aur har trade par stop lagao."
+  },
+  {
+   "theme": "light",
+   "head": "SURVIVAL KIT *PART 2*",
+   "show": [
+    {
+     "type": "series",
+     "part": 2,
+     "of": 6,
+     "label": "SAVE KARO, PART 3 KE LIYE FOLLOW"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "इसे सेव करो, और उस दोस्त को भेजो जो अपने विन रेट की शेखी मारता है। अगले के लिए फॉलो करो।",
+   "hold": 0.8,
+   "cap": "Ise save karo, aur us dost ko bhejo jo apne win rate ki shekhi maarta hai. Agle ke liye follow karo."
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "foot": "Example numbers. Zyada tar brokers: 0.01 lot = $1 har $1.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "गोल्ड सिर्फ़ दस डॉलर हिला, और अमन के तीन सौ डॉलर चले गए। उसने तीन नंबर चेक नहीं किए, जिनमें बस दस सेकंड लगते हैं। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "hook": {
+    "style": "slab",
+    "pill": "GOLD $10 HILA",
+    "big": "-$300",
+    "line1": "AMAN NE 3 NUMBER SKIP KIYE",
+    "line2": "HAR TRADE SE PEHLE CHECK KARO",
+    "dots": 3,
+    "at": {
+     "pill": "गोल्ड",
+     "big": "तीन",
+     "line1": "चेक",
+     "line2": "सेकंड"
+    }
+   },
+   "hold": 0.3,
+   "cap": "Gold sirf 10 dollar hila, aur Aman ke 300 dollar chale gaye. Usne 3 number check nahi kiye, jinmein bas 10 second lagte hain. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+  },
+  {
+   "theme": "light",
+   "head": "NUMBER 1: *STOP*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "EXAMPLE TRADE",
+     "rows": [
+      [
+       "AMAN NE KHAREEDA",
+       "$4,000"
+      ],
+      [
+       "STOP LOSS",
+       "$3,990"
+      ],
+      [
+       "STOP KI DOORI",
+       "$10"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "पहला नंबर है स्टॉप की दूरी। स्टॉप लॉस एक ऑटोमैटिक एग्ज़िट है, और दूरी मतलब वो आपकी एंट्री से कितना दूर है। अमन ने चार हज़ार पर खरीदा, स्टॉप तीन हज़ार नौ सौ नब्बे पर। यानी दस डॉलर।",
+   "cap": "Pehla number hai stop ki doori. Stop loss ek automatic exit hai, aur doori matlab wo aapki entry se kitna door hai. Aman ne 4,000 par khareeda, stop 3,990 par. Yaani 10 dollar."
+  },
+  {
+   "theme": "light",
+   "head": "NUMBER 2: *AAPKA LOT*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "GOLD KE HAR $1 PAR",
+     "rows": [
+      [
+       "0.01 LOT",
+       "$1"
+      ],
+      [
+       "0.1 LOT",
+       "$10"
+      ],
+      [
+       "0.3 LOT (AMAN)",
+       "$30",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "दूसरा नंबर है, गोल्ड के हर एक डॉलर हिलने पर आपका लॉट कितना देता है। लॉट मतलब आप कितना गोल्ड पकड़े हो। पॉइंट ज़ीरो वन लॉट एक डॉलर देता है, पॉइंट वन दस। अमन ने पॉइंट थ्री लॉट लगाया, यानी तीस डॉलर।",
+   "cap": "Doosra number hai, gold ke har 1 dollar hilne par aapka lot kitna deta hai. Lot matlab aap kitna gold pakde ho. 0.01 lot 1 dollar deta hai, 0.1 lot 10. Aman ne 0.3 lot lagaya, yaani 30 dollar."
+  },
+  {
+   "theme": "light",
+   "head": "NUMBER 3: *RISK*",
+   "accent": "red",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "STOP $10",
+      "x $30 HAR $1",
+      "= $300 RISK"
+     ],
+     "col": "red"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "vo": "तीसरा नंबर है आपका रिस्क। बस पहले दो नंबर को गुणा करो। दस डॉलर का स्टॉप, गुणा तीस डॉलर हर डॉलर पर। तीन सौ डॉलर, अगर स्टॉप हिट हुआ तो गए।",
+   "cap": "Teesra number hai aapka risk. Bas pehle do number ko guna karo. 10 dollar ka stop, guna 30 dollar har dollar par. 300 dollar, agar stop hit hua toh gaye."
+  },
+  {
+   "theme": "light",
+   "head": "BAHUT *BADA*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AMAN KA $1,000 ACCOUNT",
+     "rows": [
+      [
+       "SAMAJHDAAR RISK (1%)",
+       "$10",
+       "up"
+      ],
+      [
+       "USKA RISK",
+       "$300",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "अमन का पूरा अकाउंट एक हज़ार डॉलर का था। समझदार ट्रेडर एक ट्रेड पर लगभग एक परसेंट रिस्क लेता है, यानी दस डॉलर। अमन ने एक ट्रेड पर उसका तीस गुना रिस्क ले लिया।",
+   "cap": "Aman ka poora account 1,000 dollar ka tha. Samajhdaar trader ek trade par lagbhag 1 percent risk leta hai, yaani 10 dollar. Aman ne ek trade par uska 30 guna risk le liya."
+  },
+  {
+   "theme": "light",
+   "head": "*ILAAJ*",
+   "accent": "green",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "RISK $10",
+      "/ STOP $10",
+      "= $1 HAR $1 = 0.01 LOT"
+     ],
+     "col": "green"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "proud",
+     "at": 0.1
+    }
+   ],
+   "vo": "इसका इलाज है, उल्टा हिसाब लगाओ। उसे दस डॉलर रिस्क करना है, और स्टॉप दस डॉलर दूर है। दस भाग दस, यानी एक डॉलर हर डॉलर पर, और वो है पॉइंट ज़ीरो वन लॉट।",
+   "cap": "Iska ilaaj hai, ulta hisaab lagao. Use 10 dollar risk karna hai, aur stop 10 dollar door hai. 10 bhaag 10, yaani 1 dollar har dollar par, aur wo hai 0.01 lot."
+  },
+  {
+   "theme": "light",
+   "head": "KAHAN *FAIL*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "STOP SLIP HO SAKTA HAI",
+     "rows": [
+      [
+       "NEWS SPIKE",
+       "BURA EXIT",
+       "down"
+      ],
+      [
+       "MONDAY GAP",
+       "BURA EXIT",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "ये कहाँ फेल होता है: तेज़ न्यूज़ स्पाइक में, या जब सोमवार को गोल्ड गैप के साथ खुलता है, आपका स्टॉप बुरे प्राइस पर बंद हो सकता है। तो ये नंबर आपका प्लान हैं, गारंटी नहीं।",
+   "cap": "Ye kahan fail hota hai: tez news spike mein, ya jab Monday ko gold gap ke saath khulta hai, aapka stop bure price par band ho sakta hai. Toh ye number aapka plan hain, guarantee nahi."
+  },
+  {
+   "theme": "light",
+   "head": "CLICK SE *PEHLE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "3 NUMBER, HAR TRADE",
+     "items": [
+      "1. Stop ki doori: e.g. $10",
+      "2. Lot har $1 par: e.g. $1",
+      "3. Risk: $10 x $1 = $10",
+      "1% se zyada? Lot chhota karo"
+     ]
+    }
+   ],
+   "vo": "तो ये रही आपकी चीट शीट। पहला, स्टॉप की दूरी, अमन के लिए दस डॉलर। दूसरा, आपका लॉट हर डॉलर पर कितना देता है, पॉइंट ज़ीरो वन लॉट पर एक डॉलर। तीसरा, दोनों को गुणा करो, दस डॉलर रिस्क। और अगर ये अकाउंट के एक परसेंट से ज़्यादा है, तो लॉट छोटा करो।",
+   "hold": 1.0,
+   "cap": "Toh ye rahi aapki cheat sheet. Pehla, stop ki doori, Aman ke liye 10 dollar. Doosra, aapka lot har dollar par kitna deta hai, 0.01 lot par 1 dollar. Teesra, dono ko guna karo, 10 dollar risk. Aur agar ye account ke 1 percent se zyada hai, toh lot chhota karo."
+  },
+  {
+   "theme": "light",
+   "head": "SURVIVAL KIT *PART 1*",
+   "show": [
+    {
+     "type": "series",
+     "part": 1,
+     "of": 6,
+     "label": "SAVE KARO, PART 2 KE LIYE FOLLOW"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "इसे सेव करो, और उस दोस्त को भेजो जो बिना स्टॉप के ट्रेड करता है। अगले के लिए फॉलो करो।",
+   "hold": 0.8,
+   "cap": "Ise save karo, aur us dost ko bhejo jo bina stop ke trade karta hai. Agle ke liye follow karo."
+  }
+ ]
+}

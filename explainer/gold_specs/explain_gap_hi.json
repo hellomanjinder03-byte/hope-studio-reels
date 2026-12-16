@@ -1,0 +1,288 @@
+{
+ "path": [
+  {
+   "start": 4004.5
+  },
+  {
+   "n": 6,
+   "to": 4000,
+   "name": "fri",
+   "noise": 0.9
+  },
+  {
+   "gap": 3986.2
+  },
+  {
+   "n": 1,
+   "to": 3985,
+   "name": "mon",
+   "noise": 0.05
+  },
+  {
+   "n": 4,
+   "to": 3988,
+   "name": "end",
+   "noise": 0.8
+  }
+ ],
+ "seed": 9,
+ "format": "explain",
+ "lang": "hi",
+ "foot": "Example prices, live data nahi.",
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [],
+   "vo": "अमन ने पाँच डॉलर का लॉस प्लान किया था, और गए पंद्रह। सोमवार सुबह गोल्ड उसके स्टॉप के ऊपर से कूद गया। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "hook": {
+    "style": "terminal",
+    "tag": "LIVE  ·  MONDAY OPEN",
+    "lines": [
+     [
+      "FRIDAY CLOSE   4,000",
+      "white"
+     ],
+     [
+      "AMAN KA STOP   3,995",
+      "gold"
+     ],
+     [
+      "MONDAY OPEN   3,985",
+      "red"
+     ]
+    ],
+    "big": "GAP",
+    "big_col": "red",
+    "sub": "Plan $5 loss. Asli loss $15.",
+    "at": {
+     "line0": "प्लान",
+     "line1": "पाँच",
+     "line2": "पंद्रह",
+     "big": "कूद"
+    }
+   },
+   "hold": 0.3,
+   "cap": "Aman ne 5 dollar ka loss plan kiya tha, aur gaye 15. Monday subah gold uske stop ke upar se kood gaya. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+  },
+  {
+   "theme": "light",
+   "head": "*GAP* KYA HAI?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "GOLD KA HAFTA",
+     "rows": [
+      [
+       "FRIDAY RAAT",
+       "BAND"
+      ],
+      [
+       "WEEKEND",
+       "TRADING NAHI"
+      ],
+      [
+       "MONDAY",
+       "PHIR KHULA"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "think",
+     "expr": "confused",
+     "at": 0.1
+    }
+   ],
+   "vo": "गोल्ड शुक्रवार रात को ट्रेडिंग बंद करता है, और सोमवार को फिर खुलता है। गैप मतलब जब सोमवार का ओपन शुक्रवार के क्लोज़ से अलग प्राइस पर हो, और बीच में कोई ट्रेड ना हुआ हो।",
+   "cap": "Gold Friday raat ko trading band karta hai, aur Monday ko phir khulta hai. Gap matlab jab Monday ka open Friday ke close se alag price par ho, aur beech mein koi trade na hua ho."
+  },
+  {
+   "theme": "light",
+   "head": "MONDAY *JUMP*",
+   "show": [
+    {
+     "type": "chart",
+     "draw": "mon",
+     "levels": [
+      {
+       "at": 3995,
+       "label": "STOP 3,995",
+       "col": "red"
+      }
+     ],
+     "measure": {
+      "from": "fri",
+      "to": "mon",
+      "text": "-$15.00",
+      "col": "red"
+     }
+    }
+   ],
+   "vo": "ये रहा अमन का ट्रेड। गोल्ड शुक्रवार को चार हज़ार पर बंद हुआ। उसका स्टॉप लॉस, यानी ऑटोमैटिक एग्ज़िट, पाँच डॉलर नीचे था। सोमवार को गोल्ड सीधा तीन हज़ार नौ सौ पचासी पर खुला।",
+   "cap": "Ye raha Aman ka trade. Gold Friday ko 4,000 par band hua. Uska stop loss, yaani automatic exit, 5 dollar neeche tha. Monday ko gold seedha 3,985 par khula."
+  },
+  {
+   "theme": "light",
+   "head": "STOP *SLIP* KYUN?",
+   "show": [
+    {
+     "type": "cards",
+     "title": "STOP ORDER HAI, DEEWAR NAHI",
+     "rows": [
+      [
+       "STOP",
+       "3,995"
+      ],
+      [
+       "MONDAY PEHLA PRICE",
+       "3,985"
+      ],
+      [
+       "AMAN KA EXIT",
+       "3,985",
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "shocked",
+     "at": 0.1
+    }
+   ],
+   "vo": "क्यों? स्टॉप लॉस एक ऑर्डर है, दीवार नहीं। वो आपका ट्रेड पहले मिलने वाले प्राइस पर बंद करता है। सोमवार को वो पहला प्राइस पहले से दस डॉलर नीचे था।",
+   "cap": "Kyun? Stop loss ek order hai, deewar nahi. Wo aapka trade pehle milne waale price par band karta hai. Monday ko wo pehla price pehle se 10 dollar neeche tha."
+  },
+  {
+   "theme": "light",
+   "head": "GOLD MEIN *GAP* KYUN?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "WEEKEND PAR",
+     "rows": [
+      [
+       "NEWS",
+       "AATI RAHTI HAI"
+      ],
+      [
+       "TRADERS",
+       "TRADE NAHI"
+      ],
+      [
+       "MONDAY",
+       "PRICE KOODTA"
+      ]
+     ]
+    }
+   ],
+   "vo": "और गोल्ड में गैप आता ही क्यों है? वीकेंड पर न्यूज़ आती रहती है, पर कोई ट्रेड नहीं कर सकता। तो सोमवार को प्राइस सीधा वहाँ कूदता है, जहाँ अब बायर्स और सेलर्स सहमत हैं।",
+   "cap": "Aur gold mein gap aata hi kyun hai? Weekend par news aati rehti hai, par koi trade nahi kar sakta. Toh Monday ko price seedha wahan koodta hai, jahan ab buyers aur sellers sehmat hain."
+  },
+  {
+   "theme": "light",
+   "head": "AMAN KA *ASLI* LOSS",
+   "show": [
+    {
+     "type": "equation",
+     "parts": [
+      "PLAN: $5",
+      "GAP: $10 AUR",
+      "= -$15 LOSS"
+     ],
+     "col": "red"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "shrug",
+     "expr": "worried",
+     "at": 0.1
+    }
+   ],
+   "vo": "पॉइंट ज़ीरो वन लॉट पर, यानी एक डॉलर हर डॉलर पर, अमन ने पाँच डॉलर का लॉस प्लान किया था। गैप ने दस और जोड़ दिए। असली लॉस पंद्रह, उसके प्लान का तीन गुना।",
+   "cap": "0.01 lot par, yaani 1 dollar har dollar par, Aman ne 5 dollar ka loss plan kiya tha. Gap ne 10 aur jod diye. Asli loss 15, uske plan ka 3 guna."
+  },
+  {
+   "theme": "light",
+   "head": "SACH *KAHEIN* TOH",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "cards",
+     "title": "ZYADA TAR MONDAY",
+     "rows": [
+      [
+       "NORMAL WEEKEND",
+       "CHHOTA GAP",
+       "up"
+      ],
+      [
+       "BADI NEWS",
+       "BADA GAP",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "vo": "सच कहें तो, ज़्यादातर सोमवार शुक्रवार के प्राइस के पास ही खुलते हैं। पर वीकेंड पर बड़ी न्यूज़ के बाद गैप बहुत बड़ा हो सकता है, और कोई स्टॉप उसे नहीं रोक सकता।",
+   "cap": "Sach kahein toh, zyada tar Monday Friday ke price ke paas hi khulte hain. Par weekend par badi news ke baad gap bahut bada ho sakta hai, aur koi stop use nahi rok sakta."
+  },
+  {
+   "theme": "light",
+   "head": "WEEKEND SE *PEHLE*",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "rules",
+     "title": "MERA WEEKEND RULE",
+     "items": [
+      "Stop gap nahi rok sakta",
+      "Hold? Chhota lot lo",
+      "3x socho: $5 plan, $15 OK?",
+      "Nahi jhel sakte? Friday band"
+     ]
+    }
+   ],
+   "vo": "तो वीकेंड का रूल ये है। पहला, याद रखो, स्टॉप गैप से नहीं बचा सकता। दूसरा, अगर वीकेंड पर होल्ड करना है, तो छोटा लॉट लो। तीसरा, ऐसे प्लान करो कि लॉस तीन गुना हो सकता है, तो पाँच डॉलर का प्लान पंद्रह झेल सके। अगर नहीं झेल सकता, तो शुक्रवार के अंत से पहले बंद करो।",
+   "hold": 1.0,
+   "cap": "Toh weekend ka rule ye hai. Pehla, yaad rakho, stop gap se nahi bacha sakta. Doosra, agar weekend par hold karna hai, toh chhota lot lo. Teesra, aise plan karo ki loss 3 guna ho sakta hai, toh 5 dollar ka plan 15 jhel sake. Agar nahi jhel sakta, toh Friday ke ant se pehle band karo."
+  },
+  {
+   "theme": "light",
+   "head": "SURVIVAL KIT *PART 3*",
+   "show": [
+    {
+     "type": "series",
+     "part": 3,
+     "of": 6,
+     "label": "SAVE KARO, PART 4 KE LIYE FOLLOW"
+    },
+    {
+     "type": "aman",
+     "x": 860,
+     "y": 1415,
+     "s": 0.38,
+     "pose": "cheer",
+     "expr": "happy",
+     "at": 0.1
+    }
+   ],
+   "vo": "इसे सेव करो, और उस दोस्त को भेजो जो पूरे वीकेंड ट्रेड होल्ड करता है। अगले के लिए फॉलो करो।",
+   "hold": 0.8,
+   "cap": "Ise save karo, aur us dost ko bhejo jo poore weekend trade hold karta hai. Agle ke liye follow karo."
+  }
+ ]
+}
