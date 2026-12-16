@@ -1,4 +1,4 @@
-> OWNER RULE 16 Dec 2026: every reel under 45 s; the save + share line moves to the END (no early save line). See QA.md.
+> OWNER RULE 16 Dec 2026: every reel 40 s or less; the save + share line moves to the END (no early save line). See QA.md.
 
 # DARK TRUTH EXPLAINED (psychology fable reels), owner approved 16 Dec 2026
 

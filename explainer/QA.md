@@ -58,3 +58,10 @@ Held for rework: crowd_squeeze (explainer/gold_held.json).
   missed."), and "..." where a breath belongs. No lists of facts read in one breath.
 * Voices use calm=True (speed 0.92, steadier, a bit more expression) and at least 0.5 s between lines.
 * Listen check: if a line sounds rushed, cut words from it and re voice; never speed it up to fit.
+
+## VALUE + 40 SECONDS (owner, 16 Dec 2026, 22:54: "deliver value plus not go over 40 seconds and do all the other things simultaneously")
+* HARD CAP: every reel on every page is 40 s or less (replaces the 45 s rule). Check the rendered length before queueing.
+* Calm pace never means thin. Cut story padding, never the lesson: every term shown on screen (HH, HL, LH, LL, any label)
+  must be said and explained in the voice. A beginner must leave with one rule they can use on a chart.
+* Script check before voicing: (1) the hook, (2) the full lesson in plain words, (3) one usable rule, (4) save + share at the end,
+  about 85 to 95 English words. If it does not fit 40 s, drop a side idea, not the core lesson.
