@@ -68,7 +68,7 @@ def text(c, s, x, y, size, col=INK, a=1.0, anton=False, anchor="c", maxw=None):
         size -= 2; font(c, size, anton=anton)
     w = c.text_extents(s)[4]
     tx = x - w / 2 if anchor == "c" else (x - w if anchor == "r" else x)
-    c.move_to(tx, y); c.set_source_rgba(*col, a); c.show_text(s)
+    c.move_to(tx, y); c.set_source_rgba(*col, a); c.show_text(s); c.new_path()
     return w
 
 
@@ -93,8 +93,9 @@ def layer(width, draw):
 
 
 def far_layer(c, width):
+    c.translate(1200, 0)
     rnd = random.Random(5)
-    x = -100
+    x = -1300
     while x < width:
         w = rnd.randint(140, 260); h = rnd.randint(380, 760)
         rr(c, x, GY - 260 - h, w, h + 300, 8)
@@ -106,8 +107,9 @@ def far_layer(c, width):
 
 
 def shop_layer(c, width):
+    c.translate(1200, 0)
     rnd = random.Random(9)
-    x = -200
+    x = -1400
     i = 0
     while x < width:
         w = rnd.randint(330, 430); h = rnd.randint(420, 560)
@@ -140,13 +142,14 @@ def shop_layer(c, width):
 
 
 def ground_layer(c, width):
-    c.rectangle(0, GY - 20, width, 70); c.set_source_rgba(0.90, 0.88, 0.84, 1); c.fill()      # sidewalk
-    for x in range(0, width, 90):
+    c.translate(1200, 0)
+    c.rectangle(-1200, GY - 20, width + 1200, 70); c.set_source_rgba(0.90, 0.88, 0.84, 1); c.fill()      # sidewalk
+    for x in range(-1200, width, 90):
         c.move_to(x, GY - 20); c.line_to(x - 30, GY + 50); c.set_source_rgba(0, 0, 0, 0.08); c.set_line_width(3); c.stroke()
-    for k, x in enumerate(range(0, width, 60)):                                               # kerb
+    for k, x in enumerate(range(-1200, width, 60)):                                           # kerb
         c.rectangle(x, GY + 50, 60, 34); c.set_source_rgba(*((0.15, 0.15, 0.17) if k % 2 else (0.98, 0.80, 0.15)), 1); c.fill()
-    c.rectangle(0, GY + 84, width, H - GY); c.set_source_rgba(0.86, 0.82, 0.74, 1); c.fill()   # road
-    for x in range(0, width, 260):
+    c.rectangle(-1200, GY + 84, width + 1200, H - GY); c.set_source_rgba(0.86, 0.82, 0.74, 1); c.fill()   # road
+    for x in range(-1200, width, 260):
         c.rectangle(x, GY + 300, 140, 14); c.set_source_rgba(1, 1, 1, 0.9); c.fill()
 
 
@@ -164,7 +167,7 @@ def sky(c, T):
 # ------------------------------------------------------------------ Aman on a scooter, name on his tee
 def scooter(c, x, y, s, T, moving):
     u = s
-    c.save()
+    c.save(); c.new_path()
     for wx in (x - 110 * u, x + 120 * u):
         c.arc(wx, y - 34 * u, 34 * u, 0, 2 * math.pi); shape(c, (0.18, 0.18, 0.22), 4 * u)
         c.arc(wx, y - 34 * u, 13 * u, 0, 2 * math.pi); shape(c, (0.85, 0.85, 0.88), 3 * u)
@@ -184,6 +187,7 @@ def scooter(c, x, y, s, T, moving):
 
 def aman(c, x, y, s, T, pose="idle", expr="happy", moving=False, name="AMAN"):
     deck = 70 * s
+    c.new_path()
     if moving or pose == "ride":
         scooter(c, x, y, s, T, moving)
     lean = -0.05 if moving else 0.0
@@ -192,15 +196,14 @@ def aman(c, x, y, s, T, pose="idle", expr="happy", moving=False, name="AMAN"):
     # name on the tee (owner: "print it on his t-shirt")
     u = s * 0.92
     top = -330 * u + math.sin(T * 2.2) * 4 * u
-    rr(c, -40 * u, top + 30 * u, 80 * u, 86 * u, 8 * u); c.set_source_rgba(0.94, 0.93, 0.91, 1); c.fill()
-    font(c, 26 * u)
-    text(c, name, 0, top + 82 * u, 26 * u, (0.80, 0.58, 0.12))
+    rr(c, -62 * u, top + 26 * u, 124 * u, 96 * u, 10 * u); c.set_source_rgba(0.96, 0.95, 0.92, 1); c.fill()
+    text(c, name, 0, top + 90 * u, 44 * u, (0.78, 0.55, 0.08))
     c.restore()
 
 
 # ------------------------------------------------------------------ stations
 def ball(c, x, y, r=24, a=1.0):
-    c.arc(x, y, r, 0, 2 * math.pi); shape(c, GOLD, 4, a)
+    c.new_path(); c.arc(x, y, r, 0, 2 * math.pi); shape(c, GOLD, 4, a)
     c.arc(x - r * 0.3, y - r * 0.35, r * 0.28, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 0.6 * a); c.fill()
 
 
@@ -301,7 +304,7 @@ def st_board(c, cx, f, T, P, L, ws):
 def st_stairs(c, cx, f, T, P, L, ws):
     """a staircase building; a gold price ball bounces along it, tags pop on the spoken words"""
     up = P.get("dir", "up") == "up"
-    n = 4; sw, sh = 130, 95
+    n = 4; sw, sh = 150, 110
     k = ease(seg(f, 0.0, 0.18))
     x0 = cx - n * sw / 2
     base = GY - 20
@@ -340,8 +343,8 @@ def st_stairs(c, cx, f, T, P, L, ws):
             if idx == 0:
                 continue
             kk = eob(seg(f, 0.15 + 0.7 * idx / (len(pts) - 1), 0.15 + 0.7 * idx / (len(pts) - 1) + 0.05))
-            tag(c, lab, p[0], p[1] + (-52 if peak else 40), kk, col=(GREEN if up else RED) if peak else (1, 1, 1),
-                fg=(1, 1, 1) if peak else INK, size=24)
+            tag(c, lab, p[0], p[1] + (-56 if peak else 44), kk, col=(GREEN if up else RED) if peak else (1, 1, 1),
+                fg=(1, 1, 1) if peak else INK, size=30)
 
 
 def st_range(c, cx, f, T, P, L, ws):
@@ -383,7 +386,7 @@ def st_kiosk(c, cx, f, T, P, L, ws):
         rr(c, x0 + 26, y, 588, 76, 14); shape(c, (1, 1, 1), 4)
         c.arc(x0 + 70, y + 38, 24, 0, 2 * math.pi); shape(c, GOLD, 3)
         text(c, str(i + 1), x0 + 70, y + 48, 28)
-        text(c, item["t"], x0 + 106, y + 48, 30, anchor="l", maxw=490)
+        text(c, item["t"], x0 + 106, y + 50, 34, anchor="l", maxw=490)
         c.restore()
 
 
@@ -468,10 +471,10 @@ def render(ep_id, lang, out, still=None):
         ride = ease(seg(tl, 0.0, 1.1)) if sx[b] != prev else 1.0
         ax = prev + (sx[b] - prev) * ride
         moving = 0.02 < ride < 0.98
-        camx = ax + 300 + 40 * math.sin(T * 0.35)   # the camera never stops: a slow sway on top of the ride
+        camx = ax + 320 + 40 * math.sin(T * 0.35)   # the camera never stops: a slow sway on top of the ride
         sky(c, T)
         for surf_l, par in ((FAR, 0.3), (SHOP, 0.6), (GROUND, 1.0)):
-            c.save(); c.set_source_surface(surf_l, -(camx * par) + 540 - 1200 * (par != 1.0) + 1200, 0)
+            c.save(); c.set_source_surface(surf_l, -1200 - camx * par + 540, 0)
             c.paint(); c.restore()
 
         def wsec(word, default):
@@ -483,17 +486,17 @@ def render(ep_id, lang, out, still=None):
             return default
         c.save(); c.translate(540 - camx + 1200 - 1200, 0)
         st = STATIONS[bt["st"]]
-        st(c, sx[b] + 360 + bt.get("dx", 0), f, T, bt.get("p", {}) | L.get("p", {}).get(str(b), {}), L, wsec)
+        st(c, sx[b] + 340 + bt.get("dx", 0), f, T, bt.get("p", {}) | L.get("p", {}).get(str(b), {}), L, wsec)
         for sg in bt.get("signs", []):
             on = sg.get("on"); on = on.get(lang) if isinstance(on, dict) else on
             kk = eob(seg(f, wsec(on, sg.get("at", 0.3)), wsec(on, sg.get("at", 0.3)) + 0.06))
             txt_ = L.get("signs", {}).get(sg["id"], sg["id"])
-            sign(c, sx[b] + 360 + sg["x"], GY - 20 - sg.get("h", 120) - 120 + 120, txt_, kk, col=sg.get("col", (1, 1, 1)),
+            sign(c, sx[b] + 340 + sg["x"], GY - 20 - sg.get("h", 120) - 120 + 120, txt_, kk, col=sg.get("col", (1, 1, 1)),
                  fg=sg.get("fg", INK), size=sg.get("size", 32))
         pose = bt.get("pose", "idle")
         if moving:
             pose = "idle"
-        aman(c, ax - 20, GY + 20, 0.62, T, pose=pose, expr=bt.get("expr", "happy"), moving=moving or True)
+        aman(c, ax - 20, GY + 20, 0.72, T, pose=pose, expr=bt.get("expr", "happy"), moving=moving or True)
         c.restore()
         # payoff hook headline on frame 1 (owner rule), held through the save beat
         if b <= 1 and L.get("hook"):
@@ -520,7 +523,7 @@ def render(ep_id, lang, out, still=None):
             x = 540 - tw / 2
             for i, (t0, w) in enumerate(chunk):
                 ww = c.text_extents(w + " ")[4]
-                c.move_to(x, y); c.set_source_rgba(*((0.85, 0.52, 0.05) if s0 + i == cur else INK), 1); c.show_text(w)
+                c.move_to(x, y); c.set_source_rgba(*((0.85, 0.52, 0.05) if s0 + i == cur else INK), 1); c.show_text(w); c.new_path()
                 x += ww
         # handle + series badge
         text(c, L.get("handle", ""), 540, 1385, 24, (0.35, 0.33, 0.38), 0.8)
