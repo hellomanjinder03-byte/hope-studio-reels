@@ -44,6 +44,12 @@ POSES = {
     "point":  dict(torso=-88, head=-5, uaL=100, foL=95, uaR=-20, foR=-25, thL=100, shL=90, thR=80, shR=90),
     "run1":   dict(torso=-75, head=0, uaL=40, foL=-20, uaR=150, foR=110, thL=40, shL=110, thR=130, shR=150),
     "run2":   dict(torso=-75, head=0, uaL=150, foL=110, uaR=40, foR=-20, thL=130, shL=150, thR=40, shR=110),
+    "panic":  dict(torso=-90, head=-15, uaL=-150, foL=40, uaR=-30, foR=140, thL=100, shL=90, thR=80, shR=90),
+    "jump":   dict(torso=-90, head=-15, uaL=-110, foL=-100, uaR=-70, foR=-80, thL=60, shL=120, thR=120, shR=60),
+    "crouch": dict(torso=-70, head=10, uaL=60, foL=20, uaR=30, foR=0, thL=10, shL=120, thR=-10, shR=110),
+    "walk1":  dict(torso=-88, head=0, uaL=60, foL=80, uaR=120, foR=100, thL=60, shL=95, thR=115, shR=110),
+    "walk2":  dict(torso=-88, head=0, uaL=120, foL=100, uaR=60, foR=80, thL=115, shL=110, thR=60, shR=95),
+    "ticket": dict(torso=-90, head=-5, uaL=105, foL=95, uaR=-40, foR=-75, thL=98, shL=92, thR=82, shR=88),
     "shrug":  dict(torso=-90, head=15, uaL=160, foL=-120, uaR=20, foR=-60, thL=98, shL=92, thR=82, shR=88),
 }
 
@@ -53,14 +59,18 @@ def blend(p1, p2, t):
     return {k: lerp(a[k], b[k], t) for k in a}
 
 
+def walk_pose(phase):
+    return blend("walk1", "walk2", 0.5 + 0.5 * math.sin(phase))
+
+
 def run_pose(phase):
     return blend("run1", "run2", 0.5 + 0.5 * math.sin(phase))
 
 
 class Fig:
-    def __init__(self, x, y, s=1.0, jacket=RED, face=1, hero=False, mood="calm", alpha=1.0):
+    def __init__(self, x, y, s=1.0, jacket=RED, face=1, hero=False, mood="calm", alpha=1.0, rot=0.0, ticket=False):
         self.x, self.y, self.s, self.jacket, self.face = x, y, s, jacket, face
-        self.hero, self.mood, self.alpha = hero, mood, alpha
+        self.hero, self.mood, self.alpha, self.rot, self.ticket = hero, mood, alpha, rot, ticket
 
 
 def _pt(x, y, ang, ln, face):
@@ -84,10 +94,15 @@ def _line(c, pts, w, col, alpha=1.0):
 def draw_fig(c, f, pose, glow=0.0):
     """f.x, f.y = point between the feet (ground). Drawn twice: a soft white rim, then the figure."""
     global _RIM
+    c.save()
+    if f.rot:
+        cy = f.y - 160 * f.s
+        c.translate(f.x, cy); c.rotate(math.radians(f.rot)); c.translate(-f.x, -cy)
     _RIM = True
     _draw_fig(c, f, pose, 0.0)
     _RIM = False
     _draw_fig(c, f, pose, glow)
+    c.restore()
 
 
 _RIM = False
@@ -145,6 +160,14 @@ def _draw_fig(c, f, pose, glow=0.0):
     e = _pt(*sh, pose["uaR"], UA, fc); hnd = _pt(*e, pose["foR"], FO, fc)
     _line(c, [sh, e], lw * 1.9, f.jacket if not f.hero else INK, A)
     _line(c, [e, hnd], lw, INK, A)
+    if f.ticket and not _RIM:  # a red sell order slip in the hand
+        c.save(); c.translate(*hnd); c.rotate(math.radians(-12 * fc))
+        c.set_source_rgba(1, 1, 1, A); _rr(c, -14 * s, -40 * s, 30 * s, 36 * s, 4 * s); c.fill()
+        c.set_source_rgba(*RED, A); c.rectangle(-14 * s, -40 * s, 30 * s, 10 * s); c.fill()
+        c.set_source_rgba(0.6, 0.6, 0.65, A)
+        for k in range(2):
+            c.rectangle(-9 * s, (-24 + k * 8) * s, 20 * s, 3 * s); c.fill()
+        c.restore()
     # head
     hc = _pt(*neck, pose["torso"] + pose["head"] * fc, HR * 0.95, fc)
     if f.hero:
@@ -265,7 +288,7 @@ class Strip:
         return self.y1 - (p - self.lo) / (self.hi - self.lo) * (self.y1 - self.y0)
 
     def draw(self, c, k, alpha=1.0):
-        c.set_source_rgba(0.04, 0.05, 0.08, 0.85 * alpha); c.rectangle(self.x0 - 14, 0, W - self.x0 + 14, H); c.fill()
+        c.set_source_rgba(0.04, 0.05, 0.08, alpha); c.rectangle(self.x0 - 14, 0, W - self.x0 + 14, H); c.fill()
         c.set_source_rgba(1, 1, 1, 0.08 * alpha); c.set_line_width(2)
         c.move_to(self.x0 - 14, 0); c.line_to(self.x0 - 14, H); c.stroke()
         n = len(self.c)
