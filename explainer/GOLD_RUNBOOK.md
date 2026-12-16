@@ -1,4 +1,4 @@
-> OWNER RULE 16 Dec 2026: every reel 40 s or less; the save + share line moves to the END (no early save line). See QA.md.
+> OWNER RULE 16 Dec 2026: every reel 45 s or less (lessons 35 to 40 s); the save + share line moves to the END (no early save line). See QA.md.
 > REWORK FIRST (owner, 16 Dec 22:05): every studio run, BEFORE making new reels, takes the next 3 unposted reels in
 > gold_queue.json that are over 45 s or still have the early save line (made before 16 Dec 22:00: stop_sweep,
 > buy_or_sell_01, roadmap, explain_spread, explain_twoloss, explain_3numbers, explain_winrate, explain_gap,

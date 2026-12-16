@@ -1,6 +1,6 @@
 > OWNER RULE 16 Dec 22:54: every reel 45 s or less (lessons aim 35 to 40 s, stories may use 45) AND full value (every on screen term explained). See QA.md "VALUE + LENGTH".
 
-> OWNER RULE 16 Dec 2026: every reel 40 s or less; the save + share line moves to the END (no early save line). See QA.md.
+> OWNER RULE 16 Dec 2026: every reel 45 s or less (lessons 35 to 40 s); the save + share line moves to the END (no early save line). See QA.md.
 
 # World Decoded topic plan (agreed 15 Dec 2026)
 

@@ -1,4 +1,4 @@
-> OWNER RULE 16 Dec 2026: every reel 40 s or less; the save + share line moves to the END (no early save line). See QA.md.
+> OWNER RULE 16 Dec 2026: every reel 45 s or less (lessons 35 to 40 s); the save + share line moves to the END (no early save line). See QA.md.
 
 # "Gold from Zero: 30 Days with Aman" (story series, both gold pages)
 
