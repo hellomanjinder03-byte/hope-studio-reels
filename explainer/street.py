@@ -185,6 +185,28 @@ def scooter(c, x, y, s, T, moving):
     c.restore()
 
 
+def react(c, x, y, kind, k, T):
+    """little reaction pops above Aman's head: ? ! sweat spark"""
+    if k <= 0.01:
+        return
+    c.save(); c.translate(x, y - 20 * math.sin(min(1, k) * math.pi / 2)); c.scale(k, k)
+    if kind in ("?", "!"):
+        c.arc(0, 0, 40, 0, 2 * math.pi); shape(c, (1, 1, 1) if kind == "?" else (0.98, 0.80, 0.15), 4)
+        text(c, kind, 0, 20, 56, INK, anton=True)
+    elif kind == "sweat":
+        for dx, s_ in ((0, 1.0), (34, 0.7)):
+            c.move_to(dx, -30 * s_); c.curve_to(dx - 18 * s_, 0, dx - 10 * s_, 20 * s_, dx, 20 * s_)
+            c.curve_to(dx + 10 * s_, 20 * s_, dx + 18 * s_, 0, dx, -30 * s_)
+            shape(c, (0.55, 0.82, 1.0), 3)
+    elif kind == "spark":
+        for k2 in range(4):
+            a_ = k2 * math.pi / 2 + T * 2
+            c.save(); c.rotate(a_); c.translate(46, 0)
+            c.move_to(0, -14); c.line_to(5, 0); c.line_to(0, 14); c.line_to(-5, 0); c.close_path()
+            shape(c, GOLD, 2.5); c.restore()
+    c.restore()
+
+
 def aman(c, x, y, s, T, pose="idle", expr="happy", moving=False, name="AMAN"):
     deck = 70 * s
     c.new_path()
@@ -274,7 +296,7 @@ def candles_from(path, seed=1):
 def st_board(c, cx, f, T, P, L, ws):
     """billboard on legs with a chart drawing itself"""
     k = eob(seg(f, 0.0, 0.15))
-    bw, bh = 620, 430
+    bw, bh = 580, 420
     x0, y0 = cx - bw / 2, GY - 120 - bh
     c.save(); c.translate(cx, GY - 20); c.scale(k, k); c.translate(-cx, -(GY - 20))
     for lx in (x0 + 90, x0 + bw - 90):
@@ -304,7 +326,7 @@ def st_board(c, cx, f, T, P, L, ws):
 def st_stairs(c, cx, f, T, P, L, ws):
     """a staircase building; a gold price ball bounces along it, tags pop on the spoken words"""
     up = P.get("dir", "up") == "up"
-    n = 4; sw, sh = 150, 110
+    n = 4; sw, sh = 140, 110
     k = ease(seg(f, 0.0, 0.18))
     x0 = cx - n * sw / 2
     base = GY - 20
@@ -349,7 +371,7 @@ def st_stairs(c, cx, f, T, P, L, ws):
 
 def st_range(c, cx, f, T, P, L, ws):
     k = ease(seg(f, 0.0, 0.18))
-    x0, x1 = cx - 300, cx + 300
+    x0, x1 = cx - 270, cx + 270
     top, bot = GY - 520, GY - 170
     for y, lab in ((top, P["top"]), (bot, P["bot"])):
         c.rectangle(x0, y - 8, (x1 - x0) * k, 16); shape(c, (0.55, 0.45, 0.35), 3)
@@ -367,8 +389,8 @@ def st_range(c, cx, f, T, P, L, ws):
 def st_kiosk(c, cx, f, T, P, L, ws):
     k = eob(seg(f, 0.0, 0.12))
     c.save(); c.translate(cx, GY - 20); c.scale(k, k); c.translate(-cx, -(GY - 20))
-    x0 = cx - 320
-    c.rectangle(x0, GY - 360, 640, 340); shape(c, (0.97, 0.90, 0.78), 5)
+    x0 = cx - 300
+    c.rectangle(x0, GY - 360, 600, 340); shape(c, (0.97, 0.90, 0.78), 5)
     for kk in range(8):
         c.move_to(x0 - 20 + kk * 85, GY - 420); c.line_to(x0 - 20 + (kk + 1) * 85, GY - 420)
         c.line_to(x0 - 20 + (kk + 1) * 85, GY - 360); c.line_to(x0 - 20 + kk * 85, GY - 360); c.close_path()
@@ -395,7 +417,7 @@ def st_end(c, cx, f, T, P, L, ws):
     k = eob(seg(f, 0.35, 0.45))
     if k > 0.01:
         press = 1 - 0.08 * max(0.0, math.sin((f - 0.6) * 18)) * (f > 0.6) * (f < 0.75)
-        c.save(); c.translate(cx + 200, GY - 300); c.scale(k * press, k * press)
+        c.save(); c.translate(cx + 140, GY - 300); c.scale(k * press, k * press)
         font(c, 38); bw = c.text_extents(P.get("btn", "FOLLOW"))[4] + 70
         rr(c, -bw / 2, -46, bw, 92, 46); shape(c, BLUE, 4)
         text(c, P.get("btn", "FOLLOW"), 0, 14, 38, (1, 1, 1))
@@ -473,6 +495,18 @@ def render(ep_id, lang, out, still=None):
         ax = prev + (sx[b] - prev) * ride
         moving = 0.02 < ride < 0.98
         camx = ax + 320 + 40 * math.sin(T * 0.35)   # the camera never stops: a slow sway on top of the ride
+        # CLOSE-UP CAMERA (owner, 16 Dec: "Aman can be better", bigger and more acting): at the big moments the
+        # shot opens tight on Aman's face, holds, then pulls back to the station.
+        zc = 1.0
+        if "close" in bt:
+            t0 = bt["close"] * D
+            q = ease(seg(tl, t0 + 0.65, t0 + 1.35)) if tl >= t0 else 1.0
+            zc = 1.0 + 1.1 * (1 - q) if tl >= t0 else 1.0
+        hx, hy = (ax - 20) - camx + 540 + 25, GY + 20 - 0.95 * 470
+        c.save()
+        if zc > 1.001:
+            k_ = (zc - 1) / 1.1
+            c.translate(540, 900); c.scale(zc, zc); c.translate(-(540 + (hx - 540) * k_), -(900 + (hy - 900) * k_))
         sky(c, T)
         for surf_l, par in ((FAR, 0.3), (SHOP, 0.6), (GROUND, 1.0)):
             c.save(); c.set_source_surface(surf_l, -1200 - camx * par + 540, 0)
@@ -493,30 +527,38 @@ def render(ep_id, lang, out, still=None):
             c.set_source_rgba(0.97, 0.96, 0.93, 0.55 * fk); c.paint()
         c.save(); c.translate(540 - camx, 0)
         if fk > 0:
-            px = sx[b] + 340 + bt.get("dx", 0)
-            rr(c, px - 370, GY - 705, 740, 690, 28)
+            px = sx[b] + 400 + bt.get("dx", 0)
+            rr(c, px - 330, GY - 705, 660, 690, 28)
             c.set_source_rgba(0.995, 0.99, 0.975, 0.97 * fk); c.fill_preserve()
             c.set_source_rgba(*INK, 0.85 * fk); c.set_line_width(5); c.stroke()
             # faint grid like the chart board, so it reads as a teaching board
-            c.save(); rr(c, px - 366, GY - 701, 732, 682, 26); c.clip()
-            for gx in range(int(px - 360), int(px + 370), 60):
+            c.save(); rr(c, px - 326, GY - 701, 652, 682, 26); c.clip()
+            for gx in range(int(px - 320), int(px + 330), 60):
                 c.move_to(gx, GY - 760); c.line_to(gx, GY - 15)
             for gy in range(int(GY - 760), int(GY - 15), 60):
-                c.move_to(px - 370, gy); c.line_to(px + 370, gy)
+                c.move_to(px - 330, gy); c.line_to(px + 330, gy)
             c.set_source_rgba(0.2, 0.3, 0.5, 0.07 * fk); c.set_line_width(2); c.stroke(); c.restore()
         st = STATIONS[bt["st"]]
-        st(c, sx[b] + 340 + bt.get("dx", 0), f, T, bt.get("p", {}) | L.get("p", {}).get(str(b), {}), L, wsec)
+        st(c, sx[b] + 400 + bt.get("dx", 0), f, T, bt.get("p", {}) | L.get("p", {}).get(str(b), {}), L, wsec)
         for sg in bt.get("signs", []):
             on = sg.get("on"); on = on.get(lang) if isinstance(on, dict) else on
             kk = eob(seg(f, wsec(on, sg.get("at", 0.3)), wsec(on, sg.get("at", 0.3)) + 0.06))
             txt_ = L.get("signs", {}).get(sg["id"], sg["id"])
-            sign(c, sx[b] + 340 + sg["x"], GY - 20 - sg.get("h", 120) - 120 + 120, txt_, kk, col=sg.get("col", (1, 1, 1)),
+            sign(c, sx[b] + 400 + sg["x"], GY - 20 - sg.get("h", 120) - 120 + 120, txt_, kk, col=sg.get("col", (1, 1, 1)),
                  fg=sg.get("fg", INK), size=sg.get("size", 32))
-        pose = bt.get("pose", "idle")
+        pose, expr = bt.get("pose", "idle"), bt.get("expr", "happy")
+        for fr0, p_, e_ in bt.get("acts", []):      # acting: pose and face change through the beat
+            if f >= fr0:
+                pose, expr = p_, e_
         if moving:
             pose = "idle"
-        aman(c, ax - 20, GY + 20, 0.72, T, pose=pose, expr=bt.get("expr", "happy"), moving=moving or True)
+        AS = 0.95
+        aman(c, ax - 20, GY + 20, AS, T, pose=pose, expr=expr, moving=moving or True)
+        for fr0, kind in bt.get("sym", []):
+            kk = eob(seg(f, fr0, fr0 + 0.06)) * (1 - seg(f, fr0 + 0.35, fr0 + 0.42))
+            react(c, ax - 20 + 150 * AS, GY + 20 - 70 * AS - 430 * AS, kind, kk, T)
         c.restore()
+        c.restore()   # end of close-up camera
         # payoff hook headline on frame 1 (owner rule), held through the save beat
         if b <= 1 and L.get("hook"):
             ha = 1.0 if b == 0 else 1 - ease(seg(f, 0.8, 1.0))

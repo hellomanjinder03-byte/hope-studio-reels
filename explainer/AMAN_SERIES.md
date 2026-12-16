@@ -13,6 +13,12 @@ station type that explains must use the same clean panel (no busy buildings behi
 English voice el_voice (Brian), Hindi el_voice_hi voice="viraj". Voice files aman_dayNN_<lang>_<i>.mp3.
 Render: python3 street.py aman_dayNN <lang> out.mp4, teaser.py, then the QA.md gate (qa_sheet.py MOTION PASS).
 Day 3 (trend) is made and queued for 17 Dec 17:47.
+AMAN ACTING (owner, 16 Dec: "Aman can be better", chose bigger and more acting): every beat gets "acts"
+[[fraction, pose, expr], ...] so his pose and face change with the words (think, point, cheer, shrug, scratch, phone,
+wave; happy, excited, proud, worried, confused, shocked, neutral), "sym" reaction pops beside his head (?, !, sweat,
+spark), and the 2 or 3 big moments get "close": fraction (camera opens tight on his face, holds, pulls back). Put
+close-ups right AFTER the action they react to (after the stairs break, after the trade fails), never over it.
+Copy street_eps/aman_day03.py.
 
 Owner approved 14 Dec 2026 after studying @the_money_monk01's Raju series (1.8M plays). We copy the IDEA (a relatable
 beginner, daily episodes, a story people follow), never their character, art, names or lines.
