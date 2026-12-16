@@ -37,14 +37,14 @@ CC = CB + legs_to_candles([4030, 4049, 4031], per_leg=[2, 2], seed=23)
 CH_C = C(CC, 15)
 # beat 3: three hits on the ceiling
 CD = legs_to_candles([4031, 4049, 4035, 4049, 4039, 4049], per_leg=2, seed=24)
-CH_D = C(CD, 13)
+CH_D = Chart(CD, 3988, 4084, slots=13, axis=[4000, 4020, 4040, 4060, 4080])
 HITS = [1, 5, 9]
 # beat 4: the break, the retest, the flip
 CE = CD + [[4049, 4074, 4047, 4071], [4071, 4073, 4058, 4061], [4061, 4063, 4051, 4054], [4054, 4072, 4052, 4069]]
-CH_E = C(CE, 15)
+CH_E = Chart(CE, 3988, 4084, slots=15, axis=[4000, 4020, 4040, 4060, 4080])
 # beat 5: a fake break: the wick pokes above, the candle closes back below
 CF = legs_to_candles([4012, 4044], per_leg=5, seed=26) + [[4044, 4064, 4040, 4041], [4041, 4043, 4024, 4027]]
-CH_F = C(CF, 11)
+CH_F = Chart(CF, 3996, 4076, slots=11, axis=[4000, 4020, 4040, 4060])
 
 
 def tile(c, x, title, val, col, k):
