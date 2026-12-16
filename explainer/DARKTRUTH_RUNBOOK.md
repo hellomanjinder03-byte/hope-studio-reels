@@ -8,6 +8,12 @@ Reference style: @unkindtruth_ ("[Term], Explained in N Seconds", 12M views on t
 STRUCTURE and storytelling, never their artwork or their stories. Ours: dark muted flat 2D drawn in cairo, thin white
 outlines, one word caption at a time, a big term title card (Anton), then a human allegory, then a twist.
 
+## HOOK (16 Dec 2026, first reel kept only 24% average watch time)
+Every story sets hook1/hook2 in TXT (en and hi): a 2 line Anton headline on screen from frame 1 to the end of the save
+beat, with the PAYOFF in it ("THE DOOR WAS OPEN." / "IT NEVER FLEW."). Open on the most striking moment of the
+fable, close, already moving; never a slow wide establishing shot. Aim 40 to 55 s. Cards sit at y 1330 (the
+caption covers everything below y 1400 on the phone).
+
 ## Story recipe (60 to 70 s, 12 to 14 voice lines)
 1. Hook: the animal situation in one line, with the strange detail (e.g. "a bucket of crabs. With no lid.").
 2. Save line: "Save this. You will understand why at the end." (HI: "Ise save kar lo. Aakhir mein samajh aayega kyun.")

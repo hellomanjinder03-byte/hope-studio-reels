@@ -33,10 +33,10 @@ HI = ["Ek chidiya saalon se pinjre mein rehti thi. Ek subah, pinjre ka darwaza k
       "Dhyaan se dekho. Tum bhi usi pinjre mein baithe ho. Aur darwaza khula hai.",
       "Salaakhein kab ki ja chuki hain. Bas yaad bachi hai. Ye usko bhejo jisne bahut jaldi haar maan li."]
 TXT = {
-    "en": dict(lid="en", save="SAVE THIS", send="SEND IT TO A FRIEND", pre="PSYCHOLOGISTS CALL IT", t1="LEARNED",
+    "en": dict(hook1="THE DOOR WAS OPEN.", hook2="IT NEVER FLEW.", lid="en", save="SAVE THIS", send="SEND IT TO A FRIEND", pre="PSYCHOLOGISTS CALL IT", t1="LEARNED",
                t2="HELPLESSNESS", end1="SEND THIS TO SOMEONE", end2="WHO STOPPED TRYING TOO SOON", gym="GYM",
                biz="BUSINESS", skill="NEW SKILL", nfp="NOT FOR PEOPLE LIKE ME", mem="ONLY A MEMORY"),
-    "hi": dict(lid="hi", save="SAVE KARO", send="DOST KO BHEJO", pre="PSYCHOLOGY MEIN ISE KEHTE HAIN", t1="LEARNED",
+    "hi": dict(hook1="DARWAAZA KHULA THA.", hook2="PHIR BHI NAHI UDA.", lid="hi", save="SAVE KARO", send="DOST KO BHEJO", pre="PSYCHOLOGY MEIN ISE KEHTE HAIN", t1="LEARNED",
                t2="HELPLESSNESS", end1="USKO BHEJO JISNE", end2="BAHUT JALDI HAAR MAAN LI", gym="GYM",
                biz="BUSINESS", skill="NAYI SKILL", nfp="YE MERE LIYE NAHI HAI", mem="BAS EK YAAD"),
 }

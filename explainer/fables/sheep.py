@@ -35,12 +35,12 @@ HI = ["Ek memna nadi mein gir gaya. Kinaare par pachaas bhedein khadi dekhti rah
       "Dhyaan se dekho. Ye wahi nadi ka kinaara hai. Hum wahi jhund hain, bas haath mein phone hai.",
       "Kisi aur ka intezaar mat karo. Wo bano jo pehla kadam uthata hai. Ye us dost ko bhejo jo hamesha saath khada hota hai."]
 TXT = {
-    "en": dict(lid="en", save="SAVE THIS", send="SEND IT TO A FRIEND", pre="PSYCHOLOGISTS CALL IT", t1="BYSTANDER",
+    "en": dict(hook1="50 SHEEP WATCHED.", hook2="NOT ONE HELPED.", lid="en", save="SAVE THIS", send="SEND IT TO A FRIEND", pre="PSYCHOLOGISTS CALL IT", t1="BYSTANDER",
                t2="EFFECT", end1="SEND THIS TO THE FRIEND", end2="WHO ALWAYS SHOWS UP", els="SOMEONE ELSE WILL HELP",
                zero="50 SHEEP. 0 STEPS.", feel="EACH ONE FEELS RESPONSIBLE", gc="GROUP CHAT",
                msg="Can anyone help me today?", seen="Seen by", rep="0 replies", closer="SOMEONE CLOSER WILL",
                better="SOMEONE BETTER WILL", help="HELP?", prob="PROBLEM"),
-    "hi": dict(lid="hi", save="SAVE KARO", send="DOST KO BHEJO", pre="PSYCHOLOGY MEIN ISE KEHTE HAIN", t1="BYSTANDER",
+    "hi": dict(hook1="50 BHEDEIN DEKHTI RAHIN.", hook2="EK NE BHI MADAD NAHI KI.", lid="hi", save="SAVE KARO", send="DOST KO BHEJO", pre="PSYCHOLOGY MEIN ISE KEHTE HAIN", t1="BYSTANDER",
                t2="EFFECT", end1="US DOST KO BHEJO JO", end2="HAMESHA SAATH KHADA HOTA HAI", els="KOI AUR MADAD KAR DEGA",
                zero="50 BHEDEIN. 0 KADAM.", feel="HAR EK KI ZIMMEDAARI", gc="GROUP CHAT",
                msg="Koi aaj meri madad kar sakta hai?", seen="Seen by", rep="0 replies", closer="KOI KAREEB WAALA",

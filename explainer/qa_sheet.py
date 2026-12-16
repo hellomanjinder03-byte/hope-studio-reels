@@ -18,7 +18,7 @@ for i in range(n):
         continue
     im = np.frombuffer(raw, np.uint8).reshape(1920, 1080, 3).copy()
     ov = im.copy()
-    for (x0, y0, x1, y1) in ((950, 940, 1080, 1620), (0, 1600, 1080, 1920), (0, 0, 1080, 190)):
+    for (x0, y0, x1, y1) in ((950, 940, 1080, 1460), (0, 1400, 1080, 1920), (0, 0, 1080, 190)):
         cv2.rectangle(ov, (x0, y0), (x1, y1), (40, 40, 230), -1)
     im = cv2.addWeighted(ov, 0.22, im, 0.78, 0)
     sm = cv2.resize(im, (400, 711), interpolation=cv2.INTER_AREA)

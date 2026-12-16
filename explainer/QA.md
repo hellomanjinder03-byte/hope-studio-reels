@@ -12,7 +12,7 @@ summary rather than posting something weak.
    when the river is mentioned, the crab climbs when it climbs, the price breaks when it breaks). No dead screens:
    something moves in every beat.
 4. Maps: open zoomed out on the whole country/region so people recognise it, highlight every country named, draw the
-   river/route/border being discussed, then zoom in. Pins and labels inside x 80 to 920 and above y 1580.
+   river/route/border being discussed, then zoom in. Pins and labels inside x 80 to 920 and above y 1400 (on the owner's phone the username sits at y 1430 and the caption below it, so anything lower is hidden).
 5. Hook: first frame is not blank or generic; the payoff (number/result) or the question is on screen in the first
    second; the save + share line comes right after the hook, as ONE box with two words.
 6. Audio: native Hindi voice for Hindi (never Brian), music under the voice, no clipped or cut words at the end.

@@ -52,9 +52,9 @@ EN = ["A fisherman left a bucket of crabs on the pier. With no lid.",
       "If you are being pulled down, maybe it is because you are climbing. Send this to someone who is still climbing."]
 TXT = {
     "en": dict(save="SAVE THIS", send="SEND IT TO A FRIEND", pre="PSYCHOLOGISTS CALL IT", t1="CRAB", t2="MENTALITY",
-               lid="NO LID", end1="SEND THIS TO SOMEONE", end2="WHO IS STILL CLIMBING", gym="GYM", biz="BUSINESS", skill="NEW SKILL"),
+               lid="NO LID", hook1="WHY CRABS NEVER", hook2="NEED A LID", end1="SEND THIS TO SOMEONE", end2="WHO IS STILL CLIMBING", gym="GYM", biz="BUSINESS", skill="NEW SKILL"),
     "hi": dict(save="SAVE KARO", send="DOST KO BHEJO", pre="PSYCHOLOGY MEIN ISE KEHTE HAIN", t1="CRAB", t2="MENTALITY",
-               lid="DHAKKAN NAHI", end1="USKO BHEJO JO", end2="ABHI BHI CHADH RAHA HAI", gym="GYM", biz="BUSINESS", skill="NAYI SKILL"),
+               lid="DHAKKAN NAHI", hook1="KEKDON KI BAALTI KO", hook2="DHAKKAN KYUN NAHI CHAHIYE", end1="USKO BHEJO JO", end2="ABHI BHI CHADH RAHA HAI", gym="GYM", biz="BUSINESS", skill="NAYI SKILL"),
 }
 E = C.ease
 LID = ["NO LID"]
@@ -571,10 +571,22 @@ def render(story, lang, out, still=None):
                 cx.save(); cx.translate(540, 500); cx.scale(pop, pop); cx.translate(-540, -500)
                 text(cx, cur[1], 540, 520, 66, OUT, 1.0)
                 cx.restore()
+        # HOOK HEADLINE (16 Dec 2026: first reel kept only 24% watch time; the payoff must be on screen in frame 1)
+        if L.get("hook1") and T < starts[min(2, len(starts) - 1)]:
+            ha = 1.0 if b < 1 else 1.0 - E(seg(f, 0.85, 1.0))
+            for k, (line, col) in enumerate(((L["hook1"], OUT), (L["hook2"], HERO))):
+                cx.select_font_face("Anton", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+                sz = 96
+                while sz > 50:
+                    cx.set_font_size(sz)
+                    if cx.text_extents(line)[4] <= 940:
+                        break
+                    sz -= 4
+                text(cx, line, 540, 290 + k * 108, sz, col, ha, font="Anton", bold=False)
         if b == 1:
-            card(cx, L["save"], L["send"], 1600, E(seg(f, 0.05, 0.2)))
+            card(cx, L["save"], L["send"], 1330, E(seg(f, 0.05, 0.2)))
         if b == 12:
-            card(cx, L["end1"], L["end2"], 1640, E(seg(f, 0.62, 0.75)))
+            card(cx, L["end1"], L["end2"], 1330, E(seg(f, 0.62, 0.75)))
         text(cx, HANDLE[lang], 540, 1880, 24, (0.75, 0.76, 0.8), 0.9, bold=False, shadow=False)
         surf.flush()
         return np.ndarray((H, W, 4), np.uint8, buffer=surf.get_data())
