@@ -1,3 +1,10 @@
+> ARENA STYLE IS THE SERIES STYLE FROM DAY 3 (owner approved 17 Dec 2026 00:02: "this is very good, keep the other reels like that").
+> Build every new episode with arena.py: copy arena_eps/aman_day04.py (beats are small functions; Bull = buyers lifts green
+> candles, Bear = sellers slams red ones, Aman between them). Open on Aman's painful moment, live counters on the spoken
+> word, terms taught step by step with comparisons (QA.md "TEACH IT STEP BY STEP"), full words before codes, one rule,
+> SAVE + SHARE at the end, next day teaser. 35 to 40 s. Check stills of EVERY beat before the full render.
+> The old street engine (street.py) is retired for new episodes.
+
 > OWNER RULE 16 Dec 2026: every reel 45 s or less (lessons 35 to 40 s); the save + share line moves to the END (no early save line). See QA.md.
 
 # "Gold from Zero: 30 Days with Aman" (story series, both gold pages)
