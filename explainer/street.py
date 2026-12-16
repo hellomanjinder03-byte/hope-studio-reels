@@ -484,7 +484,25 @@ def render(ep_id, lang, out, still=None):
                     if w.lower().strip(".,?!").startswith(word.lower()):
                         return t0 / D
             return default
-        c.save(); c.translate(540 - camx + 1200 - 1200, 0)
+        # CLEAN EXPLAIN BACKDROP (owner, 16 Dec: the busy street made the stairs and their tags hard to read).
+        # While a stairs/range/kiosk station explains, the street fades back and the station sits on a plain panel.
+        focus = bt["st"] in ("stairs", "range", "kiosk")
+        fk = ease(seg(tl, 0.9, 1.4)) * (1 - ease(seg(f, 0.97, 1.0))) if focus else 0.0
+        if fk > 0:
+            c.set_source_rgba(0.97, 0.96, 0.93, 0.55 * fk); c.paint()
+        c.save(); c.translate(540 - camx, 0)
+        if fk > 0:
+            px = sx[b] + 340 + bt.get("dx", 0)
+            rr(c, px - 370, GY - 705, 740, 690, 28)
+            c.set_source_rgba(0.995, 0.99, 0.975, 0.97 * fk); c.fill_preserve()
+            c.set_source_rgba(*INK, 0.85 * fk); c.set_line_width(5); c.stroke()
+            # faint grid like the chart board, so it reads as a teaching board
+            c.save(); rr(c, px - 366, GY - 701, 732, 682, 26); c.clip()
+            for gx in range(int(px - 360), int(px + 370), 60):
+                c.move_to(gx, GY - 760); c.line_to(gx, GY - 15)
+            for gy in range(int(GY - 760), int(GY - 15), 60):
+                c.move_to(px - 370, gy); c.line_to(px + 370, gy)
+            c.set_source_rgba(0.2, 0.3, 0.5, 0.07 * fk); c.set_line_width(2); c.stroke(); c.restore()
         st = STATIONS[bt["st"]]
         st(c, sx[b] + 340 + bt.get("dx", 0), f, T, bt.get("p", {}) | L.get("p", {}).get(str(b), {}), L, wsec)
         for sg in bt.get("signs", []):

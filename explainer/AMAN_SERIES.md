@@ -1,5 +1,17 @@
 # "Gold from Zero: 30 Days with Aman" (story series, both gold pages)
 
+## FROM DAY 3: STREET JOURNEY STYLE (owner approved 16 Dec 2026, after studying @tradewith_gopal "Day 1 of 30")
+Every episode from Day 3 is made with explainer/street.py (episode file explainer/street_eps/aman_dayNN.py, copy
+aman_day03.py): Aman, with AMAN on his tee, rides his scooter down one bright street; each idea is a STATION
+(milestone, flag, board, stairs, range, kiosk, end; add new station types to street.py when a topic needs one,
+e.g. floors and ceilings for support and resistance); signboards pop on the spoken word; the payoff hook headline
+is on screen from frame 1; ends with tomorrow's topic, a comment question and FOLLOW. OWNER FIX (16 Dec): while a
+stairs/range/kiosk station explains, the street fades back and the station sits on a clean teaching panel; any new
+station type that explains must use the same clean panel (no busy buildings behind tags or text).
+English voice el_voice (Brian), Hindi el_voice_hi voice="viraj". Voice files aman_dayNN_<lang>_<i>.mp3.
+Render: python3 street.py aman_dayNN <lang> out.mp4, teaser.py, then the QA.md gate (qa_sheet.py MOTION PASS).
+Day 3 (trend) is made and queued for 17 Dec 17:47.
+
 Owner approved 14 Dec 2026 after studying @the_money_monk01's Raju series (1.8M plays). We copy the IDEA (a relatable
 beginner, daily episodes, a story people follow), never their character, art, names or lines.
 
