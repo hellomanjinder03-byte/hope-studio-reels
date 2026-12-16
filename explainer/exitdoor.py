@@ -260,7 +260,7 @@ def render(lang, out, still=None):
     fs, ds = [], []
     i = 0
     while True:
-        p = os.path.join(HERE, "media", "gold_voice", f"exitdoor2_{lang}_{i}.mp3")
+        p = os.path.join(HERE, "media", "gold_voice", f"exitdoor3_{lang}_{i}.mp3")
         if not os.path.exists(p):
             break
         o = subprocess.run([newsreel.ffmpeg(), "-i", p], capture_output=True, text=True).stderr
@@ -276,7 +276,7 @@ def render(lang, out, still=None):
 
     MAP = [0, 2, 3, 4, 5, 6, 7]
 
-    def wfrac(pb, word, D, default):
+    def wfrac(b, word, D, default):
         for t0, w in words[b]:
             if w.lower().strip(".,?!").startswith(word.lower()):
                 return t0 / D
@@ -308,12 +308,17 @@ def render(lang, out, still=None):
         c.restore()
         if b == 7:
             c.set_source_rgba(0.06, 0.06, 0.09, 0.82 * ease(seg(f, 0.0, 0.12))); c.paint()
-            k = eob(seg(f, 0.05, 0.16))
+            for n in range(16):   # gold coins drifting up behind the end card (motion gate)
+                cy = 1500 - ((T * (60 + 7 * n) + n * 137) % 1100)
+                cx = (n * 173) % W + 30 * math.sin(T * 1.3 + n)
+                c.save(); c.translate(cx, cy); c.scale(abs(math.sin(T * 2 + n)) * 0.8 + 0.2, 1)
+                c.arc(0, 0, 22, 0, 2 * math.pi); c.set_source_rgba(1.0, 0.8, 0.25, 0.55); c.fill(); c.restore()
+            k = eob(seg(f, 0.05, 0.16)) * (1 + 0.025 * math.sin(T * 3))
             if k > 0.01:
                 c.save(); c.translate(540, 900); c.scale(k, k)
                 font(c, 74, anton=True)
-                text(c, LAB["end1"], 0, -40, 74, (1, 1, 1), anton=True, maxw=920)
-                text(c, LAB["end2"], 0, 60, 60, (1.0, 0.82, 0.3), anton=True, maxw=920)
+                text(c, LAB["end1"], 0, -40, 74, (1, 1, 1), anton=True, maxw=840)
+                text(c, LAB["end2"], 0, 60, 60, (1.0, 0.82, 0.3), anton=True, maxw=840)
                 c.restore()
             kf = eob(seg(f, 0.75, 0.85))
             if kf > 0.01:
