@@ -3,7 +3,12 @@
 Pages (Composio account id, IG user id):
 xau @xauexplained instagram_vamp-cheth 28427641153578633 (reply in English)
 xauhi @xauexplainedhindi instagram_doer-bande 29461616033498526 (reply in Hinglish, Roman letters)
-Add World Decoded and Dark Truth pages here once they are connected.
+dt @darktruth.explained instagram_ough-chamma 29979394868413045 (reply in English, psychology page voice)
+dthi @darktruth.explainedhindi instagram_inter-tshi 29586520624313637 (reply in Hinglish, Roman letters, psychology page voice)
+Add the World Decoded pages here once they start posting.
+Dark Truth voice: calm, a little mysterious, kind. Answer questions about the psychology idea in one line, ask which
+truth they want explained next, never diagnose anyone or give medical or therapy advice. If a comment mentions self harm
+or being in danger, do not reply with advice: flag it to the owner at once with the link.
 Always pass "account" on every Instagram call. Never use COMPOSIO_PROXY_EXECUTE for Instagram.
 
 ## Steps
