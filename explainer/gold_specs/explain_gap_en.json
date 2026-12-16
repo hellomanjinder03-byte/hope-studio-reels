@@ -196,15 +196,6 @@
       "= -$15 LOSS"
      ],
      "col": "red"
-    },
-    {
-     "type": "aman",
-     "x": 860,
-     "y": 1415,
-     "s": 0.38,
-     "pose": "shrug",
-     "expr": "worried",
-     "at": 0.1
     }
    ],
    "vo": "At point zero one lot, one dollar per dollar, Aman planned to lose five dollars. The gap added ten more. His real loss was fifteen, three times his plan."
@@ -249,7 +240,7 @@
      ]
     }
    ],
-   "vo": "So here's the weekend rule. First, remember a stop can't protect you from a gap. Second, if you hold over the weekend, use a smaller lot. Third, plan as if the loss could be three times bigger, so a five dollar plan must survive fifteen. If it can't, close before Friday's end.",
+   "vo": "So here's the weekend rule. First, a stop can't protect you from a gap. Second, holding over the weekend? Use a smaller lot. Third, plan for three times the loss. If losing fifteen instead of five would hurt, close before Friday's end.",
    "hold": 1.0
   },
   {
@@ -275,5 +266,16 @@
    "vo": "Save this, and send it to the friend who holds trades all weekend. Follow for the next one.",
    "hold": 0.8
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_gap_en_0.mp3",
+  "media/gold_voice/explain_gap_en_1.mp3",
+  "media/gold_voice/explain_gap_en_2.mp3",
+  "media/gold_voice/explain_gap_en_3.mp3",
+  "media/gold_voice/explain_gap_en_4.mp3",
+  "media/gold_voice/explain_gap_en_5.mp3",
+  "media/gold_voice/explain_gap_en_6.mp3",
+  "media/gold_voice/explain_gap_en_t7_0.mp3",
+  "media/gold_voice/explain_gap_en_8.mp3"
  ]
 }

@@ -123,15 +123,6 @@
       "= -$60 WEEK"
      ],
      "col": "red"
-    },
-    {
-     "type": "aman",
-     "x": 860,
-     "y": 1415,
-     "s": 0.38,
-     "pose": "shrug",
-     "expr": "shocked",
-     "at": 0.1
     }
    ],
    "vo": "Ninety dollars of wins, minus one hundred and fifty of loss. Ninety percent wins, and the week still ends sixty dollars down."
@@ -211,7 +202,7 @@
      ]
     }
    ],
-   "vo": "So here's the check, with Aman's numbers. First, find your average win, ten dollars. Second, find your average loss, one hundred and fifty. Third, if one loss is fifteen times your win, a high win rate can't save you. And put a stop on every trade.",
+   "vo": "So check your edge. First, your average win, ten dollars. Second, your average loss, one hundred and fifty. Third, if one loss wipes out fifteen wins, a high win rate can't save you. And always use a stop.",
    "hold": 1.0
   },
   {
@@ -237,5 +228,16 @@
    "vo": "Save this, and send it to the friend who brags about his win rate. Follow for the next one.",
    "hold": 0.8
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_winrate_en_0.mp3",
+  "media/gold_voice/explain_winrate_en_1.mp3",
+  "media/gold_voice/explain_winrate_en_2.mp3",
+  "media/gold_voice/explain_winrate_en_3.mp3",
+  "media/gold_voice/explain_winrate_en_4.mp3",
+  "media/gold_voice/explain_winrate_en_5.mp3",
+  "media/gold_voice/explain_winrate_en_6.mp3",
+  "media/gold_voice/explain_winrate_en_t7_0.mp3",
+  "media/gold_voice/explain_winrate_en_8.mp3"
  ]
 }

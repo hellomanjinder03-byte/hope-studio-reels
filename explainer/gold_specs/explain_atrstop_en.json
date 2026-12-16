@@ -43,7 +43,7 @@
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "Aman's stop was two dollars away. One normal wiggle hit it, and then gold went exactly where he expected, without him. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "vo": "Aman's stop was two dollars away. One normal wiggle hit it, and then gold moved his way, without him. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
    "hook": {
     "style": "chartplay",
     "pre": "AMAN'S STOP: $2 BELOW HIS ENTRY",
@@ -252,7 +252,7 @@
      ]
     }
    ],
-   "vo": "So here's the routine. First, check the ATR, say four dollars. Second, put your stop one and a half times that away, six dollars. Third, divide your risk by the stop. Twelve by six is two dollars per dollar, which is point zero two lot.",
+   "vo": "So here's the routine. First, check the ATR, say four dollars. Second, set your stop one and a half times that, six dollars. Third, divide risk by stop. Twelve by six is two dollars per dollar, point zero two lot.",
    "hold": 1.0
   },
   {
@@ -278,5 +278,16 @@
    "vo": "Save this, and send it to the friend whose stop always gets hit first. Follow for the next one.",
    "hold": 0.8
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_atrstop_en_t0_0.mp3",
+  "media/gold_voice/explain_atrstop_en_1.mp3",
+  "media/gold_voice/explain_atrstop_en_2.mp3",
+  "media/gold_voice/explain_atrstop_en_3.mp3",
+  "media/gold_voice/explain_atrstop_en_4.mp3",
+  "media/gold_voice/explain_atrstop_en_5.mp3",
+  "media/gold_voice/explain_atrstop_en_6.mp3",
+  "media/gold_voice/explain_atrstop_en_t7_0.mp3",
+  "media/gold_voice/explain_atrstop_en_8.mp3"
  ]
 }

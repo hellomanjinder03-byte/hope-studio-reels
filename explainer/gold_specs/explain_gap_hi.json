@@ -201,15 +201,6 @@
       "= -$15 LOSS"
      ],
      "col": "red"
-    },
-    {
-     "type": "aman",
-     "x": 860,
-     "y": 1415,
-     "s": 0.38,
-     "pose": "shrug",
-     "expr": "worried",
-     "at": 0.1
     }
    ],
    "vo": "पॉइंट ज़ीरो वन लॉट पर, यानी एक डॉलर हर डॉलर पर, अमन ने पाँच डॉलर का लॉस प्लान किया था। गैप ने दस और जोड़ दिए। असली लॉस पंद्रह, उसके प्लान का तीन गुना।",
@@ -256,9 +247,9 @@
      ]
     }
    ],
-   "vo": "तो वीकेंड का रूल ये है। पहला, याद रखो, स्टॉप गैप से नहीं बचा सकता। दूसरा, अगर वीकेंड पर होल्ड करना है, तो छोटा लॉट लो। तीसरा, ऐसे प्लान करो कि लॉस तीन गुना हो सकता है, तो पाँच डॉलर का प्लान पंद्रह झेल सके। अगर नहीं झेल सकता, तो शुक्रवार के अंत से पहले बंद करो।",
+   "vo": "तो वीकेंड रूल ये है। पहला, स्टॉप गैप से नहीं बचा सकता। दूसरा, वीकेंड पर होल्ड? छोटा लॉट लो। तीसरा, तीन गुना लॉस मानकर चलो। अगर पाँच की जगह पंद्रह जाना भारी है, तो शुक्रवार के अंत से पहले बंद करो।",
    "hold": 1.0,
-   "cap": "Toh weekend ka rule ye hai. Pehla, yaad rakho, stop gap se nahi bacha sakta. Doosra, agar weekend par hold karna hai, toh chhota lot lo. Teesra, aise plan karo ki loss 3 guna ho sakta hai, toh 5 dollar ka plan 15 jhel sake. Agar nahi jhel sakta, toh Friday ke ant se pehle band karo."
+   "cap": "Toh weekend rule ye hai. Pehla, stop gap se nahi bacha sakta. Doosra, weekend par hold? Chhota lot lo. Teesra, 3 guna loss maankar chalo. Agar 5 ki jagah 15 jaana bhaari hai, toh Friday ke ant se pehle band karo."
   },
   {
    "theme": "light",
@@ -284,5 +275,16 @@
    "hold": 0.8,
    "cap": "Ise save karo, aur us dost ko bhejo jo poore weekend trade hold karta hai. Agle ke liye follow karo."
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_gap_hi_0.mp3",
+  "media/gold_voice/explain_gap_hi_1.mp3",
+  "media/gold_voice/explain_gap_hi_2.mp3",
+  "media/gold_voice/explain_gap_hi_3.mp3",
+  "media/gold_voice/explain_gap_hi_4.mp3",
+  "media/gold_voice/explain_gap_hi_5.mp3",
+  "media/gold_voice/explain_gap_hi_6.mp3",
+  "media/gold_voice/explain_gap_hi_t7_0.mp3",
+  "media/gold_voice/explain_gap_hi_8.mp3"
  ]
 }

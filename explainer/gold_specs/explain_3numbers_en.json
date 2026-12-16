@@ -1,13 +1,13 @@
 {
  "format": "explain",
  "lang": "en",
- "foot": "Example numbers. Most brokers: 0.01 lot = $1 per $1.",
+ "foot": "Example numbers. Education only.",
  "beats": [
   {
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "Gold moved just ten dollars, and Aman lost three hundred. He skipped three numbers that take ten seconds to check. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
+   "vo": "Gold moved just ten dollars, and Aman lost three hundred. He skipped three quick numbers. I'll break it down step by step. Save this, or send it to yourself or a friend right now, so you don't lose it.",
    "hook": {
     "style": "slab",
     "pill": "GOLD MOVED $10",
@@ -19,7 +19,7 @@
      "pill": "gold",
      "big": "three",
      "line1": "skipped",
-     "line2": "check"
+     "line2": "numbers"
     }
    },
    "hold": 0.3
@@ -57,7 +57,7 @@
      "at": 0.1
     }
    ],
-   "vo": "Number one is your stop distance. A stop loss is an automatic exit, and the distance is how far it sits from your entry. Aman bought at four thousand, with his stop at three thousand nine hundred and ninety. That's ten dollars."
+   "vo": "Number one is your stop distance. A stop loss is an automatic exit. Aman bought at four thousand, with his stop at three thousand nine hundred and ninety. Ten dollars away."
   },
   {
    "theme": "light",
@@ -84,7 +84,7 @@
      ]
     }
    ],
-   "vo": "Number two is what your lot pays for every one dollar gold moves. A lot is simply how much gold you hold. Point zero one lot pays one dollar, point one pays ten. Aman used point three lot, so thirty dollars."
+   "vo": "Number two is what your lot, the amount of gold you hold, pays for each one dollar move. Point zero one lot pays one dollar. Aman used point three lot, so thirty dollars."
   },
   {
    "theme": "light",
@@ -99,15 +99,6 @@
       "= $300 AT RISK"
      ],
      "col": "red"
-    },
-    {
-     "type": "aman",
-     "x": 860,
-     "y": 1415,
-     "s": 0.38,
-     "pose": "shrug",
-     "expr": "shocked",
-     "at": 0.1
     }
    ],
    "vo": "Number three is your money at risk. Just multiply the first two numbers. Ten dollars of stop, times thirty dollars per dollar. Three hundred dollars, gone if the stop is hit."
@@ -121,7 +112,7 @@
      "title": "AMAN'S $1,000 ACCOUNT",
      "rows": [
       [
-       "CAREFUL RISK (1%)",
+       "1% RISK",
        "$10",
        "up"
       ],
@@ -142,7 +133,7 @@
      "at": 0.1
     }
    ],
-   "vo": "Aman's whole account was one thousand dollars. A careful trader risks about one percent per trade, so ten dollars. He risked thirty times that on one trade."
+   "vo": "On his one thousand dollar account, a careful one percent risk is ten dollars. He risked thirty times that on one trade."
   },
   {
    "theme": "light",
@@ -157,15 +148,6 @@
       "= $1 PER $1 = 0.01 LOT"
      ],
      "col": "green"
-    },
-    {
-     "type": "aman",
-     "x": 860,
-     "y": 1415,
-     "s": 0.38,
-     "pose": "think",
-     "expr": "proud",
-     "at": 0.1
     }
    ],
    "vo": "The fix is to work backwards. He wants to risk ten dollars, and his stop is ten dollars away. Ten divided by ten is one dollar per dollar, and that's point zero one lot."
@@ -191,7 +173,7 @@
      ]
     }
    ],
-   "vo": "Where it fails: in a fast news spike, or when gold opens with a gap on Monday, your stop can close at a worse price. So these numbers are your plan, not a promise."
+   "vo": "Where it fails: in a news spike or a Monday gap, your stop can close at a worse price. These numbers are a plan, not a promise."
   },
   {
    "theme": "light",
@@ -209,7 +191,7 @@
      ]
     }
    ],
-   "vo": "So here's your cheat sheet. First, your stop distance, for Aman ten dollars. Second, what your lot pays per dollar, at point zero one lot that's one dollar. Third, multiply them, ten dollars at risk. And if that's more than one percent of your account, make the lot smaller.",
+   "vo": "So, your cheat sheet. First, stop distance, ten dollars. Second, what your lot pays per dollar, one dollar. Third, multiply them, ten dollars at risk. Over one percent of your account? Use a smaller lot.",
    "hold": 1.0
   },
   {
@@ -235,5 +217,16 @@
    "vo": "Save this, and send it to the friend who trades without a stop. Follow for the next one.",
    "hold": 0.8
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_3numbers_en_t0_0.mp3",
+  "media/gold_voice/explain_3numbers_en_t1_0.mp3",
+  "media/gold_voice/explain_3numbers_en_t2_0.mp3",
+  "media/gold_voice/explain_3numbers_en_3.mp3",
+  "media/gold_voice/explain_3numbers_en_t4_0.mp3",
+  "media/gold_voice/explain_3numbers_en_5.mp3",
+  "media/gold_voice/explain_3numbers_en_t6_0.mp3",
+  "media/gold_voice/explain_3numbers_en_t7_0.mp3",
+  "media/gold_voice/explain_3numbers_en_8.mp3"
  ]
 }

@@ -96,9 +96,9 @@
     "Upar wick: sellers jeete",
     "Akeli wick signal nahi hai"
    ],
-   "vo": "तो लंबी विक ऐसे पढ़ो। पहला, लंबी विक मतलब प्राइस वहाँ गया और वापस धकेला गया। दूसरा, नीचे की लंबी विक मतलब बायर्स वो लड़ाई जीते। तीसरा, ऊपर की लंबी विक मतलब सेलर्स जीते। और चौथा, ये कहाँ फेल होता है: अकेली विक सिग्नल नहीं है, तो कैंडल बंद होने का इंतज़ार करो, और उसे उस लेवल पर देखो जो तुमने पहले से मार्क किया है।",
+   "vo": "तो लंबी विक ऐसे पढ़ो। पहला, प्राइस वहाँ गया और वापस धकेला गया। दूसरा, नीचे की विक मतलब बायर्स जीते। तीसरा, ऊपर की विक मतलब सेलर्स जीते। और ये कहाँ फेल होता है: अकेली विक सिग्नल नहीं है, तो कैंडल बंद होने का इंतज़ार करो।",
    "hold": 1.2,
-   "cap": "Toh lambi wick aise padho. Pehla, lambi wick matlab price wahan gaya aur wapas dhakela gaya. Doosra, neeche ki lambi wick matlab buyers wo ladaai jeete. Teesra, upar ki lambi wick matlab sellers jeete. Aur chautha, ye kahan fail hota hai: akeli wick signal nahi hai, toh candle band hone ka intezaar karo, aur use us level par dekho jo tumne pehle se mark kiya hai."
+   "cap": "Toh lambi wick aise padho. Pehla, price wahan gaya aur wapas dhakela gaya. Doosra, neeche ki wick matlab buyers jeete. Teesra, upar ki wick matlab sellers jeete. Aur ye kahan fail hota hai: akeli wick signal nahi hai, toh candle band hone ka intezaar karo."
   },
   {
    "scene": "follow",
@@ -106,7 +106,17 @@
    "day": 3,
    "vo": "कल अमन सीखेगा कि असली ट्रेंड कैसे पहचानें। इसे उस दोस्त को भेजो जो डरकर सेल कर देता है, और फॉलो कर लो, ताकि डे थ्री मिस ना हो।",
    "hold": 1.0,
-   "cap": "Kal Aman seekhega ki asli trend kaise pehchaanein. Ise us dost ko bhejo jo darkar sell kar deta hai, aur follow kar lo, taaki Day 3 miss na ho."
+   "cap": "Kal Aman seekhega ki asli trend kaise pehchaanein. Ise us dost ko bhejo jo darkar sell kar deta hai, aur follow kar lo, taaki Day 3 miss na ho.",
+   "following": "FOLLOWING"
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/aman_day02_hi_0.mp3",
+  "media/gold_voice/aman_day02_hi_1.mp3",
+  "media/gold_voice/aman_day02_hi_2.mp3",
+  "media/gold_voice/aman_day02_hi_3.mp3",
+  "media/gold_voice/aman_day02_hi_4.mp3",
+  "media/gold_voice/aman_day02_hi_t5_0.mp3",
+  "media/gold_voice/aman_day02_hi_6.mp3"
  ]
 }

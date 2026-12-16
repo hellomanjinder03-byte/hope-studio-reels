@@ -43,7 +43,7 @@
    "theme": "dark",
    "head": "",
    "show": [],
-   "vo": "अमन का स्टॉप दो डॉलर दूर था। एक नॉर्मल हलचल ने उसे हिट कर दिया, और फिर गोल्ड ठीक वहीं गया जहाँ उसने सोचा था, उसके बिना। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "vo": "अमन का स्टॉप दो डॉलर दूर था। एक नॉर्मल हलचल ने उसे हिट किया, और फिर गोल्ड उसकी दिशा में गया, उसके बिना। मैं स्टेप बाय स्टेप समझाता हूँ। इसे अभी सेव करो, या खुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
    "hook": {
     "style": "chartplay",
     "pre": "AMAN KA STOP: ENTRY SE $2 NEECHE",
@@ -68,7 +68,7 @@
     "label_side": "right"
    },
    "hold": 0.3,
-   "cap": "Aman ka stop 2 dollar door tha. Ek normal halchal ne use hit kar diya, aur phir gold theek wahin gaya jahan usne socha tha, uske bina. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+   "cap": "Aman ka stop 2 dollar door tha. Ek normal halchal ne use hit kiya, aur phir gold uski disha mein gaya, uske bina. Main step by step samjhaata hoon. Ise abhi save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
   },
   {
    "theme": "light",
@@ -216,8 +216,8 @@
      "at": 0.1
     }
    ],
-   "vo": "चौड़ा स्टॉप मतलब ज़्यादा रिस्क नहीं। पहले, दो डॉलर का स्टॉप, पॉइंट ज़ीरो सिक्स लॉट पर, बारह डॉलर रिस्क। अब, छह डॉलर का स्टॉप, पॉइंट ज़ीरो टू लॉट पर। फिर भी बारह।",
-   "cap": "Chauda stop matlab zyada risk nahi. Pehle, 2 dollar ka stop, 0.06 lot par, 12 dollar risk. Ab, 6 dollar ka stop, 0.02 lot par. Phir bhi 12."
+   "vo": "चौड़ा स्टॉप मतलब ज़्यादा रिस्क नहीं। दो डॉलर स्टॉप, पॉइंट ज़ीरो सिक्स लॉट, बारह डॉलर। छह डॉलर स्टॉप, पॉइंट ज़ीरो टू लॉट, फिर भी बारह।",
+   "cap": "Chauda stop matlab zyada risk nahi. 2 dollar stop, 0.06 lot, 12 dollar. 6 dollar stop, 0.02 lot, phir bhi 12."
   },
   {
    "theme": "light",
@@ -259,9 +259,9 @@
      ]
     }
    ],
-   "vo": "तो रूटीन ये है। पहला, ए टी आर चेक करो, मान लो चार डॉलर। दूसरा, स्टॉप उसका डेढ़ गुना दूर रखो, छह डॉलर। तीसरा, अपने रिस्क को स्टॉप से भाग दो। बारह भाग छह, यानी दो डॉलर हर डॉलर पर, मतलब पॉइंट ज़ीरो टू लॉट।",
+   "vo": "तो रूटीन ये है। पहला, ए टी आर चेक करो, मान लो चार डॉलर। दूसरा, स्टॉप उसका डेढ़ गुना, छह डॉलर। तीसरा, रिस्क भाग स्टॉप। बारह भाग छह, यानी दो डॉलर हर डॉलर पर, पॉइंट ज़ीरो टू लॉट।",
    "hold": 1.0,
-   "cap": "Toh routine ye hai. Pehla, ATR check karo, maan lo 4 dollar. Doosra, stop uska dedh guna door rakho, 6 dollar. Teesra, apne risk ko stop se bhaag do. 12 bhaag 6, yaani 2 dollar har dollar par, matlab 0.02 lot."
+   "cap": "Toh routine ye hai. Pehla, ATR check karo, maan lo 4 dollar. Doosra, stop uska dedh guna, 6 dollar. Teesra, risk bhaag stop. 12 bhaag 6, yaani 2 dollar har dollar par, 0.02 lot."
   },
   {
    "theme": "light",
@@ -287,5 +287,16 @@
    "hold": 0.8,
    "cap": "Ise save karo, aur us dost ko bhejo jiska stop hamesha pehle hit hota hai. Agle ke liye follow karo."
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_atrstop_hi_t0_0.mp3",
+  "media/gold_voice/explain_atrstop_hi_1.mp3",
+  "media/gold_voice/explain_atrstop_hi_2.mp3",
+  "media/gold_voice/explain_atrstop_hi_3.mp3",
+  "media/gold_voice/explain_atrstop_hi_4.mp3",
+  "media/gold_voice/explain_atrstop_hi_t5_0.mp3",
+  "media/gold_voice/explain_atrstop_hi_6.mp3",
+  "media/gold_voice/explain_atrstop_hi_t7_0.mp3",
+  "media/gold_voice/explain_atrstop_hi_8.mp3"
  ]
 }

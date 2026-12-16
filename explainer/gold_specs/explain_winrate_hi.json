@@ -1,7 +1,7 @@
 {
  "format": "explain",
  "lang": "hi",
- "foot": "Example numbers. Sirf education ke liye.",
+ "foot": "Example numbers. Education only.",
  "beats": [
   {
    "theme": "dark",
@@ -127,15 +127,6 @@
       "= -$60 HAFTA"
      ],
      "col": "red"
-    },
-    {
-     "type": "aman",
-     "x": 860,
-     "y": 1415,
-     "s": 0.38,
-     "pose": "shrug",
-     "expr": "shocked",
-     "at": 0.1
     }
    ],
    "vo": "नब्बे डॉलर की जीत, माइनस एक सौ पचास का लॉस। नब्बे परसेंट जीत, और हफ़्ता फिर भी साठ डॉलर नीचे।",
@@ -168,8 +159,8 @@
      ]
     }
    ],
-   "vo": "अब ट्रेडर बी को देखो। दस में से सिर्फ़ चार जीत, पर हर जीत तीस डॉलर की, और हर लॉस स्टॉप से दस पर रुक गया। चालीस परसेंट जीत, और फिर भी साठ डॉलर ऊपर।",
-   "cap": "Ab trader B ko dekho. 10 mein se sirf 4 jeet, par har jeet 30 dollar ki, aur har loss stop se 10 par ruk gaya. 40 percent jeet, aur phir bhi 60 dollar upar."
+   "vo": "अब ट्रेडर बी। दस में से सिर्फ़ चार जीत, पर हर जीत तीस डॉलर की, और हर लॉस स्टॉप से दस पर रुका। चालीस परसेंट जीत, फिर भी साठ डॉलर ऊपर।",
+   "cap": "Ab trader B. 10 mein se sirf 4 jeet, par har jeet 30 dollar ki, aur har loss stop se 10 par ruka. 40 percent jeet, phir bhi 60 dollar upar."
   },
   {
    "theme": "light",
@@ -218,9 +209,9 @@
      ]
     }
    ],
-   "vo": "तो अमन के नंबर से ये चेक करो। पहला, अपनी एवरेज जीत निकालो, दस डॉलर। दूसरा, अपना एवरेज लॉस निकालो, एक सौ पचास। तीसरा, अगर एक लॉस आपकी जीत का पंद्रह गुना है, तो हाई विन रेट भी नहीं बचाएगा। और हर ट्रेड पर स्टॉप लगाओ।",
+   "vo": "तो अपना एज चेक करो। पहला, एवरेज जीत, दस डॉलर। दूसरा, एवरेज लॉस, एक सौ पचास। तीसरा, अगर एक लॉस पंद्रह जीत खा जाए, तो हाई विन रेट नहीं बचाएगा। और हमेशा स्टॉप लगाओ।",
    "hold": 1.0,
-   "cap": "Toh Aman ke number se ye check karo. Pehla, apni average jeet nikaalo, 10 dollar. Doosra, apna average loss nikaalo, 150. Teesra, agar ek loss aapki jeet ka 15 guna hai, toh high win rate bhi nahi bachayega. Aur har trade par stop lagao."
+   "cap": "Toh apna edge check karo. Pehla, average jeet, 10 dollar. Doosra, average loss, 150. Teesra, agar ek loss 15 jeet kha jaaye, toh high win rate nahi bachayega. Aur hamesha stop lagao."
   },
   {
    "theme": "light",
@@ -246,5 +237,16 @@
    "hold": 0.8,
    "cap": "Ise save karo, aur us dost ko bhejo jo apne win rate ki shekhi maarta hai. Agle ke liye follow karo."
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/explain_winrate_hi_0.mp3",
+  "media/gold_voice/explain_winrate_hi_1.mp3",
+  "media/gold_voice/explain_winrate_hi_2.mp3",
+  "media/gold_voice/explain_winrate_hi_3.mp3",
+  "media/gold_voice/explain_winrate_hi_4.mp3",
+  "media/gold_voice/explain_winrate_hi_t5_0.mp3",
+  "media/gold_voice/explain_winrate_hi_6.mp3",
+  "media/gold_voice/explain_winrate_hi_t7_0.mp3",
+  "media/gold_voice/explain_winrate_hi_8.mp3"
  ]
 }

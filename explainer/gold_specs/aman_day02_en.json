@@ -91,7 +91,7 @@
     "Upper wick: sellers won the fight",
     "One wick alone is not a signal"
    ],
-   "vo": "So here's how to read a long wick. First, a long wick means price went there and got pushed back. Second, a long lower wick means buyers won that fight. Third, a long upper wick means sellers won. And fourth, where it fails: one wick alone is not a signal, so wait for the candle to close, and look for it at a level you already marked.",
+   "vo": "So, how to read a long wick. First, it means price went there and got pushed back. Second, a lower wick means buyers won. Third, an upper wick means sellers won. And where it fails: one wick alone is not a signal, so wait for the candle to close.",
    "hold": 1.2
   },
   {
@@ -99,7 +99,17 @@
    "card_top": "TOMORROW",
    "day": 3,
    "vo": "Tomorrow, Aman learns how to spot a real trend. Send this to the friend who panic sells, and follow, so you don't miss Day 3.",
-   "hold": 1.0
+   "hold": 1.0,
+   "following": "FOLLOWING"
   }
+ ],
+ "voice_files": [
+  "media/gold_voice/aman_day02_en_0.mp3",
+  "media/gold_voice/aman_day02_en_1.mp3",
+  "media/gold_voice/aman_day02_en_2.mp3",
+  "media/gold_voice/aman_day02_en_3.mp3",
+  "media/gold_voice/aman_day02_en_4.mp3",
+  "media/gold_voice/aman_day02_en_t5_0.mp3",
+  "media/gold_voice/aman_day02_en_6.mp3"
  ]
 }
