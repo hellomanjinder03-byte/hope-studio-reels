@@ -153,3 +153,20 @@ add it automatically (AI_LABEL in pipeline.py). Never create a reel container wi
 
 ## QUIZ SERIES (Buy or Sell?)
 See GOLD_TOPICS.md SERIES: BUY OR SELL?. Comments are the goal here (plus shares). Queue with "series":"quiz". Never more than one quiz per day per page.
+
+## CROWD STORY REELS (owner approved 16 Dec 2026: "keep making these")
+Stick figure stories in the @wot.daily style, our own design. Engine: explainer/crowd.py (figures, poses, props, strip).
+Approved examples to copy: explainer/crowdreel.py (ceiling to floor) and explainer/squeezereel.py (short squeeze).
+Make ONE new crowd story per studio day (EN + HI), as one of the day's lessons. For each new topic write
+explainer/crowd_<topic>.py by copying the closest example and changing the choreography.
+RULES (the owner rejected the first version for these):
+* EVERY sentence is acted out on screen: the action on screen is exactly what the voice says at that moment
+  (jump, shove, launch, panic, flip jacket colour, run in, fall, roll the ball). Never people standing while the voice explains.
+* Sellers red jackets, buyers green, price = gold coin head hero or the gold ball. Jackets flip colour when someone changes side.
+* Camera moves: start zoomed in on the action, zoom out, zoom in on the group the line is about.
+* 30 to 50 seconds, 8 to 10 short lines, one idea, hook line first, then the save line, a "Where it fails" beat, "Follow for the next one".
+* Labels: short uppercase pills in empty space, never on a character, never on the chart. Check stills of EVERY beat at
+  360x640 or larger before rendering, and a 16 frame sheet after.
+* Voices: English el_voice (Brian), Hindi el_voice_hi voice="bunty". Topic ideas: stop hunt, fake breakout, liquidity grab,
+  why news spikes reverse, trend vs range, why a gap fills, FOMO buyers at the top, double top trap.
+* Queue with "series": "crowd". Post at most one crowd story per day per page.
