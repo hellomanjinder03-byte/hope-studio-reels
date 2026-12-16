@@ -84,7 +84,7 @@
        "POORA DIN"
       ],
       [
-       "KHAAS WAJAH NAHI",
+       "WAJAH NAHI",
        "BAS NOISE"
       ]
      ]
@@ -139,7 +139,7 @@
      "levels": [
       {
        "at": 4003,
-       "label": "STOP $2 AWAY",
+       "label": "STOP $2 DOOR",
        "col": "red"
       }
      ],
@@ -148,15 +148,6 @@
       "label": "NOISE",
       "col": "red"
      }
-    },
-    {
-     "type": "aman",
-     "x": 860,
-     "y": 1415,
-     "s": 0.38,
-     "pose": "shrug",
-     "expr": "shocked",
-     "at": 0.1
     }
    ],
    "vo": "अब अमन का ट्रेड। उसका स्टॉप दो डॉलर दूर था, पर यहाँ एक नॉर्मल कैंडल चार डॉलर हिलती है। तो एक आम हलचल ने उसका स्टॉप छू लिया, और वो बाहर।",
@@ -176,7 +167,7 @@
        "$4"
       ],
       [
-       "STOP = 1.5 x ATR",
+       "1.5 x ATR",
        "$6 DOOR",
        "up"
       ]

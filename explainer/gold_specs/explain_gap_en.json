@@ -136,7 +136,7 @@
        "3,995"
       ],
       [
-       "FIRST PRICE MONDAY",
+       "MONDAY OPEN",
        "3,985"
       ],
       [
@@ -169,7 +169,7 @@
      "rows": [
       [
        "NEWS",
-       "KEEPS HAPPENING"
+       "NEVER STOPS"
       ],
       [
        "TRADERS",
@@ -210,12 +210,12 @@
      "title": "MOST MONDAYS",
      "rows": [
       [
-       "NORMAL WEEKEND",
+       "NORMAL",
        "SMALL GAP",
        "up"
       ],
       [
-       "BIG NEWS WEEKEND",
+       "BIG NEWS",
        "BIG GAP",
        "down"
       ]

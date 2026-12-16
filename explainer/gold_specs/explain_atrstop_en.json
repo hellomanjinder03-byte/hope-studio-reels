@@ -83,7 +83,7 @@
        "ALL DAY"
       ],
       [
-       "NO BIG REASON",
+       "NO REASON",
        "JUST NOISE"
       ]
      ]
@@ -145,15 +145,6 @@
       "label": "NOISE",
       "col": "red"
      }
-    },
-    {
-     "type": "aman",
-     "x": 860,
-     "y": 1415,
-     "s": 0.38,
-     "pose": "shrug",
-     "expr": "shocked",
-     "at": 0.1
     }
    ],
    "vo": "Now Aman's trade. His stop was two dollars away, but a normal candle here moves four. So one ordinary wiggle touched his stop, and he was out."
@@ -172,7 +163,7 @@
        "$4"
       ],
       [
-       "STOP = 1.5 x ATR",
+       "1.5 x ATR",
        "$6 AWAY",
        "up"
       ]
