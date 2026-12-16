@@ -340,15 +340,15 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                     continue
                 k = eob(ei / 0.4)
                 yy = y0 + i * 170
-                card(ctx, 70 - (1 - k) * 300, yy, 400, 130, a=min(1, ei / 0.2))
+                card(ctx, 50 - (1 - k) * 300, yy, 385, 130, a=min(1, ei / 0.2))  # right edge kept clear of Instagram's buttons (owner, 16 Dec)
                 if ei > 0.35:
-                    dashed_arrow(ctx, 490, yy + 65, 610, yy + 65, ease((ei - 0.35) / 0.35))
+                    dashed_arrow(ctx, 450, yy + 65, 555, yy + 65, ease((ei - 0.35) / 0.35))
                 if ei > 0.6:
                     k2 = eob((ei - 0.6) / 0.35)
-                    card(ctx, 620 + (1 - k2) * 80, yy, 390, 130, a=min(1, (ei - 0.6) / 0.2))
+                    card(ctx, 565 + (1 - k2) * 80, yy, 365, 130, a=min(1, (ei - 0.6) / 0.2))
                 icon = (rows[i][2] if len(rows[i]) > 2 else c.get("left_icon"))
                 if icon and ei > 0.1:
-                    tri(ctx, 70 - (1 - k) * 300 + 58, yy + 66, icon == "up")
+                    tri(ctx, 50 - (1 - k) * 300 + 58, yy + 66, icon == "up")
         elif ty == "chart":
             card(ctx, 60, 600, 960, 640, a=min(1, e / 0.25))
         elif ty == "equation":
@@ -415,10 +415,10 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                     continue
                 k = eob(ei / 0.4)
                 yy = y0 + i * 170
-                lx = 70 - (1 - k) * 300
+                lx = 50 - (1 - k) * 300
                 off = 50 if (len(row) > 2 or c.get("left_icon")) else 0
                 fs = 54
-                while fs > 30 and ImageDraw.Draw(im).textlength(l, font=F("black", fs)) > 400 - 56 - off:
+                while fs > 30 and ImageDraw.Draw(im).textlength(l, font=F("black", fs)) > 385 - 56 - off:
                     fs -= 2
                 txt(im, l, fs, lx + 32 + off, yy + 66, INK, "black", alpha=min(1, ei / 0.2), anchor="lm")
                 if ei > 0.6:
@@ -434,7 +434,7 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                     fs2 = 58  # shrink long values so they never run into the dashed arrow
                     while fs2 > 26 and ImageDraw.Draw(im).textlength(r, font=F("black", fs2)) > 300:
                         fs2 -= 2
-                    txt(im, s, fs2,620 + (1 - k2) * 80 + 360, yy + 66, (RED if r.startswith("-") else GREEN if r.startswith("+") else BLUE), "black", alpha=min(1, (ei - 0.6) / 0.2), anchor="rm")
+                    txt(im, s, fs2, 565 + (1 - k2) * 80 + 335, yy + 66, (RED if r.startswith("-") else GREEN if r.startswith("+") else BLUE), "black", alpha=min(1, (ei - 0.6) / 0.2), anchor="rm")
         elif ty == "chart":
             st = beat["_chart"]
             ch, meta, candles = st["chart"], st["meta"], st["candles"]
