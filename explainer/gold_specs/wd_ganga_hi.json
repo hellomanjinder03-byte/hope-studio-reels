@@ -1,0 +1,322 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "handle": "@worlddecodedhindi",
+ "foot": "Sources: treaty text, Reuters, AFP. 16 Dec 2026 tak ke facts.",
+ "voice_files": [
+  "media/gold_voice/wd_ganga_hi_0.mp3",
+  "media/gold_voice/wd_ganga_hi_1.mp3",
+  "media/gold_voice/wd_ganga_hi_2.mp3",
+  "media/gold_voice/wd_ganga_hi_3.mp3",
+  "media/gold_voice/wd_ganga_hi_4.mp3",
+  "media/gold_voice/wd_ganga_hi_5.mp3",
+  "media/gold_voice/wd_ganga_hi_6.mp3",
+  "media/gold_voice/wd_ganga_hi_7.mp3",
+  "media/gold_voice/wd_ganga_hi_8.mp3",
+  "media/gold_voice/wd_ganga_hi_9.mp3",
+  "media/gold_voice/wd_ganga_hi_10.mp3"
+ ],
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "GANGA KA *PAANI* AB KISKA?",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      84.5,
+      21.2,
+      92.5,
+      27.6
+     ],
+     "steps": [
+      {
+       "at": 0.2,
+       "hl": [
+        "IND"
+       ],
+       "col": "gold",
+       "label": "INDIA"
+      },
+      {
+       "at": 0.2,
+       "hl": [
+        "BGD"
+       ],
+       "col": "blue",
+       "label": "BANGLADESH"
+      },
+      {
+       "at": 1.0,
+       "pin": [
+        87.92,
+        24.81
+       ],
+       "label": "FARAKKA",
+       "col": "red"
+      }
+     ],
+     "from": [
+      66,
+      5,
+      100,
+      37
+     ],
+     "full": true,
+     "dark": true
+    }
+   ],
+   "vo": "शनिवार को, तीस साल पुराना वो समझौता ख़त्म हो गया जो तय करता था कि गंगा का पानी किसको कितना मिलेगा। और उसकी जगह कोई नया डील नहीं है।",
+   "cap": "Shanivaar ko, 30 saal purana wo samjhauta khatam ho gaya jo tay karta tha ki Ganga ka paani kisko kitna milega. Aur uski jagah koi naya deal nahi hai."
+  },
+  {
+   "theme": "light",
+   "head": "SAVE *KARO*",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE KARO",
+     "sub": "Dost ko bhejo jo India ki khabrein follow karta hai"
+    }
+   ],
+   "vo": "मैं पूरा समझाता हूँ। इसे सेव करो, या ख़ुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "cap": "Main poora samjhaata hoon. Ise save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+  },
+  {
+   "theme": "light",
+   "head": "*FARAKKA* KAHAN HAI?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      86.4,
+      23.4,
+      90.2,
+      26.1
+     ],
+     "steps": [
+      {
+       "at": 0.1,
+       "pin": [
+        87.92,
+        24.81
+       ],
+       "label": "FARAKKA BARRAGE",
+       "col": "red"
+      },
+      {
+       "at": 1.6,
+       "arrow": [
+        [
+         87.92,
+         24.81
+        ],
+        [
+         88.25,
+         24.62
+        ],
+        [
+         88.65,
+         24.35
+        ],
+        [
+         89.03,
+         24.07
+        ]
+       ],
+       "col": "blue",
+       "label": "BANGLADESH KI TARAF",
+       "flow": true
+      }
+     ]
+    }
+   ],
+   "vo": "ये है वेस्ट बंगाल का फरक्का बैराज। यहाँ से लगभग बीस किलोमीटर बाद गंगा बांग्लादेश में चली जाती है।",
+   "cap": "Ye hai West Bengal ka Farakka Barrage. Yahan se lagbhag 20 kilometre baad Ganga Bangladesh mein chali jaati hai."
+  },
+  {
+   "theme": "light",
+   "head": "INDIA PAANI *KYUN* MODTA HAI",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      86.6,
+      22.1,
+      90.2,
+      25.4
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "pin": [
+        87.92,
+        24.81
+       ],
+       "label": "FARAKKA",
+       "col": "red"
+      },
+      {
+       "at": 0.8,
+       "arrow": [
+        [
+         87.92,
+         24.81
+        ],
+        [
+         88.05,
+         24.1
+        ],
+        [
+         88.25,
+         23.3
+        ],
+        [
+         88.36,
+         22.57
+        ]
+       ],
+       "col": "gold",
+       "label": "KOLKATA PORT",
+       "flow": true
+      },
+      {
+       "at": 1.4,
+       "pin": [
+        88.36,
+        22.57
+       ],
+       "label": "KOLKATA",
+       "col": "ink"
+      }
+     ]
+    }
+   ],
+   "vo": "इंडिया यहाँ से पानी का एक हिस्सा हुगली में भेजता है, ताकि कोलकाता पोर्ट चलता रहे।",
+   "cap": "India yahan se paani ka ek hissa Hooghly mein bhejta hai, taaki Kolkata port chalta rahe."
+  },
+  {
+   "theme": "light",
+   "head": "*SOOKHE* MAHINON KA DEAL",
+   "show": [
+    {
+     "type": "big",
+     "text": "1996",
+     "col": "blue",
+     "sub": "January se May tak paani baantne ka treaty"
+    }
+   ],
+   "vo": "लेकिन जनवरी से मई तक, सूखे महीनों में, पानी दोनों के लिए कम पड़ता है। इसलिए उन्नीस सौ छियानवे में इंडिया और बांग्लादेश ने पानी बाँटने का ट्रीटी साइन किया।",
+   "cap": "Lekin January se May tak, sookhe mahinon mein, paani dono ke liye kam padta hai. Isliye 1996 mein India aur Bangladesh ne paani baantne ka treaty sign kiya."
+  },
+  {
+   "theme": "light",
+   "head": "KISKO *KITNA* MILA",
+   "show": [
+    {
+     "type": "cards",
+     "title": "APRIL KE AAKHIR MEIN, CUSEC",
+     "rows": [
+      [
+       "FARAKKA PAR FLOW",
+       "60,992"
+      ],
+      [
+       "BANGLADESH",
+       "35,000"
+      ],
+      [
+       "INDIA",
+       "25,992"
+      ]
+     ]
+    }
+   ],
+   "vo": "जैसे अप्रैल के आख़िर में, फरक्का पर लगभग इकसठ हज़ार क्यूसेक पानी माना गया। बांग्लादेश को पैंतीस हज़ार मिला, और इंडिया को लगभग छब्बीस हज़ार।",
+   "cap": "Jaise April ke aakhir mein, Farakka par lagbhag 61 hazaar cusec paani maana gaya. Bangladesh ko 35 hazaar mila, aur India ko lagbhag 26 hazaar."
+  },
+  {
+   "theme": "light",
+   "head": "*54* NADIYAN SHARE",
+   "show": [
+    {
+     "type": "big",
+     "text": "54",
+     "col": "ink",
+     "count": true,
+     "sub": "Treaty sirf Ganga ka tha. 12 Dec 2026 ko khatam."
+    }
+   ],
+   "vo": "दोनों देश चौवन नदियाँ शेयर करते हैं। सिर्फ़ गंगा के लिए ऐसा ट्रीटी था। और बारह दिसंबर को वो ख़त्म हो गया।",
+   "cap": "Dono desh 54 nadiyan share karte hain. Sirf Ganga ke liye aisa treaty tha. Aur 12 December ko wo khatam ho gaya."
+  },
+  {
+   "theme": "light",
+   "head": "DONO *TARAF*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "KAUN KYA KEHTA HAI",
+     "rows": [
+      [
+       "INDIA",
+       "ZAROORAT BADHI"
+      ],
+      [
+       "BANGLADESH",
+       "BAAT CHEET CHAHIYE"
+      ]
+     ]
+    }
+   ],
+   "vo": "इंडिया कहता है उन्नीस सौ छियानवे के बाद उसकी अपनी पानी की ज़रूरत बहुत बढ़ गई है। बांग्लादेश कहता है उसने नई बातचीत के लिए इंडिया को लिखा है।",
+   "cap": "India kehta hai 1996 ke baad uski apni paani ki zaroorat bahut badh gayi hai. Bangladesh kehta hai usne nayi baat cheet ke liye India ko likha hai."
+  },
+  {
+   "theme": "dark",
+   "head": "AGLA SOOKHA SEASON *SHURU*",
+   "show": [
+    {
+     "type": "big",
+     "text": "1 JAN",
+     "col": "red",
+     "sub": "Abhi tak koi deal nahi"
+    }
+   ],
+   "vo": "अगला सूखा सीज़न एक जनवरी से शुरू होता है। डील के बिना, इंडिया एक फ़िक्स्ड अमाउंट पानी छोड़ने के लिए बाउंड नहीं है।",
+   "cap": "Agla sookha season 1 January se shuru hota hai. Deal ke bina, India ek fixed amount paani chhodne ke liye bound nahi hai."
+  },
+  {
+   "theme": "light",
+   "head": "KYA *DEKHNA* HAI",
+   "show": [
+    {
+     "type": "rules",
+     "title": "3 CHEEZEIN",
+     "items": [
+      "Baat cheet ki date",
+      "Garmi mein nadi ka flow",
+      "Kolkata port aur Bangladesh ke khet"
+     ]
+    }
+   ],
+   "vo": "तो तीन चीज़ें देखो। बातचीत की डेट मिलती है या नहीं, इस गर्मी में नदी का फ्लो, और कोलकाता पोर्ट और बांग्लादेश के खेतों का पानी।",
+   "cap": "To teen cheezein dekho. Baat cheet ki date milti hai ya nahi, is garmi mein nadi ka flow, aur Kolkata port aur Bangladesh ke kheton ka paani."
+  },
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [
+    {
+     "type": "save",
+     "text": "BHEJO",
+     "sub": "usko jo sochta hai nadiyan sirf geography hain"
+    }
+   ],
+   "vo": "दुनिया की बड़ी ख़बरें आसान हिंदी में, फ़ॉलो करो वर्ल्ड डिकोडेड हिंदी। और ये उसको भेजो जो सोचता है नदियाँ सिर्फ़ जियोग्राफ़ी हैं।",
+   "cap": "Duniya ki badi khabrein aasaan Hindi mein, follow karo World Decoded Hindi. Aur ye usko bhejo jo sochta hai nadiyan sirf geography hain."
+  }
+ ]
+}

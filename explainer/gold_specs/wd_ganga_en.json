@@ -1,0 +1,311 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "handle": "@wor_lddecoded",
+ "foot": "Sources: treaty text, Reuters, AFP. Facts as of 16 Dec 2026.",
+ "voice_files": [
+  "media/gold_voice/wd_ganga_en_0.mp3",
+  "media/gold_voice/wd_ganga_en_1.mp3",
+  "media/gold_voice/wd_ganga_en_2.mp3",
+  "media/gold_voice/wd_ganga_en_3.mp3",
+  "media/gold_voice/wd_ganga_en_4.mp3",
+  "media/gold_voice/wd_ganga_en_5.mp3",
+  "media/gold_voice/wd_ganga_en_6.mp3",
+  "media/gold_voice/wd_ganga_en_7.mp3",
+  "media/gold_voice/wd_ganga_en_8.mp3",
+  "media/gold_voice/wd_ganga_en_9.mp3",
+  "media/gold_voice/wd_ganga_en_10.mp3"
+ ],
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "WHO GETS THE *GANGA'S WATER* NOW?",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      84.5,
+      21.2,
+      92.5,
+      27.6
+     ],
+     "steps": [
+      {
+       "at": 0.2,
+       "hl": [
+        "IND"
+       ],
+       "col": "gold",
+       "label": "INDIA"
+      },
+      {
+       "at": 0.2,
+       "hl": [
+        "BGD"
+       ],
+       "col": "blue",
+       "label": "BANGLADESH"
+      },
+      {
+       "at": 1.0,
+       "pin": [
+        87.92,
+        24.81
+       ],
+       "label": "FARAKKA",
+       "col": "red"
+      }
+     ],
+     "from": [
+      66,
+      5,
+      100,
+      37
+     ],
+     "full": true,
+     "dark": true
+    }
+   ],
+   "vo": "On Saturday, a thirty year old deal that decides who gets the Ganga's water expired. And nothing has replaced it."
+  },
+  {
+   "theme": "light",
+   "head": "SAVE *THIS*",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE THIS",
+     "sub": "Send it to someone who follows India and Bangladesh"
+    }
+   ],
+   "vo": "I'll explain exactly what's happening. Save this, or send it to yourself or a friend so you don't lose it."
+  },
+  {
+   "theme": "light",
+   "head": "WHERE IS *FARAKKA*?",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      86.4,
+      23.4,
+      90.2,
+      26.1
+     ],
+     "steps": [
+      {
+       "at": 0.1,
+       "pin": [
+        87.92,
+        24.81
+       ],
+       "label": "FARAKKA BARRAGE",
+       "col": "red"
+      },
+      {
+       "at": 1.6,
+       "arrow": [
+        [
+         87.92,
+         24.81
+        ],
+        [
+         88.25,
+         24.62
+        ],
+        [
+         88.65,
+         24.35
+        ],
+        [
+         89.03,
+         24.07
+        ]
+       ],
+       "col": "blue",
+       "label": "TO BANGLADESH",
+       "flow": true
+      }
+     ]
+    }
+   ],
+   "vo": "This is the Farakka Barrage in West Bengal. About twenty kilometres later, the Ganga flows into Bangladesh."
+  },
+  {
+   "theme": "light",
+   "head": "WHY INDIA *DIVERTS* IT",
+   "accent": "blue",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      86.6,
+      22.1,
+      90.2,
+      25.4
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "pin": [
+        87.92,
+        24.81
+       ],
+       "label": "FARAKKA",
+       "col": "red"
+      },
+      {
+       "at": 0.8,
+       "arrow": [
+        [
+         87.92,
+         24.81
+        ],
+        [
+         88.05,
+         24.1
+        ],
+        [
+         88.25,
+         23.3
+        ],
+        [
+         88.36,
+         22.57
+        ]
+       ],
+       "col": "gold",
+       "label": "TO KOLKATA PORT",
+       "flow": true
+      },
+      {
+       "at": 1.4,
+       "pin": [
+        88.36,
+        22.57
+       ],
+       "label": "KOLKATA",
+       "col": "ink"
+      }
+     ]
+    }
+   ],
+   "vo": "India uses it to push part of the river into the Hooghly, to keep Kolkata's port alive."
+  },
+  {
+   "theme": "light",
+   "head": "THE *DRY SEASON* DEAL",
+   "show": [
+    {
+     "type": "big",
+     "text": "1996",
+     "col": "blue",
+     "sub": "Treaty to split the water, January to May"
+    }
+   ],
+   "vo": "But from January to May, the dry months, there isn't enough water for both. So in nineteen ninety six, India and Bangladesh signed a treaty to split it."
+  },
+  {
+   "theme": "light",
+   "head": "WHO GOT *HOW MUCH*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "LATE APRIL, CUSECS",
+     "rows": [
+      [
+       "FLOW AT FARAKKA",
+       "60,992"
+      ],
+      [
+       "BANGLADESH",
+       "35,000"
+      ],
+      [
+       "INDIA",
+       "25,992"
+      ]
+     ]
+    }
+   ],
+   "vo": "For example, in late April the treaty expected about sixty one thousand cusecs at Farakka. Bangladesh got thirty five thousand, and India about twenty six thousand."
+  },
+  {
+   "theme": "light",
+   "head": "*54* SHARED RIVERS",
+   "show": [
+    {
+     "type": "big",
+     "text": "54",
+     "col": "ink",
+     "count": true,
+     "sub": "Only the Ganga had a treaty. It ended 12 Dec 2026."
+    }
+   ],
+   "vo": "The two countries share fifty four rivers. The Ganga was the only one with a treaty like this. And on December twelfth, it ran out."
+  },
+  {
+   "theme": "light",
+   "head": "BOTH *SIDES*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "WHAT EACH SIDE SAYS",
+     "rows": [
+      [
+       "INDIA",
+       "NEEDS GREW"
+      ],
+      [
+       "BANGLADESH",
+       "WANTS TALKS"
+      ]
+     ]
+    }
+   ],
+   "vo": "India says its own water needs have grown a lot since nineteen ninety six. Bangladesh says it has written to India asking for new talks."
+  },
+  {
+   "theme": "dark",
+   "head": "NEXT DRY SEASON *STARTS*",
+   "show": [
+    {
+     "type": "big",
+     "text": "1 JAN",
+     "col": "red",
+     "sub": "No deal in place yet"
+    }
+   ],
+   "vo": "The next dry season starts on January first. Without a deal, India is no longer bound to release a fixed amount."
+  },
+  {
+   "theme": "light",
+   "head": "WHAT TO *WATCH*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "3 THINGS",
+     "items": [
+      "A date for talks",
+      "River flow this spring",
+      "Water for Kolkata port and Bangladesh farms"
+     ]
+    }
+   ],
+   "vo": "So watch three things. Whether talks get a date, the river's flow this spring, and water for Kolkata's port and Bangladesh's farms."
+  },
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [
+    {
+     "type": "save",
+     "text": "SEND THIS",
+     "sub": "to someone who thinks rivers are just geography"
+    }
+   ],
+   "vo": "Follow World Decoded for the world, explained simply. And send this to someone who thinks rivers are just geography."
+  }
+ ]
+}
