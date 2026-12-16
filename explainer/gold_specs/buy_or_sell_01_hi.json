@@ -89,7 +89,8 @@
      "mark": {
       "at": "hm",
       "label": "LAMBI NEECHE WICK",
-      "col": "red"
+      "col": "red",
+      "low": true
      }
     }
    ],
@@ -188,12 +189,14 @@
       {
        "at": 105.95,
        "label": "STOP",
-       "col": "red"
+       "col": "red",
+       "x": 0.5
       },
       {
        "at": 100.3,
        "label": "TARGET",
-       "col": "green"
+       "col": "green",
+       "x": 0.72
       }
      ]
     }

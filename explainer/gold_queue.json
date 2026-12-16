@@ -328,5 +328,23 @@
    }
   },
   "posted": {}
+ },
+ {
+  "id": "buy_or_sell_01",
+  "sha": "63083d50497476fd182ba13c67bc720edae68702",
+  "series": "quiz",
+  "posted": false,
+  "not_before": "2026-12-31 00:00",
+  "note": "ON HOLD until owner approves",
+  "pages": {
+   "xau": {
+    "video": "xau/buy_or_sell_01.mp4",
+    "caption": "Would you buy or sell here? Comment your answer BEFORE you watch the explanation 👇\n\nThis is a hanging man: a small body at the top of a rally with a long lower wick. It looks strong, but it is a warning. Wait for the next candle to close below its low before you act on it.\n\nSave this, or send it to a friend who trades gold.\n\nEducation only, not financial advice.\n\n#xauusd #goldtrading #candlestickpatterns #priceaction #tradingforbeginners"
+   },
+   "xauhi": {
+    "video": "xauhi/buy_or_sell_01.mp4",
+    "caption": "Yahan buy karoge ya sell? Explanation dekhne se PEHLE comment mein jawaab do 👇\n\nYe hanging man hai: rally ke top par chhoti body aur neeche lambi wick. Mazboot dikhti hai, par ye chetaavni hai. Agli candle iske low ke neeche band ho, tab tak ruko.\n\nIse save karo, ya gold trade karne wale dost ko bhejo.\n\nSirf education ke liye, financial advice nahi.\n\n#xauusd #goldtrading #candlestick #tradinghindi #priceaction"
+   }
+  }
  }
 ]

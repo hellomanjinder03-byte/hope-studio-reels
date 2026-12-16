@@ -460,7 +460,9 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                 dl_ = ImageDraw.Draw(im)
                 dl_.line([(ch.x0, ly), (ch.x0 + (ch.x1 - ch.x0) * pl, ly)], fill=col + (235,), width=6)
                 if lv.get("label") and el > 0.3:
-                    G.paste_center(im, S.pill_img(lv["label"], WHITE, col, 32, 22), ch.x0 + 150, ly - 46, scale=eob((el - 0.3) / 0.3))
+                    lx_ = ch.x0 + (ch.x1 - ch.x0) * lv["x"] if "x" in lv else ch.x0 + 150
+                    ly_ = ly - 46 if ly - 46 > ch.y0 + 70 else ly + 46  # keep clear of the chart header
+                    G.paste_center(im, S.pill_img(lv["label"], WHITE, col, 32, 22), lx_, ly_, scale=eob((el - 0.3) / 0.3))
             mk = c.get("mark")
             if mk and e > 0.6:
                 i_ = meta[mk["at"]]
