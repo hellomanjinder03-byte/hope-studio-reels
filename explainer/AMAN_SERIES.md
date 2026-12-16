@@ -1,3 +1,5 @@
+> OWNER RULE 16 Dec 2026: every reel under 45 s; the save + share line moves to the END (no early save line). See QA.md.
+
 # "Gold from Zero: 30 Days with Aman" (story series, both gold pages)
 
 ## FROM DAY 3: STREET JOURNEY STYLE (owner approved 16 Dec 2026, after studying @tradewith_gopal "Day 1 of 30")

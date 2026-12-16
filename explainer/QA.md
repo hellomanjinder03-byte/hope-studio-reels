@@ -43,3 +43,10 @@ References are for PRINCIPLES only (hook style, pacing, one world, objects, seri
 format and story beats all match a recent reel by another creator, especially one that already went viral.
 Every reel needs its own angle: a gold specific example, our own character (Aman), our own story or data.
 Held for rework: crowd_squeeze (explainer/gold_held.json).
+
+## OWNER RULES 16 Dec 2026, 21:52 (ALL PAGES, override any older runbook line that says otherwise)
+* Every reel under 45 seconds (English and Hindi). Write the script for about 38 to 42 s; Hindi runs longer, so
+  write it tighter. qa_sheet: duration over 45 s = FAIL.
+* NO save / share line at the start any more. Hook, then the value, then ONE "SAVE + SHARE" box with the voice
+  line at the END, after the value. (Replaces the early share line rule in GOLD_RUNBOOK, AMAN_SERIES, WORLD_TOPICS,
+  DARKTRUTH_RUNBOOK.)

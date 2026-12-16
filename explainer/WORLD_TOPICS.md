@@ -1,3 +1,5 @@
+> OWNER RULE 16 Dec 2026: every reel under 45 s; the save + share line moves to the END (no early save line). See QA.md.
+
 # World Decoded topic plan (agreed 15 Dec 2026)
 
 Pages: @worlddecoded (English, global angle) and @worlddecodedhindi (Hinglish, India's angle). 2 reels a day each.

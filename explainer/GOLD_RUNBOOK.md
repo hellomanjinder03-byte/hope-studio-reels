@@ -1,3 +1,5 @@
+> OWNER RULE 16 Dec 2026: every reel under 45 s; the save + share line moves to the END (no early save line). See QA.md.
+
 # XAU Explained: daily runbook
 
 Pages (Composio Instagram accounts, always pass the account, never the default):
