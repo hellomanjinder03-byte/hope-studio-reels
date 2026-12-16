@@ -31,3 +31,25 @@ reliable outlets; say "claims" when only one side reports something.
 * Why India buys Russian oil.
 * Why Taiwan matters to your phone (chips).
 * What a UN veto actually is.
+
+## HOW TO MAKE AND POST (approved build, 16 Dec 2026; first reel: Ganga treaty, gold_specs/wd_ganga_{en,hi}.json)
+Pages: "wd" = @wor_lddecoded (English, Brian voice, el_voice) and "wdhi" = @worlddecodedhindi (Hindi, Bunty voice,
+el_voice_hi(..., voice="bunty"), NEVER Brian for Hindi). Accounts in pipeline.py ACC. Always pass the account.
+1. Topic: search the news (web search, last 48 hours). Pick the story most likely to be SENT to a friend; check
+   explainer/worlddecoded_log.md so nothing repeats. Two reliable sources for every number. Neutral wording.
+   English page = global angle; Hindi page = India's angle of the SAME story (or its own India story).
+2. Spec: copy gold_specs/wd_ganga_en.json and _hi.json (format "explain"). 9 to 11 beats, 60 to 85 s.
+   Beat 0: dark full map hook (map component "full": true, "dark": true, zoom "from" a wide box), head = the question.
+   Beat 1: the save line (owner rule). Then map beats (pins, arrows "flow", "hl" countries), cards/big/equation,
+   both sides card if there is a dispute, "what to watch" rules card, send card. Hindi: "cap" in Roman Hinglish,
+   "vo" in Devanagari. Keep pill labels apart (label " " + "dy": -9999 hides an arrow label; add a separate pin).
+   Head accent words must be readable on the map (no red on gold). Subtitles under ~40 characters.
+3. Voice in the Composio workbench (session "wire"): el_voice("wd_<id>_en", lines), el_voice_hi("wd_<id>_hi", lines,
+   voice="bunty"). voice_files in the spec = media/gold_voice/wd_<id>_<lang>_<i>.mp3. git pull.
+4. Render: python3 -c "import json,goldreel; goldreel.render(json.load(open(SPEC)), OUT, tmp='/tmp/gr_<lang>')"
+   (ALWAYS a separate tmp per language; parallel renders sharing /tmp/goldreel corrupt each other). Teaser is made
+   automatically (<out>_story.mp4). Check a 16 frame sheet at >= 360 px wide before posting; fix and re render.
+5. Push to reel-videos: worlddecoded/<id>.mp4 (+ _story.mp4), worlddecodedhi/<id>.mp4 (+ _story.mp4).
+6. Post with reel_container (AI label automatic) + reel_finish, then reel_story in a NEW cell with the same URL.
+   Caption: hook line + emoji, 2 short factual paragraphs, save line, send line, "Sources: ... Facts as of <date>.",
+   8 hashtags. No hyphens or dashes anywhere. Log in explainer/worlddecoded_log.md (date, id, topic, both links).
