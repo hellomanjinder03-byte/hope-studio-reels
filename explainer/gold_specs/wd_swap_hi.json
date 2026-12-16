@@ -1,0 +1,399 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "handle": "@worlddecodedhindi",
+ "foot": "Sources: AP, Kyiv Independent, TASS, MEA. 16 Dec 2026 tak ke facts.",
+ "voice_files": [
+  "media/gold_voice/wd_swap_hi_0.mp3",
+  "media/gold_voice/wd_swap_hi_1.mp3",
+  "media/gold_voice/wd_swap_hi_2.mp3",
+  "media/gold_voice/wd_swap_hi_3.mp3",
+  "media/gold_voice/wd_swap_hi_4.mp3",
+  "media/gold_voice/wd_swap_hi_5.mp3",
+  "media/gold_voice/wd_swap_hi_6.mp3",
+  "media/gold_voice/wd_swap_hi_7.mp3",
+  "media/gold_voice/wd_swap_hi_8.mp3",
+  "media/gold_voice/wd_swap_hi_9.mp3"
+ ],
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "*3,404* KAIDI, KYUN?",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      20.0,
+      41.0,
+      44.0,
+      63.5
+     ],
+     "cams": [
+      [
+       0,
+       [
+        8.0,
+        36.0,
+        56.0,
+        68.0
+       ]
+      ],
+      [
+       3.0,
+       [
+        20.0,
+        41.0,
+        44.0,
+        63.5
+       ]
+      ]
+     ],
+     "cam_dur": 1.6,
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "UKR"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.3,
+       "pin": [
+        31.5,
+        49.0
+       ],
+       "label": "UKRAINE",
+       "col": "blue"
+      },
+      {
+       "at": 0.8,
+       "hl": [
+        "RUS"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 1.1,
+       "pin": [
+        36.0,
+        50.6
+       ],
+       "label": "RUSSIA",
+       "col": "red"
+      },
+      {
+       "at": 2.2,
+       "arrow": [
+        [
+         35.6,
+         51.0
+        ],
+        [
+         31.8,
+         52.0
+        ]
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "flow": true
+      },
+      {
+       "at": 2.2,
+       "arrow": [
+        [
+         30.0,
+         49.6
+        ],
+        [
+         30.4,
+         51.6
+        ]
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "flow": true
+      },
+      {
+       "at": 3.4,
+       "hl": [
+        "BLR"
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 3.7,
+       "pin": [
+        27.6,
+        53.6
+       ],
+       "label": "BELARUS",
+       "col": "ink"
+      }
+     ]
+    }
+   ],
+   "vo": "रूस और यूक्रेन इस जंग की सबसे बड़ी कैदियों की अदला बदली कर रहे हैं। पूरे तीन हज़ार चार सौ चार लोग।",
+   "cap": "Russia aur Ukraine is jung ki sabse badi kaidiyon ki adla badli kar rahe hain. Poore 3,404 log.",
+   "accent": "gold"
+  },
+  {
+   "theme": "light",
+   "head": "",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE KARO, SHARE KARO",
+     "sub": "Save karo, ya dost ko bhejo taaki kho na jaaye"
+    }
+   ],
+   "vo": "मैं पूरा समझाता हूँ। इसे सेव करो, या ख़ुद को या किसी दोस्त को भेज दो, ताकि ये खो ना जाए।",
+   "cap": "Main poora samjhaata hoon. Ise save karo, ya khud ko ya kisi dost ko bhej do, taaki ye kho na jaaye."
+  },
+  {
+   "theme": "light",
+   "head": "YE *KAHAN* HO RAHA HAI",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      26.5,
+      49.6,
+      35.5,
+      54.4
+     ],
+     "from": [
+      20.0,
+      44.0,
+      42.0,
+      58.0
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "BLR"
+       ],
+       "col": "gold",
+       "label": "BELARUS",
+       "label_at": [
+        27.9,
+        52.3
+       ]
+      },
+      {
+       "at": 0.0,
+       "hl": [
+        "UKR"
+       ],
+       "col": "blue",
+       "label": "UKRAINE",
+       "label_at": [
+        28.6,
+        50.2
+       ]
+      },
+      {
+       "at": 0.3,
+       "hl": [
+        "RUS"
+       ],
+       "col": "slate",
+       "label": "RUSSIA",
+       "label_at": [
+        33.8,
+        53.3
+       ]
+      },
+      {
+       "at": 1.4,
+       "pin": [
+        30.98,
+        52.44
+       ],
+       "label": "HOMEL AIRPORT",
+       "col": "ink",
+       "dx": -110,
+       "dy": -70
+      },
+      {
+       "at": 3.0,
+       "arrow": [
+        [
+         31.0,
+         52.36
+        ],
+        [
+         31.07,
+         52.05
+        ]
+       ],
+       "col": "red",
+       "label": " ",
+       "dy": -9999,
+       "flow": true
+      },
+      {
+       "at": 3.6,
+       "pin": [
+        31.08,
+        51.96
+       ],
+       "label": "NOVA HUTA CROSSING",
+       "col": "red",
+       "dy": 110
+      }
+     ]
+    }
+   ],
+   "vo": "ये सब बेलारूस में हो रहा है। यूक्रेन के कैदियों को प्लेन से होमेल लाया जाता है, फिर बस से बॉर्डर पर नोवा हूटा क्रॉसिंग तक।",
+   "cap": "Ye sab Belarus mein ho raha hai. Ukraine ke kaidiyon ko plane se Homel laaya jaata hai, phir bus se border par Nova Huta crossing tak.",
+   "accent": "blue"
+  },
+  {
+   "theme": "light",
+   "head": "*AADHA* AADHA",
+   "show": [
+    {
+     "type": "big",
+     "text": "1,702",
+     "col": "blue",
+     "count": true,
+     "sub": "Dono taraf se itne kaidi"
+    }
+   ],
+   "vo": "ये डील ग्यारह दिसंबर को अनाउंस हुई। आधा आधा। दोनों तरफ़ से सत्रह सौ दो कैदी।",
+   "cap": "Ye deal 11 December ko announce hui. Aadha aadha. Dono taraf se 1,702 kaidi."
+  },
+  {
+   "theme": "light",
+   "head": "*ABHI TAK* KITNE",
+   "show": [
+    {
+     "type": "cards",
+     "title": "HAR TARAF SE RIHA",
+     "rows": [
+      [
+       "MANGALVAAR 15 DEC",
+       "500"
+      ],
+      [
+       "BUDHVAAR 16 DEC",
+       "502"
+      ],
+      [
+       "ABHI TAK KUL",
+       "1,002"
+      ]
+     ]
+    }
+   ],
+   "vo": "मंगलवार को दोनों तरफ़ से पाँच सौ रिहा हुए। बुधवार को पाँच सौ दो और। यानी हर तरफ़ से एक हज़ार दो।",
+   "cap": "Mangalvaar ko dono taraf se 500 riha hue. Budhvaar ko 502 aur. Yaani har taraf se 1,002."
+  },
+  {
+   "theme": "dark",
+   "head": "*AUR* AANE HAIN",
+   "show": [
+    {
+     "type": "big",
+     "text": "700",
+     "col": "gold",
+     "count": true,
+     "sub": "Saal khatam hone se pehle"
+    }
+   ],
+   "vo": "बातचीत करने वाले कहते हैं कि साल ख़त्म होने से पहले लगभग सात सौ और आने हैं।",
+   "cap": "Baat cheet karne wale kehte hain ki saal khatam hone se pehle lagbhag 700 aur aane hain."
+  },
+  {
+   "theme": "light",
+   "head": "PURANA *RECORD*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "SABSE BADI ADLA BADLI",
+     "rows": [
+      [
+       "MAY 2025",
+       "1,000"
+      ],
+      [
+       "DEC 2026",
+       "1,702"
+      ]
+     ]
+    }
+   ],
+   "vo": "पुराना रिकॉर्ड मई दो हज़ार पच्चीस का था, जब दोनों तरफ़ से एक एक हज़ार लोग छूटे थे।",
+   "cap": "Purana record May 2025 ka tha, jab dono taraf se ek ek hazaar log chhoote the."
+  },
+  {
+   "theme": "light",
+   "head": "INDIA KE *LIYE*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "RUSSIAN ARMY MEIN INDIANS",
+     "rows": [
+      [
+       "RECRUIT HUE",
+       "325"
+      ],
+      [
+       "DISCHARGE MILA",
+       "140"
+      ],
+      [
+       "ABHI BHI WAHAN",
+       "122"
+      ]
+     ]
+    }
+   ],
+   "vo": "इंडिया के लिए भी ये ख़बर अहम है। विदेश मंत्रालय के मुताबिक़ तीन सौ पच्चीस इंडियंस रशियन आर्मी में भर्ती हुए थे। एक सौ चालीस को डिस्चार्ज मिला, और एक सौ बाईस अभी भी वहीं हैं।",
+   "cap": "India ke liye bhi ye khabar aham hai. MEA ke mutabik 325 Indians Russian army mein bharti hue the. 140 ko discharge mila, aur 122 abhi bhi wahin hain.",
+   "accent": "blue"
+  },
+  {
+   "theme": "light",
+   "head": "KYA *DEKHNA* HAI",
+   "show": [
+    {
+     "type": "rules",
+     "title": "3 CHEEZEIN",
+     "items": [
+      "New Year se pehle baaki 700",
+      "Aur phase aate hain ya nahi",
+      "122 Indians ki khabar"
+     ]
+    }
+   ],
+   "vo": "तो तीन चीज़ें देखो। न्यू ईयर से पहले बाक़ी सात सौ, आगे और फ़ेज़ आते हैं या नहीं, और एक सौ बाईस इंडियंस की ख़बर।",
+   "cap": "To teen cheezein dekho. New Year se pehle baaki 700, aage aur phase aate hain ya nahi, aur 122 Indians ki khabar."
+  },
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [
+    {
+     "type": "save",
+     "text": "BHEJO",
+     "sub": "usko jo duniya ki khabrein follow karta hai"
+    }
+   ],
+   "vo": "दुनिया की बड़ी ख़बरें आसान हिंदी में, फ़ॉलो करो वर्ल्ड डिकोडेड हिंदी। और ये उसको भेजो जो दुनिया की ख़बरें फ़ॉलो करता है।",
+   "cap": "Duniya ki badi khabrein aasaan Hindi mein, follow karo World Decoded Hindi. Aur ye usko bhejo jo duniya ki khabrein follow karta hai."
+  }
+ ]
+}

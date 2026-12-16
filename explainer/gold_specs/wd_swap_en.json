@@ -1,0 +1,388 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "handle": "@wor_lddecoded",
+ "foot": "Sources: AP, Kyiv Independent, TASS. Facts as of 16 Dec 2026.",
+ "voice_files": [
+  "media/gold_voice/wd_swap_en_0.mp3",
+  "media/gold_voice/wd_swap_en_1.mp3",
+  "media/gold_voice/wd_swap_en_2.mp3",
+  "media/gold_voice/wd_swap_en_3.mp3",
+  "media/gold_voice/wd_swap_en_4.mp3",
+  "media/gold_voice/wd_swap_en_5.mp3",
+  "media/gold_voice/wd_swap_en_6.mp3",
+  "media/gold_voice/wd_swap_en_7.mp3",
+  "media/gold_voice/wd_swap_en_8.mp3",
+  "media/gold_voice/wd_swap_en_9.mp3"
+ ],
+ "beats": [
+  {
+   "theme": "dark",
+   "head": "WHY *3,404* PRISONERS?",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      20.0,
+      41.0,
+      44.0,
+      63.5
+     ],
+     "cams": [
+      [
+       0,
+       [
+        8.0,
+        36.0,
+        56.0,
+        68.0
+       ]
+      ],
+      [
+       3.0,
+       [
+        20.0,
+        41.0,
+        44.0,
+        63.5
+       ]
+      ]
+     ],
+     "cam_dur": 1.6,
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "UKR"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.3,
+       "pin": [
+        31.5,
+        49.0
+       ],
+       "label": "UKRAINE",
+       "col": "blue"
+      },
+      {
+       "at": 0.8,
+       "hl": [
+        "RUS"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 1.1,
+       "pin": [
+        36.0,
+        50.6
+       ],
+       "label": "RUSSIA",
+       "col": "red"
+      },
+      {
+       "at": 2.2,
+       "arrow": [
+        [
+         35.6,
+         51.0
+        ],
+        [
+         31.8,
+         52.0
+        ]
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "flow": true
+      },
+      {
+       "at": 2.2,
+       "arrow": [
+        [
+         30.0,
+         49.6
+        ],
+        [
+         30.4,
+         51.6
+        ]
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "flow": true
+      },
+      {
+       "at": 3.4,
+       "hl": [
+        "BLR"
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 3.7,
+       "pin": [
+        27.6,
+        53.6
+       ],
+       "label": "BELARUS",
+       "col": "ink"
+      }
+     ]
+    }
+   ],
+   "vo": "Russia and Ukraine are in the middle of the biggest prisoner swap of this war. Three thousand four hundred and four people.",
+   "accent": "gold"
+  },
+  {
+   "theme": "light",
+   "head": "",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE + SHARE",
+     "sub": "Save it, or send it to a friend so you don't lose it"
+    }
+   ],
+   "vo": "I'll explain exactly what's happening. Save this, or send it to yourself or a friend so you don't lose it."
+  },
+  {
+   "theme": "light",
+   "head": "WHERE IT *HAPPENS*",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      26.5,
+      49.6,
+      35.5,
+      54.4
+     ],
+     "from": [
+      20.0,
+      44.0,
+      42.0,
+      58.0
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "BLR"
+       ],
+       "col": "gold",
+       "label": "BELARUS",
+       "label_at": [
+        27.9,
+        52.3
+       ]
+      },
+      {
+       "at": 0.0,
+       "hl": [
+        "UKR"
+       ],
+       "col": "blue",
+       "label": "UKRAINE",
+       "label_at": [
+        28.6,
+        50.2
+       ]
+      },
+      {
+       "at": 0.3,
+       "hl": [
+        "RUS"
+       ],
+       "col": "slate",
+       "label": "RUSSIA",
+       "label_at": [
+        33.8,
+        53.3
+       ]
+      },
+      {
+       "at": 1.4,
+       "pin": [
+        30.98,
+        52.44
+       ],
+       "label": "HOMEL AIRPORT",
+       "col": "ink",
+       "dx": -110,
+       "dy": -70
+      },
+      {
+       "at": 3.0,
+       "arrow": [
+        [
+         31.0,
+         52.36
+        ],
+        [
+         31.07,
+         52.05
+        ]
+       ],
+       "col": "red",
+       "label": " ",
+       "dy": -9999,
+       "flow": true
+      },
+      {
+       "at": 3.6,
+       "pin": [
+        31.08,
+        51.96
+       ],
+       "label": "NOVA HUTA CROSSING",
+       "col": "red",
+       "dy": 110
+      }
+     ]
+    }
+   ],
+   "vo": "It happens in Belarus. Ukrainian prisoners are flown into Homel, then taken by bus to the Nova Huta crossing on the border.",
+   "accent": "blue"
+  },
+  {
+   "theme": "light",
+   "head": "HALF AND *HALF*",
+   "show": [
+    {
+     "type": "big",
+     "text": "1,702",
+     "col": "blue",
+     "count": true,
+     "sub": "Prisoners from each side"
+    }
+   ],
+   "vo": "The deal was announced on December eleventh. It's half and half. One thousand seven hundred and two prisoners from each side."
+  },
+  {
+   "theme": "light",
+   "head": "HOW MANY *SO FAR*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "FREED BY EACH SIDE",
+     "rows": [
+      [
+       "TUESDAY 15 DEC",
+       "500"
+      ],
+      [
+       "WEDNESDAY 16 DEC",
+       "502"
+      ],
+      [
+       "TOTAL SO FAR",
+       "1,002"
+      ]
+     ]
+    }
+   ],
+   "vo": "On Tuesday, each side freed five hundred. On Wednesday, five hundred and two more. That's one thousand and two each."
+  },
+  {
+   "theme": "dark",
+   "head": "STILL *TO COME*",
+   "show": [
+    {
+     "type": "big",
+     "text": "700",
+     "col": "gold",
+     "count": true,
+     "sub": "More expected before the year ends"
+    }
+   ],
+   "vo": "Negotiators say about seven hundred more are expected before the end of the year."
+  },
+  {
+   "theme": "light",
+   "head": "THE OLD *RECORD*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "BIGGEST SWAPS, EACH SIDE",
+     "rows": [
+      [
+       "MAY 2025",
+       "1,000"
+      ],
+      [
+       "DEC 2026",
+       "1,702"
+      ]
+     ]
+    }
+   ],
+   "vo": "The old record was in May twenty twenty five, when each side freed one thousand people."
+  },
+  {
+   "theme": "light",
+   "head": "WHO WAS *THERE*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "AT THE BORDER",
+     "rows": [
+      [
+       "BELARUS",
+       "HOST"
+      ],
+      [
+       "US ENVOYS",
+       "WATCHED DAY 2"
+      ],
+      [
+       "ALL FOUR",
+       "HELD TALKS"
+      ]
+     ]
+    }
+   ],
+   "vo": "Belarus hosted it. US envoys Steve Witkoff and Jared Kushner were there on day two. And Ukraine, Russia, Belarus and the US held talks at the border."
+  },
+  {
+   "theme": "light",
+   "head": "WHAT TO *WATCH*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "3 THINGS",
+     "items": [
+      "The last 700 before New Year",
+      "Whether more phases follow",
+      "The next round of talks"
+     ]
+    }
+   ],
+   "vo": "So watch three things. The last seven hundred before New Year, whether more phases follow, and the next round of talks."
+  },
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [
+    {
+     "type": "save",
+     "text": "SEND THIS",
+     "sub": "to someone who follows world news"
+    }
+   ],
+   "vo": "Follow World Decoded for the world, explained simply. And send this to someone who follows world news."
+  }
+ ]
+}
