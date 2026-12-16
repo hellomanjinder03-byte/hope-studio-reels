@@ -62,3 +62,10 @@ wait for confirmation (chart) -> stop and target in the example (chart levels) -
 Episode ideas, one pattern each: shooting star, hammer at support, bullish engulfing, bearish engulfing, inside bar breakout, doji at resistance,
 morning star, evening star, failed breakout (trap), double top, double bottom, pin bar after a sweep, three white soldiers, tweezer top.
 Always an illustration path, never live prices, no "you should buy/sell now". Caption asks "Buy or sell? Comment before you watch the answer."
+
+## REF (owner, 16 Dec): @talktocharts_official "Har breakout pe entry lete ho?" (Hindi, 62 s, 14.5k likes)
+Topic: fake breakout / liquidity trap. Structure: pain question hook -> the story on the chart (resistance breaks, big green candle,
+everyone thinks rocket, reverses, stop hit) -> "aakhir aisa hota kyun hai?" -> why (liquidity above resistance) -> checklist
+(structure, sweep, strong close, volume, retest and hold) -> "har move catch karna zaroori nahi" -> CTA "comment BREAKOUT for part 2".
+Voice style to copy for HINDI: everyday Hindi with trading words kept in English (breakout, stop loss, candle, retest, setup).
+Make EN + HI in our own words, real platform style chart, "comment BREAKOUT for part 2" keyword CTA (drives comments).
