@@ -68,8 +68,9 @@ def run_pose(phase):
 
 
 class Fig:
-    def __init__(self, x, y, s=1.0, jacket=RED, face=1, hero=False, mood="calm", alpha=1.0, rot=0.0, ticket=False):
+    def __init__(self, x, y, s=1.0, jacket=RED, face=1, hero=False, mood="calm", alpha=1.0, rot=0.0, ticket=False, hat=False):
         self.x, self.y, self.s, self.jacket, self.face = x, y, s, jacket, face
+        self.hat = hat
         self.hero, self.mood, self.alpha, self.rot, self.ticket = hero, mood, alpha, rot, ticket
 
 
@@ -180,6 +181,11 @@ def _draw_fig(c, f, pose, glow=0.0):
         if _RIM:
             c.set_source_rgba(0.85, 0.9, 1.0, 0.55 * A); c.arc(*hc, HR + 3.5, 0, 2 * math.pi); c.fill(); return
         c.set_source_rgba(*INK, A); c.arc(*hc, HR, 0, 2 * math.pi); c.fill()
+    if getattr(f, "hat", False):  # whale top hat
+        c.set_source_rgba(*INK, A)
+        c.rectangle(hc[0] - HR * 1.25, hc[1] - HR * 0.95, HR * 2.5, HR * 0.28); c.fill()
+        c.rectangle(hc[0] - HR * 0.8, hc[1] - HR * 2.2, HR * 1.6, HR * 1.3); c.fill()
+        c.set_source_rgba(*RED, A); c.rectangle(hc[0] - HR * 0.8, hc[1] - HR * 1.15, HR * 1.6, HR * 0.22); c.fill()
     # eyes
     ex = hc[0] + 9 * s * fc
     for dx in (-8 * s, 8 * s):
