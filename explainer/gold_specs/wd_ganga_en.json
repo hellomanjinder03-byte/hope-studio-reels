@@ -19,7 +19,7 @@
  "beats": [
   {
    "theme": "dark",
-   "head": "WHO GETS THE *GANGA'S WATER* NOW?",
+   "head": "WHO GETS THE *GANGA'S WATER*?",
    "show": [
     {
      "type": "map",
@@ -72,7 +72,7 @@
   },
   {
    "theme": "light",
-   "head": "SAVE *THIS*",
+   "head": "I'LL EXPLAIN *EVERYTHING*",
    "show": [
     {
      "type": "save",

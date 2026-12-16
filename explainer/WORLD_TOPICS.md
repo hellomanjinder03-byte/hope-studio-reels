@@ -44,6 +44,11 @@ el_voice_hi(..., voice="bunty"), NEVER Brian for Hindi). Accounts in pipeline.py
    both sides card if there is a dispute, "what to watch" rules card, send card. Hindi: "cap" in Roman Hinglish,
    "vo" in Devanagari. Keep pill labels apart (label " " + "dy": -9999 hides an arrow label; add a separate pin).
    Head accent words must be readable on the map (no red on gold). Subtitles under ~40 characters.
+   OWNER CHECKED ON HIS PHONE (16 Dec): keep every head under ~24 characters so it never touches the screen edges;
+   keep map pins and labels inside x 80 to 880 (Instagram's like/comment/share buttons cover the right side) and
+   above y 1500 (caption and username cover the bottom); never repeat the same words in the head and a card on
+   one screen (the save beat head is "I'LL EXPLAIN *EVERYTHING*", the card says SAVE THIS); when a country is
+   named in the hook, highlight it on the map, not just a dot.
 3. Voice in the Composio workbench (session "wire"): el_voice("wd_<id>_en", lines), el_voice_hi("wd_<id>_hi", lines,
    voice="bunty"). voice_files in the spec = media/gold_voice/wd_<id>_<lang>_<i>.mp3. git pull.
 4. Render: python3 -c "import json,goldreel; goldreel.render(json.load(open(SPEC)), OUT, tmp='/tmp/gr_<lang>')"

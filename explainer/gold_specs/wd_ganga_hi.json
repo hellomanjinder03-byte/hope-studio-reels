@@ -19,7 +19,7 @@
  "beats": [
   {
    "theme": "dark",
-   "head": "GANGA KA *PAANI* AB KISKA?",
+   "head": "GANGA KA *PAANI* KISKA?",
    "show": [
     {
      "type": "map",
@@ -73,7 +73,7 @@
   },
   {
    "theme": "light",
-   "head": "SAVE *KARO*",
+   "head": "POORA *SAMJHO*",
    "show": [
     {
      "type": "save",
