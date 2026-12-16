@@ -131,11 +131,11 @@
   },
   {
    "theme": "dark",
-   "head": "SAVE *THIS*",
+   "head": "",
    "show": [
     {
      "type": "save",
-     "text": "SAVE THIS",
+     "text": "SAVE + SHARE",
      "sub": "Send it to a trader who never cuts a loss"
     }
    ],

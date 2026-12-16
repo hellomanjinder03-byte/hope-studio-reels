@@ -1,4 +1,10 @@
 > OWNER RULE 16 Dec 2026: every reel under 45 s; the save + share line moves to the END (no early save line). See QA.md.
+> REWORK FIRST (owner, 16 Dec 22:05): every studio run, BEFORE making new reels, takes the next 3 unposted reels in
+> gold_queue.json that are over 45 s or still have the early save line (made before 16 Dec 22:00: stop_sweep,
+> buy_or_sell_01, roadmap, explain_spread, explain_twoloss, explain_3numbers, explain_winrate, explain_gap,
+> explain_atrstop), tightens the script to about 100 words, removes the early save line, puts ONE "SAVE + SHARE" box
+> with the save line at the end, re voices (native Hindi voice), re renders, passes the QA.md gate, pushes and
+> updates the queue sha. Already fixed: exitdoor, aman_day03, legend_bnf.
 
 # XAU Explained: daily runbook
 

@@ -137,12 +137,12 @@
   },
   {
    "theme": "dark",
-   "head": "SAVE *KARO*",
+   "head": "",
    "show": [
     {
      "type": "save",
-     "text": "SAVE KARO",
-     "sub": "Us dost ko bhejo jo loss kabhi nahi kaatta"
+     "text": "SAVE + SHARE",
+     "sub": "Us trader ko bhejo jo kabhi loss nahi kaatta"
     }
    ],
    "vo": "इसे सेव करो, और उस दोस्त को भेजो जो कभी लॉस नहीं काटता।",
