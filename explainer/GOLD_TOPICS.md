@@ -81,3 +81,15 @@ scoreboard "SHARES IN A HURRY  TO BUY vs TO SELL" + "SHARES OWED BACK" counter, 
 Script style: 50 to 90 words, very short sentences, one idea, "Where it fails" beat, ends "Follow for the next one".
 Our remake: same structure and storytelling, OUR OWN character design, drawings and words (never their artwork).
 Engine: explainer/crowd.py (cairo stick figure rigs).
+
+## OWNER REF 16 Dec 2026: @ikkatrader_official "4 candlestick patterns every trader should know" (5.8K likes, 67 s)
+https://www.instagram.com/reel/DgJfUPxTElG/  Format: one reel teaches 4 patterns fast (bullish signal, bearish signal,
+reversal, continuation), each shown forming on a real looking chart, then "patterns are signals, not guarantees,
+wait for confirmation". Owner: "topics like this are also good". Make our own version (our design and words):
+* PATTERN PACK reels (priority, next studio runs): "4 candles every gold trader must know" (hammer, shooting star,
+  bullish engulfing, inside bar), then packs for reversal patterns, continuation patterns, and "3 traps that look
+  like patterns". Hook with the payoff on screen ("4 CANDLES. 1 MINUTE."), the platform chart style (hooks.py
+  "platform"), each candle drawn forming live with a label in empty space and an arrow, what it means in plain words,
+  where it works on gold, and the confirmation rule. End card: all 4 side by side as a cheat sheet people save.
+* Then a one pattern per reel series that goes deeper (reuse the quiz format to test them: "Buy or sell? 5 seconds").
+Beginner friendly, education only, no buy or sell calls, disclaimer in the caption.
