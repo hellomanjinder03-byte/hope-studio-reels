@@ -606,7 +606,7 @@ def render(ep_id, lang, out, still=None):
             return default
         x = Ctx(); x.c, x.T, x.f, x.tl, x.D, x.b, x.ws, x.L, x.lang = c, T, f, tl, D, b, ws, L, lang
         x.bull = ["idle", "determined"]; x.bear = ["idle", "smug"]; x.aman = ["idle", "happy"]
-        x.grow = None; x.after = []; x.plates = 1.0; x.chars = 1.0
+        x.grow = None; x.after = []; x.plates = 1.0; x.chars = 1.0; x.forced = False
         # camera: a slow push in every beat plus a gentle drift (never static)
         z = 1.0 + 0.035 * ease(f) + 0.008 * math.sin(T * 0.6)
         c.save()
@@ -618,7 +618,9 @@ def render(ep_id, lang, out, still=None):
         ph = (T * 0.9) % 1
         if x.grow:
             d, gx, gy = x.grow
-            if d == "up":
+            if d == "up" and x.forced:
+                x.bear = ["shock", "shock"]
+            elif d == "up":
                 x.bull = ["lift", "determined"]
             else:
                 x.bear = ["slam", "angry"]
@@ -627,7 +629,10 @@ def render(ep_id, lang, out, still=None):
         aman(c, AMAN_X, FEET + 4, 0.56, T, x.aman[0], x.aman[1])
         if x.grow:
             d, gx, gy = x.grow
-            if d == "up":
+            if d == "up" and x.forced:   # sellers forced to buy: the beam comes from Bear, in green
+                hx, hy = BEAR_X, FEET - 330
+                beam(c, hx, hy, gx, gy, UP, 1.0, T)
+            elif d == "up":
                 hx, hy = (hb[0][0] + hb[1][0]) / 2, min(hb[0][1], hb[1][1]) - 20
                 beam(c, hx, hy, gx, gy, UP, 1.0, T)
             else:
