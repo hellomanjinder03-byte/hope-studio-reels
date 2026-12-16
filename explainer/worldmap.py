@@ -90,14 +90,26 @@ def eob(x):
 
 
 COL = {"gold": (226, 172, 40), "red": (226, 54, 72), "blue": (37, 99, 235), "green": (22, 170, 96), "ink": (22, 22, 28),
-       "orange": (240, 130, 30), "purple": (130, 70, 200)}
+       "orange": (240, 130, 30), "purple": (130, 70, 200),
+       "slate": (92, 104, 134), "water": (90, 170, 240)}
 
 
 def draw_map(ctx, comp, e, step_times, box, T):
     """Cairo layer. e = seconds since the map appeared. step_times = list of fire times (seconds, same clock as e)."""
     x0, y0, x1, y1 = box
     view = comp["view"]
-    if comp.get("from"):
+    if comp.get("cams"):   # camera keyframes [[t, box], ...]: hold, then glide to the next box over "dur" s
+        cams = comp["cams"]; dur = comp.get("cam_dur", 1.6)
+        view = cams[0][1]
+        for (t0, b0), (t1, b1) in zip(cams, cams[1:]):
+            if e >= t1:
+                view = b1
+            elif e >= t1 - 0.0 and False:
+                pass
+        for (t0, b0), (t1, b1) in zip(cams, cams[1:]):
+            if t1 <= e < t1 + dur:
+                view = lerp_view(b0, b1, ease((e - t1) / dur))
+    elif comp.get("from"):
         view = lerp_view(comp["from"], comp["view"], ease(e / 1.4))
     P = Proj(view, box)
     dark = comp.get("dark")
@@ -145,8 +157,28 @@ def draw_map(ctx, comp, e, step_times, box, T):
             rr_ = 20 + age * 90
             ctx.arc(cx, cy, rr_, 0, 2 * math.pi)
             ctx.set_source_rgba(col[0] / 255, col[1] / 255, col[2] / 255, 0.5 * (1 - age / 0.9)); ctx.set_line_width(5); ctx.stroke()
+    # rivers: drawn along their course over "draw" seconds, water blue with a soft glow
+    for st, t0 in zip(comp.get("steps", []), step_times):
+        if not st.get("river") or e < t0:
+            continue
+        pts_all = route_points({"arrow": st["river"]}, P)
+        prog = ease((e - t0) / st.get("draw", 2.0))
+        pts = pts_all[:max(2, int(len(pts_all) * prog))]
+        w = st.get("width", 8)
+        for lw, al in ((w * 3.2, 0.22), (w, 1.0)):
+            ctx.set_source_rgba(0.45, 0.78, 1.0, al); ctx.set_line_width(lw)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+            ctx.move_to(*pts[0])
+            for q in pts[1:]:
+                ctx.line_to(*q)
+            ctx.stroke()
+        if prog < 1:
+            hx, hy = pts[-1]
+            ctx.arc(hx, hy, w * 1.4, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill()
     # arrows, pins
     for st, t0 in zip(comp.get("steps", []), step_times):
+        if st.get("river"):
+            continue
         age = e - t0
         if age < 0:
             continue
@@ -221,6 +253,10 @@ def map_labels(im, comp, e, step_times, P, txt, pill):
             lon, lat = st.get("label_at") or centroid(st["hl"][0])
             x, y = P(lon, lat)
             txt(im, st["label"], st.get("size", 28), x, y, (20, 20, 26), a)
+        elif st.get("river"):
+            x, y = P(*(st.get("label_at") or st["river"][len(st["river"]) // 2]))
+            k = (age - st.get("draw", 2.0) * 0.5)
+            pill(im, st["label"], col, x + st.get("dx", 0), y + st.get("dy", -50), eob(k / 0.35) if k > 0 else 0.01)
         elif st.get("pin"):
             x, y = P(*st["pin"])
             pill(im, st["label"], col, x + st.get("dx", 0), y - 62 + st.get("dy", 0), eob(age / 0.35))

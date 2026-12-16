@@ -23,61 +23,183 @@
    "show": [
     {
      "type": "map",
+     "full": true,
+     "dark": true,
      "view": [
-      84.5,
-      21.2,
-      92.5,
+      84.0,
+      21.0,
+      93.0,
       27.6
      ],
+     "cams": [
+      [
+       0,
+       [
+        66.0,
+        5.5,
+        99.0,
+        37.5
+       ]
+      ],
+      [
+       3.3,
+       [
+        84.0,
+        21.0,
+        93.0,
+        27.6
+       ]
+      ]
+     ],
+     "cam_dur": 1.6,
      "steps": [
       {
-       "at": 0.2,
+       "at": 0.0,
+       "hl": [
+        "IND"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.3,
+       "pin": [
+        78.5,
+        22.5
+       ],
+       "label": "INDIA",
+       "col": "ink"
+      },
+      {
+       "at": 0.9,
+       "river": [
+        [
+         78.9,
+         30.95
+        ],
+        [
+         78.3,
+         30.1
+        ],
+        [
+         78.17,
+         29.95
+        ],
+        [
+         79.0,
+         28.6
+        ],
+        [
+         80.35,
+         26.45
+        ],
+        [
+         81.85,
+         25.43
+        ],
+        [
+         83.0,
+         25.32
+        ],
+        [
+         84.5,
+         25.6
+        ],
+        [
+         85.14,
+         25.62
+        ],
+        [
+         86.2,
+         25.35
+        ],
+        [
+         87.0,
+         25.25
+        ],
+        [
+         87.6,
+         25.05
+        ],
+        [
+         87.92,
+         24.81
+        ],
+        [
+         88.3,
+         24.55
+        ],
+        [
+         88.7,
+         24.33
+        ],
+        [
+         89.03,
+         24.07
+        ],
+        [
+         89.75,
+         23.8
+        ],
+        [
+         90.3,
+         23.55
+        ],
+        [
+         90.65,
+         23.23
+        ],
+        [
+         90.85,
+         22.7
+        ],
+        [
+         90.9,
+         22.2
+        ]
+       ],
+       "draw": 2.2,
+       "width": 9,
+       "label": "GANGA",
+       "label_at": [
+        81.5,
+        27.2
+       ],
+       "col": "blue"
+      },
+      {
+       "at": 3.6,
        "hl": [
         "BGD"
        ],
        "col": "blue",
-       "label": "BANGLADESH"
+       "label": " ",
+       "dy": -9999
       },
       {
-       "at": 1.0,
+       "at": 4.1,
        "pin": [
         87.92,
         24.81
        ],
        "label": "FARAKKA",
        "col": "red"
-      },
-      {
-       "at": 0.6,
-       "pin": [
-        86.3,
-        25.6
-       ],
-       "label": "INDIA",
-       "col": "ink",
-       "dy": 0
       }
-     ],
-     "from": [
-      66,
-      5,
-      100,
-      37
-     ],
-     "full": true,
-     "dark": true
+     ]
     }
    ],
-   "vo": "On Saturday, a thirty year old deal that decides who gets the Ganga's water expired. And nothing has replaced it."
+   "vo": "On Saturday, a thirty year old deal that decides who gets the Ganga's water expired. And nothing has replaced it.",
+   "accent": "gold"
   },
   {
    "theme": "light",
-   "head": "I'LL EXPLAIN *EVERYTHING*",
+   "head": "",
    "show": [
     {
      "type": "save",
-     "text": "SAVE THIS",
-     "sub": "Send it to someone who follows India and Bangladesh"
+     "text": "SAVE + SHARE",
+     "sub": "Save it, or send it to a friend so you don't lose it"
     }
    ],
    "vo": "I'll explain exactly what's happening. Save this, or send it to yourself or a friend so you don't lose it."
@@ -90,14 +212,59 @@
     {
      "type": "map",
      "view": [
-      86.6,
+      86.4,
       23.0,
-      90.2,
-      26.2
+      90.4,
+      26.0
      ],
      "steps": [
       {
-       "at": 0.1,
+       "at": 0.0,
+       "river": [
+        [
+         86.2,
+         25.35
+        ],
+        [
+         87.0,
+         25.25
+        ],
+        [
+         87.6,
+         25.05
+        ],
+        [
+         87.92,
+         24.81
+        ],
+        [
+         88.3,
+         24.55
+        ],
+        [
+         88.7,
+         24.33
+        ],
+        [
+         89.03,
+         24.07
+        ],
+        [
+         89.75,
+         23.8
+        ]
+       ],
+       "draw": 1.6,
+       "width": 10,
+       "label": "GANGA",
+       "label_at": [
+        86.9,
+        25.5
+       ],
+       "col": "blue"
+      },
+      {
+       "at": 0.4,
        "pin": [
         87.92,
         24.81
@@ -106,47 +273,16 @@
        "col": "red"
       },
       {
-       "at": 0.9,
+       "at": 1.9,
        "hl": [
         "BGD"
        ],
        "col": "blue",
-       "label": " ",
-       "dy": -9999
-      },
-      {
-       "at": 1.4,
-       "arrow": [
-        [
-         87.92,
-         24.81
-        ],
-        [
-         88.25,
-         24.62
-        ],
-        [
-         88.65,
-         24.35
-        ],
-        [
-         89.03,
-         24.07
-        ]
-       ],
-       "col": "blue",
-       "label": " ",
-       "dy": -9999,
-       "flow": true
-      },
-      {
-       "at": 1.8,
-       "pin": [
-        89.03,
-        24.07
-       ],
        "label": "BANGLADESH",
-       "col": "blue"
+       "label_at": [
+        89.6,
+        24.5
+       ]
       }
      ]
     }
@@ -161,12 +297,43 @@
     {
      "type": "map",
      "view": [
-      86.6,
-      22.1,
-      90.2,
-      25.4
+      86.7,
+      22.0,
+      90.1,
+      25.3
      ],
      "steps": [
+      {
+       "at": 0.0,
+       "river": [
+        [
+         87.0,
+         25.25
+        ],
+        [
+         87.6,
+         25.05
+        ],
+        [
+         87.92,
+         24.81
+        ],
+        [
+         88.3,
+         24.55
+        ],
+        [
+         88.7,
+         24.33
+        ],
+        [
+         89.03,
+         24.07
+        ]
+       ],
+       "draw": 0.6,
+       "width": 10
+      },
       {
        "at": 0.0,
        "pin": [
@@ -177,38 +344,61 @@
        "col": "red"
       },
       {
-       "at": 0.6,
-       "arrow": [
+       "at": 0.7,
+       "river": [
         [
          87.92,
          24.81
         ],
         [
-         88.05,
-         24.1
+         88.12,
+         24.45
         ],
         [
-         88.25,
-         23.3
+         88.27,
+         24.18
+        ],
+        [
+         88.3,
+         23.6
+        ],
+        [
+         88.38,
+         23.0
         ],
         [
          88.36,
          22.57
+        ],
+        [
+         88.15,
+         22.1
+        ],
+        [
+         88.05,
+         21.7
         ]
        ],
-       "col": "gold",
-       "label": " ",
-       "dy": -9999,
-       "flow": true
+       "draw": 1.8,
+       "width": 10,
+       "label": "HOOGHLY",
+       "label_at": [
+        88.3,
+        23.6
+       ],
+       "dx": -150,
+       "dy": 0,
+       "col": "gold"
       },
       {
-       "at": 1.3,
+       "at": 2.4,
        "pin": [
         88.36,
         22.57
        ],
        "label": "KOLKATA PORT",
-       "col": "ink"
+       "col": "ink",
+       "dy": 120
       }
      ]
     }
