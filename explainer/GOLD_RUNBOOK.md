@@ -170,3 +170,7 @@ RULES (the owner rejected the first version for these):
 * Voices: English el_voice (Brian), Hindi el_voice_hi voice="bunty". Topic ideas: stop hunt, fake breakout, liquidity grab,
   why news spikes reverse, trend vs range, why a gap fills, FOMO buyers at the top, double top trap.
 * Queue with "series": "crowd". Post at most one crowd story per day per page.
+
+
+## POSTING VOLUME (owner, 16 Dec 2026)
+3 reels a day per gold page from 17 Dec: 11:47, 17:47 (Aman story) and 21:47. The studio makes 3 a day: the Aman episode, one crowd story and one lesson or quiz. Quality over volume.
