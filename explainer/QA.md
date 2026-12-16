@@ -67,3 +67,11 @@ Held for rework: crowd_squeeze (explainer/gold_held.json).
   must be said and explained in the voice. A beginner must leave with one rule they can use on a chart.
 * Script check before voicing: (1) the hook, (2) the full lesson in plain words, (3) one usable rule, (4) save + share at the end,
   about 85 to 95 English words. If it does not fit 45 s, drop a side idea, not the core lesson.
+
+## TEACH IT STEP BY STEP, IN SYNC (owner, 16 Dec 2026 23:56: "higher high and lower lows were not explained properly")
+* Every new term is SHOWN as it is SAID: the on screen step pops on the spoken word, never when a candle happens to finish.
+* Show the comparison, not just the label: a "higher high" appears with a dashed line from the LAST high and an arrow up.
+  Point by point: first one plain ("HIGH"), then each next one compared ("HIGHER HIGH").
+* Full words the first time (HIGHER HIGH), short codes (HH) only after the term has been explained in that reel.
+* While a term is being explained, dim everything else and draw nothing new on the chart.
+* The voice line says the idea in plain words ("each high is higher than the last"), not only the term.
