@@ -146,3 +146,7 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
 ## AI label
 Every reel has an AI voiceover, so Meta requires the "AI info" label. reel_container() and newsreel.publish_reel()
 add it automatically (AI_LABEL in pipeline.py). Never create a reel container without it.
+
+
+## QUIZ SERIES (Buy or Sell?)
+See GOLD_TOPICS.md SERIES: BUY OR SELL?. Comments are the goal here (plus shares). Queue with "series":"quiz". Never more than one quiz per day per page.

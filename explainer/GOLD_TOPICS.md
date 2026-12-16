@@ -52,3 +52,13 @@ No buy or sell calls, no price targets on live gold, no "guaranteed". Charts are
 30. The weekly open: why Monday sets the tone for gold [WEEK]
 
 Mix per week: 4 setup lessons, 2 risk or psychology, 1 quiz or macro.
+
+## SERIES: BUY OR SELL? (5 SECOND QUIZ)  (owner asked 16 Dec, ref @hyperpropcom "Would you buy or sell? You have 5 seconds")
+Episode 1 made by hand: buy_or_sell_01 (hanging man). Studio makes one new episode every 3 to 4 days, EN and HI.
+Structure (keep it): hook = chartplay with "pause_at" the pattern candle, "countdown": 5, title_before "BUY OR SELL?" / "BUY YA SELL?",
+title_after = pattern name, reveal_label. Voice line 1: "Would you buy or sell here? You have five seconds. Comment your answer before I explain." + early share line.
+Then: what came before (chart) -> the candle (chart + mark) -> what it means in plain words (cards) -> why it fools people -> the rules (rules) ->
+wait for confirmation (chart) -> stop and target in the example (chart levels) -> where it fails -> sign-off asking them to comment first next time.
+Episode ideas, one pattern each: shooting star, hammer at support, bullish engulfing, bearish engulfing, inside bar breakout, doji at resistance,
+morning star, evening star, failed breakout (trap), double top, double bottom, pin bar after a sweep, three white soldiers, tweezer top.
+Always an illustration path, never live prices, no "you should buy/sell now". Caption asks "Buy or sell? Comment before you watch the answer."
