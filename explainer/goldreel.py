@@ -251,7 +251,7 @@ def word_track(voice):
     return track
 
 
-def mix_audio(voice, ticks, total, tmp, seed=3):
+def mix_audio(voice, ticks, total, tmp, seed=3, name=None):
     import soundfile as sf
     sr = 24000
     mix = np.zeros(int(total * sr) + sr)
@@ -267,10 +267,23 @@ def mix_audio(voice, ticks, total, tmp, seed=3):
     vp = f"{tmp}/gold_voice.wav"; sf.write(vp, mix / max(1e-6, np.abs(mix).max()) * 0.95, sr)
     import newsreel
     sys.path.insert(0, newsreel.T)
+    # owner, 16 Dec 2026: ElevenLabs music, a different track per reel (library in media/music, picked by reel name;
+    # the English and Hindi versions of one reel share a track). Falls back to the local generator if missing.
+    mdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media", "music")
+    lib = sorted(f for f in os.listdir(mdir) if f.endswith(".mp3")) if os.path.isdir(mdir) else []
+    mp = f"{tmp}/gold_music.wav"
+    if lib:
+        import zlib, re as _re
+        base = _re.sub(r"_(en|hi)$", "", (name or "reel"))
+        trk = os.path.join(mdir, lib[zlib.crc32(base.encode()) % len(lib)])
+        newsreel.sh([FF, "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", trk, "-t", f"{total + 1:.2f}",
+                     "-ar", "44100", "-ac", "2", mp], timeout=120)
+        print("MUSIC", os.path.basename(trk))
+        return vp, mp
     import bgm, importlib
     importlib.reload(bgm)
     mus = bgm.make(total + 1, seed)
-    mp = f"{tmp}/gold_music.wav"; sf.write(mp, mus, bgm.SR)
+    sf.write(mp, mus, bgm.SR)
     return vp, mp
 
 
@@ -394,9 +407,11 @@ def render(spec, out, tmp="/tmp/goldreel"):
             paste_center(im, cap_cache[key], W / 2, 1385)
         p.stdin.write(im.convert("RGB").tobytes())
     p.stdin.close(); p.wait()
-    vp, mp = mix_audio(voice, ticks, total, tmp)
+    vp, mp = mix_audio(voice, ticks, total, tmp, name=os.path.splitext(os.path.basename(out))[0])
     newsreel.sh([FF, "-y", "-loglevel", "error", "-i", vid, "-i", vp, "-i", mp, "-filter_complex",
-                 f"[2:a]volume=0.12,afade=t=out:st={total - 1.0:.2f}:d=1.0[m];[1:a]volume=1.0[v];"
+                 f"[1:a]aresample=44100,volume=1.0,asplit=2[v][sc];"
+                 f"[2:a]aresample=44100,volume=0.16,afade=t=in:d=0.4,afade=t=out:st={total - 1.0:.2f}:d=1.0[m0];"
+                 f"[m0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[m];"
                  f"[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
                  "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}",
                  "-movflags", "+faststart", out], timeout=600)
