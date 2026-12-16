@@ -70,8 +70,15 @@ def F(kind, size):
 # ------------------------------------------------------------------ backgrounds
 def bg_dark(ctx, t):
     ctx.set_source_rgb(0.02, 0.02, 0.03); ctx.paint()
-    S.glow(ctx, 540, 1500, 700, (190, 120, 40), 0.28)
-    S.glow(ctx, 540, 700, 500, (60, 50, 90), 0.10)
+    # the warm glow breathes and drifts, and dust floats up, so dark beats never sit still (16 Dec motion check)
+    S.glow(ctx, 540 + 120 * math.sin(t * 0.5), 1500 - 80 * math.sin(t * 0.37), 700 + 60 * math.sin(t * 0.9), (190, 120, 40), 0.30)
+    S.glow(ctx, 540 - 140 * math.sin(t * 0.43), 700, 500, (60, 50, 90), 0.12)
+    for i in range(36):
+        sp = 25 + (i * 37) % 50
+        y = H - ((t * sp + i * 173) % (H + 80))
+        x = (i * 211) % W + 26 * math.sin(t * 0.7 + i)
+        ctx.arc(x, y, 2.2 + (i % 4), 0, 2 * math.pi)
+        ctx.set_source_rgba(1.0, 0.78, 0.45, 0.20 + 0.18 * math.sin(t * 1.7 + i)); ctx.fill()
 
 
 def bg_light(ctx, t):
@@ -742,7 +749,8 @@ def render_explain(spec, voice):
         prev_keys = keys[idx - 1] if idx > 0 and spans[idx - 1][2].get("theme", "light") == theme else set()
         im = draw_components(fr, bt, lt, e0 - s0, prev_keys, theme)
         # slow push in on the content so no scene ever sits still (owner: more animation)
-        z = 1 + 0.035 * ease(lt / max(0.5, e0 - s0))
+        # linear (not eased) so the move never stops before the cut; dark beats push a bit harder (16 Dec motion check)
+        z = 1 + (0.06 if theme == "dark" else 0.04) * min(1.0, lt / max(0.5, e0 - s0))
         if z > 1.001:
             zw, zh = int(W * z), int(H * z)
             big_ = im.resize((zw, zh), Image.BILINEAR)

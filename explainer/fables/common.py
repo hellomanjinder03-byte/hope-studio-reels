@@ -78,7 +78,8 @@ def title_card(c, f, L, emblem=None):
         emblem(c, 0.18 * E(seg(f, 0, 0.4)))
     a = E(seg(f, 0.0, 0.18))
     text(c, L["pre"], 540, 780, 34, (0.65, 0.67, 0.7), a, bold=False)
-    s = 1.0 + 0.04 * (1 - E(seg(f, 0.15, 0.5)))
+    F.embers(c, F._T[0], 0.8)
+    s = 1.08 - 0.08 * f   # continuous slow pull back across the whole title beat, never still
     a2 = E(seg(f, 0.15, 0.35))
     c.save(); c.translate(540, 960); c.scale(s, s); c.translate(-540, -960)
     fit_text(c, L["t1"], 540, 935, 150, 940, OUT, a2)

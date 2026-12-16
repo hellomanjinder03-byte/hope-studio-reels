@@ -57,6 +57,7 @@ TXT = {
                lid="DHAKKAN NAHI", hook1="KEKDON KI BAALTI KO", hook2="DHAKKAN KYUN NAHI CHAHIYE", end1="USKO BHEJO JO", end2="ABHI BHI CHADH RAHA HAI", gym="GYM", biz="BUSINESS", skill="NAYI SKILL"),
 }
 E = C.ease
+_T = [0.0]   # current reel time, for ambient motion
 LID = ["NO LID"]
 
 
@@ -493,12 +494,26 @@ def bucket_front_big(c, a):
     bucket_front(c, 540, RIMY, G0 + 20, 620, 560, a=a, lw=5, handle=True)
 
 
+def embers(c, T, a=1.0, n=40, seed=11):
+    """slow drifting dust and embers so no frame is ever still (16 Dec 2026 motion check)"""
+    rnd = random.Random(seed)
+    for i in range(n):
+        x0, sp, ph, r = rnd.random() * W, 18 + rnd.random() * 40, rnd.random() * 10, 1.5 + rnd.random() * 3
+        y = H - ((T * sp + ph * 200) % (H + 100))
+        x = x0 + math.sin(T * 0.8 + ph) * 30
+        warm = i % 3 == 0
+        c.arc(x, y, r, 0, 2 * math.pi)
+        c.set_source_rgba(*((0.95, 0.6, 0.35) if warm else (0.85, 0.88, 0.95)), (0.35 + 0.3 * math.sin(T * 2 + ph)) * a)
+        c.fill()
+
+
 def draw_title(c, f, L):
     c.set_source_rgb(0.035, 0.038, 0.045); c.paint()
     bucket_front(c, 540, 1180, 1520, 230, 180, a=0.18 * E(seg(f, 0, 0.4)), lw=3)
     a = E(seg(f, 0.0, 0.18))
     text(c, L["pre"], 540, 780, 34, (0.65, 0.67, 0.7), a, bold=False)
-    s = 1.0 + 0.04 * (1 - E(seg(f, 0.15, 0.5)))
+    embers(c, _T[0], 0.8)
+    s = 1.08 - 0.08 * f   # continuous slow pull back, never still
     a2 = E(seg(f, 0.15, 0.35))
     c.save(); c.translate(540, 960); c.scale(s, s); c.translate(-540, -960)
     text(c, L["t1"], 540, 935, 150, OUT, a2, font="Anton", bold=False)
@@ -534,6 +549,7 @@ def render(story, lang, out, still=None):
     cx = cairo.Context(surf)
 
     def draw_at(T):
+        _T[0] = T
         b = max(0, sum(1 for s in starts if s <= T) - 1)
         D = ds[b] + gap
         tl = T - starts[b]
@@ -547,6 +563,7 @@ def render(story, lang, out, still=None):
             draw_title(cx, f, L)
         else:
             sky(cx, True, glow=E(seg(f, 0.6, 0.9)) if b == 12 else 0.0)
+            z *= 1 + 0.05 * f   # every beat keeps a slow camera push (16 Dec motion check)
             cx.save(); cx.translate(540, 1000); cx.scale(z, z); cx.translate(-fx, -fy)
             if world == "pier":
                 draw_pier(cx, b, f, T, D)
@@ -557,6 +574,8 @@ def render(story, lang, out, still=None):
             g = cairo.RadialGradient(540, 1000, 500, 540, 1000, 1250)
             g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.55)
             cx.set_source(g); cx.paint()
+        if b == len(starts) - 1:   # the final beat keeps drifting after the last word
+            embers(cx, T, 0.6)
         # cut flash between worlds
         if b > 0 and CAM[b - 1][0] != world and tl < 0.18:
             cx.set_source_rgba(0, 0, 0, 1 - tl / 0.18); cx.paint()

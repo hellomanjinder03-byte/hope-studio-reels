@@ -8,7 +8,15 @@ summary rather than posting something weak.
 2. Text: no text in a red zone; nothing touches the screen edges (keep 60 px margins); every label sits fully inside
    its card or pill; no two labels overlap each other or the thing they point at; no word repeated on the same screen
    (never "SAVE THIS" as head AND card); accent colours readable on their background (no red on gold, no blue on blue).
-3. Animation follows the words: each line's subject is on screen and moving when it is spoken (the river is drawn
+3. MOTION GATE (owner, 16 Dec: "I want the best quality, the animations must be very good"): qa_sheet.py prints
+   MOTION PASS or FAIL. FAIL lists every span of 1.5 s or more where the picture goes still; give each one real
+   movement (camera push or drift, the character acting, a line drawing on, a number counting, particles) and render
+   again until it prints PASS. Both engines now keep a slow camera push on every beat and drifting dust on dark
+   screens, so a FAIL means the story itself has a dead moment: fix the choreography, not just the background.
+   Quality bar for movement: easing on every move (no linear starts or stops for characters), anticipation before
+   big actions, overlap (secondary parts settle after the main move), characters react to what is said, and the
+   camera follows the action. Compare against the approved reels: crab (fable.py), Ganga v3 (wd_ganga), crowd ceiling.
+4. Animation follows the words: each line's subject is on screen and moving when it is spoken (the river is drawn
    when the river is mentioned, the crab climbs when it climbs, the price breaks when it breaks). No dead screens:
    something moves in every beat.
 4. Maps: open zoomed out on the whole country/region so people recognise it, highlight every country named, draw the

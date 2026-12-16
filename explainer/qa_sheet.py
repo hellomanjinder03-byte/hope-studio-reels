@@ -29,3 +29,28 @@ while len(tiles) % 6:
 rows = [np.hstack(tiles[i:i + 6]) for i in range(0, len(tiles), 6)]
 cv2.imwrite(out, np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 82])
 print("QA SHEET", out, len(tiles), "frames. Red = Instagram UI. Check every frame against explainer/QA.md.")
+
+# ---- motion check (owner, 16 Dec 2026: "I want the animations to be very good"): flag dead stretches.
+# Samples the reel at 6 fps (small greyscale), measures how much the picture changes, and lists every span of
+# 1.5 s or more where almost nothing moves. Each one must get motion (camera drift, character action, particles,
+# a counting number, a drawing line) before the reel can pass.
+cmd = ["ffmpeg", "-v", "quiet", "-i", src, "-vf", "fps=6,scale=135:240,format=gray", "-f", "rawvideo", "-"]
+raw = subprocess.run(cmd, capture_output=True).stdout
+fr = np.frombuffer(raw, np.uint8)
+nfr = len(fr) // (135 * 240)
+fr = fr[: nfr * 135 * 240].reshape(nfr, 240, 135).astype(np.int16)
+diff = [float(np.abs(fr[i] - fr[i - 1]).mean()) for i in range(1, nfr)]
+dead, start = [], None
+for i, d in enumerate(diff):
+    t = (i + 1) / 6
+    if d < 0.35:
+        start = t if start is None else start
+    else:
+        if start is not None and t - start >= 1.5:
+            dead.append((round(start, 1), round(t, 1)))
+        start = None
+if start is not None and nfr / 6 - start >= 1.5:
+    dead.append((round(start, 1), round(nfr / 6, 1)))
+avg = sum(diff) / max(1, len(diff))
+print(f"MOTION avg change {avg:.2f} per frame; still spans >= 1.5 s: {dead if dead else 'none'}")
+print("MOTION " + ("PASS" if not dead else "FAIL: add movement in those spans, re render, run again"))
