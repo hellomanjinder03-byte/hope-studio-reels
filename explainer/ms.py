@@ -71,6 +71,44 @@ def person(c, x, y, s=1.0, P=None, col=WHITE, tie=None, face=1, a=1.0, glow=None
     return (x + face * s * hx, y + s * hy)
 
 
+def ik(a, b, L1, L2, bend=1):
+    """two bone IK: joint between a and b (bones L1, L2), bend = +1 / -1 picks the side. Clamps if out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]; d = math.hypot(dx, dy) or 1e-6
+    if d >= L1 + L2 - 0.5:
+        k = (L1 + L2 - 0.5) / d; b = (a[0] + dx * k, a[1] + dy * k); d = L1 + L2 - 0.5
+    d = max(d, abs(L1 - L2) + 0.5)
+    base = math.atan2(dy, dx); ang = math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1))
+    j = (a[0] + math.cos(base + bend * ang) * L1, a[1] + math.sin(base + bend * ang) * L1)
+    return j, b
+
+
+def stick(c, hip, sh, hands, feet, s=1.0, col=WHITE, colfn=None, a=1.0, abend=(1, -1), lbend=(-1, 1), headr=19):
+    """joint driven stick person: hip, shoulder, hands (L, R) and feet (L, R) are targets in canvas space.
+    colfn(x, y) -> rgb overrides col per point (strain creeping up the body). Returns joint dict."""
+    ua, fa, th, sn = 34 * s, 32 * s, 44 * s, 44 * s
+    segs = []; hands_out = []
+    for i, h in enumerate(hands):
+        e, h2 = ik(sh, h, ua, fa, abend[i]); segs += [(sh, e), (e, h2)]; hands_out.append(h2)
+    knees = []
+    for i, f in enumerate(feet):
+        k, f2 = ik(hip, f, th, sn, lbend[i]); segs += [(hip, k), (k, f2)]; knees.append(k)
+    segs.append((hip, sh))
+    ux, uy = sh[0] - hip[0], sh[1] - hip[1]; L = math.hypot(ux, uy) or 1
+    head = (sh[0] + ux / L * 28 * s, sh[1] + uy / L * 28 * s)
+    c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    for pass_ in (0, 1):
+        c.set_line_width((15 if pass_ == 0 else 10) * s)
+        for p, q in segs:
+            n = 6 if (colfn and pass_) else 1
+            for j in range(n):
+                p0 = (lerp(p[0], q[0], j / n), lerp(p[1], q[1], j / n)); p1 = (lerp(p[0], q[0], (j + 1) / n), lerp(p[1], q[1], (j + 1) / n))
+                cc = (0.05, 0.05, 0.07) if pass_ == 0 else (colfn((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2) if colfn else col)
+                c.set_source_rgba(*cc, a); c.move_to(*p0); c.line_to(*p1); c.stroke()
+    c.arc(head[0], head[1], (headr + 3) * s, 0, 2 * math.pi); c.set_source_rgba(0.05, 0.05, 0.07, a); c.fill()
+    c.arc(head[0], head[1], headr * s, 0, 2 * math.pi); c.set_source_rgba(*(colfn(*head) if colfn else col), a); c.fill()
+    return {"head": head, "knees": knees, "hands": hands_out, "feet": feet, "hip": hip, "sh": sh}
+
+
 def coin(c, x, y, r=10, a=1.0, spin=0.0):
     sx = max(0.15, abs(math.cos(spin)))
     c.save(); c.translate(x, y); c.scale(sx, 1)

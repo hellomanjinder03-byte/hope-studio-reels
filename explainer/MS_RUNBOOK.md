@@ -37,9 +37,9 @@ queue has fewer than 4). not_before: the next free slots, "<date> 08:30" (mornin
 | DONE 17 Dec | xeno.explained Dg-YPgUJHYD | pipeline: CEO, manager, worker and one coin |
 | DONE 17 Dec | pathlightvisuals DgVhB4NBVUt | 4 minds dig for treasure |
 | DONE 17 Dec | finance.arc01 DgD6-DVCnM0 | 900 sales vs 95: more sales, less profit |
-| next | xeno.explained Dg_uhUPpg_6 (4.7M) | "The step that saved him was the first one he broke" |
-| next | stickmans.explain Dgr13Jgz7_B (3.8M) | Champagne guy bids $200M accidentally |
-| next | pathlightvisuals Dgam5yKBsvn (2.8M) | "Can he reach 5?" two easy reps, then Ego |
+| DONE 18 Dec | xeno.explained Dg_uhUPpg_6 (4.7M) | "The step that saved him was the first one he broke" |
+| SKIPPED 18 Dec | stickmans.explain Dgr13Jgz7_B (3.8M) | Champagne guy bids $200M accidentally (130 s voiced 3D dialogue story, cannot be told wordless with stick figures) |
+| DONE 18 Dec | pathlightvisuals Dgam5yKBsvn (2.8M) | "Can he reach 5?" two easy reps, then Ego |
 | next | pathlightvisuals DfOxfoKAFpC (8.7M) | Same $10K, two very different lives (car vs invest) |
 | next | richcardboard DfwtwhuJY-3 (5.9M views, 166K shares) | Four brothers, same $1,000, same cows |
 | next | finthe.penguin Dd34_IVIAMu (14.7M, 243K shares) | Your freedom number |
