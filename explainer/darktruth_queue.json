@@ -23,5 +23,15 @@
   "id": "fable_sheep",
   "term": "Bystander effect",
   "sha": "3ac146c4d858045869fee34d59b2f3f60a39ba31"
+ },
+ {
+  "id": "fable_beaver",
+  "term": "Sunk cost fallacy",
+  "sha": "5c602932057e10ef8193a60f558761fba91f1414"
+ },
+ {
+  "id": "fable_penguin",
+  "term": "Social proof",
+  "sha": "5c602932057e10ef8193a60f558761fba91f1414"
  }
 ]
