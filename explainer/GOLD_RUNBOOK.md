@@ -83,7 +83,8 @@ TOPIC RULE: read the SHARE FORMATS list in LEARNINGS.md and pick topics from it:
 must be a protect your money check, a legend trader story, or a myth buster; the rest cheat sheets or roadmaps.
 
 How many lessons: 4 per day until 21 December 2026 (launch week), then 2 per day. Each lesson = 1 English + 1 Hindi reel.
-PLUS ONE AMAN STORY EPISODE every day (next day number in order): follow explainer/AMAN_SERIES.md. Make the episode first.
+AMAN SERIES PAUSED (owner, 17 Dec 2026 20:25: stick to share proven topics; arena Day 3 got 159 views in 3 h). Do NOT make Aman episodes. The 17:47 slot takes the next share remake from SHARE_TOPICS.md (queue it with "not_before": "<date> 17:00").
+(old rule, paused:) PLUS ONE AMAN STORY EPISODE every day (next day number in order): follow explainer/AMAN_SERIES.md. Make the episode first.
 Queue it with "series": "aman" and "not_before": "<today> 17:00" so it posts in the evening, after the day's lessons.
 SKIP the episode if gold_queue.json still holds an Aman episode not yet posted on both pages (one episode a day, never two).
 
