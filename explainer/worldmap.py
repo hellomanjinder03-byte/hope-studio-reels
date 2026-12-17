@@ -231,6 +231,10 @@ def draw_map(ctx, comp, e, step_times, box, T):
                 if age > 0.3 + f * 0.15:
                     ctx.arc(fx, fy, 13 * fl, 0, 2 * math.pi); ctx.set_source_rgba(1, 0.55, 0.1, 0.9); ctx.fill()
                     ctx.arc(fx, fy - 3, 7 * fl, 0, 2 * math.pi); ctx.set_source_rgba(1, 0.88, 0.3, 0.95); ctx.fill()
+    # illustrated props (soldiers, prisoners, vehicles, blasts, flags, counters) and the facts ticker
+    import wdprops
+    wdprops.draw_props(ctx, comp.get("steps", []), step_times, P, e, T)
+    wdprops.ticker(ctx, comp.get("ticker"), box, e, T, dark)
     ctx.restore()
     return P
 
