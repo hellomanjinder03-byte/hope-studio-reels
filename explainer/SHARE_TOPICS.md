@@ -29,7 +29,7 @@ similar, not much ... characters can be different". Topics I invented got 110 to
 | done? | page | code | topic | shares / likes | views |
 |---|---|---|---|---|---|
 | DONE gold_holiday | tradewith_gopal | DgeZb6Cxf_D | gold almost stops for 2 weeks (holiday volume) | 4,674 / 5,962 | 157K |
-| next | tradewith_gopal | Dg1sQs7zILq | how gold drops $100 in a minute: 8 US news cheat sheet (road journey, gold bar walks past 8 milestones) | 2,817 / 6,824 | 197K |
+| DONE gold_news8 | tradewith_gopal | Dg1sQs7zILq | how gold drops $100 in a minute: 8 US news cheat sheet (road journey, gold bar walks past 8 milestones) | 2,817 / 6,824 | 197K |
 | next | ikkatrader_official | DgU6NC8TD6I | gold behaves differently each weekday (Mon range, Tue breakout, Wed trend, Thu reversal, Fri fakeouts) | 126 / 297 | 6.9K |
 | | tradewith_gopal | DgrymlKuGqW | Fed news: gold up or down? (event reel, use before the next FOMC) | 16,309 / 24,154 | 1.17M |
 | | ikkatrader_official | DgkE8dnzdbc | 3 simple entry steps: liquidity sweep, ... | 800 / 1,822 | 55K |
