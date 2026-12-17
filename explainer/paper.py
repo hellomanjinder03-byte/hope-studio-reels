@@ -147,7 +147,8 @@ def render(ep_id, lang, out, still=None):
                         return t0 / D
                     seen += 1
             return default
-        x = Ctx(); x.c, x.T, x.f, x.tl, x.D, x.b, x.ws, x.L = c, T, f, tl, D, b, ws, L
+        x = Ctx(); x.c, x.T, x.f, x.tl, x.D, x.b, x.ws, x.L, x.lang = c, T, f, tl, D, b, ws, L, lang
+        x.hide_aman = False
         x.aman = ["idle", "happy"]; x.after = []
         c.set_source_surface(BG, 0, 0); c.paint()
         # section label (mono, top left) with a tick
@@ -185,9 +186,11 @@ def render(ep_id, lang, out, still=None):
         c.arc(W * prog, 1480, 9, 0, 2 * math.pi); c.fill()
         c.move_to(LM - 20 + (T * 60) % 40, 300); c.new_path()
         # Aman reacting
-        ST.aman(c, AX, AY, AS, pose=x.aman[0], expr=x.aman[1], t=T)
-        rr(c, AX - 24, AY - 330 * AS + 30 * AS, 48, 36 * AS * 2, 4); c.set_source_rgba(0.96, 0.95, 0.92, 1); c.fill()
-        text(c, "AMAN", AX, AY - 330 * AS + 74 * AS, 16, (0.78, 0.55, 0.08), 1, "bold", "c")
+        if not x.hide_aman:
+            ST.aman(c, AX, AY, AS, pose=x.aman[0], expr=x.aman[1], t=T)
+        if not x.hide_aman:
+          rr(c, AX - 24, AY - 330 * AS + 30 * AS, 48, 36 * AS * 2, 4); c.set_source_rgba(0.96, 0.95, 0.92, 1); c.fill()
+          text(c, "AMAN", AX, AY - 330 * AS + 74 * AS, 16, (0.78, 0.55, 0.08), 1, "bold", "c")
         for fn in x.after:
             fn()
         # progress dots for the numbered reasons (bottom left), like a slide tracker
