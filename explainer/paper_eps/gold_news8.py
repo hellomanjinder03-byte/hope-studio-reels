@@ -16,7 +16,7 @@ ITEMS = [  # (num, name, sub_en, sub_hi, cond_en, cond_hi, dir)
 BEAT_ITEMS = {1: [1, 2], 2: [3], 3: [4, 5], 4: [6, 7], 5: [8]}
 NUM_EN = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 NUM_HI = {1: "ek", 2: "do", 3: "teen", 4: "chaar", 5: "paanch", 6: "chhe", 7: "saat", 8: "aath"}
-SPACING = 600
+SPACING = 800
 ROAD = 1010
 SKY = (0.80, 0.88, 0.95)
 
@@ -142,11 +142,11 @@ def board(x, it, sx, k, kr):
     if n == 3:   # the Fed has two outcomes
         for j, (cnd, dd) in enumerate(((cond, -1), (L["lab"]["cut"], 1))):
             yy = -2 + j * 62
-            text(c, cnd, -170, yy + 12, 30, INK, min(1, kr * 1.5), "bold", "l", maxw=200)
+            text(c, cnd, -170, yy + 12, 30, INK, min(1, kr * 1.5), "bold", "l", maxw=165)
             if kr > 0:
                 gold_chip(c, 92, yy, dd, seg(kr, j * 0.3, j * 0.3 + 0.7), L)
     else:
-        text(c, cond, -170, 40, 34, INK, min(1, kr * 1.5), "bold", "l", maxw=200)
+        text(c, cond, -170, 40, 34, INK, min(1, kr * 1.5), "bold", "l", maxw=165)
         gold_chip(c, 92, 28, d, kr, L)
     c.restore()
 
@@ -262,18 +262,18 @@ EN_VO = ["Gold can drop a hundred dollars in one minute. Not because of the char
          "Four, P C E inflation: higher, gold down. Five, P P I prices: higher, gold down.",
          "Six, G D P: weak economy, gold up. Seven, jobless claims: higher, gold up.",
          EN_CAP[5], EN_CAP[6]]
-HI_CAP = ["Gold ek minute mein $100 gir sakta hai. Chart ki wajah se nahi, in 8 US news ki wajah se.",
-          "Ek, NFP jobs: zyada jobs, gold neeche. Do, CPI mehngai: zyada, gold neeche.",
+HI_CAP = ["Gold ek minute mein $100 gir sakta hai. Chart se nahi, in 8 US news se.",
+          "Ek, NFP: zyada jobs, gold neeche. Do, CPI: zyada mehngai, gold neeche.",
           "Teen, Fed: rate hike ki baat, gold neeche. Rate cut, gold upar.",
           "Chaar, PCE mehngai: zyada, gold neeche. Paanch, PPI: zyada, gold neeche.",
-          "Chhe, GDP: kamzor economy, gold upar. Saat, jobless claims: zyada, gold upar.",
+          "Chhe, GDP: kamzor economy, gold upar. Saat, jobless claims zyada, gold upar.",
           "Aath, retail sales: strong, gold neeche. Har trade se pehle calendar check karo.",
           "Ye cheat sheet save karo, aur trader dost ko share karo."]
-HI_VO = ["गोल्ड एक मिनट में सौ डॉलर गिर सकता है। चार्ट की वजह से नहीं, इन आठ यू एस न्यूज़ की वजह से।",
-         "एक, एन एफ पी जॉब्स: ज़्यादा जॉब्स, गोल्ड नीचे। दो, सी पी आई महंगाई: ज़्यादा, गोल्ड नीचे।",
+HI_VO = ["गोल्ड एक मिनट में सौ डॉलर गिर सकता है। चार्ट से नहीं, इन आठ यू एस न्यूज़ से।",
+         "एक, एन एफ पी: ज़्यादा जॉब्स, गोल्ड नीचे। दो, सी पी आई: ज़्यादा महंगाई, गोल्ड नीचे।",
          "तीन, फ़ेड: रेट हाइक की बात, गोल्ड नीचे। रेट कट, गोल्ड ऊपर।",
          "चार, पी सी ई महंगाई: ज़्यादा, गोल्ड नीचे। पाँच, पी पी आई: ज़्यादा, गोल्ड नीचे।",
-         "छह, जी डी पी: कमज़ोर इकॉनमी, गोल्ड ऊपर। सात, जॉबलेस क्लेम्स: ज़्यादा, गोल्ड ऊपर।",
+         "छह, जी डी पी: कमज़ोर इकॉनमी, गोल्ड ऊपर। सात, जॉबलेस क्लेम्स ज़्यादा, गोल्ड ऊपर।",
          "आठ, रिटेल सेल्स: स्ट्रॉन्ग, गोल्ड नीचे। हर ट्रेड से पहले कैलेंडर चेक करो।",
          "ये चीट शीट सेव करो, और ट्रेडर दोस्त को शेयर करो।"]
 
@@ -284,7 +284,7 @@ SEC_HI = ["CHART NAHI · NEWS", "NEWS 1 + 2 · JOBS AUR MEHNGAI", "NEWS 3 · FED
           "NEWS 6 + 7 · ECONOMY", "NEWS 8 · KHARCHA", "CHEAT SHEET"]
 
 EP = {
-    "voice": "gold_news8",
+    "voice": "gold_news8", "gap": 0.4,
     "beats": [b0, mk_item_beat(), mk_item_beat(), mk_item_beat(), mk_item_beat(), b5, b6],
     "en": {"cap": EN_CAP, "vo": EN_VO, "lab": LAB_EN, "sec": SEC_EN, "num": NUM_EN,
            "keys": {0: ["$100", "news."], 1: ["down."], 2: ["down.", "up."], 3: ["down."], 4: ["up."], 5: ["calendar"],

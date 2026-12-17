@@ -123,7 +123,7 @@ def render(ep_id, lang, out, still=None):
     L = EP[lang]; beats = EP["beats"]
     fs, ds = voice_files(EP.get("voice", ep_id), lang)
     assert len(ds) == len(beats), (len(ds), len(beats))
-    gap = 0.5
+    gap = EP.get("gap", 0.5)
     starts, tt = [], 0.2
     for d in ds:
         starts.append(tt); tt += d + gap
