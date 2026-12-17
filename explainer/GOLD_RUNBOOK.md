@@ -198,3 +198,12 @@ RULES (the owner rejected the first version for these):
 
 ## QUALITY GATE (mandatory)
 Before queueing or posting ANY reel, pass every point in explainer/QA.md (run explainer/qa_sheet.py and check every frame). Never post a reel that fails it.
+
+## XAU HINDI GETS ITS OWN CONTENT (owner, 17 Dec 2026 14:17)
+@xauexplainedhindi no longer posts the English reels in Hindi. It posts Hindi remakes of @wot.daily reels (bubble, leverage,
+timeframes, position sizing, FVG magnet, then each new wot.daily reel), same script structure, our own words and characters,
+3D camera, ElevenLabs sound effects (media/sfx). Built with the director skill (director_films/<id>/film.js: three.js 3D,
+direction sheet first, `direct.mjs check` must pass) plus director_films/<id>/overlay.py for voice, Roman captions, hook and
+labels. Fallback engine without the skill: depth3d.py + depth_eps/. First example: bubble_hi (awaiting owner approval;
+nothing queues until he approves). English page and every other page keep their current plan.
+Render cost: about 1.2 s a frame at --scale 0.75 --blur 1 (25 min for a 40 s reel) on the 2 core workspace.
