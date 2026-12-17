@@ -372,6 +372,9 @@ def draw_components(fr, beat, lt, D, prev_keys, theme):
                 stt.append((w_ - t0 - 0.05) if w_ is not None else st_.get("at", 0.4 + j * 0.8))
             if c.get("full"):
                 maps[id(c)] = (WM.draw_map(ctx, c, max(e, 0.0), stt, (0, -DY, W, H - DY), lt), stt)
+            elif c.get("tall"):   # World Decoded detail maps: a bigger stage for the props (17 Dec 2026)
+                card(ctx, 36, 560, 1008, 760, a=min(1, e / 0.25))
+                maps[id(c)] = (WM.draw_map(ctx, c, e, stt, (36, 560, 1044, 1320), lt), stt)
             else:
                 card(ctx, 60, 600, 960, 640, a=min(1, e / 0.25))
                 maps[id(c)] = (WM.draw_map(ctx, c, e, stt, (60, 600, 1020, 1240), lt), stt)

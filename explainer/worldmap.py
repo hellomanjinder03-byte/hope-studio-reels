@@ -234,7 +234,7 @@ def draw_map(ctx, comp, e, step_times, box, T):
     # illustrated props (soldiers, prisoners, vehicles, blasts, flags, counters) and the facts ticker
     import wdprops
     wdprops.draw_props(ctx, comp.get("steps", []), step_times, P, e, T)
-    wdprops.ticker(ctx, comp.get("ticker"), box, e, T, dark)
+    wdprops.ticker(ctx, comp.get("ticker"), box, e, T, dark, comp.get("ticker_y", 1330 if comp.get("full") else None))
     ctx.restore()
     return P
 

@@ -2,7 +2,7 @@
  "format": "explain",
  "lang": "en",
  "handle": "@wor_lddecoded",
- "foot": "Sources: AP, Kyiv Independent, TASS. Facts as of 16 Dec 2026.",
+ "foot": "",
  "voice_files": [
   "media/gold_voice/wd_swap2_en_0.mp3",
   "media/gold_voice/wd_swap2_en_1.mp3",
@@ -89,18 +89,18 @@
          ],
          "n": 4,
          "col": "blue",
-         "s": 0.9,
+         "s": 1.4,
          "label": "UKRAINE"
         },
         {
          "kind": "soldier",
          "at": [
-          39.6,
-          48.4
+          38.9,
+          48.9
          ],
          "n": 4,
          "col": "red",
-         "s": 0.9,
+         "s": 1.4,
          "face": -1,
          "label": "RUSSIA"
         },
@@ -111,7 +111,7 @@
           48.1
          ],
          "n": 1,
-         "s": 0.9
+         "s": 1.44
         },
         {
          "kind": "blast",
@@ -120,17 +120,17 @@
           47.2
          ],
          "n": 1,
-         "s": 0.7,
+         "s": 1.12,
          "delay": 0.5
         },
         {
          "kind": "tank",
          "at": [
-          39.3,
-          47.3
+          38.6,
+          47.6
          ],
          "col": "red",
-         "s": 0.7,
+         "s": 1.05,
          "face": -1,
          "delay": 0.3
         },
@@ -141,7 +141,7 @@
           48.0
          ],
          "col": "blue",
-         "s": 0.7,
+         "s": 1.05,
          "delay": 0.3
         }
        ]
@@ -152,13 +152,13 @@
         {
          "kind": "counter",
          "at": [
-          29.0,
-          52.6
+          30.0,
+          50.2
          ],
          "value": 3404,
          "col": "gold",
          "label": "PRISONERS SWAPPED",
-         "size": 50
+         "size": 67
         }
        ]
       }
@@ -191,7 +191,8 @@
       "1,702 prisoners from each side",
       "Swap happens in Belarus",
       "Old record: 1,000 each, May 2025",
-      "About 700 more expected before New Year"
+      "About 700 more expected before New Year",
+      "Sources: AP, Kyiv Independent, TASS"
      ],
      "steps": [
       {
@@ -265,7 +266,7 @@
            0.25
           ]
          ],
-         "s": 0.9
+         "s": 1.35
         },
         {
          "kind": "flag",
@@ -285,7 +286,7 @@
            0.0
           ]
          ],
-         "s": 0.9
+         "s": 1.35
         }
        ]
       },
@@ -313,7 +314,7 @@
           ]
          ],
          "n": 1,
-         "s": 0.9,
+         "s": 1.35,
          "speed": 0.35
         }
        ]
@@ -339,7 +340,7 @@
          ],
          "n": 2,
          "col": "gold",
-         "s": 0.75,
+         "s": 1.12,
          "speed": 0.22
         }
        ]
@@ -352,8 +353,8 @@
        ],
        "label": "NOVA HUTA CROSSING",
        "col": "red",
-       "dx": 160,
-       "dy": 20,
+       "dx": -40,
+       "dy": 60,
        "props": [
         {
          "kind": "soldier",
@@ -363,7 +364,7 @@
          ],
          "n": 3,
          "col": "slate",
-         "s": 0.75,
+         "s": 1.16,
          "face": -1,
          "label": "BELARUS GUARDS"
         },
@@ -375,7 +376,7 @@
          ],
          "n": 3,
          "col": "blue",
-         "s": 0.75,
+         "s": 1.16,
          "label": "UKRAINE GUARDS"
         },
         {
@@ -392,7 +393,7 @@
          ],
          "n": 4,
          "col": "slate",
-         "s": 0.75,
+         "s": 1.16,
          "speed": 0.25
         },
         {
@@ -409,13 +410,14 @@
          ],
          "n": 4,
          "col": "gold",
-         "s": 0.75,
+         "s": 1.16,
          "speed": 0.25,
          "delay": 0.4
         }
        ]
       }
-     ]
+     ],
+     "tall": true
     }
    ]
   },
@@ -438,7 +440,8 @@
       "1,702 prisoners from each side",
       "Swap happens in Belarus",
       "Old record: 1,000 each, May 2025",
-      "About 700 more expected before New Year"
+      "About 700 more expected before New Year",
+      "Sources: AP, Kyiv Independent, TASS"
      ],
      "steps": [
       {
@@ -493,7 +496,7 @@
          ],
          "n": 6,
          "col": "slate",
-         "s": 1.0,
+         "s": 1.55,
          "speed": 0.16
         },
         {
@@ -510,7 +513,7 @@
          ],
          "n": 6,
          "col": "gold",
-         "s": 1.0,
+         "s": 1.55,
          "speed": 0.16
         }
        ]
@@ -527,7 +530,7 @@
          "value": 1702,
          "col": "blue",
          "label": "TO UKRAINE",
-         "size": 44
+         "size": 59
         }
        ]
       },
@@ -543,11 +546,12 @@
          "value": 1702,
          "col": "red",
          "label": "TO RUSSIA",
-         "size": 44
+         "size": 59
         }
        ]
       }
-     ]
+     ],
+     "tall": true
     }
    ]
   },
@@ -570,7 +574,8 @@
       "1,702 prisoners from each side",
       "Swap happens in Belarus",
       "Old record: 1,000 each, May 2025",
-      "About 700 more expected before New Year"
+      "About 700 more expected before New Year",
+      "Sources: AP, Kyiv Independent, TASS"
      ],
      "steps": [
       {
@@ -625,7 +630,7 @@
          ],
          "n": 2,
          "col": "gold",
-         "s": 0.85,
+         "s": 1.27,
          "speed": 0.2
         },
         {
@@ -642,7 +647,7 @@
          ],
          "n": 2,
          "col": "blue",
-         "s": 0.85,
+         "s": 1.27,
          "speed": 0.2
         }
        ]
@@ -657,9 +662,9 @@
           52.2
          ],
          "value": 500,
-         "col": "ink",
+         "col": "white",
          "label": "TUESDAY",
-         "size": 40
+         "size": 54
         }
        ]
       },
@@ -673,9 +678,9 @@
           52.2
          ],
          "value": 502,
-         "col": "ink",
+         "col": "white",
          "label": "WEDNESDAY",
-         "size": 40
+         "size": 54
         }
        ]
       },
@@ -692,7 +697,7 @@
          "col": "red",
          "label": "STILL TO COME",
          "suffix": "+",
-         "size": 44
+         "size": 59
         },
         {
          "kind": "clock",
@@ -700,11 +705,12 @@
           31.45,
           51.72
          ],
-         "s": 0.9
+         "s": 1.35
         }
        ]
       }
-     ]
+     ],
+     "tall": true
     }
    ]
   },
@@ -727,7 +733,8 @@
       "1,702 prisoners from each side",
       "Swap happens in Belarus",
       "Old record: 1,000 each, May 2025",
-      "About 700 more expected before New Year"
+      "About 700 more expected before New Year",
+      "Sources: AP, Kyiv Independent, TASS"
      ],
      "steps": [
       {
@@ -772,7 +779,7 @@
          "value": 1000,
          "col": "slate",
          "label": "MAY 2025 (EACH)",
-         "size": 40
+         "size": 54
         }
        ]
       },
@@ -788,7 +795,7 @@
          "value": 1702,
          "col": "gold",
          "label": "DEC 2026 (EACH)",
-         "size": 46
+         "size": 62
         }
        ]
       },
@@ -802,7 +809,7 @@
           53.6
          ],
          "col": "sand",
-         "s": 0.8
+         "s": 1.2
         },
         {
          "kind": "flag",
@@ -827,7 +834,7 @@
            0.25
           ]
          ],
-         "s": 0.8
+         "s": 1.2
         },
         {
          "kind": "handshake",
@@ -835,7 +842,7 @@
           30.5,
           53.0
          ],
-         "s": 0.9,
+         "s": 1.35,
          "label": "HOSTED IN BELARUS"
         }
        ]
@@ -851,12 +858,13 @@
          ],
          "n": 2,
          "col": "ink",
-         "s": 0.9,
+         "s": 1.4,
          "label": "US ENVOYS"
         }
        ]
       }
-     ]
+     ],
+     "tall": true
     }
    ]
   },

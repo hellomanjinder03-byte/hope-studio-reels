@@ -279,7 +279,7 @@ def draw_prop(c, p, P, age, T):
     age -= p.get("delay", 0.0)
     if age < 0:
         return
-    k = eob(age / 0.45); a = min(1.0, age / 0.25)
+    k = max(0.02, eob(age / 0.45)); a = min(1.0, age / 0.25)
     kind = p["kind"]; s = p.get("s", 1.0); col = col_of(p.get("col"))
     n = p.get("n", 1); gap = p.get("gap", 34) * s; face = p.get("face", 1)
     dx, dy = p.get("dx", 0), p.get("dy", 0)
@@ -366,7 +366,7 @@ def draw_flagprop(c, p, P, age, T):
     if age < 0:
         return
     x, y = P(*p["at"]); x += p.get("dx", 0); y += p.get("dy", 0)
-    k = eob(age / 0.45)
+    k = max(0.02, eob(age / 0.45))
     c.save(); c.translate(x, y); c.scale(k, k); c.translate(-x, -y)
     flag(c, x, y, p.get("s", 1.0), [tuple(v) for v in p.get("stripes", [[1, 1, 1], [0.2, 0.4, 0.9], [0.9, 0.2, 0.2]])], T, min(1, age / 0.25))
     c.restore()
@@ -404,12 +404,12 @@ def draw_props(c, steps, step_times, P, e, T):
                 draw_prop(c, p, P, e - t0, T)
 
 
-def ticker(c, items, box, e, T, dark):
-    """a news ticker at the bottom of the map box with facts the narrator may not say"""
+def ticker(c, items, box, e, T, dark, y=None):
+    """a news ticker at the bottom of the map box (or at y) with facts the narrator may not say"""
     if not items:
         return
     x0, y0, x1, y1 = box
-    h = 54; y = y1 - h
+    h = 54; y = (y1 - h) if y is None else y
     c.rectangle(x0, y, x1 - x0, h); c.set_source_rgba(0.06, 0.06, 0.09, 0.92); c.fill()
     c.rectangle(x0, y, 150, h); c.set_source_rgb(0.89, 0.22, 0.27); c.fill()
     c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(22)
