@@ -1,0 +1,598 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "handle": "@worlddecodedhindi",
+ "foot": "",
+ "beats": [
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "*2 ARAB* LOG, EK DEAL",
+   "vo": "दो अरब लोग, एक ट्रेड डील। भारत और यूरोप ने करीब बीस साल बाद साइन कर दिए। तो बदलेगा क्या?",
+   "cap": "2 arab log, ek trade deal. Bharat aur Europe ne kareeb 20 saal baad sign kar diye. Toh badlega kya?",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      -17.0,
+      -6.0,
+      117.0,
+      70.0
+     ],
+     "cams": [
+      [
+       0,
+       [
+        -60.0,
+        -25.0,
+        150.0,
+        80.0
+       ]
+      ],
+      [
+       2.3,
+       [
+        -17.0,
+        -6.0,
+        117.0,
+        70.0
+       ]
+      ]
+     ],
+     "cam_dur": 1.6,
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "HRV",
+        "CYP",
+        "CZE",
+        "DNK",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "GRC",
+        "HUN",
+        "IRL",
+        "ITA",
+        "LVA",
+        "LTU",
+        "LUX",
+        "MLT",
+        "NLD",
+        "POL",
+        "PRT",
+        "ROU",
+        "SVK",
+        "SVN",
+        "ESP",
+        "SWE"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.5,
+       "hl": [
+        "IND"
+       ],
+       "col": "orange",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 2.6,
+       "arrow": [
+        [
+         4.35,
+         50.85
+        ],
+        [
+         77.2,
+         28.6
+        ]
+       ],
+       "col": "gold",
+       "flow": true,
+       "bend": 0.18,
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 3.2,
+       "props": [
+        {
+         "kind": "handshake",
+         "at": [
+          41.0,
+          47.0
+         ],
+         "s": 1.7
+        },
+        {
+         "kind": "doc",
+         "at": [
+          41.0,
+          36.5
+         ],
+         "s": 1.3,
+         "delay": 0.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "BHARAT KO *KYA* MILA",
+   "vo": "पहले भारत। कपड़े, चमड़ा, जूते और सीफ़ूड... करीब तैंतीस अरब डॉलर का माल, यूरोप में बिना टैक्स जाएगा।",
+   "cap": "Pehle Bharat. Kapde, chamda, joote aur seafood... kareeb 33 arab dollar ka maal, Europe mein bina tax jaayega.",
+   "show": [
+    {
+     "type": "map",
+     "tall": true,
+     "view": [
+      -14.0,
+      0.0,
+      92.0,
+      66.0
+     ],
+     "ticker": [
+      "16 Dec 2026, Brussels mein sign",
+      "Baatcheet 2007 mein shuru hui",
+      "Car tax cut: saal mein 2.5 lakh cars tak",
+      "Wine: 150% tak se 20 se 30%",
+      "Bharat ke 90.7% export par pehle din zero duty",
+      "Sources: Outlook India, IntelliNews, Al Jazeera"
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "HRV",
+        "CYP",
+        "CZE",
+        "DNK",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "GRC",
+        "HUN",
+        "IRL",
+        "ITA",
+        "LVA",
+        "LTU",
+        "LUX",
+        "MLT",
+        "NLD",
+        "POL",
+        "PRT",
+        "ROU",
+        "SVK",
+        "SVN",
+        "ESP",
+        "SWE"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.0,
+       "hl": [
+        "IND"
+       ],
+       "col": "orange",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.0,
+       "props": [
+        {
+         "kind": "ship",
+         "path": [
+          [
+           72.5,
+           18.9
+          ],
+          [
+           68.0,
+           18.6
+          ],
+          [
+           60.0,
+           16.0
+          ],
+          [
+           51.0,
+           12.8
+          ],
+          [
+           43.3,
+           12.8
+          ],
+          [
+           39.0,
+           20.0
+          ],
+          [
+           35.0,
+           26.5
+          ],
+          [
+           32.6,
+           29.8
+          ],
+          [
+           32.3,
+           31.4
+          ],
+          [
+           25.0,
+           33.9
+          ],
+          [
+           15.0,
+           35.6
+          ],
+          [
+           3.0,
+           37.6
+          ],
+          [
+           -5.6,
+           36.0
+          ],
+          [
+           -8.6,
+           37.5
+          ],
+          [
+           -8.6,
+           44.0
+          ],
+          [
+           -2.0,
+           49.8
+          ],
+          [
+           3.6,
+           51.4
+          ]
+         ],
+         "n": 3,
+         "col": [
+          1.0,
+          0.55,
+          0.15
+         ],
+         "s": 1.1,
+         "speed": 0.07,
+         "label": "BHARAT SE EUROPE",
+         "ldy": 40
+        },
+        {
+         "kind": "flag",
+         "at": [
+          74.0,
+          26.0
+         ],
+         "stripes": [
+          [
+           1.0,
+           0.6,
+           0.2
+          ],
+          [
+           0.97,
+           0.97,
+           0.97
+          ],
+          [
+           0.07,
+           0.53,
+           0.03
+          ]
+         ],
+         "s": 1.3
+        }
+       ]
+      },
+      {
+       "at": 1.2,
+       "props": [
+        {
+         "kind": "money",
+         "at": [
+          64.0,
+          31.0
+         ],
+         "s": 1.3,
+         "label": "EXPORT"
+        }
+       ]
+      },
+      {
+       "at": 2.0,
+       "props": [
+        {
+         "kind": "counter",
+         "at": [
+          22.0,
+          56.5
+         ],
+         "value": 33,
+         "prefix": "$",
+         "suffix": " BN",
+         "col": "green",
+         "label": "TAX FREE",
+         "size": 72,
+         "dur": 1.8
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "EUROPE KO *KYA* MILA",
+   "vo": "और यूरोप की कारों पर भारत का टैक्स, एक सौ दस परसेंट तक से गिरकर... सिर्फ़ दस परसेंट होगा।",
+   "cap": "Aur Europe ki cars par Bharat ka tax, 110% tak se girkar... sirf 10% hoga.",
+   "show": [
+    {
+     "type": "map",
+     "tall": true,
+     "view": [
+      -14.0,
+      0.0,
+      92.0,
+      66.0
+     ],
+     "ticker": [
+      "16 Dec 2026, Brussels mein sign",
+      "Baatcheet 2007 mein shuru hui",
+      "Car tax cut: saal mein 2.5 lakh cars tak",
+      "Wine: 150% tak se 20 se 30%",
+      "Bharat ke 90.7% export par pehle din zero duty",
+      "Sources: Outlook India, IntelliNews, Al Jazeera"
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "HRV",
+        "CYP",
+        "CZE",
+        "DNK",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "GRC",
+        "HUN",
+        "IRL",
+        "ITA",
+        "LVA",
+        "LTU",
+        "LUX",
+        "MLT",
+        "NLD",
+        "POL",
+        "PRT",
+        "ROU",
+        "SVK",
+        "SVN",
+        "ESP",
+        "SWE"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.0,
+       "hl": [
+        "IND"
+       ],
+       "col": "orange",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.0,
+       "props": [
+        {
+         "kind": "ship",
+         "path": [
+          [
+           3.6,
+           51.4
+          ],
+          [
+           -2.0,
+           49.8
+          ],
+          [
+           -8.6,
+           44.0
+          ],
+          [
+           -8.6,
+           37.5
+          ],
+          [
+           -5.6,
+           36.0
+          ],
+          [
+           3.0,
+           37.6
+          ],
+          [
+           15.0,
+           35.6
+          ],
+          [
+           25.0,
+           33.9
+          ],
+          [
+           32.3,
+           31.4
+          ],
+          [
+           32.6,
+           29.8
+          ],
+          [
+           35.0,
+           26.5
+          ],
+          [
+           39.0,
+           20.0
+          ],
+          [
+           43.3,
+           12.8
+          ],
+          [
+           51.0,
+           12.8
+          ],
+          [
+           60.0,
+           16.0
+          ],
+          [
+           68.0,
+           18.6
+          ],
+          [
+           72.5,
+           18.9
+          ]
+         ],
+         "n": 3,
+         "col": "blue",
+         "s": 1.1,
+         "speed": 0.07,
+         "label": "CARS BHARAT KI OR",
+         "ldy": 40
+        }
+       ]
+      },
+      {
+       "at": 0.6,
+       "pin": [
+        72.88,
+        19.0
+       ],
+       "label": "MUMBAI",
+       "col": "ink",
+       "dx": -70,
+       "dy": 0
+      },
+      {
+       "at": 1.6,
+       "props": [
+        {
+         "kind": "counter",
+         "at": [
+          52.0,
+          45.0
+         ],
+         "from": 110,
+         "value": 10,
+         "suffix": "%",
+         "col": "gold",
+         "label": "EU CARS PAR TAX",
+         "size": 72,
+         "dur": 2.6
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "KYA *BAHAR* RAHA",
+   "vo": "डील से बाहर क्या रहा? भारत की डेयरी, और यूरोप का बीफ़, चीनी और चावल।",
+   "cap": "Deal se bahar kya raha? Bharat ki dairy, aur Europe ka beef, cheeni aur chawal.",
+   "show": [
+    {
+     "type": "cards",
+     "title": "DEAL SE BAHAR",
+     "rows": [
+      [
+       "BHARAT",
+       "DAIRY"
+      ],
+      [
+       "EUROPE",
+       "BEEF, CHEENI, CHAWAL"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "AB *DEKHNA* KYA HAI",
+   "vo": "अभी ये लागू नहीं हुई। पहले यूरोपियन पार्लियामेंट की मंज़ूरी... फिर दो हज़ार सत्ताईस में टैक्स कटौती की उम्मीद है।",
+   "cap": "Abhi ye laagu nahi hui. Pehle European Parliament ki manzoori... phir 2027 mein tax katauti ki ummeed hai.",
+   "show": [
+    {
+     "type": "rules",
+     "title": "2 CHEEZEIN",
+     "items": [
+      "European Parliament ka vote",
+      "Tax katauti 2027 mein"
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "dark",
+   "head": "",
+   "vo": "इसे सेव करो, और उसको भेजो जो बिज़नेस या एक्सपोर्ट में है।",
+   "cap": "Ise save karo, aur usko bhejo jo business ya export mein hai.",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE + SHARE",
+     "sub": "Save karo, aur usko bhejo jo business ya export mein hai"
+    }
+   ]
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/wd_indiaeu_hi_0.mp3",
+  "media/gold_voice/wd_indiaeu_hi_1.mp3",
+  "media/gold_voice/wd_indiaeu_hi_2.mp3",
+  "media/gold_voice/wd_indiaeu_hi_3.mp3",
+  "media/gold_voice/wd_indiaeu_hi_4.mp3",
+  "media/gold_voice/wd_indiaeu_hi_5.mp3"
+ ]
+}

@@ -380,8 +380,9 @@ def draw_counter(c, p, P, age, T):
     if age < 0:
         return
     x, y = P(*p["at"]); x += p.get("dx", 0); y += p.get("dy", 0)
-    tgt = p["value"]; v = int(tgt * ease(age / p.get("dur", 1.6)))
-    s = f"{v:,}" + p.get("suffix", "")
+    tgt = p["value"]; f0 = p.get("from", 0)   # "from": count down or up from this value (e.g. a tariff 110 -> 10)
+    v = int(round(f0 + (tgt - f0) * ease(age / p.get("dur", 1.6))))
+    s = p.get("prefix", "") + f"{v:,}" + p.get("suffix", "")
     c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(p.get("size", 46))
     e = c.text_extents(s); w = e[4] + 30; h = p.get("size", 46) * 1.4
     col = col_of(p.get("col"), "gold")
