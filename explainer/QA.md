@@ -1,4 +1,6 @@
 # QUALITY GATE for every reel (owner, 16 Dec 2026: "make sure in future all the animations and videos are perfect")
+
+**Read PRESENTATION.md first** (owner, 17 Dec 2026): one hero per shot, side on staging, colour only for meaning, max 2 labels plus the caption, effects never under the voice, mute test and busy test before posting.
 Applies to every page: XAU Explained, World Decoded, Dark Truth. A reel that has not passed this gate is never
 queued or posted. Fix and re render as many times as needed; if it still fails, skip the slot and say why in the run
 summary rather than posting something weak.

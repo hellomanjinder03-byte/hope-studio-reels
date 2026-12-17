@@ -1,4 +1,6 @@
 > OWNER 17 Dec 2026 14:03: World Decoded animations were too basic. EVERY reel now: 45 s or less (6 or 7 beats),
+
+> Before any script or scene: read PRESENTATION.md (one hero per shot, side on, colour = meaning, quiet effects).
 > SAVE + SHARE only at the END (no save beat at the start). Every map beat uses "tall": true (big stage) and carries
 > ILLUSTRATED PROPS from wdprops.py (soldiers on the front or border, prisoners or refugees walking a path, buses,
 > trucks, tanks, jets, ships, missiles, blasts, fences on borders, flags with real stripe colours, UN blue helmets,

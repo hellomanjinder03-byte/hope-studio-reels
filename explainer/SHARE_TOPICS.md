@@ -30,6 +30,7 @@ similar, not much ... characters can be different". Topics I invented got 110 to
 |---|---|---|---|---|---|
 | DONE gold_holiday | tradewith_gopal | DgeZb6Cxf_D | gold almost stops for 2 weeks (holiday volume) | 4,674 / 5,962 | 157K |
 | DONE gold_news8 | tradewith_gopal | Dg1sQs7zILq | how gold drops $100 in a minute: 8 US news cheat sheet (road journey, gold bar walks past 8 milestones) | 2,817 / 6,824 | 197K |
+| next (owner asked 17 Dec 15:11) | trading.playbook.official | Dfme1S_A4j8 | DXY vs gold: dollar up, gold down; check DXY structure break before a gold buy; DXY moves hard but gold barely reacts = gold absorbing pressure (Hindi original, 44.8 s) | ? / 10,990 | ? |
 | next | ikkatrader_official | DgU6NC8TD6I | gold behaves differently each weekday (Mon range, Tue breakout, Wed trend, Thu reversal, Fri fakeouts) | 126 / 297 | 6.9K |
 | | tradewith_gopal | DgrymlKuGqW | Fed news: gold up or down? (event reel, use before the next FOMC) | 16,309 / 24,154 | 1.17M |
 | | ikkatrader_official | DgkE8dnzdbc | 3 simple entry steps: liquidity sweep, ... | 800 / 1,822 | 55K |

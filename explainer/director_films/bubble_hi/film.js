@@ -1,77 +1,63 @@
-// Bubble (XAU Explained Hindi): a glass price tower climbs $10 to $100 in the rain while everyone laughs at the one
-// man who didn't buy; then the top half falls. Voice, captions and labels are laid on top after the render.
-const APPEAR = [2.55, 5.51, 6.13, 7.39, 7.98, 8.58, 10.65, 11.72, 16.98, 17.43];
-const FALL = { 9: 21.67, 8: 22.06, 7: 22.45, 6: 22.85, 5: 23.24, 4: 23.63 };
-const BH = 1.02, FIELD = [15, 0, -9];
+// Bubble v2 (XAU Explained Hindi). Presentation pass after owner feedback 17 Dec 15:06: side on staging, one hero per
+// shot, muted world, colour only for meaning, soft sounds that never sit on the voice. Voice, captions, the price
+// scoreboard and the beat labels are laid on top by overlay.py.
+const APPEAR = [3.75, 6.71, 7.33, 8.59, 9.18, 9.78, 11.85, 12.92, 18.18, 18.63];
+const FALL = { 9: 22.87, 8: 23.26, 7: 23.65, 6: 24.05, 5: 24.44, 4: 24.83 };
+const TX = 1.4, BW = 2.4, BH = 1.0, FIELD = [34, 0, 0];
 
-const blockMoves = {};
-APPEAR.forEach((t, i) => {
-  const first = i === 0 || i === 8;
-  blockMoves['b' + i] = [{ t: 0, v: 0 }, { t: t - .05, v: 0 }, { t: t + .45, v: 1, ease: 'fall', sound: 'knock', pitch: 1.15 - i * .03, db: i < 3 || i > 7 ? 0 : -5 }];
-  if (!first && i > 2 && i < 8) blockMoves['b' + i][2].db = -6;
-});
+const moves = {};
+APPEAR.forEach((t, i) => { moves['b' + i] = [{ t: 0, v: 0 }, { t: t - .05, v: 0 }, { t: t + .5, v: 1, ease: 'fall', sound: 'thud', pitch: 1.25, db: i < 3 ? -10 : -15 }]; });
 Object.entries(FALL).forEach(([i, t], k) => {
-  blockMoves['f' + i] = [{ t: 0, v: 0 }, { t, v: 0 }, k === 0 ? { t: t + .9, v: 1, ease: 'fall', pull: .12, wind: .3, sound: 'hit', db: 2 } : k === 5 ? { t: t + .9, v: 1, ease: 'fall', sound: 'thud' } : { t: t + .9, v: 1, ease: 'fall', quiet: 'part of the collapse, one hit and one thud carry it' }];
+  moves['f' + i] = [{ t: 0, v: 0 }, { t, v: 0 }, k === 0 ? { t: t + 1.0, v: 1, ease: 'fall', pull: .12, wind: .3, sound: 'hit', db: -2 } : k === 5 ? { t: t + 1.0, v: 1, ease: 'fall', sound: 'thud', db: -6 } : { t: t + 1.0, v: 1, ease: 'fall', quiet: 'the collapse is carried by one hit and one thud' }];
 });
 
 film({
-  title: 'Bubble (Hindi)', seconds: 40.7, stage: '3d', size: [1080, 1920],
-  look: { light: 'backlit', floor: '#05070d', backdrop: '#0a1020', accent: '#ffc94d', haze: .05, edge: .3, key: '#ffe1b0', rim: '#5a72d8', fill: '#1a2440', fillP: .6, from: [1.5, 7, 4], radius: 6 },
-  lens: { blur: .25, bloom: .55, exposure: 1.12, grain: .03, vignette: .5, saturation: 1.08 },
+  title: 'Bubble v2 (Hindi)', seconds: 41.92, stage: '3d', size: [1080, 1920],
+  look: { light: 'backlit', floor: '#0d1017', backdrop: '#1a2030', accent: '#ffc94d', haze: .07, edge: .32, key: '#fff0d8', rim: '#8fa3c8', fill: '#2a3142', fillP: .55, from: [-2, 6, 6], radius: 7 },
+  lens: { blur: .2, bloom: .35, exposure: 1.1, grain: .03, vignette: .45, saturation: .9 },
 
   moves: {
-    ...blockMoves,
-    red: [{ t: 0, v: 0 }, { t: 21.4, v: 0 }, { t: 21.9, v: 1, ease: 'soft', quiet: 'the colour change rides on the first fall' }],
-    sign: [{ t: 0, v: 0 }, { t: 13.6, v: 0 }, { t: 14.8, v: 1, ease: 'settle', sound: 'creak', db: -4 }, { t: 16.9, v: 1 }, { t: 17.6, v: 0, ease: 'in', sound: 'air', db: -6 }],
-    sell: [{ t: 0, v: 0 }, { t: 17.6, v: 0 }, { t: 18.5, v: 1, ease: 'io', pull: .12, sound: 'slide', db: -4 }],
-    newbuyer: [{ t: 0, v: 0 }, { t: 23.8, v: 0 }, { t: 25.2, v: 1, ease: 'out', sound: 'tap', db: -4 }],
-    bell: [{ t: 0, v: 0 }, { t: 26.7, v: 0 }, { t: 27.5, v: 1, ease: 'out', sound: 'air', db: -8 }, { t: 29.3, v: 1 }, { t: 29.9, v: 0, ease: 'in', quiet: 'leaves with the camera move' }],
-    cross: [{ t: 0, v: 0 }, { t: 28.38, v: 0 }, { t: 28.7, v: 1, ease: 'snap', sound: 'click', db: 2 }],
-    grow: [{ t: 0, v: 0 }, { t: 29.5, v: 0 }, { t: 31.1, v: 1, ease: 'out', sound: 'riser', at: 31.1, db: -6 }],
-    crash: [{ t: 0, v: 0 }, { t: 32.16, v: 0 }, { t: 32.8, v: 1, ease: 'fall', sound: 'thud', db: 3 }],
-    rise: [{ t: 0, v: 0 }, { t: 33.6, v: 0 }, { t: 40.5, v: 1, ease: 'soft', quiet: 'slow growth under the voice' }],
-    tower: [{ t: 0, v: 1 }, { t: 2.2, v: 1 }, { t: 2.45, v: 0, ease: 'in', sound: 'whoosh', db: -4 }],
+    ...moves,
+    red: [{ t: 0, v: 0 }, { t: 22.6, v: 0 }, { t: 23.2, v: 1, ease: 'soft', quiet: 'rides on the first fall' }],
+    sell: [{ t: 0, v: 0 }, { t: 18.9, v: 0 }, { t: 19.8, v: 1, ease: 'io', pull: .12, sound: 'slide', db: -16 }],
+    newbuyer: [{ t: 0, v: 0 }, { t: 25.0, v: 0 }, { t: 26.4, v: 1, ease: 'out', sound: 'tap', db: -16 }],
+    bell: [{ t: 0, v: 0 }, { t: 27.9, v: 0 }, { t: 28.9, v: 1, ease: 'out', sound: 'air', db: -18 }],
+    cross: [{ t: 0, v: 0 }, { t: 29.58, v: 0 }, { t: 29.9, v: 1, ease: 'snap', sound: 'click', db: -12 }],
+    grow: [{ t: 0, v: 0 }, { t: 31.2, v: 0 }, { t: 32.6, v: 1, ease: 'out', quiet: 'grows under the voice' }],
+    crash: [{ t: 0, v: 0 }, { t: 33.36, v: 0 }, { t: 33.9, v: 1, ease: 'fall', sound: 'thud', db: -8 }],
+    rise: [{ t: 0, v: 0 }, { t: 35, v: 0 }, { t: 41.6, v: 1, ease: 'soft', quiet: 'slow growth under the voice' }],
+    tower: [{ t: 0, v: 1 }, { t: 3.2, v: 1 }, { t: 3.6, v: 0, ease: 'in', quiet: 'flashback cut, under the gap' }],
   },
-  follows: {
-    signSwing: { of: 'sign', swing: 1.1, damp: .12, gain: .5 },
-    bellSwing: { of: 'bell', swing: .9, damp: .15, gain: .3 },
-  },
+  follows: { bellSwing: { of: 'bell', swing: .8, damp: .12, gain: .35 } },
   light: {
-    key: [{ t: 0, v: 1 }, { t: 21.2, v: 1 }, { t: 21.7, v: 1.35 }, { t: 26.6, v: 1.1 }],
-    color: [{ t: 0, v: '#ffe1b0' }, { t: 21.3, v: '#ffe1b0' }, { t: 21.8, v: '#ff9a8a' }, { t: 26.6, v: '#ffe1b0' }],
-    flash: [{ t: 0, v: 0 }, { t: .35, v: 0 }, { t: .45, v: 1, ease: 'out' }, { t: 1.0, v: 0, ease: 'soft' }, { t: 21.5, v: 0 }, { t: 21.6, v: 1, ease: 'out' }, { t: 22.3, v: 0, ease: 'soft' }],
+    key: [{ t: 0, v: 1 }, { t: 22.5, v: 1 }, { t: 23.0, v: 1.25 }, { t: 27.8, v: 1 }],
+    color: [{ t: 0, v: '#fff0d8' }, { t: 22.5, v: '#fff0d8' }, { t: 23.1, v: '#ffb0a8' }, { t: 27.8, v: '#fff0d8' }],
+    flash: [{ t: 0, v: 0 }, { t: 22.8, v: 0 }, { t: 22.9, v: 1, ease: 'out' }, { t: 23.6, v: 0, ease: 'soft' }],
   },
-  focus: [{ t: 0, on: 'tower' }, { t: 2.4, on: 'base', over: .4 }, { t: 7.0, on: 'mid', over: 1.5 }, { t: 13.6, on: 'signM', over: .6 },
-    { t: 16.9, on: 'top', over: .6 }, { t: 21.4, on: 'tower', over: .8 }, { t: 26.6, on: 'bellM', over: .6 }, { t: 29.6, on: 'field', over: 1 }, { t: 33.5, on: 'aman', over: 1 }],
+  focus: [{ t: 0, on: 'tower' }, { t: 3.6, on: 'base', over: .5 }, { t: 8.2, on: 'mid', over: 1.5 }, { t: 11.2, on: 'upper', over: 1.5 },
+    { t: 18.1, on: 'top', over: .6 }, { t: 20.4, on: 'queue', over: 1.0 }, { t: 22.6, on: 'tower', over: .8 }, { t: 27.8, on: 'bellM', over: .8 },
+    { t: 30.8, on: 'field', over: 1 }, { t: 34.7, on: 'aman', over: 1 }],
   camera: [
-    { t: 0, pos: [1.2, 3.4, 13.2], look: [-1.3, 4.4, 1.2], fov: 58 },
-    { t: 2.3, pos: [2.6, 3.2, 11.0], look: [-1.3, 4.2, 1.2], fov: 58 },
-    { t: 2.9, pos: [5.4, 1.8, 9.6], look: [.3, 1.3, 0], fov: 50 },
-    { t: 6.9, pos: [4.4, 2.8, 8.4], look: [.3, 2.2, 0], fov: 50 },
-    { t: 7.6, pos: [4.2, 3.2, 8.2], look: [0, 3.2, 0], fov: 50 },
-    { t: 10.0, pos: [4.4, 6.2, 8.8], look: [0, 6.0, 0], fov: 50 },
-    { t: 11.8, pos: [7.6, 7.0, 6.9], look: [.6, 6.2, 0], fov: 52 },
-    { t: 13.5, pos: [8.8, 7.0, 4.7], look: [.6, 6.2, 0], fov: 52 },
-    { t: 14.3, pos: [.2, 8.4, 6.6], look: [-1.6, 8.0, .4], fov: 46 },
-    { t: 16.8, pos: [-.4, 8.2, 5.2], look: [-1.6, 8.0, .4], fov: 46 },
-    { t: 17.6, pos: [3.2, 11.8, 5.6], look: [.8, 10.3, 0], fov: 50 },
-    { t: 18.6, pos: [3.4, 11.6, 5.8], look: [.8, 10.0, 0], fov: 50 },
-    { t: 20.8, pos: [5.0, 9.0, 8.5], look: [1.8, 2.5, 1.6], fov: 50 },
-    { t: 22.0, pos: [7.0, 5.2, 13], look: [-.6, 3.2, .5], fov: 54 },
-    { t: 26.4, pos: [5.6, 4.0, 10.5], look: [-.6, 3.2, .5], fov: 54 },
-    { t: 27.2, pos: [2.2, 9.6, 6.2], look: [0, 10.0, 0], fov: 50 },
-    { t: 29.3, pos: [2.0, 9.8, 5.8], look: [0, 10.0, 0], fov: 50 },
-    { t: 29.95, pos: [10, 11.5, 6], look: [13, 2.5, -7.5], fov: 52 },
-    { t: 30.5, pos: [16, 14, 4], look: [15, 1.8, -9], fov: 54 },
-    { t: 33.3, pos: [15.6, 13.4, 3.4], look: [15, 1.8, -9], fov: 54 },
-    { t: 34.4, pos: [1.2, 2.4, 9.0], look: [-2.4, 1.3, 2.4], fov: 46 },
-    { t: 40.7, pos: [-.4, 2.0, 7.4], look: [-2.9, 1.2, 2.5], fov: 44, ease: 'soft' },
+    { t: 0, pos: [0, 5.0, 13.0], look: [0, 5.0, 0], fov: 50 },
+    { t: 3.3, pos: [0, 5.0, 12.2], look: [0, 5.0, 0], fov: 50 },
+    { t: 4.0, pos: [.35, 2.2, 9.0], look: [.35, 2.0, 0], fov: 50 },
+    { t: 8.0, pos: [.35, 2.6, 9.0], look: [.35, 2.4, 0], fov: 50 },
+    { t: 11.0, pos: [.35, 4.6, 9.4], look: [.35, 4.4, 0], fov: 50 },
+    { t: 14.6, pos: [.35, 6.6, 9.6], look: [.35, 6.4, 0], fov: 50 },
+    { t: 18.0, pos: [.35, 8.2, 9.0], look: [.35, 8.0, 0], fov: 50 },
+    { t: 19.0, pos: [.35, 9.6, 8.6], look: [.35, 9.4, 0], fov: 50 },
+    { t: 20.2, pos: [.35, 9.6, 8.6], look: [.35, 9.4, 0], fov: 50 },
+    { t: 21.8, pos: [-.8, 2.4, 10.0], look: [-.8, 2.2, 0], fov: 50 },
+    { t: 23.0, pos: [-.2, 5.0, 15.5], look: [-.2, 5.0, 0], fov: 50 },
+    { t: 27.4, pos: [-.2, 4.6, 14.0], look: [-.2, 4.6, 0], fov: 50 },
+    { t: 28.6, pos: [TX, 11.3, 7.0], look: [TX, 11.3, 0], fov: 50 },
+    { t: 30.6, pos: [TX, 11.3, 6.6], look: [TX, 11.3, 0], fov: 50 },
+    { t: 31.6, pos: [FIELD[0], 3.2, 12], look: [FIELD[0], 3.2, 0], fov: 50 },
+    { t: 34.4, pos: [FIELD[0], 3.2, 11.4], look: [FIELD[0], 3.2, 0], fov: 50 },
+    { t: 35.4, pos: [-1.2, 2.6, 9.5], look: [-1.0, 2.4, 0], fov: 50 },
+    { t: 41.92, pos: [-1.6, 1.9, 7.2], look: [-1.6, 1.8, 0], fov: 50, ease: 'soft' },
   ],
-  sound: {
-    bed: { s: 'tense', db: -4 }, hush: [[21.0, 21.6]],
-    cues: [{ t: .45, s: 'rumble', db: -2, for: 'thunder with the lightning' }, { t: 21.62, s: 'rumble', db: 1, for: 'thunder as the top falls' },
-      { t: 37.3, s: 'pop', db: -3, for: 'save and share box' }],
-  },
+  sound: { bed: { s: 'night', db: -14 }, hush: [[22.2, 22.85]], cues: [{ t: 22.9, s: 'rumble', db: -6, for: 'thunder as the top gives way' }, { t: 38.5, s: 'pop', db: -14, for: 'save and share box' }] },
 
   setup(D) {
     const T = D.THREE;
@@ -106,147 +92,128 @@ film({
       p.arms.forEach((a, i) => { const k = i ? 1 : -1; a.rotation.set(aX[i], 0, k * aZ[i]); });
       p.legs.forEach((l, i) => { l.rotation.x = lX[i]; });
     };
-    D.floor('#05070d', { rough: .55 });
+
+    D.floor('#0d1017', { rough: .6 });
     const canvasTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8; return tx; };
-    const label = (txt, bg, fg, w = 512, h = 128, font = 'Anton', size = 84) => canvasTex(w, h, (g) => {
-      g.fillStyle = bg; const r = h / 2.2; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, r); g.fill();
-      g.fillStyle = fg; g.font = `${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, w / 2, h / 2 + 4); });
+    const label = (txt, bg, fg, w = 512, h = 120, size = 70) => canvasTex(w, h, (g) => { g.fillStyle = bg; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, 18); g.fill(); g.fillStyle = fg; g.font = `${size}px Anton`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, w / 2, h / 2 + 3); });
     D.sprite = (tx, sc) => { const s = new T.Sprite(new T.SpriteMaterial({ map: tx, transparent: true, depthWrite: false })); s.scale.set(sc[0], sc[1], 1); D.scene.add(s); return s; };
+    const steel = D.mat('#3a4150', { rough: .45, metal: .7 });
 
-    // ---- the price tower: glass blocks, gold ledges, traders
+    // ---- the price tower (hero): big glass blocks, side on, price on the front face
     D.blocks = []; D.ledges = []; D.tags = [];
-    const tower = D.group([0, 0, 0]); D.tower = tower; D.mark('tower', () => [0, 5, 0]);
+    D.mark('tower', () => [TX, 5, 0]); D.mark('base', () => [TX - .8, 1.5, 0]); D.mark('mid', () => [TX - .8, 4.2, 0]); D.mark('upper', () => [TX - .8, 6.6, 0]); D.mark('top', () => [TX - .8, 9.4, 0]);
     for (let i = 0; i < 10; i++) {
-      const g = D.group([0, i * BH, 0], tower);
-      const mat = D.mat('#19c486', { rough: .12, clearcoat: 1, clearcoatRoughness: .1, glow: .32, glowColor: '#0fa36c', transparent: true, opacity: .93 });
-      D.add(D.box(2.0, .98, 2.0, .07), mat, [0, .49, 0], g);
-      const inner = D.mat('#0c3b2c', { rough: .5 }); D.add(D.box(1.7, .7, 1.7, .05), inner, [0, .49, 0], g);   // dark core gives the glass depth
-      const trim = D.mat('#d9b25a', { rough: .3, metal: .9 }); D.add(D.box(2.04, .05, 2.04, .02), trim, [0, .02, 0], g);
-      const tx = canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#ffffff'; c.font = '190px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('$' + (i + 1) * 10, w / 2, h / 2 + 10); });
-      const face = new T.Mesh(new T.PlaneGeometry(1.7, .85), new T.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }));
-      face.position.set(0, .49, 1.012); g.add(face);
-      // ledge and trader
-      const ledge = D.group([1.6, i * BH - .02, .25], tower);
-      D.add(D.box(1.1, .07, 1.3, .02), D.mat('#6e5222', { rough: .5, metal: .6 }), [0, 0, 0], ledge);
-      const p = D.person('#22d38f', .8); p.g.position.set(0, .04, .05); ledge.add(p.g);
-      D.blocks.push({ g, mat, face }); D.ledges.push({ g: ledge, p });
-      const tag = D.sprite(label('PAID $' + (i + 1) * 10, '#ffc94d', '#121214', 512, 128, 'Anton', 78), [1.1, .275]); D.tags.push(tag);
+      const g = D.group([TX, i * BH, 0]);
+      const mat = D.mat('#1fae78', { rough: .18, clearcoat: 1, clearcoatRoughness: .15, glow: .18, glowColor: '#0f8a5c', transparent: true, opacity: .95 });
+      D.add(D.box(BW, BH - .03, BW, .05), mat, [0, (BH - .03) / 2, 0], g);
+      D.add(D.box(BW - .3, BH - .25, BW - .3, .04), D.mat('#0b2f23', { rough: .6 }), [0, BH / 2, 0], g);
+      D.add(D.box(BW + .03, .04, BW + .03, .01), D.mat('#9aa4b5', { rough: .35, metal: .8 }), [0, .02, 0], g);
+      const tx = canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#f4f6f2'; c.font = '170px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('$' + (i + 1) * 10, w / 2, h / 2 + 8); });
+      const face = new T.Mesh(new T.PlaneGeometry(1.9, .95), new T.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false })); face.position.set(0, BH / 2, BW / 2 + .012); g.add(face);
+      // fire escape ledge on the left of the tower, with a rail
+      const ledge = D.group([TX - BW / 2 - .55, i * BH, .35]);
+      D.add(D.box(1.1, .06, 1.0, .01), steel, [0, 0, 0], ledge);
+      D.add(new T.CylinderGeometry(.015, .015, 1.1, 6), steel, [0, .45, .48], ledge).rotation.z = Math.PI / 2;
+      [-.53, .53].forEach((x) => D.add(new T.CylinderGeometry(.015, .015, .45, 6), steel, [x, .23, .48], ledge));
+      const p = D.person('#38d39a', .82); p.g.position.set(-.1, .03, 0); ledge.add(p.g);
+      D.blocks.push({ g, mat }); D.ledges.push({ g: ledge, p });
+      const tag = D.sprite(label('PAID $' + (i + 1) * 10, '#0f1a16', '#5df0b4', 420, 110, 64), [.95, .25]); D.tags.push(tag);
     }
-    D.mark('base', () => [0, 1.5 + Math.min(2, 0), 0]); D.mark('mid', () => [0, 5.5, 0]); D.mark('top', () => [.8, 9.6, 0]);
+    // ladder rails between the ledges
+    [-.98, -.12].forEach((dx) => D.add(new T.CylinderGeometry(.02, .02, 10.4, 6), steel, [TX - BW / 2 - .55 + dx, 5.2, -.1]));
+    for (let k = 0; k < 40; k++) D.add(new T.CylinderGeometry(.012, .012, .86, 6), steel, [TX - BW / 2 - .55 - .55, .12 + k * .26, -.1]).rotation.z = Math.PI / 2;
 
-    // ---- Aman behind a velvet rope, on a crate
-    const crate = D.add(D.box(.9, .55, .7, .03), D.mat('#6b4524', { rough: .8 }), [-3.2, .275, 2.6]); D.contact(crate, .7);
-    for (let k = 0; k < 3; k++) D.add(D.box(.92, .04, .72, .01), D.mat('#4a2e17', { rough: .9 }), [-3.2, .12 + k * .16, 2.6]);
-    const brass = D.mat('#b8893a', { rough: .5, metal: .8 });
-    [-2.0, -4.4].forEach((x) => { D.add(new T.CylinderGeometry(.05, .05, .9, 20), brass, [x, .45, 3.6]); D.add(new T.SphereGeometry(.08, 20, 16), brass, [x, .93, 3.6]); D.add(new T.CylinderGeometry(.2, .22, .05, 24), brass, [x, .025, 3.6]); });
-    const pts = []; for (let k = 0; k <= 16; k++) { const u = k / 16; pts.push([-2.0 - 2.4 * u, .86 - .28 * Math.sin(Math.PI * u), 3.6]); }
-    D.add(D.tube(pts, .035), D.mat('#a3122a', { rough: .55, sheen: 1, sheenColor: new T.Color('#ff4466') }));
-    D.aman = D.person('#14a3a8', 1.25, { pants: '#1f2d55', chest: 'AMAN', skin: '#b9784a', hair: '#1a1210' }); D.aman.g.position.set(-3.2, .55, 2.6); D.aman.g.rotation.y = .35; D.scene.add(D.aman.g);
-    D.mark('aman', () => [-3.2, 1.3, 2.6]);
-    D.amanTag = D.sprite(label('NAHI KHAREEDA', '#4f7dff', '#ffffff', 640, 128, 'Inter', 64), [1.6, .32]); D.amanTag.position.set(-3.0, 2.35, 2.7); D.amanTag.material.opacity = .85;
-    // laughing crowd at the base (hook)
-    D.crowd = [0, 1, 2, 3, 4].map((j) => { const p = D.person(j % 2 ? '#22d38f' : '#1db37a', .85); p.g.position.set(-.5 + j * .7, 0, 2.6 + (j % 2) * .5); p.g.rotation.y = -.9; D.scene.add(p.g); return p; });
+    // ---- Aman (the one who did not buy): bottom left, on a crate behind a velvet rope, blue shirt
+    const AX = -2.55;
+    const crate = D.add(D.box(.8, .5, .6, .03), D.mat('#7a5230', { rough: .8 }), [AX, .25, .6]); D.contact(crate, .6);
+    for (let k = 0; k < 3; k++) D.add(D.box(.82, .035, .62, .01), D.mat('#55361c', { rough: .9 }), [AX, .1 + k * .15, .6]);
+    const brass = D.mat('#a8843f', { rough: .45, metal: .8 });
+    [AX + .9, AX - .9].forEach((x) => { D.add(new T.CylinderGeometry(.04, .04, .8, 16), brass, [x, .4, 1.3]); D.add(new T.SphereGeometry(.065, 16, 12), brass, [x, .83, 1.3]); D.add(new T.CylinderGeometry(.16, .18, .04, 20), brass, [x, .02, 1.3]); });
+    const pts = []; for (let k = 0; k <= 16; k++) { const u = k / 16; pts.push([AX + .9 - 1.8 * u, .76 - .22 * Math.sin(Math.PI * u), 1.3]); }
+    D.add(D.tube(pts, .03), D.mat('#8e1a2c', { rough: .6, sheen: 1, sheenColor: new T.Color('#ff5a6e') }));
+    D.aman = D.person('#4f86ff', 1.05, { pants: '#22283a', chest: 'AMAN', skin: '#b9784a', hair: '#1a1210' }); D.aman.g.position.set(AX, .5, .6); D.scene.add(D.aman.g);
+    D.mark('aman', () => [AX, 1.1, .6]);
+    D.amanLight = new T.PointLight('#cfd9ff', 6, 5, 1.4); D.amanLight.position.set(AX + .6, 2.2, 2.2); D.scene.add(D.amanLight);
 
-    // ---- the LAST PRICE sign on cables
-    D.signG = D.group([-1.7, 9.6, .6]);
-    const stx = canvasTex(900, 460, (c, w, h) => { c.fillStyle = '#f3efe4'; c.beginPath(); c.roundRect(0, 0, w, h, 40); c.fill(); c.fillStyle = '#55555f'; c.font = '64px Inter'; c.textAlign = 'center'; c.fillText('LAST PRICE', w / 2, 110); c.fillStyle = '#0f7a4c'; c.font = '210px Anton'; c.fillText('$80', w / 2, 330); c.fillStyle = '#b8323a'; c.font = 'bold 46px Inter'; c.fillText('JO AAKHRI BUYER NE DIYA', w / 2, 420); });
-    D.add(D.box(2.5, 1.3, .06, .03), D.mat('#e9e3d4', { rough: .7 }), [0, -1.95, 0], D.signG);
-    const sface = new T.Mesh(new T.PlaneGeometry(2.42, 1.23), new T.MeshBasicMaterial({ map: stx })); sface.position.set(0, -1.95, .035); D.signG.add(sface);
-    [-.9, .9].forEach((x) => D.add(new T.CylinderGeometry(.01, .01, 1.3, 6), D.mat('#9aa0ad', { metal: 1, rough: .3 }), [x, -.65, 0], D.signG));
-    D.mark('signM', () => [-1.7, 8.0, .6]);
+    // ---- empty buyers' queue at the base (beat 5)
+    D.queue = D.group([-.6, 0, 1.9]);
+    [-.9, .9].forEach((x) => { D.add(new T.CylinderGeometry(.035, .035, .75, 14), brass, [x, .37, 0], D.queue); D.add(new T.CylinderGeometry(.15, .16, .04, 18), brass, [x, .02, 0], D.queue); });
+    D.add(D.tube([[-.9, .68, 0], [0, .5, 0], [.9, .68, 0]], .022), D.mat('#8e1a2c', { rough: .6 }), [0, 0, 0], D.queue);
+    D.mark('queue', () => [-.6, 1.0, 1.9]);
+    D.newb = D.person('#c9ced8', .85); D.scene.add(D.newb.g);
 
-    // ---- FOR SALE, buyers queue, new buyer
-    D.forSale = D.sprite(label('FOR SALE: $100', '#ff4d5e', '#ffffff', 640, 128, 'Anton', 76), [1.5, .3]); D.forSale.position.set(1.6, 10.9, .9);
-    [3.2, 6.2].forEach((x) => { D.add(new T.CylinderGeometry(.04, .04, .8, 16), brass, [x, .4, 2.2]); D.add(new T.CylinderGeometry(.18, .2, .04, 20), brass, [x, .02, 2.2]); });
-    D.add(D.tube([[3.2, .72, 2.2], [4.7, .5, 2.2], [6.2, .72, 2.2]], .025), D.mat('#a3122a', { rough: .5 }));
-    D.newb = D.person('#5b8cff', .85); D.scene.add(D.newb.g);
-    D.newTag = D.sprite(label('BUYER @ $40', '#5b8cff', '#ffffff', 560, 128, 'Anton', 72), [1.2, .27]);
+    // ---- the bell that nobody rings
+    D.bellG = D.group([TX, 12.4, 0]);
+    D.add(D.lathe([[0, .9], [.12, .88], [.3, .7], [.38, .3], [.48, .06], [.56, 0], [.5, -.02], [0, -.02]]), D.mat('#d8ae4a', { rough: .25, metal: 1, side: T.DoubleSide }), [0, -.95, 0], D.bellG);
+    D.add(new T.SphereGeometry(.1, 20, 16), D.mat('#9a7426', { metal: 1, rough: .3 }), [0, -1.0, 0], D.bellG);
+    D.add(new T.CylinderGeometry(.015, .015, .8, 6), steel, [0, .3, 0], D.bellG);
+    D.xMat = D.mat('#e8404f', { glow: .8 }); D.xBars = [-1, 1].map((s) => { const m = D.add(D.box(1.5, .13, .05, .03), D.xMat, [0, -.55, .65], D.bellG); m.rotation.z = s * .78; return m; });
+    D.mark('bellM', () => [TX, 11.3, 0]);
 
-    // ---- the bell that never rings
-    D.bellG = D.group([0, 11.2, 0]);
-    D.add(D.lathe([[0, .9], [.12, .88], [.3, .7], [.38, .3], [.48, .06], [.56, 0], [.5, -.02], [0, -.02]]), D.mat('#e0b54a', { rough: .22, metal: 1, side: T.DoubleSide }), [0, -.95, 0], D.bellG);
-    D.add(new T.SphereGeometry(.1, 20, 16), D.mat('#a07a2a', { metal: 1, rough: .3 }), [0, -1.0, 0], D.bellG);
-    D.add(new T.CylinderGeometry(.015, .015, .6, 6), D.mat('#777', { metal: 1 }), [0, .2, 0], D.bellG);
-    D.xMat = D.mat('#ff3b4e', { glow: 1.2 }); D.xBars = [-1, 1].map((s) => { const m = D.add(D.box(1.6, .14, .05, .03), D.xMat, [0, -.55, .65], D.bellG); m.rotation.z = s * .78; return m; });
-    D.mark('bellM', () => [0, 10.4, 0]);
-
-    // ---- the field of 40 booms
-    D.field = []; for (let i = 0; i < 40; i++) {
-      const h = 1.2 + D.rnd(i + 3) * 3.2, red = [1, 3, 4, 7, 8, 10, 13, 15, 16, 18, 21, 22, 24, 27, 29, 31, 33, 35, 36, 38].includes(i);
-      const mat = D.mat('#19c486', { rough: .15, clearcoat: 1, glow: .3, glowColor: '#0fa36c' });
-      const m = D.add(D.box(1.0, 1, 1.0, .05), mat, [FIELD[0] + (i % 5 - 2) * 1.7, 0, FIELD[2] + (Math.floor(i / 5) - 3.5) * 1.7]);
-      D.field.push({ m, h, red, mat });
+    // ---- 40 booms: a clean front on grid of bars, 8 across, 5 rows
+    D.field = []; const reds = [2, 4, 7, 9, 10, 13, 15, 16, 19, 20, 22, 25, 27, 28, 31, 33, 34, 36, 37, 39];
+    for (let i = 0; i < 40; i++) {
+      const col = i % 8, row = Math.floor(i / 8), mat = D.mat('#2fc489', { rough: .3, glow: .35, glowColor: '#16a06b' });
+      const m = D.add(D.box(.42, 1, .3, .04), mat, [FIELD[0] - 2.6 + col * .74, 0, 0]);
+      D.field.push({ m, mat, red: reds.includes(i), base: .9 + row * 1.15, h: .7 + D.rnd(i + 5) * .25 });
     }
-    D.mark('field', () => [FIELD[0], 2, FIELD[2]]);
+    D.add(D.box(7, 6.4, .05, .1), D.mat('#121722', { rough: .9 }), [FIELD[0], 3.2, -.4]);
+    D.mark('field', () => [FIELD[0], 3.2, 0]);
 
-    // ---- city skyline with lit windows, rain, specks
-    const city = D.mat('#141a2b', { rough: .9 }); const winM = D.glow('#ffcf7a', 1.15);
-    const wins = new T.InstancedMesh(new T.PlaneGeometry(.5, .7), winM, 900); let wi = 0; const o = new T.Object3D();
-    for (let i = 0; i < 46; i++) {
-      const x = (D.rnd(i * 7 + 1) - .5) * 120, z = -24 - D.rnd(i * 7 + 2) * 50, w = 3 + D.rnd(i * 7 + 3) * 4, h = 5 + D.rnd(i * 7 + 4) * 22;
+    // ---- muted city far behind, few dim windows, soft rain
+    const city = D.mat('#1b2130', { rough: .95 }); const winM = D.glow('#d9b77a', .55);
+    const wins = new T.InstancedMesh(new T.PlaneGeometry(.45, .6), winM, 300); let wi = 0; const o = new T.Object3D();
+    for (let i = 0; i < 40; i++) {
+      const x = (D.rnd(i * 7 + 1) - .5) * 110, z = -26 - D.rnd(i * 7 + 2) * 40, w = 3 + D.rnd(i * 7 + 3) * 4, h = 4 + D.rnd(i * 7 + 4) * 16;
       D.add(new T.BoxGeometry(w, h, w), city, [x, h / 2, z]);
-      for (let k = 0; k < 19 && wi < 900; k++) { if (D.rnd(i * 50 + k) < .45) continue; o.position.set(x - w / 2 + .5 + D.rnd(i * 31 + k) * (w - 1), 1 + D.rnd(i * 17 + k) * (h - 2), z + w / 2 + .02); o.updateMatrix(); wins.setMatrixAt(wi++, o.matrix); }
+      for (let k = 0; k < 9 && wi < 300; k++) { if (D.rnd(i * 50 + k) < .55) continue; o.position.set(x - w / 2 + .5 + D.rnd(i * 31 + k) * (w - 1), 1 + D.rnd(i * 17 + k) * (h - 2), z + w / 2 + .02); o.updateMatrix(); wins.setMatrixAt(wi++, o.matrix); }
     }
     wins.count = wi; D.scene.add(wins);
-    const N = 420, rg = new T.BufferGeometry(); D.rainPos = new Float32Array(N * 6); rg.setAttribute('position', new T.BufferAttribute(D.rainPos, 3));
-    D.rain = new T.LineSegments(rg, new T.LineBasicMaterial({ color: '#9fb4ff', transparent: true, opacity: .28 })); D.rain.frustumCulled = false; D.scene.add(D.rain);
-    D.dust(140, [30, 16, 20], [4, 6, 0], '#9fb4ff', .25);
-    D.sky = D.glow('#cfd8ff', 0); D.bolt = D.add(D.tube([[-6, 30, -40], [-4, 24, -40], [-7, 19, -40], [-5, 12, -40]], .15), D.sky);
+    const N = 260, rg = new T.BufferGeometry(); D.rainPos = new Float32Array(N * 6); rg.setAttribute('position', new T.BufferAttribute(D.rainPos, 3));
+    D.rain = new T.LineSegments(rg, new T.LineBasicMaterial({ color: '#aab8d8', transparent: true, opacity: .13 })); D.rain.frustumCulled = false; D.scene.add(D.rain);
+    D.sky = D.glow('#dfe6ff', 0); D.bolt = D.add(D.tube([[-9, 28, -40], [-7, 22, -40], [-10, 17, -40], [-8, 11, -40]], .12), D.sky);
   },
 
   draw(t, m, D) {
-    const ease = (x) => x * x * (3 - 2 * x), cl = (x) => Math.max(0, Math.min(1, x));
-    const hook = t < 2.45;
-    // tower blocks
+    const cl = (x) => Math.max(0, Math.min(1, x)), C = (h) => new D.THREE.Color(h);
+    const hook = t < 3.6;
     for (let i = 0; i < 10; i++) {
       const B = D.blocks[i], L = D.ledges[i];
-      let k = hook ? m.tower : m['b' + i];
-      let y = i * BH + 4 * (1 - k), x = 0, z = 0, vis = k > .001, rot = 0;
+      const k = hook ? m.tower : m['b' + i];
+      let y = i * BH + 5 * (1 - k), x = TX, z = 0, rot = 0, vis = k > .001;
       const f = m['f' + i] || 0;
-      if (f > 0) { const s = i % 2 ? 1 : -1; x = s * 3.5 * f; z = 1.5 * f; y = y - (y + .5) * f * f; rot = s * f * 1.2; if (f > .98) vis = false; }
+      if (f > 0) { x = TX + 3.2 * f; z = 2.5 * f; y = y - (y + .6) * f * f; rot = -f * 1.1; if (f > .98) vis = false; }
       const redK = FALL[i] !== undefined ? cl((t - FALL[i] + .25) / .25) : m.red;
-      B.mat.color.set('#19c486').lerp(new D.THREE.Color('#e5354a'), Math.max(redK, FALL[i] !== undefined ? 0 : 0));
-      B.mat.emissive.set('#0fa36c').lerp(new D.THREE.Color('#9a1426'), redK);
+      B.mat.color.copy(C('#1fae78')).lerp(C('#d8394b'), redK); B.mat.emissive.copy(C('#0f8a5c')).lerp(C('#8a1424'), redK);
       B.g.visible = vis; B.g.position.set(x, y, z); B.g.rotation.set(0, 0, rot);
-      // ledge and trader
       const gone = f > .05;
-      L.g.visible = vis && !gone && k > .3; L.g.position.y = i * BH - .02 + 4 * (1 - k);
+      L.g.visible = vis && !gone && k > .3; L.g.position.y = i * BH + 5 * (1 - k);
       let pose = 'stand';
       if (hook) pose = i % 3 ? 'laugh' : 'point';
-      else if (t < APPEAR[i] + .7) pose = 'climb';
-      else if (t > 10 && t < 13.6) pose = 'point';
-      else if (i === 9 && t > 17.6 && t < 21.4) pose = 'sell';
-      else if (t > 21.4 && t < 26.6) pose = 'panic';
-      else if (t < APPEAR[i] + 1.8) pose = 'cheer';
-      D.pose(L.p, pose, t, i * .37); L.p.g.rotation.y = hook ? -1.6 : (i === 9 && t > 17.6 ? -.6 - 1.6 * m.sell : -.3);
-      L.p.shirt.color.set(t > 21.4 ? '#c9566a' : '#22d38f');
-      const tg = D.tags[i], ta = !hook && t > APPEAR[i] + .3 && t < APPEAR[i] + 2.4 && t < 10 ? cl((t - APPEAR[i] - .3) / .25) * cl((APPEAR[i] + 2.4 - t) / .3) : 0;
-      tg.visible = ta > 0; tg.material.opacity = ta; tg.position.set(1.6, i * BH + 1.2, .5);
+      else if (t < APPEAR[i] + .8) pose = 'climb';
+      else if (i === 9 && t > 18.9 && t < 22.6) pose = 'sell';
+      else if (t > 22.6 && t < 27.8) pose = 'panic';
+      else if (t < APPEAR[i] + 1.6) pose = 'cheer';
+      D.pose(L.p, pose, t, i * .37);
+      L.p.g.rotation.y = hook ? -.9 : (i === 9 && t > 18.9 ? -.2 - 1.2 * m.sell : .15);
+      L.p.shirt.color.copy(C('#38d39a')).lerp(C('#d86070'), m.red);
+      // one PAID label at a time: the newest buyer only
+      const next = APPEAR[i + 1] ?? 99, ta = !hook && t > APPEAR[i] + .35 && t < Math.min(next, APPEAR[i] + 2.6) && t < 14.7 ? cl((t - APPEAR[i] - .35) / .25) * cl((Math.min(next, APPEAR[i] + 2.6) - t) / .25) : 0;
+      D.tags[i].visible = ta > 0; D.tags[i].material.opacity = ta; D.tags[i].position.set(TX - BW / 2 - 1.15, i * BH + 1.05, .6);
     }
-    // crowd only in the hook
-    D.crowd.forEach((p, j) => { p.g.visible = hook; D.pose(p, j % 2 ? 'laugh' : 'point', t, j * .5); });
-    D.pose(D.aman, 'stand', t, 0); D.amanTag.visible = hook || t > 33.5;
-    // sign
-    D.signG.visible = m.sign > .01; D.signG.position.y = 9.6 + 2.2 * (1 - m.sign); D.signG.rotation.z = m.signSwing * .25;
-    // for sale
-    const fs = cl((t - 18.0) / .3) * (t < 21.4 ? 1 : 0); D.forSale.visible = fs > 0; D.forSale.material.opacity = fs;
-    // new buyer at $40
-    D.newb.g.visible = m.newbuyer > 0; D.newb.g.position.set(2.8 - 2.4 * m.newbuyer, 0, 2.7); D.newb.g.rotation.y = -1.3 * (1 - m.newbuyer) - .2;
-    D.pose(D.newb, m.newbuyer < .98 ? 'walk' : 'stand', t, .2);
-    const nt = t > 25 && t < 26.6 ? cl((t - 25) / .3) : 0; D.newTag.visible = nt > 0; D.newTag.material.opacity = nt; D.newTag.position.set(.5, 1.3, 2.7);
-    // bell
-    D.bellG.visible = m.bell > .01; D.bellG.position.y = 11.2 + 1.5 * (1 - m.bell); D.bellG.rotation.z = m.bellSwing * .4;
+    D.pose(D.aman, hook || t > 34.7 ? 'stand' : 'stand', t, 0); D.aman.g.rotation.y = hook ? .55 : .2;
+    D.queue.visible = t > 19.5 && t < 22.7;
+    D.newb.g.visible = m.newbuyer > 0; D.newb.g.position.set(-2.6 + 2.1 * m.newbuyer, 0, 1.6); D.newb.g.rotation.y = 1.4 * (1 - m.newbuyer); D.pose(D.newb, m.newbuyer < .98 ? 'walk' : 'stand', t, .2);
+    D.bellG.visible = m.bell > .01; D.bellG.position.y = 12.4 + 1.5 * (1 - m.bell); D.bellG.rotation.z = m.bellSwing * .35;
     D.xBars.forEach((b, s) => { const q = cl(m.cross * 2 - s); b.visible = q > 0; b.scale.x = Math.max(.01, q); });
-    // field
-    D.field.forEach((F, i) => { const g = cl(m.grow * 1.6 - (i / 40) * .6); let h = F.h * (g * g * (3 - 2 * g));
-      if (F.red) { const q = cl((t - 32.16 - (i % 7) * .05) / .5); h *= 1 - .82 * q; F.mat.color.set('#19c486').lerp(new D.THREE.Color('#e5354a'), cl(q * 3)); F.mat.emissive.set('#0fa36c').lerp(new D.THREE.Color('#9a1426'), cl(q * 3)); }
-      else h *= 1 + .35 * m.rise;
-      F.m.visible = h > .02; F.m.scale.y = Math.max(.02, h); F.m.position.y = Math.max(.02, h) / 2; });
-    // rain, each drop from its own start
+    D.field.forEach((F, i) => { const g = cl(m.grow * 1.5 - (i / 40) * .5); let h = F.h * g * g * (3 - 2 * g);
+      if (F.red) { const q = cl((t - 33.36 - (i % 6) * .04) / .45); h *= 1 - .7 * q; F.mat.color.copy(C('#2fc489')).lerp(C('#e0414f'), cl(q * 3)); F.mat.emissive.copy(C('#16a06b')).lerp(C('#8a1424'), cl(q * 3)); }
+      else h *= 1 + .25 * m.rise;
+      F.m.visible = h > .02; F.m.scale.y = Math.max(.02, h); F.m.position.y = F.base + Math.max(.02, h) / 2; });
     const P = D.rainPos; for (let i = 0; i < P.length / 6; i++) {
-      const sp = .7 + D.rnd(i + 900) * .6, x0 = (D.rnd(i + 1) - .3) * 34, z0 = (D.rnd(i + 2) - .5) * 26 + 2, y = 22 - ((t * 14 * sp + D.rnd(i + 3) * 22) % 22);
-      const x = x0 - t * 1.5 * sp % 6; P.set([x, y, z0, x - .08, y - .55, z0], i * 6); }
+      const sp = .7 + D.rnd(i + 900) * .6, x0 = (D.rnd(i + 1) - .5) * 30, z0 = (D.rnd(i + 2) - .5) * 14 - 2, y = 20 - ((t * 12 * sp + D.rnd(i + 3) * 20) % 20);
+      P.set([x0, y, z0, x0 - .05, y - .45, z0], i * 6); }
     D.rain.geometry.attributes.position.needsUpdate = true;
-    D.sky.power(9 * m['light.flash']); D.bolt.visible = m['light.flash'] > .05;
+    D.sky.power(7 * m['light.flash']); D.bolt.visible = m['light.flash'] > .05;
   },
 });

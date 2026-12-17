@@ -10,9 +10,10 @@ from depth_eps.bubble_hi import CAP, card, hud_price
 clamp, ease, eob, seg, rr, text, font, pill = A.clamp, A.ease, A.eob, A.seg, A.rr, A.text, A.font, A.pill
 GOLD, UP, DN, WHITE, MUTED, INK = A.GOLD, A.UP, A.DN, A.WHITE, A.MUTED, A.INK
 W, H, FPS = 1080, 1920, 30
-APPEAR = [2.55, 5.51, 6.13, 7.39, 7.98, 8.58, 10.65, 11.72, 16.98, 17.43]
-FALL = {9: 21.67, 8: 22.06, 7: 22.45, 6: 22.85, 5: 23.24, 4: 23.63}
-HOOK = ["$10 SE $100... PHIR 0 BUYERS", "KAUN SAHI THA?"]
+APPEAR = [3.75, 6.71, 7.33, 8.59, 9.18, 9.78, 11.85, 12.92, 18.18, 18.63]
+FALL = {9: 22.87, 8: 23.26, 7: 23.65, 6: 24.05, 5: 24.44, 4: 24.83}
+HOOK = ["$10 SE $100", "PHIR 0 BUYERS", "KAUN SAHI THA?"]
+CAP = list(CAP); CAP[0] = "Sab us par hans rahe the... kyunki Aman ne nahi khareeda."
 GAP = 0.45
 
 
@@ -21,7 +22,7 @@ def main(film, out):
     starts, t = [], 0.3
     for d in ds:
         starts.append(t); t += d + GAP
-    total = 40.7
+    total = round(t + 0.7, 2)
     words = [A.word_times(l, d) for l, d in zip(CAP, ds)]
 
     def wat(b, w):
@@ -35,50 +36,66 @@ def main(film, out):
                 p = max(p, 10 * (i + 1))
         return p
 
+    def sign(cx, cy, sc, top, val, bot, col, extra=None, a=1.0):
+        c.save(); c.translate(cx, cy); c.scale(sc, sc)
+        c.set_source_rgba(0.6, 0.62, 0.68, 0.8 * a); c.set_line_width(2); c.move_to(-70, -110); c.line_to(-70, -62); c.move_to(70, -110); c.line_to(70, -62); c.stroke()
+        h = 150 if not extra else 190
+        rr(c, -125, -62, 250, h, 14); c.set_source_rgba(0.08, 0.09, 0.12, 0.94 * a); c.fill_preserve()
+        c.set_source_rgba(0.75, 0.77, 0.82, 0.5 * a); c.set_line_width(2); c.stroke()
+        text(c, top, 0, -30, 20, (0.8, 0.82, 0.86), a)
+        text(c, val, 0, 40, 64, col, a, "anton")
+        text(c, bot, 0, 70, 17, (0.7, 0.72, 0.76), a)
+        if extra:
+            text(c, extra, 0, 110, 20, DN, a)
+        c.restore()
+
     def frame(T):
         c.set_operator(cairo.OPERATOR_CLEAR); c.paint(); c.set_operator(cairo.OPERATOR_OVER)
         b = max(0, sum(1 for s in starts if s <= T) - 1); tl = T - starts[b]; f = clamp(tl / (ds[b] + GAP))
-        if 2.6 <= T < 26.6:
-            hud_price(c, price(T), DN if T >= 21.4 else UP, "PRICE FALLING" if T >= 21.4 else "PRICE")
-            text(c, "Sirf education ke liye", 225, 368, 20, MUTED, 0.85)
         k = lambda a, d=0.25: clamp((T - a) / d)
-        if 7.03 <= T < 10.0:
-            pill(c, "ASLI KEEMAT?", 540, 470, k(7.2), WHITE, INK, 52, 24)
-            pill(c, "KISI NE NAHI POOCHHA", 540, 580, k(wat(2, "nahi")), DN, WHITE, 42, 20)
-        if 10.0 <= T < 13.57:
-            pill(c, "AGLA ZYADA DEGA", 540, 470, k(wat(3, "agla") - 0.1), GOLD, INK, 48, 22)
-        if 16.89 <= T < 21.36:
-            pill(c, "BUYERS IN LINE: 0", 540, 470, k(wat(5, "koi") - 0.1), WHITE, DN, 46, 22)
-        if 21.36 <= T < 26.59:
+        # ONE persistent scoreboard: the price everyone is talking about
+        if APPEAR[0] + 0.5 <= T < starts[7]:
+            p = price(T); a = k(APPEAR[0] + 0.5, 0.3) * (1 - k(starts[7] - 0.3, 0.3))
+            if starts[5] <= T < starts[6]:
+                kk = k(wat(5, "bechne") - 0.1)
+                sign(200, 300, 1.0, "FOR SALE AT" if kk > 0.5 else "LAST PRICE PAID", "$100", "A SHARE", DN if kk > 0.5 else UP, "BUYERS IN LINE: 0" if T >= wat(5, "koi") - 0.1 else None, a)
+            elif starts[4] <= T < starts[5]:
+                kz = ease(k(starts[4] + 0.2, 0.6)); sign(200 + 340 * kz, 300 + 150 * kz, 1.0 + 0.5 * kz, "LAST PRICE PAID", f"${p}", "A SHARE", UP, None, a)
+                pill(c, "PRICE = JO AAKHRI BUYER NE DIYA", 540, 680, k(wat(4, "jo") - 0.1), GOLD, INK, 38, 20)
+            else:
+                sign(200, 300, 1.0, "PRICE FALLING" if T >= starts[6] else "LAST PRICE PAID", f"${p}", "A SHARE", DN if T >= starts[6] else UP, None, a)
+            if not (starts[4] <= T < starts[5]):
+                text(c, "Sirf education ke liye", 200, 470 if starts[5] <= T < starts[6] else 430, 18, MUTED, 0.8 * a)
+        if starts[2] <= T < starts[3]:
+            k2 = k(wat(2, "nahi") - 0.1)
+            pill(c, "KISI NE NAHI POOCHHA" if k2 > 0 else "ASLI KEEMAT?", 330, 640, max(k(starts[2] + 0.3), k2), DN if k2 > 0 else WHITE, WHITE if k2 > 0 else INK, 34, 18)
+        if starts[3] <= T < starts[4]:
+            pill(c, "AGLA ZYADA DEGA", 330, 640, k(wat(3, "agla") - 0.1), GOLD, INK, 36, 18)
+        if starts[6] <= T < starts[7]:
             kb = k(wat(6, "bubble"), 0.2)
             if kb > 0:
-                c.save(); c.translate(540, 700); c.rotate(-0.08); c.scale(eob(kb), eob(kb))
-                rr(c, -260, -80, 520, 160, 20); c.set_source_rgba(*DN, 0.95); c.fill()
-                c.set_source_rgba(1, 1, 1, 0.9); c.set_line_width(5); rr(c, -248, -68, 496, 136, 14); c.stroke()
-                text(c, "BUBBLE", 0, 42, 120, WHITE, 1, "anton"); c.restore()
-        if 26.59 <= T < 29.6:
-            pill(c, "KOI GHANTI NAHI BAJTI", 540, 470, k(wat(7, "ghanti") - 0.1), DN, WHITE, 44, 22)
-        if 29.6 <= T < 33.54:
-            k1 = k(wat(7, "chaalees") + 0.2)
-            pill(c, "40 BADE BOOM", 300, 270, k1, UP, INK, 40, 22)
-            pill(c, "~20 CRASH", 760, 270, k(wat(7, "crash")), DN, WHITE, 40, 22)
-            text(c, "Study: Greenwood, Shleifer & You (2019)", 540, 360, 22, MUTED, k1)
-        if T >= 33.54:
+                c.save(); c.translate(540, 760); c.rotate(-0.06); c.scale(eob(kb), eob(kb))
+                rr(c, -230, -72, 460, 144, 18); c.set_source_rgba(*DN, 0.95); c.fill()
+                text(c, "BUBBLE", 0, 38, 108, WHITE, 1, "anton"); c.restore()
+        if starts[7] <= T < wat(7, "chaalees") - 0.2:
+            pill(c, "KOI GHANTI NAHI BAJTI", 540, 1120, k(wat(7, "ghanti") + 0.1), DN, WHITE, 40, 20)
+        if wat(7, "chaalees") - 0.2 <= T < starts[8]:
+            k1 = k(wat(7, "chaalees") + 0.3)
+            text(c, "40 BADE BOOM", 540, 330, 92, GOLD, k1, "anton")
+            text(c, "Share 2 saal mein double hue (US, 1926 to 2014)", 540, 380, 24, (0.85, 0.87, 0.9), k1)
+            text(c, "Greenwood, Shleifer & You (2019)", 540, 412, 20, MUTED, k1)
+            text(c, "~20 CRASH", 540, 1150, 84, DN, k(wat(7, "crash")), "anton")
+        if T >= starts[8]:
             ts = wat(8, "save")
-            k1 = k(33.9) * (1 - k(ts - 0.4, 0.3))
-            card(c, ["BAAKI 20 AUR UPAR GAYE", "TOP KOI NAHI JAANTA"], 330, k1, [UP, GOLD], 56)
-            card(c, ["SAVE + SHARE"], 1080, k(ts - 0.1), [GOLD], 96)
-        if b <= 1:
-            ha = 1.0 if b == 0 else 1 - ease(seg(f, 0.0, 0.12))
-            if ha > 0:
-                for k2, (ln, col) in enumerate(zip(HOOK, (WHITE, GOLD))):
-                    sz = 86; font(c, sz, "anton")
-                    while c.text_extents(ln)[4] > 900:
-                        sz -= 4; font(c, sz, "anton")
-                    w = c.text_extents(ln)[4]
-                    rr(c, 540 - w / 2 - 24, 214 + k2 * 110, w + 48, 100, 18); c.set_source_rgba(0.02, 0.02, 0.05, 0.88 * ha); c.fill_preserve()
-                    c.set_source_rgba(*GOLD, 0.6 * ha); c.set_line_width(2.5); c.stroke()
-                    text(c, ln, 540, 296 + k2 * 110, sz, col, ha, "anton")
+            card(c, ["BAAKI AUR UPAR GAYE", "TOP KOI NAHI JAANTA"], 330, k(starts[8] + 0.4) * (1 - k(ts - 0.4, 0.3)), [UP, GOLD], 56)
+            card(c, ["SAVE + SHARE"], 330, k(ts - 0.1), [GOLD], 92)
+        if b == 0 or (b == 1 and tl < 0.4):
+            ha = 1.0 if b == 0 else 1 - ease(clamp(tl / 0.4))
+            for k2, (ln, col) in enumerate(zip(HOOK, (WHITE, WHITE, GOLD))):
+                font(c, 62, "anton"); w = c.text_extents(ln)[4]
+                rr(c, 40, 220 + k2 * 92, w + 40, 80, 14); c.set_source_rgba(0.03, 0.03, 0.06, 0.88 * ha); c.fill_preserve()
+                c.set_source_rgba(*GOLD, 0.55 * ha); c.set_line_width(2); c.stroke()
+                text(c, ln, 60, 282 + k2 * 92, 62, col, ha, "anton", "l")
         cur = 0
         for i, (t0, w) in enumerate(words[b]):
             if tl >= t0:
@@ -86,7 +103,7 @@ def main(film, out):
         if 0 <= tl < ds[b] + 0.15:
             s0 = (cur // 4) * 4; chunk = words[b][s0:s0 + 4]
             sz = 50; font(c, sz, "bold"); full = " ".join(w for _, w in chunk)
-            while c.text_extents(full)[4] > 780:
+            while c.text_extents(full)[4] > 700:
                 sz -= 2; font(c, sz, "bold")
             tw = c.text_extents(full)[4]; y = 1300
             rr(c, 540 - tw / 2 - 26, y - sz - 6, tw + 52, sz + 34, 22); c.set_source_rgba(0.02, 0.02, 0.05, 0.84); c.fill_preserve()
@@ -112,13 +129,13 @@ def main(film, out):
         a = load(fp); i0 = int(s0 * sr); voice[i0:i0 + len(a)] += a[: n - i0]
     voice = voice / max(1e-6, np.abs(voice).max()) * 0.95
     fx = np.zeros(n, np.float32)
-    for at, name, g in ((0.05, "thunder", 0.55), (0.35, "laugh", 0.6), (21.5, "thunder", 0.6)):
+    for at, name, g in ():
         a = load(os.path.join(EXP, "media", "sfx", f"{name}.mp3")); a = a / max(1e-6, np.abs(a).max()); i0 = int(at * sr); fx[i0:i0 + len(a)] += g * a[: n - i0]
     sf.write(f"{tmp}/voice.wav", voice[: int(total * sr)], sr); sf.write(f"{tmp}/fx.wav", np.clip(fx[: int(total * sr)], -1, 1), sr)
     pr = subprocess.Popen([FF, "-y", "-loglevel", "error", "-i", film, "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-i", f"{tmp}/voice.wav", "-i", f"{tmp}/fx.wav", "-filter_complex",
                            "[0:v]scale=1080:1920:flags=lanczos,fps=30[b];[b][1:v]overlay=0:0:format=auto[v];"
-                           "[2:a]aresample=44100,asplit=2[vo][sc];[0:a]aresample=44100,volume=0.55[fa];[fa][sc]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=350[fd];"
+                           "[2:a]aresample=44100,asplit=2[vo][sc];[0:a]aresample=44100,volume=0.45[fa];[fa][sc]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=350[fd];"
                            "[3:a]aresample=44100,volume=0.6[x];[vo][fd][x]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]",
                            "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
