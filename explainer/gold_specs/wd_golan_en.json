@@ -1,0 +1,324 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "handle": "@wor_lddecoded",
+ "foot": "Sources: UN, Al Jazeera, Kathmandu Post. Facts as of 17 Dec 2026.",
+ "voice_files": [
+  "media/gold_voice/wd_golan_en_0.mp3",
+  "media/gold_voice/wd_golan_en_1.mp3",
+  "media/gold_voice/wd_golan_en_2.mp3",
+  "media/gold_voice/wd_golan_en_3.mp3",
+  "media/gold_voice/wd_golan_en_4.mp3",
+  "media/gold_voice/wd_golan_en_5.mp3",
+  "media/gold_voice/wd_golan_en_6.mp3"
+ ],
+ "beats": [
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "4 UN SOLDIERS *KILLED*",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      33.2,
+      30.6,
+      38.8,
+      35.6
+     ],
+     "cams": [
+      [
+       0,
+       [
+        18.0,
+        14.0,
+        58.0,
+        48.0
+       ]
+      ],
+      [
+       2.4,
+       [
+        33.2,
+        30.6,
+        38.8,
+        35.6
+       ]
+      ]
+     ],
+     "cam_dur": 1.6,
+     "steps": [
+      {
+       "hl": [
+        "SYR"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999,
+       "at": 0.0
+      },
+      {
+       "hl": [
+        "ISR"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999,
+       "at": 0.4
+      },
+      {
+       "at": 0.7,
+       "pin": [
+        37.6,
+        34.6
+       ],
+       "label": "SYRIA",
+       "col": "ink"
+      },
+      {
+       "at": 1.0,
+       "pin": [
+        34.9,
+        31.4
+       ],
+       "label": "ISRAEL",
+       "col": "ink"
+      },
+      {
+       "at": 3.4,
+       "pin": [
+        35.9,
+        33.33
+       ],
+       "label": "UN POST",
+       "col": "red",
+       "dx": -150,
+       "dy": 40
+      }
+     ]
+    }
+   ],
+   "vo": "Four UN peacekeepers were just killed... guarding a zone meant to keep the peace."
+  },
+  {
+   "theme": "light",
+   "head": "THE *GOLAN* HEIGHTS",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      34.4,
+      31.9,
+      37.4,
+      33.9
+     ],
+     "from": [
+      29.0,
+      27.5,
+      41.0,
+      35.5
+     ],
+     "places": [
+      [
+       "LEBANON",
+       [
+        35.75,
+        33.75
+       ]
+      ]
+     ],
+     "steps": [
+      {
+       "hl": [
+        "ISR"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999,
+       "on": "israel"
+      },
+      {
+       "hl": [
+        "SYR"
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "on": "syria"
+      },
+      {
+       "on": "golan",
+       "pin": [
+        35.82,
+        33.05
+       ],
+       "label": "GOLAN",
+       "col": "ink",
+       "dx": 150,
+       "dy": 40
+      },
+      {
+       "on": "1974",
+       "measure": [
+        [
+         35.8,
+         33.4
+        ],
+        [
+         35.88,
+         32.7
+        ]
+       ],
+       "label": "1974 LINE",
+       "col": "red",
+       "dx": -170
+      }
+     ]
+    }
+   ],
+   "vo": "This is the Golan Heights. Since 1974, UN troops have kept Israel and Syria apart here."
+  },
+  {
+   "theme": "light",
+   "head": "WHAT *HAPPENED*",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      35.2,
+      32.85,
+      36.65,
+      33.82
+     ],
+     "from": [
+      34.4,
+      31.9,
+      37.4,
+      33.9
+     ],
+     "places": [
+      [
+       "MOUNT HERMON",
+       [
+        35.55,
+        33.62
+       ]
+      ]
+     ],
+     "steps": [
+      {
+       "hl": [
+        "SYR"
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "at": 0.0
+      },
+      {
+       "hl": [
+        "ISR"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999,
+       "at": 0.0
+      },
+      {
+       "on": "post",
+       "pin": [
+        35.9,
+        33.33
+       ],
+       "label": "UN POST",
+       "col": "red"
+      },
+      {
+       "on": "four",
+       "badge": "4 KILLED",
+       "col": "red",
+       "badge_y": 1170
+      }
+     ]
+    }
+   ],
+   "vo": "On Wednesday, an Israeli shell hit their post near Mount Hermon. Four Nepali soldiers died."
+  },
+  {
+   "theme": "light",
+   "head": "WHAT THEY *SAY*",
+   "show": [
+    {
+     "type": "cards",
+     "title": "TWO SIDES",
+     "rows": [
+      [
+       "ISRAEL",
+       "A MISTAKE"
+      ],
+      [
+       "NEPAL",
+       "UNACCEPTABLE"
+      ]
+     ]
+    }
+   ],
+   "vo": "Israel says it was a mistake, and it's investigating. Nepal calls it unacceptable."
+  },
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "THE *BIGGER* PICTURE",
+   "show": [
+    {
+     "type": "cards",
+     "title": "SINCE DEC 2024",
+     "rows": [
+      [
+       "ISRAELI TROOPS",
+       "INSIDE ZONE"
+      ],
+      [
+       "ISRAEL SAYS",
+       "SECURITY ZONE"
+      ],
+      [
+       "UN SAYS",
+       "BREAKS THE DEAL"
+      ]
+     ]
+    }
+   ],
+   "vo": "Israeli troops entered this zone in late 2024. Israel calls it a security zone... the UN says that breaks the deal."
+  },
+  {
+   "theme": "light",
+   "head": "WHAT TO *WATCH*",
+   "show": [
+    {
+     "type": "rules",
+     "title": "2 THINGS",
+     "items": [
+      "Mission ends 31 Dec",
+      "Security Council vote"
+     ]
+    }
+   ],
+   "vo": "The mission ends December 31st. Watch whether the Security Council renews it."
+  },
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE + SHARE",
+     "sub": "Send it to someone who follows world news"
+    }
+   ],
+   "vo": "Save this, and send it to someone who follows world news."
+  }
+ ]
+}

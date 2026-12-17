@@ -1,0 +1,419 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "handle": "@worlddecodedhindi",
+ "foot": "Sources: UN, Al Jazeera, PTI. 17 Dec 2026 tak ke facts.",
+ "voice_files": [
+  "media/gold_voice/wd_golan_hi_0.mp3",
+  "media/gold_voice/wd_golan_hi_1.mp3",
+  "media/gold_voice/wd_golan_hi_2.mp3",
+  "media/gold_voice/wd_golan_hi_3.mp3",
+  "media/gold_voice/wd_golan_hi_4.mp3",
+  "media/gold_voice/wd_golan_hi_5.mp3",
+  "media/gold_voice/wd_golan_hi_6.mp3"
+ ],
+ "beats": [
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "*4* PEACEKEEPERS KI MAUT",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      33.2,
+      30.6,
+      38.8,
+      35.6
+     ],
+     "cams": [
+      [
+       0,
+       [
+        18.0,
+        14.0,
+        58.0,
+        48.0
+       ]
+      ],
+      [
+       2.4,
+       [
+        33.2,
+        30.6,
+        38.8,
+        35.6
+       ]
+      ]
+     ],
+     "cam_dur": 1.6,
+     "steps": [
+      {
+       "hl": [
+        "SYR"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999,
+       "at": 0.0
+      },
+      {
+       "hl": [
+        "ISR"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999,
+       "at": 0.4
+      },
+      {
+       "at": 0.7,
+       "pin": [
+        37.6,
+        34.6
+       ],
+       "label": "SYRIA",
+       "col": "ink"
+      },
+      {
+       "at": 1.0,
+       "pin": [
+        34.9,
+        31.4
+       ],
+       "label": "ISRAEL",
+       "col": "ink"
+      },
+      {
+       "at": 3.4,
+       "pin": [
+        35.9,
+        33.33
+       ],
+       "label": "UN POST",
+       "col": "red",
+       "dx": -150,
+       "dy": 40
+      }
+     ]
+    }
+   ],
+   "cap": "Golan mein 4 UN peacekeepers maare gaye. Wahan India ke jawan bhi hain.",
+   "vo": "गोलान में चार यूएन पीसकीपर्स मारे गए। वहाँ इंडिया के जवान भी हैं।"
+  },
+  {
+   "theme": "light",
+   "head": "YE HAI *GOLAN*",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      34.4,
+      31.9,
+      37.4,
+      33.9
+     ],
+     "from": [
+      29.0,
+      27.5,
+      41.0,
+      35.5
+     ],
+     "places": [
+      [
+       "LEBANON",
+       [
+        35.75,
+        33.75
+       ]
+      ]
+     ],
+     "steps": [
+      {
+       "hl": [
+        "ISR"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999,
+       "on": "israel"
+      },
+      {
+       "hl": [
+        "SYR"
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "on": "syria"
+      },
+      {
+       "on": "golan",
+       "pin": [
+        35.82,
+        33.05
+       ],
+       "label": "GOLAN",
+       "col": "ink",
+       "dx": 150,
+       "dy": 40
+      },
+      {
+       "on": "1974",
+       "measure": [
+        [
+         35.8,
+         33.4
+        ],
+        [
+         35.88,
+         32.7
+        ]
+       ],
+       "label": "1974 ZONE",
+       "col": "red",
+       "dx": -170
+      }
+     ]
+    }
+   ],
+   "cap": "Ye Golan Heights hai. 1974 se UN sainik yahan Israel aur Syria ko alag rakhte hain.",
+   "vo": "ये गोलान हाइट्स है। उन्नीस सौ चौहत्तर से यूएन सैनिक यहाँ इज़राइल और सीरिया को अलग रखते हैं।"
+  },
+  {
+   "theme": "light",
+   "head": "INDIA BHI *WAHAN*",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      30.0,
+      10.0,
+      90.0,
+      50.0
+     ],
+     "from": [
+      33.0,
+      30.0,
+      39.0,
+      34.0
+     ],
+     "steps": [
+      {
+       "hl": [
+        "NPL"
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "on": "nepal"
+      },
+      {
+       "on": "nepal",
+       "arrow": [
+        [
+         84.1,
+         28.3
+        ],
+        [
+         60.0,
+         36.0
+        ],
+        [
+         36.3,
+         33.0
+        ]
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "flow": true
+      },
+      {
+       "on": "nepal",
+       "pin": [
+        84.1,
+        28.3
+       ],
+       "label": "NEPAL",
+       "col": "gold",
+       "dy": -10
+      },
+      {
+       "hl": [
+        "IND"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999,
+       "on": "india"
+      },
+      {
+       "on": "india",
+       "arrow": [
+        [
+         77.5,
+         22.0
+        ],
+        [
+         56.0,
+         26.0
+        ],
+        [
+         36.2,
+         32.6
+        ]
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999,
+       "flow": true
+      },
+      {
+       "on": "india",
+       "pin": [
+        78.0,
+        20.0
+       ],
+       "label": "INDIA",
+       "col": "blue",
+       "dy": 130
+      },
+      {
+       "on": "golan",
+       "pin": [
+        35.82,
+        33.05
+       ],
+       "label": "GOLAN",
+       "col": "red",
+       "dx": 40
+      }
+     ]
+    }
+   ],
+   "cap": "Sabse zyaada sainik Nepal ke hain. India ke jawan bhi isi mission mein hain, aur PTI ke mutabik woh surakshit hain.",
+   "vo": "सबसे ज़्यादा सैनिक नेपाल के हैं। इंडिया के जवान भी इसी मिशन में हैं, और पीटीआई के मुताबिक़ वो सुरक्षित हैं।"
+  },
+  {
+   "theme": "light",
+   "head": "HUA *KYA*",
+   "show": [
+    {
+     "type": "map",
+     "view": [
+      35.2,
+      32.85,
+      36.65,
+      33.82
+     ],
+     "from": [
+      34.4,
+      31.9,
+      37.4,
+      33.9
+     ],
+     "places": [
+      [
+       "MOUNT HERMON",
+       [
+        35.55,
+        33.62
+       ]
+      ]
+     ],
+     "steps": [
+      {
+       "hl": [
+        "SYR"
+       ],
+       "col": "gold",
+       "label": " ",
+       "dy": -9999,
+       "at": 0.0
+      },
+      {
+       "hl": [
+        "ISR"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999,
+       "at": 0.0
+      },
+      {
+       "on": "post",
+       "pin": [
+        35.9,
+        33.33
+       ],
+       "label": "UN POST",
+       "col": "red"
+      },
+      {
+       "on": "4",
+       "badge": "4 SAINIK MAARE GAYE",
+       "col": "red",
+       "badge_y": 1170
+      }
+     ]
+    }
+   ],
+   "cap": "Budhvaar ko ek Israeli shell Mount Hermon ke paas UN post par gira. Nepal ke 4 sainik maare gaye.",
+   "vo": "बुधवार को एक इज़राइली शेल माउंट हर्मोन के पास यूएन पोस्ट पर गिरा। नेपाल के चार सैनिक मारे गए।"
+  },
+  {
+   "theme": "light",
+   "head": "KAUN KYA *KEHTA* HAI",
+   "show": [
+    {
+     "type": "cards",
+     "title": "DONO TARAF",
+     "rows": [
+      [
+       "ISRAEL",
+       "GALTI THI"
+      ],
+      [
+       "NEPAL",
+       "MANZOOR NAHI"
+      ]
+     ]
+    }
+   ],
+   "cap": "Israel kehta hai ye galti thi, jaanch ho rahi hai. Nepal kehta hai ye manzoor nahi.",
+   "vo": "इज़राइल कहता है ये ग़लती थी, जाँच हो रही है। नेपाल कहता है ये मंज़ूर नहीं।"
+  },
+  {
+   "theme": "light",
+   "head": "AB *DEKHNA* KYA HAI",
+   "show": [
+    {
+     "type": "rules",
+     "title": "2 CHEEZEIN",
+     "items": [
+      "Mission: 31 Dec tak",
+      "Security Council ka vote"
+     ]
+    }
+   ],
+   "cap": "Ye mission 31 December ko khatam hota hai. Ab dekho, Security Council ise aage badhati hai ya nahi.",
+   "vo": "ये मिशन इकतीस दिसंबर को ख़त्म होता है। अब देखो, सिक्योरिटी काउंसिल इसे आगे बढ़ाती है या नहीं।"
+  },
+  {
+   "theme": "dark",
+   "head": "",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE KARO, SHARE KARO",
+     "sub": "Usko bhejo jo duniya ki khabrein dekhta hai"
+    }
+   ],
+   "cap": "Ise save karo, aur usko bhejo jo duniya ki khabrein dekhta hai.",
+   "vo": "इसे सेव करो, और उसको भेजो जो दुनिया की ख़बरें देखता है।"
+  }
+ ]
+}
