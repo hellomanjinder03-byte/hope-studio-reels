@@ -189,10 +189,10 @@
     {
      "type": "map",
      "view": [
-      30.0,
-      10.0,
-      90.0,
-      50.0
+      24.0,
+      5.0,
+      95.0,
+      52.3
      ],
      "from": [
       33.0,
@@ -239,7 +239,8 @@
        ],
        "label": "NEPAL",
        "col": "gold",
-       "dy": -10
+       "dy": -10,
+       "dx": -85
       },
       {
        "hl": [
@@ -408,8 +409,8 @@
    "show": [
     {
      "type": "save",
-     "text": "SAVE KARO, SHARE KARO",
-     "sub": "Usko bhejo jo duniya ki khabrein dekhta hai"
+     "text": "SAVE + SHARE",
+     "sub": "Save karo, aur usko bhejo jo duniya ki khabrein dekhta hai"
     }
    ],
    "cap": "Ise save karo, aur usko bhejo jo duniya ki khabrein dekhta hai.",
