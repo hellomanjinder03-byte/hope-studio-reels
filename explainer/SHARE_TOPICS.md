@@ -1,3 +1,10 @@
+> OWNER RULE (17 Dec 2026 20:25): STICK TO THIS PLAN. Topics come from proven share winners only. When the owner
+> suggests a change, first remind him of this plan and why it works (share proven topics got 1,000+ views, invented
+> ones 110 to 350). Only change course if he still asks for it after the reminder.
+> OWNER LESSON (17 Dec 20:28): deliver properly. Every number and label on screen must be correct (the BNF reel said
+> "2000" where it meant the year, not his age), and story reels must explain HOW (how the money was made, the risk
+> management in detail), not just the headline.
+
 # PROVEN SHARE TOPICS: the only way gold topics are chosen now (owner rule, 17 Dec 2026 13:08)
 
 Owner: "remake the topics which got more shares ... keep the structure of the script same ... keep the visuals slightly
@@ -30,7 +37,7 @@ similar, not much ... characters can be different". Topics I invented got 110 to
 |---|---|---|---|---|---|
 | DONE gold_holiday | tradewith_gopal | DgeZb6Cxf_D | gold almost stops for 2 weeks (holiday volume) | 4,674 / 5,962 | 157K |
 | DONE gold_news8 | tradewith_gopal | Dg1sQs7zILq | how gold drops $100 in a minute: 8 US news cheat sheet (road journey, gold bar walks past 8 milestones) | 2,817 / 6,824 | 197K |
-| next (owner asked 17 Dec 15:11) | trading.playbook.official | Dfme1S_A4j8 | DXY vs gold: dollar up, gold down; check DXY structure break before a gold buy; DXY moves hard but gold barely reacts = gold absorbing pressure (Hindi original, 44.8 s) | ? / 10,990 | ? |
+| DONE 17 Dec (dxy, split.py), posts 18 Dec 17:47 | trading.playbook.official | Dfme1S_A4j8 | DXY vs gold: dollar up, gold down; check DXY structure break before a gold buy; DXY moves hard but gold barely reacts = gold absorbing pressure (Hindi original, 44.8 s) | ? / 10,990 | ? |
 | next | ikkatrader_official | DgU6NC8TD6I | gold behaves differently each weekday (Mon range, Tue breakout, Wed trend, Thu reversal, Fri fakeouts) | 126 / 297 | 6.9K |
 | | tradewith_gopal | DgrymlKuGqW | Fed news: gold up or down? (event reel, use before the next FOMC) | 16,309 / 24,154 | 1.17M |
 | | ikkatrader_official | DgkE8dnzdbc | 3 simple entry steps: liquidity sweep, ... | 800 / 1,822 | 55K |

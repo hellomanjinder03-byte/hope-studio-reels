@@ -289,6 +289,24 @@
   }
  },
  {
+  "id": "dxy",
+  "source": "trading.playbook.official Dfme1S_A4j8 (owner queued 17 Dec 15:11)",
+  "engine": "split.py",
+  "sha": "2fa8f9e0ecfd8edb2b862862043a870d21f85173",
+  "pages": {
+   "xau": {
+    "video": "xau/dxy.mp4",
+    "caption": "Dollar up, gold down. The one check before every gold trade 👇\n\nThe DXY is the US dollar index: how strong the dollar is against 6 big currencies. Gold and the DXY usually move in opposite directions.\n\n2 things to watch:\n1. Want to buy gold? Check if the DXY just broke below its last low (a new lower low). If yes, that is a strong confirmation for your buy\n2. DXY jumps hard but gold barely moves? Gold is absorbing the pressure. When the dollar pulls back even a little, gold can make a strong move up\n\nSave this, and check the DXY before your next gold trade. Send it to a friend who trades gold 📤\n\nUsual relationship, not a guarantee. Chart is an illustration, not live data. Education only, not financial advice.\n\n#xauusd #goldtrading #dxy #dollarindex #forextrading #priceaction #tradingtips #learntrading"
+   },
+   "xauhi": {
+    "video": "xauhi/dxy.mp4",
+    "caption": "Dollar upar, gold neeche. Har gold trade se pehle ye ek check 👇\n\nDXY matlab US dollar index: 6 badi currencies ke muqable dollar kitna strong hai. Gold aur DXY aksar ulta chalte hain.\n\n2 baatein dekho:\n1. Gold buy karna hai? Dekho kya DXY ne apna pichhla low todkar naya lower low banaya. Haan, toh ye tumhare buy ke liye strong confirmation hai\n2. DXY zor se upar, par gold bas thoda sa hila? Gold dabaav jhel raha hai. Dollar thoda bhi peeche aaye, toh gold mein tez move aa sakta hai\n\nSave karo, aur agli gold trade se pehle DXY zaroor check karo. Gold trader dost ko bhejo 📤\n\nYe aam rishta hai, guarantee nahi. Chart sirf example hai, live data nahi. Sirf education ke liye, financial advice nahi.\n\n#xauusd #goldtrading #tradinghindi #dxy #dollarindex #forextradingindia #stockmarketindia #priceaction"
+   }
+  },
+  "not_before": "2026-12-18 17:00",
+  "posted": {}
+ },
+ {
   "id": "stop_sweep",
   "sha": "53408e6650569a82ba8d757f577b53cb7ed88a24",
   "series": "remake",
