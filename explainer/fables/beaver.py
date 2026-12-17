@@ -15,28 +15,28 @@ RED = (0.95, 0.40, 0.40)
 BLUE = (0.55, 0.80, 1.0)
 
 EN = ["The river dried up. The beaver kept building.", "Watch closely.", "All summer, he built this dam. Log after log.",
-      "Then the water stopped. The riverbed cracked.", "His friend said, there's water over the hill.",
-      "He said... I've put too much into this one.", "Psychologists call this the sunk cost fallacy.",
-      "You keep going for what you already spent... not because it still works.", "Think this is about a beaver?",
-      "The job you hate... just because you've given it five years.", "And you tell yourself, I've come too far to quit.",
+      "Then the water stopped.", "His friend said, there's water over the hill.",
+      "He said... I've put too much into this one.", "Psychologists call it the sunk cost fallacy. Staying because of what you already spent.",
+      "Time, money, effort... already spent. It is gone, whether you stay or leave.", "Think this is about a beaver?",
+      "The job you hate... just because you've given it five years.", "You tell yourself: I've come too far.",
       "Same dry river. Still stacking logs.",
-      "What's spent is gone. Go where the water is. Save this, and send it to a friend."]
+      "So ask: starting today, would I choose this? If not, go where the water is. Save this, and send it to a friend."]
 HI = ["Nadi sookh gayi. Phir bhi beaver baandh banata raha.", "Dhyaan se dekho.",
-      "Poori garmi usne ye baandh banaya. Ek ek lakdi jodkar.", "Phir paani aana band ho gaya. Nadi ki zameen phat gayi.",
+      "Poori garmi usne ye baandh banaya. Ek ek lakdi jodkar.", "Phir paani aana band ho gaya.",
       "Dost ne kaha, pahaadi ke us paar paani hai.", "Usne kaha... maine isme bahut laga diya.",
-      "Psychology mein ise kehte hain sunk cost fallacy.",
-      "Jo laga chuke, uske liye ruke rehte hain... nateeje ke liye nahi.",
+      "Psychology mein ise kehte hain sunk cost fallacy. Jo laga diya, uski wajah se ruke rehna.",
+      "Waqt, paisa, mehnat... sab lag chuka. Ruko ya jao, wo wapas nahi aayega.",
       "Lagta hai ye beaver ki baat hai?", "Wo naukri jo pasand nahi... bas isliye kyunki paanch saal de diye.",
-      "Aur khud se kehte ho, ab chhod nahi sakta.", "Wahi sookhi nadi. Ab bhi lakdiyan jod rahe hain.",
-      "Jo gaya, wo gaya. Paani ki taraf chalo. Ise save karo, aur dost ko bhejo."]
+      "Khud se kehte ho: ab bahut aage aa gaya.", "Wahi sookhi nadi. Ab bhi lakdiyan jod rahe hain.",
+      "To poocho: aaj shuru karta, to kya yahi chunta? Nahi, to paani ki taraf chalo. Save karo, aur dost ko bhejo."]
 TXT = {
     "en": dict(hook1="THE RIVER WAS GONE.", hook2="HE KEPT BUILDING.", lid="en", save="SAVE THIS", send="SEND IT TO A FRIEND",
                pre="PSYCHOLOGISTS CALL IT", t1="SUNK COST", t2="FALLACY", day="DAY", over="WATER OVER THE HILL",
-               much="I PUT TOO MUCH IN", time="TIME", money="MONEY", effort="EFFORT", works="STILL WORKS?",
+               much="I PUT TOO MUCH IN", time="TIME", money="MONEY", effort="EFFORT", works="GONE EITHER WAY", ask1="STARTING TODAY,", ask2="WOULD I CHOOSE THIS?",
                job="JOB", year="YEAR", years="5 YEARS", far="TOO FAR TO QUIT", water="WATER"),
     "hi": dict(hook1="NADI SOOKH GAYI.", hook2="WO BANATA RAHA.", lid="hi", save="SAVE KARO", send="DOST KO BHEJO",
                pre="PSYCHOLOGY MEIN ISE KEHTE HAIN", t1="SUNK COST", t2="FALLACY", day="DIN", over="US PAAR PAANI HAI",
-               much="BAHUT LAGA DIYA", time="WAQT", money="PAISA", effort="MEHNAT", works="KAAM KAR RAHA?",
+               much="BAHUT LAGA DIYA", time="WAQT", money="PAISA", effort="MEHNAT", works="WAPAS NAHI AAYEGA", ask1="AAJ SHURU KARTA,", ask2="TO KYA YAHI CHUNTA?",
                job="NAUKRI", year="SAAL", years="5 SAAL", far="AB CHHOD NAHI SAKTA", water="PAANI"),
 }
 CAM = {0: ("pier", 2.0, 540, 1170, 1.6, 520, 1190), 1: ("pier", 1.6, 520, 1190), 2: ("pier", 1.35, 450, 1190),
@@ -454,10 +454,10 @@ def draw_human(c, b, f, T, D, Lx):
         hero_pose = C.POSES["holdup"]; carry = "blank"
         hx = HX + 8 * math.sin(T * 2)
         k = E(seg(f, 0.62, 0.75))
-        rr(c, 240, 880, 360, 84, 20); c.set_source_rgba(0.05, 0.055, 0.065, 0.92 * k); c.fill_preserve(); outline(c, 2.5, k)
+        rr(c, 200, 880, 440, 84, 20); c.set_source_rgba(0.05, 0.055, 0.065, 0.92 * k); c.fill_preserve(); outline(c, 2.5, k)
         text(c, Lx["works"], 420, 935, 34, OUT, k, shadow=False)
-        xq = E(seg(f, 0.78, 0.9))
-        if xq > 0:   # crossed out
+        xq = 0
+        if xq > 0:   # (was: crossed out)
             c.new_path(); c.set_source_rgba(*RED, 1); c.set_line_width(8); c.set_line_cap(cairo.LINE_CAP_ROUND)
             c.move_to(262, 922); c.line_to(262 + 316 * xq, 922); c.stroke()
     if b == 9:
@@ -487,6 +487,11 @@ def draw_human(c, b, f, T, D, Lx):
         hero_pose = C.POSES["holdup"]; carry = "blank"; hface = -1
         hx = HX + 6 * math.sin(T * 2)
     if b == 12:
+        kq = E(seg(f, 0.02, 0.1)) * (1 - E(seg(f, 0.4, 0.48)))
+        if kq > 0:
+            rr(c, 140, 860, 800, 170, 24); c.set_source_rgba(0.05, 0.055, 0.065, 0.95 * kq); c.fill_preserve(); outline(c, 3, kq)
+            text(c, Lx["ask1"], 540, 930, 44, OUT, kq, shadow=False)
+            text(c, Lx["ask2"], 540, 992, 50, HERO, kq, shadow=False)
         if f < 0.12:
             hero_pose, hface = C.POSES["stand"], -1
         elif f < 0.25:
@@ -517,6 +522,9 @@ def draw_human(c, b, f, T, D, Lx):
 def emblem(c, a):
     beaver(c, 520, 1600, 1.5, 1, a=a / 0.18 * 0.22)
 
+
+import fable as _fable
+_fable.PHRASE_FROM = 7
 
 if __name__ == "__main__":
     run("beaver", EN, HI, TXT, CAM, draw_animal, draw_human, emblem)

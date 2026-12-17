@@ -317,6 +317,9 @@ def card(c, l1, l2, y, a):
     text(c, l2, 540, y + 56, 34, OUT, a, shadow=False)
 
 
+PHRASE_FROM = 99
+
+
 def word_times(line, dur):
     ws = line.split()
     wt = [len(w) + 2.5 for w in ws]
@@ -579,8 +582,23 @@ def render(story, lang, out, still=None):
         # cut flash between worlds
         if b > 0 and CAM[b - 1][0] != world and tl < 0.18:
             cx.set_source_rgba(0, 0, 0, 1 - tl / 0.18); cx.paint()
-        # one word caption
-        if b != 6:
+        # one word caption (a story may switch to a 4 word phrase with the current word in colour from beat
+        # PHRASE_FROM on, so the explanation part reads as a sentence: owner 17 Dec 2026, explain it better)
+        if b != 6 and b >= PHRASE_FROM and tl < ds[b] + 0.15:
+            ci = 0
+            for i_, (t0, w) in enumerate(words[b]):
+                if tl >= t0:
+                    ci = i_
+            s0 = (ci // 4) * 4; chunk = words[b][s0:s0 + 4]
+            cx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cx.set_font_size(58)
+            full = " ".join(w for _, w in chunk); tw = cx.text_extents(full)[4]
+            xx = 540 - tw / 2
+            for i_, (t0, w) in enumerate(chunk):
+                ww = cx.text_extents(w + " ")[4]
+                text(cx, w, xx + cx.text_extents(w)[4] / 2, 520, 58, HERO if s0 + i_ == ci else OUT, 1.0)
+                cx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cx.set_font_size(58)
+                xx += ww
+        elif b != 6:
             cur = None
             for t0, w in words[b]:
                 if tl >= t0:
