@@ -16,19 +16,19 @@ BLUE = (0.55, 0.80, 1.0)
 
 EN = ["The river dried up. The beaver kept building.", "Watch closely.", "All summer, he built this dam. Log after log.",
       "Then the water stopped.", "His friend said, there's water over the hill.",
-      "He said... I've put too much into this one.", "Psychologists call it the sunk cost fallacy. Staying because of what you already spent.",
+      "He said... I've put too much into this one.", "Psychologists call it the sunk cost fallacy: staying because of what you spent.",
       "Time, money, effort... already spent. It is gone, whether you stay or leave.", "Think this is about a beaver?",
       "The job you hate... just because you've given it five years.", "You tell yourself: I've come too far.",
       "Same dry river. Still stacking logs.",
-      "So ask: starting today, would I choose this? If not, go where the water is. Save this, and send it to a friend."]
+      "Ask: starting today, would I choose this? If not, go where the water is. Save this, send it to a friend."]
 HI = ["Nadi sookh gayi. Phir bhi beaver baandh banata raha.", "Dhyaan se dekho.",
       "Poori garmi usne ye baandh banaya. Ek ek lakdi jodkar.", "Phir paani aana band ho gaya.",
       "Dost ne kaha, pahaadi ke us paar paani hai.", "Usne kaha... maine isme bahut laga diya.",
-      "Psychology mein ise kehte hain sunk cost fallacy. Jo laga diya, uski wajah se ruke rehna.",
-      "Waqt, paisa, mehnat... sab lag chuka. Ruko ya jao, wo wapas nahi aayega.",
+      "Psychology mein ise sunk cost fallacy kehte hain: jo laga diya, uske liye ruke rehna.",
+      "Waqt, paisa, mehnat... lag chuka. Ruko ya jao, wapas nahi aayega.",
       "Lagta hai ye beaver ki baat hai?", "Wo naukri jo pasand nahi... bas isliye kyunki paanch saal de diye.",
       "Khud se kehte ho: ab bahut aage aa gaya.", "Wahi sookhi nadi. Ab bhi lakdiyan jod rahe hain.",
-      "To poocho: aaj shuru karta, to kya yahi chunta? Nahi, to paani ki taraf chalo. Save karo, aur dost ko bhejo."]
+      "Poocho: aaj shuru karta, to yahi chunta? Nahi, to paani ki taraf chalo. Save karo, dost ko bhejo."]
 TXT = {
     "en": dict(hook1="THE RIVER WAS GONE.", hook2="HE KEPT BUILDING.", lid="en", save="SAVE THIS", send="SEND IT TO A FRIEND",
                pre="PSYCHOLOGISTS CALL IT", t1="SUNK COST", t2="FALLACY", day="DAY", over="WATER OVER THE HILL",
