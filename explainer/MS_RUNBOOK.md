@@ -6,7 +6,7 @@ Goal later: send viewers to the owner's client's Telegram with comment keyword C
 Read PRESENTATION.md first. Owner rules: characters must match the reference exactly in role and body (CEO big belly,
 manager small belly, worker flat; CEO gives the manager a handful, the manager passes ONE coin down).
 
-## POSTER (scheduled daily 13:13 Dubai)
+## POSTER (scheduled twice a day, 08:55 and 15:55 Dubai; owner: 2 reels a day, 9 am and 4 pm)
 1. Workbench: exec pipeline.py from main; setup().
 2. Load explainer/ms_queue.json from main. Take the first item with "posted" null whose "not_before" (Dubai time) has passed.
    None due: post nothing and say so.
@@ -15,3 +15,38 @@ manager small belly, worker flat; CEO gives the manager a handful, the manager p
    Then Story with the teaser only: story_post("ms", <same base>/<story>) (repeat with sid on WAIT). Never the full reel.
    On "ERR publish" check recent_posts("ms") before retrying so nothing posts twice.
 4. Write the permalink into the item's "posted" in ms_queue.json, commit, push.
+
+## STUDIO (scheduled daily 02:17 Dubai): keep the queue full
+Goal: at least 4 unposted reels in ms_queue.json at all times (2 posts a day). Make 2 new reels per run (more if the
+queue has fewer than 4). not_before: the next free slots, "<date> 08:30" (morning) and "<date> 15:30" (evening).
+1. Topic = the next unused row of TOPICS below (mark it DONE with the date). Before building, fetch the reference reel
+   (GETANYAPI_INSTAGRAM_REEL_TRANSCRIPT with host_video true, then curl the hostedUrl) and make a frame sheet
+   (ffmpeg fps=1/1, tile). STUDY IT FULLY: who does what, in which order, body shapes, what passes to whom, the ending.
+   Match the story beat by beat; change only small details (setting, numbers, colours, the final words).
+2. Write explainer/ms_eps/<id>.py with the ms.py helpers (person(... P with belly ...), coin, pile, glow, label).
+   Render stills first (python3 ms.py <id> still out.jpg t...), fix, then render, run qa_sheet.py (MOTION PASS), check
+   every frame: text inside safe areas, nothing overlapping, characters readable. Make the Story teaser (teaser.py <mp4> en).
+3. Push mp4 + teaser to the reel-videos branch under gamesxau/ (fetch origin reel-videos, rebase FETCH_HEAD, push),
+   add the queue item with the new sha and a caption (hook line, 1 to 2 lines of meaning, a send/tag/comment ask,
+   8 hashtags, no hyphens or dashes), commit and push main.
+4. Wordless reels (music + soft sound effects from media/sfx, never loud). Use the original's length.
+
+### TOPICS (most viewed reels from the reference pages, in order)
+| status | source | idea |
+|---|---|---|
+| DONE 17 Dec | xeno.explained Dg-YPgUJHYD | pipeline: CEO, manager, worker and one coin |
+| DONE 17 Dec | pathlightvisuals DgVhB4NBVUt | 4 minds dig for treasure |
+| DONE 17 Dec | finance.arc01 DgD6-DVCnM0 | 900 sales vs 95: more sales, less profit |
+| next | xeno.explained Dg_uhUPpg_6 (4.7M) | "The step that saved him was the first one he broke" |
+| next | stickmans.explain Dgr13Jgz7_B (3.8M) | Champagne guy bids $200M accidentally |
+| next | pathlightvisuals Dgam5yKBsvn (2.8M) | "Can he reach 5?" two easy reps, then Ego |
+| next | pathlightvisuals DfOxfoKAFpC (8.7M) | Same $10K, two very different lives (car vs invest) |
+| next | richcardboard DfwtwhuJY-3 (5.9M views, 166K shares) | Four brothers, same $1,000, same cows |
+| next | finthe.penguin Dd34_IVIAMu (14.7M, 243K shares) | Your freedom number |
+| next | xeno.explained Dg-cqsMpJke (1.1M) | Perfect is still standing in the rain (which brick are you adjusting) |
+| next | pathlightvisuals DgIfb9VS3Xp (0.9M) | Studying with haters: 4 minds, same desk |
+| next | pathlightvisuals DgVTbGkHMA4 (0.9M) | They tried to hold EGO down |
+| next | richcardboard (55K) | Same vending machines, same $2,000, one brother |
+| next | xeno.explained DhBkzq2JJga (1.0M) | The whole stadium cheering, still looking for two seats |
+When the list runs low, scan @xeno.explained, @pathlightvisuals, @stickmans.explain, @finance.arc01, @richcardboard,
+@finthe.penguin with GETANYAPI_INSTAGRAM_USER_REELS and add their most viewed new reels (money, work, mindset only).
