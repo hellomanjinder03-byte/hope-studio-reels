@@ -332,7 +332,7 @@ def draw_animal(c, b, f, T, D):
             q = seg(f, 0.12 + j * 0.18, 0.28 + j * 0.18)
             if 0 < q < 1:
                 text(c, Lx["plus"], tx + 120, ty - 120 - 60 * q, 30, (1, 0.8, 0.55), 1 - q, shadow=False)
-        bubble(c, Lx["more"], 600, 930, E(seg(f, 0.55, 0.65)) * (1 - E(seg(f, 0.92, 1.0))), 26, (1, 0.8, 0.55), False, (580, ty - 120))
+        bubble(c, Lx["more"], 600, 1020, E(seg(f, 0.55, 0.65)) * (1 - E(seg(f, 0.92, 1.0))), 26, (1, 0.8, 0.55), False, (580, ty - 120))
     elif b in (4, 5, 8):
         if b == 4:
             beaver(c, tx - 20, ty, 0.72, 1, T=T, nod=0.2 * math.sin(T * 1.5))
@@ -538,7 +538,7 @@ def emblem(c, a):
 
 import fable as _fable
 _fable.PHRASE_FROM = 6
-_fable.GAP = 0.22
+_fable.GAP = 0.18
 
 if __name__ == "__main__":
     run("beaver", EN, HI, TXT, CAM, draw_animal, draw_human, emblem)
