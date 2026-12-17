@@ -3,18 +3,20 @@ import math, os, subprocess, sys
 import numpy as np
 import cairocffi as cairo
 HERE = os.path.dirname(os.path.abspath(__file__)); EXP = os.path.abspath(os.path.join(HERE, "..", ".."))
-sys.path.insert(0, EXP)
+sys.path.insert(0, EXP); sys.path.insert(0, HERE)
 import arena as A, depth3d as D3, newsreel
-from depth_eps.bubble_hi import CAP, card, hud_price
+from depth_eps.bubble_hi import card, hud_price
 
 clamp, ease, eob, seg, rr, text, font, pill = A.clamp, A.ease, A.eob, A.seg, A.rr, A.text, A.font, A.pill
 GOLD, UP, DN, WHITE, MUTED, INK = A.GOLD, A.UP, A.DN, A.WHITE, A.MUTED, A.INK
 W, H, FPS = 1080, 1920, 30
-APPEAR = [3.75, 6.71, 7.33, 8.59, 9.18, 9.78, 11.85, 12.92, 18.18, 18.63]
-FALL = {9: 22.87, 8: 23.26, 7: 23.65, 6: 24.05, 5: 24.44, 4: 24.83}
+import json as _j
+_T = _j.load(open(os.path.join(HERE, 'times.json')))
+APPEAR = _T['appear']
+FALL = {int(k): v for k, v in _T['fall'].items()}
 HOOK = ["$10 SE $100", "PHIR 0 BUYERS", "KAUN SAHI THA?"]
-CAP = list(CAP); CAP[0] = "Sab us par hans rahe the... kyunki Aman ne nahi khareeda."
-GAP = 0.45
+from captions import CAP
+from captions import GAP
 
 
 def main(film, out):
@@ -61,7 +63,7 @@ def main(film, out):
                 sign(200, 300, 1.0, "FOR SALE AT" if kk > 0.5 else "LAST PRICE PAID", "$100", "A SHARE", DN if kk > 0.5 else UP, "BUYERS IN LINE: 0" if T >= wat(5, "koi") - 0.1 else None, a)
             elif starts[4] <= T < starts[5]:
                 kz = ease(k(starts[4] + 0.2, 0.6)); sign(200 + 340 * kz, 300 + 150 * kz, 1.0 + 0.5 * kz, "LAST PRICE PAID", f"${p}", "A SHARE", UP, None, a)
-                pill(c, "PRICE = JO AAKHRI BUYER NE DIYA", 540, 680, k(wat(4, "jo") - 0.1), GOLD, INK, 38, 20)
+                pill(c, "PRICE = JO AAKHRI BUYER NE DIYA", 540, 680, k(wat(4, "jitna") - 0.1), GOLD, INK, 38, 20)
             else:
                 sign(200, 300, 1.0, "PRICE FALLING" if T >= starts[6] else "LAST PRICE PAID", f"${p}", "A SHARE", DN if T >= starts[6] else UP, None, a)
             if not (starts[4] <= T < starts[5]):
@@ -81,7 +83,7 @@ def main(film, out):
             pill(c, "KOI GHANTI NAHI BAJTI", 540, 1120, k(wat(7, "ghanti") + 0.1), DN, WHITE, 40, 20)
         if wat(7, "chaalees") - 0.2 <= T < starts[8]:
             k1 = k(wat(7, "chaalees") + 0.3)
-            text(c, "40 BADE BOOM", 540, 330, 92, GOLD, k1, "anton")
+            text(c, "40 BADI TEZIYAN", 540, 330, 88, GOLD, k1, "anton")
             text(c, "Share 2 saal mein double hue (US, 1926 to 2014)", 540, 380, 24, (0.85, 0.87, 0.9), k1)
             text(c, "Greenwood, Shleifer & You (2019)", 540, 412, 20, MUTED, k1)
             kc = k(wat(7, "crash"))
@@ -90,7 +92,7 @@ def main(film, out):
                 text(c, "~20 CRASH", 540, 528, 72, DN, kc, "anton")
         if T >= starts[8]:
             ts = wat(8, "save")
-            card(c, ["BAAKI AUR UPAR GAYE", "TOP KOI NAHI JAANTA"], 330, k(starts[8] + 0.4) * (1 - k(ts - 0.4, 0.3)), [UP, GOLD], 56)
+            card(c, ["BHEED KE PEECHE MAT KHAREEDO", "PEHLE POOCHHO: ASLI KEEMAT?"], 330, k(wat(8, "bheed") - 0.1) * (1 - k(ts - 0.4, 0.3)), [WHITE, GOLD], 52)
             card(c, ["SAVE + SHARE"], 330, k(ts - 0.1), [GOLD], 92)
         if b == 0 or (b == 1 and tl < 0.4):
             ha = 1.0 if b == 0 else 1 - ease(clamp(tl / 0.4))

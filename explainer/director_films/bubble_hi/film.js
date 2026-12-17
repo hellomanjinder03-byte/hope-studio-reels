@@ -1,63 +1,66 @@
 // Bubble v2 (XAU Explained Hindi). Presentation pass after owner feedback 17 Dec 15:06: side on staging, one hero per
 // shot, muted world, colour only for meaning, soft sounds that never sit on the voice. Voice, captions, the price
 // scoreboard and the beat labels are laid on top by overlay.py.
-const APPEAR = [3.75, 6.71, 7.33, 8.59, 9.18, 9.78, 11.85, 12.92, 18.18, 18.63];
-const FALL = { 9: 22.87, 8: 23.26, 7: 23.65, 6: 24.05, 5: 24.44, 4: 24.83 };
+const TM = {"S": [0.3, 3.55, 7.93, 10.76, 15.32, 19.51, 23.75, 29.3, 34.64], "total": 41.57, "appear": [3.63, 6.31, 6.93, 8.16, 8.72, 9.29, 11.44, 12.58, 19.59, 19.93], "bechne": 20.64, "koi": 22.56, "bubble": 27.71, "ghanti": 30.31, "chaalees": 31.39, "crash": 33.5, "save": 38.88, "jitna": 17.49, "nahi2": 8.37, "agla": 13.63, "bheed": 34.9, "asli8": 37.58, "fall": {"4": 25.6, "5": 25.28, "6": 24.96, "7": 24.64, "8": 24.32, "9": 24.0}};
+const S = TM.S, APPEAR = TM.appear, FALL = TM.fall;
 const TX = 1.4, BW = 2.4, BH = 1.0, FIELD = [34, 0, 0];
+const HOOK_END = S[1] - .05;
 
 const moves = {};
-APPEAR.forEach((t, i) => { moves['b' + i] = [{ t: 0, v: 0 }, { t: t - .05, v: 0 }, { t: t + .5, v: 1, ease: 'fall', sound: 'thud', pitch: 1.25, db: i < 3 ? -10 : -15 }]; });
+APPEAR.forEach((t, i) => { moves['b' + i] = [{ t: 0, v: 0 }, { t: t - .05, v: 0 }, { t: t + .35, v: 1, ease: 'fall', sound: 'thud', pitch: 1.25, db: i < 3 ? -10 : -15 }]; });
 Object.entries(FALL).forEach(([i, t], k) => {
-  moves['f' + i] = [{ t: 0, v: 0 }, { t, v: 0 }, k === 0 ? { t: t + 1.0, v: 1, ease: 'fall', pull: .12, wind: .3, sound: 'hit', db: -2 } : k === 5 ? { t: t + 1.0, v: 1, ease: 'fall', sound: 'thud', db: -6 } : { t: t + 1.0, v: 1, ease: 'fall', quiet: 'the collapse is carried by one hit and one thud' }];
+  const end = { t: t + .7, v: 1, ease: 'fall' };
+  if (i === '9') Object.assign(end, { pull: .12, wind: .3, sound: 'hit', db: -2 }); else if (i === '4') Object.assign(end, { sound: 'thud', db: -6 }); else end.quiet = 'the collapse is carried by one hit and one thud';
+  moves['f' + i] = [{ t: 0, v: 0 }, { t, v: 0 }, end];
 });
 
 film({
-  title: 'Bubble v2 (Hindi)', seconds: 41.92, stage: '3d', size: [1080, 1920],
+  title: 'Bubble v3 (Hindi)', seconds: TM.total, stage: '3d', size: [1080, 1920],
   look: { light: 'backlit', floor: '#0d1017', backdrop: '#1a2030', accent: '#ffc94d', haze: .07, edge: .32, key: '#fff0d8', rim: '#8fa3c8', fill: '#2a3142', fillP: .55, from: [-2, 6, 6], radius: 7 },
   lens: { blur: .2, bloom: .35, exposure: 1.1, grain: .03, vignette: .45, saturation: .9 },
 
   moves: {
     ...moves,
-    red: [{ t: 0, v: 0 }, { t: 22.6, v: 0 }, { t: 23.2, v: 1, ease: 'soft', quiet: 'rides on the first fall' }],
-    sell: [{ t: 0, v: 0 }, { t: 18.9, v: 0 }, { t: 19.8, v: 1, ease: 'io', pull: .12, sound: 'slide', db: -16 }],
-    newbuyer: [{ t: 0, v: 0 }, { t: 25.0, v: 0 }, { t: 26.4, v: 1, ease: 'out', sound: 'tap', db: -16 }],
-    bell: [{ t: 0, v: 0 }, { t: 27.9, v: 0 }, { t: 28.9, v: 1, ease: 'out', sound: 'air', db: -18 }],
-    cross: [{ t: 0, v: 0 }, { t: 29.58, v: 0 }, { t: 29.9, v: 1, ease: 'snap', sound: 'click', db: -12 }],
-    grow: [{ t: 0, v: 0 }, { t: 31.2, v: 0 }, { t: 32.6, v: 1, ease: 'out', quiet: 'grows under the voice' }],
-    crash: [{ t: 0, v: 0 }, { t: 33.36, v: 0 }, { t: 33.9, v: 1, ease: 'fall', sound: 'thud', db: -8 }],
-    rise: [{ t: 0, v: 0 }, { t: 35, v: 0 }, { t: 41.6, v: 1, ease: 'soft', quiet: 'slow growth under the voice' }],
-    tower: [{ t: 0, v: 1 }, { t: 3.2, v: 1 }, { t: 3.6, v: 0, ease: 'in', quiet: 'flashback cut, under the gap' }],
+    red: [{ t: 0, v: 0 }, { t: S[6] + .1, v: 0 }, { t: S[6] + .5, v: 1, ease: 'soft', quiet: 'rides on the first fall' }],
+    sell: [{ t: 0, v: 0 }, { t: TM.bechne - .3, v: 0 }, { t: TM.bechne + .4, v: 1, ease: 'io', pull: .12, sound: 'slide', db: -16 }],
+    newbuyer: [{ t: 0, v: 0 }, { t: FALL['4'] + .6, v: 0 }, { t: FALL['4'] + 1.5, v: 1, ease: 'out', sound: 'tap', db: -16 }],
+    bell: [{ t: 0, v: 0 }, { t: S[7] + .1, v: 0 }, { t: S[7] + .8, v: 1, ease: 'out', sound: 'air', db: -18 }],
+    cross: [{ t: 0, v: 0 }, { t: TM.ghanti, v: 0 }, { t: TM.ghanti + .3, v: 1, ease: 'snap', sound: 'click', db: -12 }],
+    grow: [{ t: 0, v: 0 }, { t: TM.chaalees, v: 0 }, { t: TM.chaalees + 1.0, v: 1, ease: 'out', quiet: 'grows under the voice' }],
+    crash: [{ t: 0, v: 0 }, { t: TM.crash, v: 0 }, { t: TM.crash + .45, v: 1, ease: 'fall', sound: 'thud', db: -8 }],
+    rise: [{ t: 0, v: 0 }, { t: S[8], v: 0 }, { t: TM.total - .2, v: 1, ease: 'soft', quiet: 'slow growth under the voice' }],
+    tower: [{ t: 0, v: 1 }, { t: HOOK_END - .35, v: 1 }, { t: HOOK_END, v: 0, ease: 'in', quiet: 'flashback cut, under the gap' }],
   },
   follows: { bellSwing: { of: 'bell', swing: .8, damp: .12, gain: .35 } },
   light: {
-    key: [{ t: 0, v: 1 }, { t: 22.5, v: 1 }, { t: 23.0, v: 1.25 }, { t: 27.8, v: 1 }],
-    color: [{ t: 0, v: '#fff0d8' }, { t: 22.5, v: '#fff0d8' }, { t: 23.1, v: '#ffb0a8' }, { t: 27.8, v: '#fff0d8' }],
-    flash: [{ t: 0, v: 0 }, { t: 22.8, v: 0 }, { t: 22.9, v: 1, ease: 'out' }, { t: 23.6, v: 0, ease: 'soft' }],
+    key: [{ t: 0, v: 1 }, { t: S[6], v: 1 }, { t: S[6] + .4, v: 1.25 }, { t: S[7], v: 1 }],
+    color: [{ t: 0, v: '#fff0d8' }, { t: S[6], v: '#fff0d8' }, { t: S[6] + .5, v: '#ffb0a8' }, { t: S[7], v: '#fff0d8' }],
+    flash: [{ t: 0, v: 0 }, { t: FALL['9'] - .05, v: 0 }, { t: FALL['9'] + .05, v: 1, ease: 'out' }, { t: FALL['9'] + .7, v: 0, ease: 'soft' }],
   },
-  focus: [{ t: 0, on: 'tower' }, { t: 3.6, on: 'base', over: .5 }, { t: 8.2, on: 'mid', over: 1.5 }, { t: 11.2, on: 'upper', over: 1.5 },
-    { t: 18.1, on: 'top', over: .6 }, { t: 20.4, on: 'queue', over: 1.0 }, { t: 22.6, on: 'tower', over: .8 }, { t: 27.8, on: 'bellM', over: .8 },
-    { t: 30.8, on: 'field', over: 1 }, { t: 34.7, on: 'aman', over: 1 }],
+  focus: [{ t: 0, on: 'tower' }, { t: S[1], on: 'base', over: .4 }, { t: S[2], on: 'mid', over: .8 }, { t: S[3], on: 'upper', over: .8 },
+    { t: S[5], on: 'top', over: .5 }, { t: TM.koi - .5, on: 'queue', over: .6 }, { t: S[6], on: 'tower', over: .5 }, { t: S[7], on: 'bellM', over: .5 },
+    { t: TM.chaalees, on: 'field', over: .6 }, { t: S[8], on: 'aman', over: .6 }],
   camera: [
     { t: 0, pos: [0, 5.0, 13.0], look: [0, 5.0, 0], fov: 50 },
-    { t: 3.3, pos: [0, 5.0, 12.2], look: [0, 5.0, 0], fov: 50 },
-    { t: 4.0, pos: [.35, 2.2, 9.0], look: [.35, 2.0, 0], fov: 50 },
-    { t: 8.0, pos: [.35, 2.6, 9.0], look: [.35, 2.4, 0], fov: 50 },
-    { t: 11.0, pos: [.35, 4.6, 9.4], look: [.35, 4.4, 0], fov: 50 },
-    { t: 14.6, pos: [.35, 6.6, 9.6], look: [.35, 6.4, 0], fov: 50 },
-    { t: 18.0, pos: [.35, 8.2, 9.0], look: [.35, 8.0, 0], fov: 50 },
-    { t: 19.0, pos: [.35, 9.6, 8.6], look: [.35, 9.4, 0], fov: 50 },
-    { t: 20.2, pos: [.35, 9.6, 8.6], look: [.35, 9.4, 0], fov: 50 },
-    { t: 21.8, pos: [-.8, 2.4, 10.0], look: [-.8, 2.2, 0], fov: 50 },
-    { t: 23.0, pos: [-.2, 5.0, 15.5], look: [-.2, 5.0, 0], fov: 50 },
-    { t: 27.4, pos: [-.2, 4.6, 14.0], look: [-.2, 4.6, 0], fov: 50 },
-    { t: 28.6, pos: [TX, 11.3, 7.0], look: [TX, 11.3, 0], fov: 50 },
-    { t: 30.6, pos: [TX, 11.3, 6.6], look: [TX, 11.3, 0], fov: 50 },
-    { t: 31.6, pos: [FIELD[0], 3.2, 12], look: [FIELD[0], 3.2, 0], fov: 50 },
-    { t: 34.4, pos: [FIELD[0], 3.2, 11.4], look: [FIELD[0], 3.2, 0], fov: 50 },
-    { t: 35.4, pos: [-1.2, 2.6, 9.5], look: [-1.0, 2.4, 0], fov: 50 },
-    { t: 41.92, pos: [-1.6, 1.9, 7.2], look: [-1.6, 1.8, 0], fov: 50, ease: 'soft' },
+    { t: HOOK_END - .1, pos: [0, 5.0, 12.0], look: [0, 5.0, 0], fov: 50 },
+    { t: S[1] + .45, pos: [.35, 2.2, 9.0], look: [.35, 2.0, 0], fov: 50 },
+    { t: S[2], pos: [.35, 2.8, 9.0], look: [.35, 2.6, 0], fov: 50 },
+    { t: S[3], pos: [.35, 4.8, 9.4], look: [.35, 4.6, 0], fov: 50 },
+    { t: S[4], pos: [.35, 7.0, 9.6], look: [.35, 6.8, 0], fov: 50 },
+    { t: S[5] - .2, pos: [.35, 8.0, 9.0], look: [.35, 7.8, 0], fov: 50 },
+    { t: S[5] + .5, pos: [.35, 9.6, 8.6], look: [.35, 9.4, 0], fov: 50 },
+    { t: TM.koi - .7, pos: [.35, 9.6, 8.6], look: [.35, 9.4, 0], fov: 50 },
+    { t: TM.koi + .1, pos: [-.8, 2.4, 10.0], look: [-.8, 2.2, 0], fov: 50 },
+    { t: S[6] + .35, pos: [-.2, 5.0, 15.0], look: [-.2, 5.0, 0], fov: 50 },
+    { t: S[7] - .1, pos: [-.2, 4.6, 13.6], look: [-.2, 4.6, 0], fov: 50 },
+    { t: S[7] + .6, pos: [TX, 11.3, 7.0], look: [TX, 11.3, 0], fov: 50 },
+    { t: TM.chaalees - .45, pos: [TX, 11.3, 6.7], look: [TX, 11.3, 0], fov: 50 },
+    { t: TM.chaalees + .15, pos: [FIELD[0], 3.2, 12], look: [FIELD[0], 3.2, 0], fov: 50 },
+    { t: S[8] - .2, pos: [FIELD[0], 3.2, 11.4], look: [FIELD[0], 3.2, 0], fov: 50 },
+    { t: S[8] + .45, pos: [-1.2, 2.6, 9.5], look: [-1.0, 2.4, 0], fov: 50 },
+    { t: TM.total, pos: [-1.6, 1.9, 7.2], look: [-1.6, 1.8, 0], fov: 50, ease: 'soft' },
   ],
-  sound: { bed: { s: 'night', db: -14 }, hush: [[22.2, 22.85]], cues: [{ t: 22.9, s: 'rumble', db: -6, for: 'thunder as the top gives way' }, { t: 38.5, s: 'pop', db: -14, for: 'save and share box' }] },
+  sound: { bed: { s: 'night', db: -14 }, hush: [[FALL['9'] - .6, FALL['9'] + .05]], cues: [{ t: FALL['9'] + .05, s: 'rumble', db: -6, for: 'thunder as the top gives way' }, { t: TM.save, s: 'pop', db: -14, for: 'save and share box' }] },
 
   setup(D) {
     const T = D.THREE;
@@ -176,7 +179,7 @@ film({
 
   draw(t, m, D) {
     const cl = (x) => Math.max(0, Math.min(1, x)), C = (h) => new D.THREE.Color(h);
-    const hook = t < 3.6;
+    const hook = t < HOOK_END;
     for (let i = 0; i < 10; i++) {
       const B = D.blocks[i], L = D.ledges[i];
       const k = hook ? m.tower : m['b' + i];
@@ -190,24 +193,24 @@ film({
       L.g.visible = vis && !gone && k > .3; L.g.position.y = i * BH + 5 * (1 - k);
       let pose = 'stand';
       if (hook) pose = i % 3 ? 'laugh' : 'point';
-      else if (t < APPEAR[i] + .8) pose = 'climb';
-      else if (i === 9 && t > 18.9 && t < 22.6) pose = 'sell';
-      else if (t > 22.6 && t < 27.8) pose = 'panic';
-      else if (t < APPEAR[i] + 1.6) pose = 'cheer';
+      else if (t < APPEAR[i] + .6) pose = 'climb';
+      else if (i === 9 && t > TM.bechne - .3 && t < S[6]) pose = 'sell';
+      else if (t > S[6] && t < S[7]) pose = 'panic';
+      else if (t < APPEAR[i] + 1.3) pose = 'cheer';
       D.pose(L.p, pose, t, i * .37);
-      L.p.g.rotation.y = hook ? -.9 : (i === 9 && t > 18.9 ? -.2 - 1.2 * m.sell : .15);
+      L.p.g.rotation.y = hook ? -.9 : (i === 9 && t > TM.bechne - .3 ? -.2 - 1.2 * m.sell : .15);
       L.p.shirt.color.copy(C('#38d39a')).lerp(C('#d86070'), m.red);
       // one PAID label at a time: the newest buyer only
-      const next = APPEAR[i + 1] ?? 99, ta = !hook && t > APPEAR[i] + .35 && t < Math.min(next, APPEAR[i] + 2.6) && t < 14.7 ? cl((t - APPEAR[i] - .35) / .25) * cl((Math.min(next, APPEAR[i] + 2.6) - t) / .25) : 0;
+      const next = APPEAR[i + 1] ?? 99, ta = !hook && t > APPEAR[i] + .35 && t < Math.min(next, APPEAR[i] + 2.6) && t < S[4] ? cl((t - APPEAR[i] - .35) / .25) * cl((Math.min(next, APPEAR[i] + 2.6) - t) / .25) : 0;
       D.tags[i].visible = ta > 0; D.tags[i].material.opacity = ta; D.tags[i].position.set(TX - BW / 2 - 1.15, i * BH + 1.05, .6);
     }
     D.pose(D.aman, hook || t > 34.7 ? 'stand' : 'stand', t, 0); D.aman.g.rotation.y = hook ? .55 : .2;
-    D.queue.visible = t > 19.5 && t < 22.7;
+    D.queue.visible = t > TM.koi - 1.2 && t < S[6] + .1;
     D.newb.g.visible = m.newbuyer > 0; D.newb.g.position.set(-2.6 + 2.1 * m.newbuyer, 0, 1.6); D.newb.g.rotation.y = 1.4 * (1 - m.newbuyer); D.pose(D.newb, m.newbuyer < .98 ? 'walk' : 'stand', t, .2);
     D.bellG.visible = m.bell > .01; D.bellG.position.y = 12.4 + 1.5 * (1 - m.bell); D.bellG.rotation.z = m.bellSwing * .35;
     D.xBars.forEach((b, s) => { const q = cl(m.cross * 2 - s); b.visible = q > 0; b.scale.x = Math.max(.01, q); });
     D.field.forEach((F, i) => { const g = cl(m.grow * 1.5 - (i / 40) * .5); let h = F.h * g * g * (3 - 2 * g);
-      if (F.red) { const q = cl((t - 33.36 - (i % 6) * .04) / .45); h *= 1 - .7 * q; F.mat.color.copy(C('#2fc489')).lerp(C('#e0414f'), cl(q * 3)); F.mat.emissive.copy(C('#16a06b')).lerp(C('#8a1424'), cl(q * 3)); }
+      if (F.red) { const q = cl((t - TM.crash - (i % 6) * .04) / .4); h *= 1 - .7 * q; F.mat.color.copy(C('#2fc489')).lerp(C('#e0414f'), cl(q * 3)); F.mat.emissive.copy(C('#16a06b')).lerp(C('#8a1424'), cl(q * 3)); }
       else h *= 1 + .25 * m.rise;
       F.m.visible = h > .02; F.m.scale.y = Math.max(.02, h); F.m.position.y = F.base + Math.max(.02, h) / 2; });
     const P = D.rainPos; for (let i = 0; i < P.length / 6; i++) {
