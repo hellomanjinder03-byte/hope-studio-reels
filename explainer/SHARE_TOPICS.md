@@ -1,0 +1,46 @@
+# PROVEN SHARE TOPICS: the only way gold topics are chosen now (owner rule, 17 Dec 2026 13:08)
+
+Owner: "remake the topics which got more shares ... keep the structure of the script same ... keep the visuals slightly
+similar, not much ... characters can be different". Topics I invented got 110 to 350 views; proven topics broke 1,000.
+
+## How to pick (every gold studio run, before making anything)
+1. Scan these pages with GETANYAPI_INSTAGRAM_USER_REELS (handle, max_cost_usd "0.05", unique idempotency_key; follow
+   nextCursor once): tradewith_gopal, ikkatrader_official, the_money_monk01, dollarswithprasad, the_wolf.trader,
+   tradinggaintg, wot.daily, tradingkitab, talktocharts_official, hyperpropcom (add good new gold pages when found).
+2. Score each reel: ratio = reshares / likes. KEEP reels with ratio >= 0.25 and reshares >= 50, best first
+   (ratio near or above 1 is gold). Pages that hide shares (reshares 0 on everything) only count if views >= 5x their median.
+3. Skip topics already in gold_queue.json, gold_held.json or posted in the last 14 days; skip pure memes, prop firm ads,
+   and personal stories of real people unless told as reported facts.
+4. For a pick, get the transcript and video with GETANYAPI_INSTAGRAM_REEL_TRANSCRIPT (host_video true, about $0.01 to $0.10)
+   and make a frame sheet (12 frames) to study the structure and the look BEFORE writing.
+
+## How to remake
+* SAME script structure: same beats in the same order (hook, the promise, numbered points, the warning, the action),
+  same promise in the hook. Our own words, our own sentences, never their wording.
+* Visuals SLIGHTLY similar: same kind of layout and movement (editorial paper with numbered badges, a calendar, bars,
+  a road journey, neon day cards...), drawn by us. Different character: Aman (and Bull and Bear in the arena).
+* Our rules still apply: 45 s or less (lessons 35 to 40), calm voice, every term explained in sync, SAVE + SHARE at the
+  end (ask for the SHARE, it is the metric we chase), Hindi voice native (Bunty lessons, Viraj stories), no dashes,
+  education disclaimer, QA gate.
+* Engines: paper.py (editorial paper look), arena.py (dark Bull vs Bear arena), street.py (road journey), goldreel.py.
+* Record the source in the queue entry: "source": "remake of @page CODE (shares/likes)".
+
+## Candidates found 17 Dec 2026 (shares / likes)
+| done? | page | code | topic | shares / likes | views |
+|---|---|---|---|---|---|
+| DONE gold_holiday | tradewith_gopal | DgeZb6Cxf_D | gold almost stops for 2 weeks (holiday volume) | 4,674 / 5,962 | 157K |
+| next | tradewith_gopal | Dg1sQs7zILq | how gold drops $100 in a minute: 8 US news cheat sheet (road journey, gold bar walks past 8 milestones) | 2,817 / 6,824 | 197K |
+| next | ikkatrader_official | DgU6NC8TD6I | gold behaves differently each weekday (Mon range, Tue breakout, Wed trend, Thu reversal, Fri fakeouts) | 126 / 297 | 6.9K |
+| | tradewith_gopal | DgrymlKuGqW | Fed news: gold up or down? (event reel, use before the next FOMC) | 16,309 / 24,154 | 1.17M |
+| | ikkatrader_official | DgkE8dnzdbc | 3 simple entry steps: liquidity sweep, ... | 800 / 1,822 | 55K |
+| | ikkatrader_official | DgJfUPxTElG | candlestick patterns | 2,297 / 5,916 | 131K |
+| | dollarswithprasad | Dgug4qPPd7u | gold could move $60 to $70 tonight (Fed night) | 2,295 / 5,941 | 287K |
+| | ikkatrader_official | DgRo7SHT33W | 6 golden rules of trading | 11,051 / 28,967 | 350K |
+| | the_wolf.trader | DfjVy8puU_l | trading roadmap | 13,666 / 37,003 | 487K |
+| | the_money_monk01 | Dgef5drN8s7 | learn trading in 60 days series | 29,546 / 82,895 | 1.86M |
+| | tradewith_gopal | Dgbk9MHo0Dy | Warren Buffett's 5 golden rules | 19,804 / 73,205 | 1.1M |
+
+## The old invented queue
+stop_sweep, buy_or_sell_01, roadmap, explain_spread, explain_twoloss, explain_3numbers, explain_winrate, explain_gap,
+explain_atrstop: invented topics. Replace them one by one with remakes from this list (move them to gold_held.json as
+each remake is queued). Never leave a slot empty: if no remake is ready, the old reel posts.
