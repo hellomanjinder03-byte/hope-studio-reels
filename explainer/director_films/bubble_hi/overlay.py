@@ -84,7 +84,10 @@ def main(film, out):
             text(c, "40 BADE BOOM", 540, 330, 92, GOLD, k1, "anton")
             text(c, "Share 2 saal mein double hue (US, 1926 to 2014)", 540, 380, 24, (0.85, 0.87, 0.9), k1)
             text(c, "Greenwood, Shleifer & You (2019)", 540, 412, 20, MUTED, k1)
-            text(c, "~20 CRASH", 540, 1150, 84, DN, k(wat(7, "crash")), "anton")
+            kc = k(wat(7, "crash"))
+            if kc > 0:
+                rr(c, 340, 455, 400, 96, 18); c.set_source_rgba(0.03, 0.03, 0.06, 0.9 * kc); c.fill()
+                text(c, "~20 CRASH", 540, 528, 72, DN, kc, "anton")
         if T >= starts[8]:
             ts = wat(8, "save")
             card(c, ["BAAKI AUR UPAR GAYE", "TOP KOI NAHI JAANTA"], 330, k(starts[8] + 0.4) * (1 - k(ts - 0.4, 0.3)), [UP, GOLD], 56)
