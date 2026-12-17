@@ -15,8 +15,8 @@ def flow(t):
     """1 while the worker pedals, 0 while he is spent"""
     if t < 6.0: return 1.0
     if t < 7.0: return 1 - ease(seg(t, 6.0, 7.0))
-    if t < 11.0: return 0.0
-    return ease(seg(t, 11.0, 12.0))
+    if t < 12.2: return 0.0
+    return ease(seg(t, 12.2, 13.0))
 
 
 def omega(t):
@@ -111,7 +111,7 @@ def _draw(c, t):
     # armchair
     c.set_source_rgb(0.24, 0.24, 0.27); A_ = __import__("arena"); A_.rr(c, 560, 470, 120, 150, 16); c.fill(); A_.rr(c, 440, 570, 220, 50, 14); c.fill()
     happy = f > 0.5
-    q = t > 7.6 and t < 11.4
+    q = t > 7.6 and t < 9.2
     bob = math.sin(t * 6) * 4 * f
     P = {"lean": -0.35 + 0.05 * math.sin(t * 3), "legL": (1.4, -1.3), "legR": (1.6, -1.4)}
     if happy:
@@ -122,6 +122,7 @@ def _draw(c, t):
         k = seg(t, 9.2, 10.0); P.update(armL=(-0.6, 0.6), armR=(lerp(0.5, 2.2, eout(k)), lerp(1.4, 0.1, k)), head=0.3)
     else:
         P.update(armL=(-0.6, 0.6), armR=(0.6, 1.2), head=0.1)
+    P["belly"] = 25
     hx, hy = person(c, 560, 590 + bob, 1.15, P, WHITE, (0.86, 0.12, 0.16), 1)
     if q:
         text(c, "?", hx + 10, hy - 40, 54, WHITE, eob(seg(t, 7.8, 8.2)) * (1 - seg(t, 9.0, 9.3)), "anton")
@@ -131,19 +132,32 @@ def _draw(c, t):
         if y < 640: coin(c, x, y, 9, 1, i + t * 9)
     if f > 0.2:
         glow(c, 640, 380, 80, GOLD, 0.35 * f)
-    # ---- the one coin flicked down (9.9 s to 10.8 s)
-    if 9.9 <= t <= 10.9:
-        k = seg(t, 9.9, 10.9)
-        x = lerp(600, 520, k); y = lerp(560, 1225, k * k) - 160 * math.sin(math.pi * k) * (1 - k)
-        glow(c, x, y, 40, GOLD, 0.6); coin(c, x, y, 13, 1, t * 14)
+    # ---- the CEO tosses a handful down to the manager (9.9 s to 10.7 s)
+    for j in range(6):
+        k = seg(t, 9.9 + j * 0.05, 10.7 + j * 0.05)
+        if 0 < k < 1:
+            x = lerp(610, 600 + (j - 2.5) * 14, k); y = lerp(560, 930, k * k) - 120 * math.sin(math.pi * k) * (1 - k)
+            glow(c, x, y, 26, GOLD, 0.5); coin(c, x, y, 11, 1, t * 12 + j)
+    # ---- the manager keeps them all and flicks ONE coin down to you (11.1 s to 11.8 s)
+    if 11.1 <= t <= 11.8:
+        k = seg(t, 11.1, 11.8)
+        x = lerp(640, 530, k); y = lerp(900, 1225, k * k) - 120 * math.sin(math.pi * k) * (1 - k)
+        glow(c, x, y, 55, GOLD, 0.8); coin(c, x, y, 15, 1, t * 14)
     # ---- MANAGER floor
     label(c, "MANAGER", 380, 800, 26)
     c.set_source_rgb(0.14, 0.14, 0.16); c.rectangle(300, 1010, 520, 12); c.fill()
     pile(c, 520, 1010, 150, 38, 5)
     A_.rr(c, 600, 880, 80, 110, 12); c.set_source_rgb(0.22, 0.22, 0.25); c.fill(); A_.rr(c, 500, 950, 160, 40, 12); c.fill()
     look = 0.0
-    if 9.9 <= t <= 10.9: look = 0.5 * math.sin(math.pi * seg(t, 9.9, 10.9))
-    P2 = {"lean": -0.15, "legL": (1.4, -1.4), "legR": (1.5, -1.5), "armL": (-0.4, 1.2), "armR": (0.9 if f > 0.5 else 0.3, 1.0 if f > 0.5 else 0.8), "head": look}
+    if 9.9 <= t <= 10.8: look = -0.5 * math.sin(math.pi * seg(t, 9.9, 10.8))
+    P2 = {"lean": -0.15, "legL": (1.4, -1.4), "legR": (1.5, -1.5), "armL": (-0.4, 1.2), "armR": (0.9 if f > 0.5 else 0.3, 1.0 if f > 0.5 else 0.8), "head": look, "belly": 16}
+    if 10.3 <= t < 11.0:
+        P2.update(armL=(-1.9, 0.6), armR=(1.9, -0.6))          # catches the handful
+    elif 11.0 <= t < 11.25:
+        P2.update(armR=(lerp(1.9, 0.3, seg(t, 11.0, 11.25)), 0.2))   # flicks one coin down
+    if 10.7 <= t < 12.6:
+        glow(c, 560, 945, 70, GOLD, 0.45)                     # keeps the rest in his lap
+        for j in range(5): coin(c, 548 + j * 7, 948 - j * 4, 10, 1, j)
     person(c, 600, 955, 0.95, P2, WHITE, (0.3, 0.45, 0.9), 1)
     for k in rain_mgr:
         y = 940 + 500 * k * k + 30 * k
@@ -164,8 +178,8 @@ def _draw(c, t):
     c.set_source_rgb(0.5, 0.52, 0.58); c.set_line_width(8)
     c.move_to(*seat); c.line_to(cx, cy); c.line_to(gx - 70, gy); c.stroke(); c.move_to(cx, cy); c.line_to(cx - 30, 1430); c.move_to(cx, cy); c.line_to(cx + 40, 1430); c.stroke()
     c.set_line_width(5); c.move_to(cx, cy); c.line_to(gx, gy); c.stroke()
-    spent = 7.0 <= t < 10.9
-    slump = ease(seg(t, 6.8, 7.6)) * (1 - ease(seg(t, 10.8, 11.3)))
+    spent = 7.0 <= t < 11.8
+    slump = ease(seg(t, 6.8, 7.6)) * (1 - ease(seg(t, 11.8, 12.3)))
     hip = (seat[0], seat[1] - 8)
     # legs to the pedals (two bone IK)
     for side, off in ((0, 0.0), (1, math.pi)):
@@ -192,8 +206,8 @@ def _draw(c, t):
         for k in range(3):
             ph = (t * 0.8 + k / 3) % 1
             text(c, "z", hx2 - 40 - ph * 30, hy2 - 30 - ph * 90, 26 + 10 * ph, GREY, (1 - ph) * slump, "bold")
-    if 10.8 <= t <= 11.6:
-        k = seg(t, 10.8, 11.6); glow(c, hx2, hy2, 90, GOLD, 0.6 * (1 - k))
+    if 11.8 <= t <= 12.6:
+        k = seg(t, 11.8, 12.6); glow(c, hx2, hy2, 90, GOLD, 0.6 * (1 - k))
         for j in range(8):
             a = j * math.pi / 4; r = 40 + 60 * k
             c.set_source_rgba(1, 0.85, 0.35, 1 - k); c.arc(hx2 + math.cos(a) * r, hy2 + math.sin(a) * r, 4, 0, 2 * math.pi); c.fill()
@@ -201,4 +215,4 @@ def _draw(c, t):
 
 EP = {"seconds": T, "draw": draw, "music": "m05_ambient_piano.mp3", "music_vol": 0.45, "mark": "",
       "sfx": [(0.0, "pedal", 0.35), (3.0, "pedal", 0.35), (0.2, "coins_pour", 0.35), (3.1, "coins_pour", 0.3), (7.0, "sigh", 0.6),
-              (9.9, "coin", 0.8), (10.85, "coin", 0.9), (11.3, "pedal", 0.35), (12.0, "coins_pour", 0.35)]}
+              (9.9, "coins_pour", 0.25), (10.7, "coin", 0.6), (11.1, "coin", 0.5), (11.8, "coin", 0.9), (12.2, "pedal", 0.35), (13.0, "coins_pour", 0.35)]}

@@ -48,6 +48,17 @@ def person(c, x, y, s=1.0, P=None, col=WHITE, tie=None, face=1, a=1.0, glow=None
         for leg in ("legL", "legR"):
             h, k = P.get(leg, (0.1 if leg == "legL" else -0.1, 0.0)); limb(c, 0, 0, h, 42, k, 42, w); c.stroke()
         c.move_to(0, 0); c.line_to(*sh); c.stroke()
+    bel = P.get("belly", 0)
+    if bel:
+        mx, my = sh[0] * 0.42 + math.cos(lean) * bel * 0.45, sh[1] * 0.42 + math.sin(lean) * bel * 0.45
+        c.save(); c.translate(mx, my); c.rotate(lean); c.scale(1.0, 1.3)
+        c.arc(0, 0, bel + 3, 0, 2 * math.pi); c.set_source_rgba(0.05, 0.05, 0.07, a); c.fill()
+        c.arc(0, 0, bel, 0, 2 * math.pi); c.set_source_rgba(*col, a); c.fill()
+        c.restore()
+    for pass_ in (0, 1):
+        c.set_source_rgba(*((0.05, 0.05, 0.07) if pass_ == 0 else col), a)
+        w = 15 if pass_ == 0 else 10
+        c.set_line_width(w)
         for arm in ("armL", "armR"):
             sA, eA = P.get(arm, (0.25 if arm == "armR" else -0.25, 0.3)); limb(c, sh[0], sh[1], sA + lean, 32, eA, 30, w); c.stroke()
     hx, hy = sh[0] + math.sin(lean + P.get("head", 0)) * 26, sh[1] - math.cos(lean + P.get("head", 0)) * 26
