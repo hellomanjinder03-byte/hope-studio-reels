@@ -115,7 +115,7 @@ class Ctx:
     pass
 
 
-AX, AY, AS = 930, 1400, 0.42   # Aman bottom right (inside the frame, left of the IG buttons column bottom)
+AX, AY, AS = 930, 1545, 0.42   # Aman bottom right (inside the frame, left of the IG buttons column bottom)
 
 
 def render(ep_id, lang, out, still=None):
@@ -175,10 +175,15 @@ def render(ep_id, lang, out, still=None):
         x.top = yy + 60   # content starts below the headline
         # gentle camera drift on the content area
         c.save()
-        z = 1.0 + 0.025 * ease(f)
-        c.translate(540, 1000); c.scale(z, z); c.translate(-540 + 4 * math.sin(T * 0.5), -1000)
+        z = 1.13 + 0.025 * ease(f)
+        c.translate(540, 600); c.scale(z, z); c.translate(-540 + 6 * math.sin(T * 0.7), -600 + 7 * math.sin(T * 1.1))
         beats[b](x)
         c.restore()
+        # running red timeline (like an editorial video scrubber)
+        prog = T / max(1e-6, total)
+        c.move_to(0, 1480); c.line_to(W * prog, 1480); c.set_source_rgb(*RED); c.set_line_width(4); c.stroke()
+        c.arc(W * prog, 1480, 9, 0, 2 * math.pi); c.fill()
+        c.move_to(LM - 20 + (T * 60) % 40, 300); c.new_path()
         # Aman reacting
         ST.aman(c, AX, AY, AS, pose=x.aman[0], expr=x.aman[1], t=T)
         rr(c, AX - 24, AY - 330 * AS + 30 * AS, 48, 36 * AS * 2, 4); c.set_source_rgba(0.96, 0.95, 0.92, 1); c.fill()

@@ -14,7 +14,7 @@ def b0(x):
         rr(c, 150, y0, 330, 80, 14); c.set_source_rgba(*RED, k); c.fill()
         c.rectangle(150, y0 + 60, 330, 20); c.fill()
         text(c, L["lab"]["dec"], 315, y0 + 56, 34, (1, 1, 1), k, "bold", "c")
-        n = 15 - int(5 * ease(seg(f, 0.15, 0.7)))
+        n = 14
         text(c, str(n), 315, y0 + 250, 150, INK, k, "bold", "c")
         mono(c, L["lab"]["left"], 315, y0 + 320, 26, INK, k, "c")
     # trading meter draining
@@ -193,8 +193,8 @@ def b5(x):
     # LOW VOLUME =/= LOW RISK
     chip(c, L["lab"]["lowvol"], X0 + 210, Y0 + 70, k, bg=(1, 1, 1), size=26)
     chip(c, L["lab"]["lowrisk"], X0 + 650, Y0 + 70, k, bg=(1, 1, 1), size=26)
-    text(c, "=", X0 + 430, Y0 + 88, 56, (1, 1, 1), k, "bold", "c")
-    c.move_to(X0 + 405, Y0 + 100); c.line_to(X0 + 455, Y0 + 40); c.set_source_rgba(*RED, k); c.set_line_width(7); c.stroke()
+    text(c, "=", X0 + 430, Y0 + 90, 56, (1, 1, 1), k, "bold", "c")
+    c.move_to(X0 + 410, Y0 + 98); c.line_to(X0 + 450, Y0 + 48); c.set_source_rgba(*RED, k); c.set_line_width(7); c.stroke()
     # spread: buy and sell price lines move apart
     ts = ws("spreads", 0.3)
     gapk = ease(seg(f, ts, ts + 0.14))
