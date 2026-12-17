@@ -318,6 +318,7 @@ def card(c, l1, l2, y, a):
 
 
 PHRASE_FROM = 99
+GAP = 0.28
 
 
 def word_times(line, dur):
@@ -542,7 +543,7 @@ def render(story, lang, out, still=None):
     lines = EN if lang == "en" else CAP["hi"]
     L = TXT[lang]
     LID[0] = L["lid"]
-    gap = 0.28
+    gap = GAP
     starts, tt = [], 0.2
     for d in ds:
         starts.append(tt); tt += d + gap

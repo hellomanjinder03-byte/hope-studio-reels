@@ -14,29 +14,29 @@ WATER = (0.05, 0.10, 0.14)
 RED = (0.95, 0.40, 0.40)
 BLUE = (0.55, 0.80, 1.0)
 
-EN = ["The river dried up. The beaver kept building.", "Watch closely.", "All summer, he built this dam. Log after log.",
-      "Then the water stopped.", "His friend said, there's water over the hill.",
-      "He said... I've put too much into this one.", "Psychologists call it the sunk cost fallacy: staying because of what you spent.",
-      "Time, money, effort... already spent. It is gone, whether you stay or leave.", "Think this is about a beaver?",
+EN = ["The water was dropping. The beaver kept building.", "Watch closely.", "All summer, he built this dam. Log after log.",
+      "Then the water dropped, lower every day. And every day, he added more logs.", "His friend said, there's water over the hill.",
+      "He said... if I stop now, all these logs were for nothing.", "Psychologists call it the sunk cost fallacy: staying because of what you spent.",
+      "Already spent. It's gone, whether you stay or leave.", "Think this is about a beaver?",
       "The job you hate... just because you've given it five years.", "You tell yourself: I've come too far.",
       "Same dry river. Still stacking logs.",
-      "Ask: starting today, would I choose this? If not, go where the water is. Save this, send it to a friend."]
-HI = ["Nadi sookh gayi. Phir bhi beaver baandh banata raha.", "Dhyaan se dekho.",
-      "Poori garmi usne ye baandh banaya. Ek ek lakdi jodkar.", "Phir paani aana band ho gaya.",
-      "Dost ne kaha, pahaadi ke us paar paani hai.", "Usne kaha... maine isme bahut laga diya.",
+      "Ask: starting today, would I choose this? If not, move on. Save this, send it to a friend."]
+HI = ["Paani kam ho raha tha. Phir bhi beaver banata raha.", "Dhyaan se dekho.",
+      "Poori garmi usne ye baandh banaya. Ek ek lakdi jodkar.", "Phir paani roz neeche gaya. Aur wo roz aur lakdiyan jodta gaya.",
+      "Dost ne kaha, pahaadi ke us paar paani hai.", "Usne kaha... ab ruka, to ye saari lakdiyan bekaar.",
       "Psychology mein ise sunk cost fallacy kehte hain: jo laga diya, uske liye ruke rehna.",
-      "Waqt, paisa, mehnat... lag chuka. Ruko ya jao, wapas nahi aayega.",
+      "Jo laga chuke... ruko ya jao, wo wapas nahi aayega.",
       "Lagta hai ye beaver ki baat hai?", "Wo naukri jo pasand nahi... bas isliye kyunki paanch saal de diye.",
       "Khud se kehte ho: ab bahut aage aa gaya.", "Wahi sookhi nadi. Ab bhi lakdiyan jod rahe hain.",
-      "Poocho: aaj shuru karta, to yahi chunta? Nahi, to paani ki taraf chalo. Save karo, dost ko bhejo."]
+      "Poocho: aaj shuru karta, to yahi chunta? Nahi, to aage badho. Save karo, dost ko bhejo."]
 TXT = {
-    "en": dict(hook1="THE RIVER WAS GONE.", hook2="HE KEPT BUILDING.", lid="en", save="SAVE THIS", send="SEND IT TO A FRIEND",
+    "en": dict(hook1="THE WATER WAS DROPPING.", hook2="HE KEPT BUILDING.", lid="en", save="SAVE THIS", send="SEND IT TO A FRIEND",
                pre="PSYCHOLOGISTS CALL IT", t1="SUNK COST", t2="FALLACY", day="DAY", over="WATER OVER THE HILL",
-               much="I PUT TOO MUCH IN", time="TIME", money="MONEY", effort="EFFORT", works="GONE EITHER WAY", ask1="STARTING TODAY,", ask2="WOULD I CHOOSE THIS?",
+               much="IF I STOP, IT WAS ALL FOR NOTHING", more="JUST A FEW MORE LOGS", wlab="WATER", plus="+1 LOG", time="TIME", money="MONEY", effort="EFFORT", works="GONE EITHER WAY", ask1="STARTING TODAY,", ask2="WOULD I CHOOSE THIS?",
                job="JOB", year="YEAR", years="5 YEARS", far="TOO FAR TO QUIT", water="WATER"),
-    "hi": dict(hook1="NADI SOOKH GAYI.", hook2="WO BANATA RAHA.", lid="hi", save="SAVE KARO", send="DOST KO BHEJO",
+    "hi": dict(hook1="PAANI KAM HO RAHA THA.", hook2="WO BANATA RAHA.", lid="hi", save="SAVE KARO", send="DOST KO BHEJO",
                pre="PSYCHOLOGY MEIN ISE KEHTE HAIN", t1="SUNK COST", t2="FALLACY", day="DIN", over="US PAAR PAANI HAI",
-               much="BAHUT LAGA DIYA", time="WAQT", money="PAISA", effort="MEHNAT", works="WAPAS NAHI AAYEGA", ask1="AAJ SHURU KARTA,", ask2="TO KYA YAHI CHUNTA?",
+               much="AB RUKA, TO SAB BEKAAR", more="BAS THODI AUR LAKDI", wlab="PAANI", plus="+1 LAKDI", time="WAQT", money="PAISA", effort="MEHNAT", works="WAPAS NAHI AAYEGA", ask1="AAJ SHURU KARTA,", ask2="TO KYA YAHI CHUNTA?",
                job="NAUKRI", year="SAAL", years="5 SAAL", far="AB CHHOD NAHI SAKTA", water="PAANI"),
 }
 CAM = {0: ("pier", 2.0, 540, 1170, 1.6, 520, 1190), 1: ("pier", 1.6, 520, 1190), 2: ("pier", 1.35, 450, 1190),
@@ -277,7 +277,7 @@ def draw_animal(c, b, f, T, D):
         wl, cracks = FULL, 0.0
         n = int(C.lerp(6, full, seg(f, 0.05, 0.92)))
     elif b == 3:
-        wl = C.lerp(FULL, LOW, E(seg(f, 0.05, 0.5))); cracks = E(seg(f, 0.45, 0.9))
+        wl = C.lerp(FULL, LOW, E(seg(f, 0.05, 0.85))); cracks = E(seg(f, 0.6, 0.95))
     if b == 4:
         hill = E(seg(f, 0.3, 0.55))
     if b in (5,):
@@ -316,10 +316,23 @@ def draw_animal(c, b, f, T, D):
         c.set_source(g); c.arc(sx, sy, 90, 0, 2 * math.pi); c.fill()
         c.arc(sx, sy, 26, 0, 2 * math.pi); c.set_source_rgba(1, 0.82, 0.5, 0.9); c.fill_preserve(); outline(c, 2, 0.8)
     elif b == 3:
-        look = E(seg(f, 0.15, 0.4))
-        beaver(c, tx - 20, ty, 0.72, 1, T=T, eyes=E(seg(f, 0.5, 0.7)), nod=0.5 * look)
-        if True:
-            text(c, "!", 625, ty - 125, 50, (1, 0.8, 0.45), E(seg(f, 0.55, 0.65)) * (1 - seg(f, 0.9, 1.0)))
+        # he keeps setting logs on the dam while the water falls along a depth pole
+        placing(c, T, f * 1.6, tx + 20, ty)
+        px = 330
+        c.move_to(px, FULL - 70); c.line_to(px, FLOOR + 4); outline(c, 6, 1.0)
+        for j in range(7):
+            yy = FULL - 40 + j * (FLOOR - FULL + 30) / 6
+            c.move_to(px - 14, yy); c.line_to(px + 14, yy); outline(c, 3, 0.9)
+        c.move_to(px - 34, wl); c.line_to(px + 34, wl); c.set_source_rgba(*BLUE, 1); c.set_line_width(6); c.stroke()
+        text(c, Lx["wlab"], px, FULL - 90, 30, BLUE, 1.0, shadow=False)
+        tri_y = wl - 30
+        c.move_to(px + 50, tri_y - 12); c.line_to(px + 74, tri_y - 12); c.line_to(px + 62, tri_y + 8); c.close_path()
+        c.set_source_rgba(*RED, 0.6 + 0.4 * math.sin(T * 6)); c.fill()
+        for j in range(4):   # +1 LOG pops each time a log goes on
+            q = seg(f, 0.12 + j * 0.18, 0.28 + j * 0.18)
+            if 0 < q < 1:
+                text(c, Lx["plus"], tx + 120, ty - 120 - 60 * q, 30, (1, 0.8, 0.55), 1 - q, shadow=False)
+        bubble(c, Lx["more"], 600, 930, E(seg(f, 0.55, 0.65)) * (1 - E(seg(f, 0.92, 1.0))), 26, (1, 0.8, 0.55), False, (580, ty - 120))
     elif b in (4, 5, 8):
         if b == 4:
             beaver(c, tx - 20, ty, 0.72, 1, T=T, nod=0.2 * math.sin(T * 1.5))
@@ -525,6 +538,7 @@ def emblem(c, a):
 
 import fable as _fable
 _fable.PHRASE_FROM = 6
+_fable.GAP = 0.22
 
 if __name__ == "__main__":
     run("beaver", EN, HI, TXT, CAM, draw_animal, draw_human, emblem)
