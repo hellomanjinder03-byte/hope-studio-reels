@@ -1,3 +1,12 @@
+> OWNER 17 Dec 2026 14:03: World Decoded animations were too basic. EVERY reel now: 45 s or less (6 or 7 beats),
+> SAVE + SHARE only at the END (no save beat at the start). Every map beat uses "tall": true (big stage) and carries
+> ILLUSTRATED PROPS from wdprops.py (soldiers on the front or border, prisoners or refugees walking a path, buses,
+> trucks, tanks, jets, ships, missiles, blasts, fences on borders, flags with real stripe colours, UN blue helmets,
+> buildings, documents, handshakes, money, oil barrels, live "counter" numbers) and a "ticker" list of 4 to 6 facts
+> (put the sources in the ticker; set "foot": ""). Rule: something on screen must MOVE and something must be READABLE
+> even when the narrator is not talking about it. At least 2 prop kinds per map beat. Keep props and labels inside
+> x 80 to 900. Template: gold_specs/wd_swap2_en.json. Check stills of every beat before rendering.
+
 > OWNER RULE 16 Dec 22:54: every reel 45 s or less (lessons aim 35 to 40 s, stories may use 45) AND full value (every on screen term explained). See QA.md "VALUE + LENGTH".
 
 > OWNER RULE 16 Dec 2026: every reel 45 s or less (lessons 35 to 40 s); the save + share line moves to the END (no early save line). See QA.md.
