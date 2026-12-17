@@ -584,7 +584,7 @@ def render(story, lang, out, still=None):
             cx.set_source_rgba(0, 0, 0, 1 - tl / 0.18); cx.paint()
         # one word caption (a story may switch to a 4 word phrase with the current word in colour from beat
         # PHRASE_FROM on, so the explanation part reads as a sentence: owner 17 Dec 2026, explain it better)
-        if b != 6 and b >= PHRASE_FROM and tl < ds[b] + 0.15:
+        if b >= PHRASE_FROM and tl < ds[b] + 0.15:
             ci = 0
             for i_, (t0, w) in enumerate(words[b]):
                 if tl >= t0:

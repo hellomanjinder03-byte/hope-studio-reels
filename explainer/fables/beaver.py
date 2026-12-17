@@ -524,7 +524,7 @@ def emblem(c, a):
 
 
 import fable as _fable
-_fable.PHRASE_FROM = 7
+_fable.PHRASE_FROM = 6
 
 if __name__ == "__main__":
     run("beaver", EN, HI, TXT, CAM, draw_animal, draw_human, emblem)
