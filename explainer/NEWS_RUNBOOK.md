@@ -1,0 +1,39 @@
+# MARKET NEWS ANIMATION PAGE (new English page, owner decided 18 Dec 22:39)
+Reference: @investinganimations (studied 18 Dec). Owner: "same level of animations and same type of content".
+Account: a NEW account the owner creates and connects (page key `mk` in pipeline.ACC once connected).
+Posts: 2 a day. Mix: big market news of the day explained + timeless money / scam stories on quiet days.
+
+## What the reference proves (their own numbers, 18 Dec)
+| reel | views | shares | type |
+|---|---|---|---|
+| DfpTXiGoT3L "Nvidia's CEO got fired" | 1.31M | 17.4K | breaking news explained, 51 s |
+| DgkXzFoqz5t "When will Bitcoin bottom?" | 1.10M | 14.2K | crash + history + range, 86 s |
+| DgYHdh0oNOO "The smartest scammer" | 722K | 13.7K | money story, 1,024 people halving to one, 62 s |
+| DgUD1EJotKw US market moves to 23 hour trading | 399K | 4.9K | news |
+| "What if Elon hires Jensen" type | 130K to 650K | 0.4K to 3.4K | made up scenarios with real people: WEAK for shares, we do not make these |
+
+## Look (match this level)
+- Big two colour headline at the top on the first frame ("NVIDIA'S CEO" white / "GOT FIRED" red), karaoke caption at the bottom with the key word in gold.
+- A new picture every 2 to 4 s: data cards (ticker with a big red or green %, market clock "opens 9:30 am", calendar page, earnings podium, revenue then vs now), phone screen mockups (portfolio app, notifications, chat), data grids (squares that halve), office / boardroom scenes.
+- Dark navy background, one spotlight on the hero, colour only for meaning (red down, green up, gold = the key number).
+- People: GENERIC characters only ("the CEO", "the board", "the trader", "Matt"). Never a caricature or likeness of a real person, never a real person saying invented lines. Company names and real numbers are fine; no company logos, use the name in plain type.
+- Engines: director (3D scenes, phones, rooms), split.py / paper.py for charts and cards, depth3d.py fallback. Calm Brian voice, PRESENTATION.md rules.
+
+## Rules
+- 45 s max (all pages rule). Hook = the payoff ("Nvidia's CEO just got fired. $500 billion gone before the market opened").
+- NEWS ACCURACY: every number, date and name is checked against at least two sources published that day before the reel is built, and again before posting. If a fact cannot be confirmed, the reel does not post. Write the sources in the queue item ("sources").
+- End: one question that makes people comment ("Would you still trust Nvidia without him?") + the one box COMMENT <WORD> + SHARE with a free one page guide (guide.py) where a guide fits; otherwise SAVE + SHARE.
+- Caption ends "Not financial advice." No hashtags walls (3 max).
+
+## STUDIO (nightly, 2 reels)
+1. Search the day's biggest market stories (stocks, crypto, gold, big CEOs, rate decisions) and pick the one people will talk about most. Check facts (two sources).
+2. Second reel: next unused row of STORIES below, or a second news story if the day is huge.
+3. Build, QA (qa_sheet.py MOTION PASS, frame check, safe areas), push to reel-videos `mk/`, queue in mk_queue.json with slots 09:30 and 18:30 Dubai.
+
+## STORIES (timeless money stories, in order)
+| status | idea |
+|---|---|
+| next | The smartest scammer: 1,024 people, half get "up", half get "down", ten days later one man thinks you are a genius (reference DgYHdh0oNOO, our own characters and phone UI) |
+| next | Why your cash loses money every year (inflation, $10,000 shrinks) |
+| next | The $1 that became $1,000,000: what compounding really looks like day by day |
+| next | How a "guaranteed 10% a month" scheme pays early investors with new money (Ponzi, step by step) |
