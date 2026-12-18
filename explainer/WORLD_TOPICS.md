@@ -1,3 +1,12 @@
+> WORLD DECODED 2.0 (owner, 19 Dec 2026 00:05): HINDI PAGE STOPPED (@worlddecodedhindi: no more builds or posts). ENGLISH ONLY.
+> The old flat paper / beige map look is RETIRED ("looks cheap, boring, all similar"). Every reel now uses the new look:
+> mk.py + wdx.py ("situation room": near black blue, lit country slabs with drop shadow, graticule, city lights, beacons with
+> pulse rings, glowing arcs, HUD corner brackets, mono tags, spotlit hero props, our own characters, vignette + grain).
+> Quality bar: mk_eps/wd_draft2.py (the draft story rebuilt 19 Dec). Write each reel as mk_eps/wd_<id>.py, one scene per
+> voice line, a different hero picture every 2 to 4 s, max 2 labels + caption, map opens zoomed out on the region then
+> pushes in. Voice Brian (el_voice). 45 s max. Render, loudnorm -14 LUFS, qa_sheet.py MOTION PASS, look at the sheet,
+> keep under 50 MB, story teaser with teaser.py. The facts rules below still apply in full.
+
 > OWNER 17 Dec 2026 14:03: World Decoded animations were too basic. EVERY reel now: 45 s or less (6 or 7 beats),
 
 > NO SHARED VIDEOS BETWEEN PAGES (owner, 18 Dec 2026): Instagram treats a second copy of the same video as a repost
