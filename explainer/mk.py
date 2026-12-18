@@ -445,3 +445,82 @@ if __name__ == "__main__":
         cv2.imwrite(sys.argv[3], np.hstack([cv2.resize(i, (405, 720)) for i in ims])); print("starts", [round(s, 2) for s in st], "total", round(tot, 2))
     else:
         run(ep, sys.argv[2])
+
+
+# ---------- HOOK KIT (owner 19 Dec: the hook must be full of movement) ----------
+def bill(c, x, y, rot, s=1.0, a=1.0):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    rrect(c, -70, -32, 140, 64, 6); c.set_source_rgba(*hexc("#7FA86A"), a); c.fill_preserve()
+    c.set_source_rgba(*hexc("#3E5E34"), a); c.set_line_width(3); c.stroke()
+    rrect(c, -58, -22, 116, 44, 4); c.set_source_rgba(*hexc("#3E5E34"), 0.6 * a); c.set_line_width(2); c.stroke()
+    c.arc(0, 0, 15, 0, 6.2832); c.set_source_rgba(*hexc("#5C8450"), a); c.fill()
+    text(c, "$", 0, 9, 24, hexc("#E9F2DC"), a)
+    c.restore()
+
+
+def coin(c, x, y, rot, s=1.0, a=1.0):
+    c.save(); c.translate(x, y); c.scale(s * max(0.15, abs(math.cos(rot))), s)
+    c.arc(0, 0, 26, 0, 6.2832); c.set_source_rgba(*BRONZE, a); c.fill()
+    c.arc(0, -2, 24, 0, 6.2832); c.set_source_rgba(*GOLD, a); c.fill()
+    c.arc(0, -2, 17, 0, 6.2832); c.set_source_rgba(*BRONZE, 0.5 * a); c.set_line_width(2); c.stroke()
+    c.restore()
+
+
+def rain(c, lt, t0, n=26, seed=1, kind="bill", dur=99, x0=0, x1=W, y_end=1350, speed=520):
+    """money falling and fluttering from the top from t0 on"""
+    if lt < t0: return
+    r = random.Random(seed)
+    for i in range(n):
+        st = t0 + r.uniform(0, 1.6); sp = speed * r.uniform(0.75, 1.3)
+        u = lt - st
+        if u < 0: continue
+        y = -80 + u * sp
+        if y > y_end + 60 and lt - t0 > dur: continue
+        y = -80 + (u * sp) % (y_end + 140)
+        x = r.uniform(x0, x1) + 40 * math.sin(u * 3 + i)
+        rot = r.uniform(-1, 1) + 1.6 * math.sin(u * 2.4 + i)
+        a = clamp((t0 + dur + 0.4 - lt) / 0.4) if lt > t0 + dur else 1.0
+        (bill if kind == "bill" else coin)(c, x, y, rot, r.uniform(0.7, 1.15), a)
+
+
+def punch(lt, hits, amt=0.06, dur=0.35):
+    """zoom kick at each hit time; returns a scale factor"""
+    z = 1.0
+    for h in hits:
+        u = (lt - h) / dur
+        if 0 <= u <= 1: z += amt * math.sin(math.pi * u) * (1 - u * 0.3)
+    return z
+
+
+def shake(lt, t0, t1, amp=10):
+    if not (t0 <= lt <= t1): return 0, 0
+    k = 1 - (lt - t0) / (t1 - t0)
+    return amp * k * math.sin(lt * 90), amp * k * math.cos(lt * 77)
+
+
+def apply_punch(c, z, cx=540, cy=900, dx=0, dy=0):
+    c.translate(cx + dx, cy + dy); c.scale(z, z); c.translate(-cx, -cy)
+
+
+def rings(c, x, y, lt, t0, t1, col=GOLD):
+    """radiating 'buzz' rings"""
+    if not (t0 <= lt <= t1): return
+    for k in range(3):
+        u = ((lt - t0) * 1.6 + k / 3) % 1
+        c.new_sub_path(); c.arc(x, y, 30 + 120 * u, 0, 6.2832); c.set_source_rgba(*col, (1 - u) * 0.7); c.set_line_width(4); c.stroke()
+
+
+def flash(c, lt, t, col=(1, 1, 1), a=0.35, dur=0.18):
+    u = (lt - t) / dur
+    if 0 <= u <= 1: c.set_source_rgba(*col, a * (1 - u)); c.paint()
+
+
+def burst(c, lt, t0, x, y, n=16, seed=4, kind="bill", spread=900, dur=1.6, up=900):
+    """money exploding out of a point in arcs"""
+    if lt < t0: return
+    r = random.Random(seed); u = lt - t0
+    for i in range(n):
+        ang = r.uniform(-math.pi * 0.95, -math.pi * 0.05); sp = r.uniform(0.5, 1.0) * spread
+        xx = x + math.cos(ang) * sp * u; yy = y + math.sin(ang) * up * r.uniform(0.6, 1.1) * u + 900 * u * u
+        a = clamp((dur - u) / 0.4)
+        if a > 0: (bill if kind == "bill" else coin)(c, xx, yy, r.uniform(-1, 1) + u * r.uniform(-6, 6), r.uniform(0.7, 1.1), a)

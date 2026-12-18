@@ -106,23 +106,46 @@ def big_count(c, n, sub, lt, col=PAPER):
 
 # ---------------- scenes ----------------
 def s0(c, lt, d, g):
-    c.save(); cam(c, lt, d, 1.0, 1.07, 540, 1050)
+    # HOOK: buzz -> texts pop in every 0.45 s -> SENT $50,000 slams in -> cash flies out of the phone
+    tS = d - 2.4
+    z = punch(lt, (tS, tS + 0.5), 0.07); sx, sy = shake(lt, tS, tS + 0.45, 12)
+    c.save(); apply_punch(c, z, 540, 900, sx, sy)
+    c.save(); cam(c, lt, d, 1.0, 1.1, 540, 1050)
     home(c, g)
-    person(c, 430, 1290, 1.2, dict(DAVE, arm_r=-0.6, fore_r=2.2, phone=True, look=0.3, smile=0.6, blink=1.0 if (g % 2.9) < 0.12 else 0))
-    desk(c, 470, 1290, 620, lamp=True)
+    shock = ease(seg(lt, tS, tS + 0.3))
+    person(c, 330, 1290, 1.2, dict(DAVE, arm_r=-0.6 + 0.9 * shock, fore_r=2.2 - 1.2 * shock, phone=shock < 0.5, look=0.4 + 0.2 * math.sin(g * 2), smile=0.6 - 0.9 * shock,
+                                   blink=1.0 if (g % 2.4) < 0.1 else 0))
+    desk(c, 370, 1290, 560, lamp=True)
+    c.restore()
     c.restore()
     headline(c, "THE SMARTEST", "SCAM EVER", RED, lt)
-    if lt > 2.3:
-        k = eout(seg(lt, 2.3, 2.8))
-        def scr(c, x, y, w, h, a):
-            vgrad(c, x, y, w, h, hexc("#10121C"), hexc("#090A10"))
-            c.arc(x + w / 2, y + 190, 60, 0, 2 * math.pi); c.set_source_rgba(*LIME, a); c.fill()
+    msgs = ["NOVA goes UP tomorrow", "Told you. DOWN next", "Right again", "5 for 5", "Ready to invest?"]
+    k = back(seg(lt, 0.2, 0.6))
+    def scr(c, x, y, w, h, a):
+        vgrad(c, x, y, w, h, hexc("#10121C"), hexc("#090A10"))
+        if lt < tS:
+            text(c, "MATT  TRADING DESK", x + w / 2, y + 70, 20, SAGE, a, BODY, True, track=2)
+            n = int(clamp((lt - 0.6) / 0.42, 0, len(msgs)))
+            shown = msgs[:n + 1] if lt > 0.6 else []
+            for j, m in enumerate(shown[-5:]):
+                pk = eout(seg(lt, 0.6 + (msgs.index(m)) * 0.42, 0.85 + msgs.index(m) * 0.42))
+                yy = y + 120 + j * 88 + 20 * (1 - pk)
+                font(c, BODY, 27, True); tw = min(w - 60, c.text_extents(m)[4])
+                rrect(c, x + 18, yy, tw + 34, 70, 24); c.set_source_rgba(*(LIME if j == len(shown[-5:]) - 1 else hexc("#2A3144")), (0.35 if j == len(shown[-5:]) - 1 else 1) * a * pk); c.fill()
+                text(c, m, x + 35, yy + 45, 27, PAPER, a * pk, BODY, True, align="l")
+        else:
+            kk = back(seg(lt, tS, tS + 0.35))
+            c.save(); c.translate(x + w / 2, y + 220); c.scale(max(kk, 0.02), max(kk, 0.02))
+            c.arc(0, 0, 60, 0, 2 * math.pi); c.set_source_rgba(*LIME, a); c.fill()
             c.set_source_rgba(*BASE, a); c.set_line_width(12); c.set_line_cap(cairo.LINE_CAP_ROUND)
-            c.move_to(x + w / 2 - 26, y + 190); c.line_to(x + w / 2 - 6, y + 212); c.line_to(x + w / 2 + 28, y + 168); c.stroke()
-            text(c, "SENT", x + w / 2, y + 320, 44, SAGE, a, BODY, True, track=3)
-            text(c, "$50,000", x + w / 2, y + 400, 76, PAPER, a)
-            text(c, "to  Matt · Trading Desk", x + w / 2, y + 455, 24, SAGE, a, BODY, True)
-        phone(c, 790, 860 + 60 * (1 - k), 260, k, scr, 0.06)
+            c.move_to(-26, 0); c.line_to(-6, 22); c.line_to(28, -22); c.stroke(); c.restore()
+            text(c, "SENT", x + w / 2, y + 350, 40, SAGE, a, BODY, True, track=3)
+            text(c, "$50,000", x + w / 2, y + 440, 80, PAPER, a)
+            text(c, "to Matt", x + w / 2, y + 490, 24, SAGE, a, BODY, True)
+    rings(c, 760, 900, lt, 0.0, 0.6, RED)
+    burst(c, lt, tS + 0.15, 760, 900, 22, 8, "bill", spread=900, up=1300)
+    phone(c, 760, 1240 - 360 * k, 400, clamp(k), scr, 0.04 * math.sin(lt * 5))
+    flash(c, lt, tS, RED, 0.25)
 
 
 def s1(c, lt, d, g):

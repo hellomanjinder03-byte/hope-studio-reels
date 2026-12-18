@@ -28,19 +28,39 @@ def stack(c, x, y, n, s=1.0, a=1.0):
 
 
 def s0(c, lt, d, g):
-    c.save(); cam(c, lt, d, 1.0, 1.08, 540, 1000)
+    # HOOK: 10 cash bundles thump onto the table one by one with a live counter, years flip, padlock slams on "safe, right?"
+    drops = [0.3 + i * 0.19 for i in range(10)]
+    tL = d - 1.5
+    z = punch(lt, drops[::3] + [tL + 0.3], 0.035); sx, sy = shake(lt, tL + 0.3, tL + 0.6, 10)
+    c.save(); apply_punch(c, z, 540, 1000, sx, sy)
+    c.save(); cam(c, lt, d, 1.0, 1.1, 540, 1000)
     room(c, g)
     spotlight(c, 540, 0, 1290, 160, 560, g, 0.2)
-    person(c, 430, 1290, 1.3, {"arm_r": -0.9, "fore_r": 1.0, "look": 0.4, "smile": 0.45, "blink": 1.0 if (g % 3.1) < 0.12 else 0})
-    # little side table with the cash
+    nod = 0.15 * math.sin(lt * 7) if lt < 2.4 else 0
+    person(c, 400, 1290, 1.3, {"arm_r": -0.9, "fore_r": 1.0 + 0.4 * math.sin(lt * 5), "arm_l": 0.3 + 0.2 * math.sin(lt * 4), "look": 0.4 + nod, "smile": 0.45 + 0.3 * ease(seg(lt, tL, tL + 0.4)),
+                                 "blink": 1.0 if (g % 2.7) < 0.1 else 0})
     rrect(c, 560, 1080, 300, 22, 6); c.set_source_rgb(*hexc("#5A4330")); c.fill()
     c.set_source_rgb(*hexc("#3E2E22")); c.rectangle(690, 1100, 40, 190); c.fill()
     glow(c, 710, 1000, 220, GOLD, 0.25)
-    stack(c, 710, 1080, int(lerp(1, 10, ease(seg(lt, 0.3, 2.0)))), 0.9)
+    n = sum(1 for t in drops if lt > t + 0.15)
+    stack(c, 710, 1080, n, 0.9)
+    for i, t in enumerate(drops):   # the bundle that is falling right now
+        if t <= lt <= t + 0.15:
+            u = (lt - t) / 0.15; stack(c, 710, 1080 - i * 26 * 0.9 - 500 * (1 - u * u), 1, 0.9)
+    # padlock slams onto the stack
+    if lt > tL:
+        u = seg(lt, tL, tL + 0.3); yy = 1080 - n * 26 * 0.9 - 70 - 600 * (1 - u * u)
+        c.set_source_rgba(*PAPER, 1); c.set_line_width(14); c.new_sub_path(); c.arc(710, yy - 40, 42, math.pi, 0); c.stroke()
+        rrect(c, 650, yy - 40, 120, 100, 14); c.set_source_rgb(*GOLD); c.fill()
+        c.arc(710, yy + 4, 11, 0, 6.2832); c.set_source_rgb(*BASE); c.fill()
+    c.restore()
     c.restore()
     headline(c, "WHAT IF YOU KEPT", "$10,000 IN CASH?", GOLD, lt)
-    if lt > 2.2:
-        k = eout(seg(lt, 2.2, 2.7)); tag(c, "FOR 10 YEARS", 540, 470 + 12 * (1 - k), PAPER, k)
+    # live counter under the headline
+    if lt > 0.4:
+        a = eout(seg(lt, 0.4, 0.6)); val = n * 1000
+        tag(c, f"${val:,}" + (f"  ·  YEAR {min(10, 1 + int((lt - 2.3) / 0.2))}" if lt > 2.3 else ""), 540, 470, GOLD if n == 10 else PAPER, a)
+    flash(c, lt, tL + 0.3, GOLD, 0.2)
 
 
 def price_card(c, x, y, icon, name, a, k):

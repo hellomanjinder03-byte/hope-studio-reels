@@ -81,3 +81,9 @@ Each night make ONE "What if" reel (slot what_if, not_before <date> 09:00) and O
 - The shared city has windows switching, moving traffic lights, a blinking plane and a sweeping searchlight; spotlights sway.
 - On top of that, every scene must have a NEW thing moving or appearing at least every 1 second: a number counting, a prop sliding in, a character gesture, a coin dropping, a chart drawing. No beat may hold still longer than 1 s.
 - qa_sheet.py must say "still spans >= 1.5 s: none".
+
+## HOOK RULE (owner, 19 Dec 2026: "movements are missing in the hook")
+- The first line (hook) must be ACTION, never a character standing still. A new beat every 0.3 to 0.5 s.
+- Use the hook kit in mk.py: punch() zoom kicks, shake(), flash(), rings() phone buzz, rain() falling cash, burst() cash exploding out, bill()/coin(), plus counters that roll live (balance, months, $ saved) and props that drop in with a thud.
+- Reference hooks: trillion (buzz, phone flies up, balance rolls to $1 TRILLION, cheer + cash rain, 24h countdown), scam (texts pop in, SENT $50,000 slams, cash bursts out), cashrot (10 bundles thump down with counter, years flip, padlock slams), hundred (mobile spins, coin drops every 0.3 s, month counter).
+- Cheering pose for person(): arm_r 2.4, fore_r 0.6, arm_l -2.4, fore_l -0.6.

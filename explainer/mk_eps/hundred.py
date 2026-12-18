@@ -48,21 +48,40 @@ def money_big(c, v, y, col=PAPER, a=1.0, size=130):
 
 
 def s0(c, lt, d, g):
-    c.save(); cam(c, lt, d, 1.0, 1.07, 540, 1000)
+    # HOOK: baby mobile spins, a coin drops into the jar every 0.3 s with a ring, month counter ticks, punch every 4th coin
+    drops = [0.5 + i * 0.3 for i in range(int((d - 0.6) / 0.3))]
+    z = punch(lt, drops[::4], 0.04)
+    c.save(); apply_punch(c, z, 540, 1000)
+    c.save(); cam(c, lt, d, 1.0, 1.1, 540, 1000)
     room(c, g)
     spotlight(c, 540, 0, 1290, 160, 600, g, 0.2)
-    # nursery: crib silhouette + jar on a shelf
     c.set_source_rgb(*hexc("#5A4330")); rrect(c, 160, 1100, 400, 24, 6); c.fill()
     for i in range(9): c.rectangle(175 + i * 46, 980, 10, 120); c.fill()
     rrect(c, 160, 970, 400, 20, 6); c.fill()
     c.rectangle(170, 1120, 16, 170); c.fill(); c.rectangle(534, 1120, 16, 170); c.fill()
     glow(c, 360, 1050, 160, PAPER, 0.15)
-    rrect(c, 640, 1080, 300, 22, 6); c.set_source_rgb(*hexc("#5A4330")); c.fill()
-    jar(c, 790, 1080, 180, 260, 0.08 + 0.05 * ease(seg(lt, 1, 4)))
+    # spinning mobile over the crib
+    c.set_source_rgba(*PAPER, 0.6); c.set_line_width(3); c.move_to(360, 640); c.line_to(360, 760); c.stroke()
+    c.move_to(260, 760); c.line_to(460, 760); c.stroke()
+    for j in range(4):
+        ang = g * 1.6 + j * math.pi / 2; mx = 360 + 100 * math.cos(ang); depth = 0.75 + 0.25 * math.sin(ang)
+        c.move_to(mx, 760); c.line_to(mx, 820 + 10 * math.sin(g * 3 + j)); c.stroke()
+        c.save(); c.translate(mx, 840 + 10 * math.sin(g * 3 + j)); c.scale(depth, depth)
+        c.set_source_rgba(*(GOLD if j % 2 else SAGE), 1); c.move_to(0, -18)
+        for q in range(1, 10): r_ = 18 if q % 2 == 0 else 8; c.line_to(r_ * math.sin(q * math.pi / 5), -r_ * math.cos(q * math.pi / 5))
+        c.close_path(); c.fill(); c.restore()
+    rrect(c, 630, 1080, 320, 22, 6); c.set_source_rgb(*hexc("#5A4330")); c.fill()
+    n = sum(1 for t in drops if lt > t + 0.22)
+    jar(c, 790, 1080, 250, 360, 0.04 + 0.035 * n)
+    for t in drops:
+        if t <= lt <= t + 0.22:
+            u = (lt - t) / 0.22; coin(c, 790 + 10 * math.sin(t * 9), 560 + 420 * u * u, lt * 14, 1.4)
+        if t + 0.22 <= lt <= t + 0.6: rings(c, 790, 960, lt, t + 0.22, t + 0.6, GOLD)
+    c.restore()
     c.restore()
     headline(c, "WHAT IF YOUR PARENTS", "SAVED $100 A MONTH?", GOLD, lt)
-    if lt > 2.4:
-        k = eout(seg(lt, 2.4, 2.9)); tag(c, "FROM THE DAY YOU WERE BORN", 540, 470 + 12 * (1 - k), PAPER, k)
+    if lt > 0.6:
+        a = eout(seg(lt, 0.6, 0.8)); tag(c, f"MONTH {max(1, n)}  ·  ${max(1, n) * 100:,} SAVED", 540, 470, PAPER, a)
 
 
 def age_scene(c, lt, d, g, a0, a1, jar_max):

@@ -28,15 +28,47 @@ def room(c, g, dim=1.0):
 
 # ---------------- scenes ----------------
 def s0(c, lt, d, g):
-    c.save(); cam(c, lt, d, 1.0, 1.08, 540, 1000)
+    # HOOK, a new beat every ~0.5 s: buzz -> phone flies up -> balance rolls to $1T -> punch + cash rain + jump -> 24h countdown
+    z = punch(lt, (1.75, 2.6, 3.3), 0.07); sx, sy = shake(lt, 1.75, 2.2, 12)
+    c.save(); apply_punch(c, z, 540, 900, sx, sy)
+    c.save(); cam(c, lt, d, 1.0, 1.1, 540, 1000)
     room(c, g)
-    spotlight(c, 540, 0, 1290, 160, 560, g, 0.20)
-    person(c, 540, 1290, 1.33, {"phone": True, "arm_r": -0.35, "fore_r": 1.9, "arm_l": 0.12, "fore_l": -0.1,
-                                 "look": 0.2 * math.sin(g * 0.8), "blink": 1.0 if (g % 3.1) < 0.12 else 0, "smile": 0.2 + 0.4 * ease(seg(lt, 2.0, 3.0))})
+    spotlight(c, 540, 0, 1290, 160, 560, g, 0.20 + 0.12 * clamp(seg(lt, 1.7, 2.0)))
+    jump = math.sin(math.pi * seg(lt, 1.8, 2.25)) * 70 + math.sin(math.pi * seg(lt, 2.4, 2.8)) * 35
+    up = ease(seg(lt, 1.7, 1.95))
+    buzz = 4 * math.sin(lt * 80) if lt < 0.6 else 0
+    person(c, 540, 1290 - jump, 1.33, {"phone": up < 0.5, "arm_r": lerp(-0.35, 2.4, up) + 0.18 * math.sin(g * 9) * up, "fore_r": lerp(1.9 + buzz * 0.02, 0.6, up),
+                                        "arm_l": lerp(0.12, -2.4, up) - 0.18 * math.sin(g * 9) * up, "fore_l": lerp(-0.1, -0.6, up),
+                                        "look": 0.25 * math.sin(g * 1.3), "blink": 1.0 if (g % 2.3) < 0.1 else 0, "smile": 0.2 + 0.8 * up})
+    rings(c, 610, 1000, lt, 0.0, 0.6)
+    c.restore()
+    rain(c, lt, 1.8, 30, 3, "bill")
     c.restore()
     headline(c, "WHAT IF YOU HAD", "$1 TRILLION?", GOLD, lt)
-    if lt > 2.4:
-        k = eout(seg(lt, 2.4, 2.9)); tag(c, "24:00:00 TO SPEND IT", 540, 470 + 12 * (1 - k), GOLD, k)
+    # phone rises to the camera with the balance rolling up
+    k_in = back(seg(lt, 0.35, 0.8)); k_out = ease(seg(lt, 1.55, 1.85))
+    if 0.35 < lt < 1.85:
+        bal = 1e12 * (seg(lt, 0.6, 1.3) ** 3)
+        def scr(c, x, y, w, h, a):
+            vgrad(c, x, y, w, h, hexc("#10121C"), hexc("#090A10"))
+            text(c, "BALANCE", x + w / 2, y + 150, 30, SAGE, a, BODY, True, track=4)
+            text(c, ("$1 TRILLION" if bal >= 0.9995e12 else f"${bal/1e9:,.0f}B" if bal >= 1e9 else f"${bal/1e6:,.0f}M" if bal >= 1e6 else f"${bal:,.0f}"), x + w / 2, y + 290, 72, GOLD, a)
+            text(c, "$" + f"{bal:,.0f}", x + w / 2, y + 350, 24, PAPER, 0.7 * a, BODY, True)
+            pk = eout(seg(lt, 0.75, 1.0)); rrect(c, x + 24, y + 40 + 30 * (1 - pk), w - 48, 70, 16); c.set_source_rgba(*PAPER, 0.12 * a * pk); c.fill()
+            text(c, "+ DEPOSIT RECEIVED", x + w / 2, y + 84 + 30 * (1 - pk), 22, LIME, a * pk, BODY, True, track=2)
+        phone(c, 540 + 700 * k_out, lerp(1250, 880, k_in) + 200 * k_out, 400, clamp(k_in) * (1 - k_out), scr, 0.05 * math.sin(lt * 6) - 0.5 * k_out)
+    # 24 hour countdown slams in on "only 24 hours"
+    t24 = d - 1.9
+    if lt > t24:
+        k = back(seg(lt, t24, t24 + 0.35)); a = clamp(seg(lt, t24, t24 + 0.2))
+        secs = max(0, 86400 - (lt - t24) * 9000)
+        hh, mm, ss = int(secs // 3600), int(secs % 3600 // 60), int(secs % 60)
+        c.save(); c.translate(540, 510); c.scale(max(k, 0.02) * 0.8, max(k, 0.02) * 0.8)
+        glow(c, 0, 0, 300, RED, 0.25 * a * (0.7 + 0.3 * math.sin(lt * 12)))
+        rrect(c, -230, -70, 460, 140, 24); c.set_source_rgba(*NIGHT, 0.92 * a); c.fill_preserve(); c.set_source_rgba(*RED, a); c.set_line_width(4); c.stroke()
+        text(c, f"{hh:02d}:{mm:02d}:{ss:02d}", 0, 34, 92, RED, a)
+        c.restore()
+    flash(c, lt, 1.75, GOLD, 0.3); flash(c, lt, t24, RED, 0.2)
 
 
 def s1(c, lt, d, g):
@@ -149,7 +181,7 @@ def s3(c, lt, d, g):
     text(c, "JETS · ONE FOR EVERY DAY", 540, 400, 34, SAGE, k, BODY, True, track=2)
     if lt > d * 0.62:
         k = back(seg(lt, d * 0.62, d * 0.62 + 0.45)); a = clamp(seg(lt, d * 0.62, d * 0.62 + 0.3))
-        c.save(); c.translate(540, 560); c.scale(max(k, 0.02), max(k, 0.02)); card(c, -230, -80, 460, 160, "$28.8B", "365 × $79M", GOLD, a, 88); c.restore()
+        c.save(); c.translate(540, 510); c.scale(max(k, 0.02) * 0.8, max(k, 0.02) * 0.8); card(c, -230, -80, 460, 160, "$28.8B", "365 × $79M", GOLD, a, 88); c.restore()
 
 
 def ship(c, x, y, s, g, a=1.0):
@@ -193,7 +225,7 @@ def s4(c, lt, d, g):
     text(c, "THE BIGGEST ON EARTH", 540, 395, 34, SAGE, k, BODY, True, track=2)
     if lt > d * 0.55:
         k = back(seg(lt, d * 0.55, d * 0.55 + 0.45)); a = clamp(seg(lt, d * 0.55, d * 0.55 + 0.3))
-        c.save(); c.translate(540, 560); c.scale(max(k, 0.02), max(k, 0.02)); card(c, -230, -80, 460, 160, "$20B", "10 × $2B", GOLD, a, 96); c.restore()
+        c.save(); c.translate(540, 510); c.scale(max(k, 0.02) * 0.8, max(k, 0.02) * 0.8); card(c, -230, -80, 460, 160, "$20B", "10 × $2B", GOLD, a, 96); c.restore()
 
 
 def s5(c, lt, d, g):
