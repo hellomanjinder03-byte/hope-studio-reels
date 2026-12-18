@@ -308,7 +308,9 @@
    }
   },
   "not_before": "2026-12-18 17:00",
-  "posted": {}
+  "posted": {
+   "xau": "manual test: owner posts this one from his phone (18 Dec)"
+  }
  },
  {
   "id": "stop_sweep",
