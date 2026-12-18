@@ -1,7 +1,10 @@
 # MARKET NEWS ANIMATION PAGE (new English page, owner decided 18 Dec 22:39)
 Reference: @investinganimations (studied 18 Dec). Owner: "same level of animations and same type of content".
 Account: a NEW account the owner creates and connects (page key `mk` in pipeline.ACC once connected).
-Posts: 2 a day. Mix: big market news of the day explained + timeless money / scam stories on quiet days.
+Posts: 2 a day (owner chose the mix 18 Dec 22:55):
+- 09:30 slot: a "WHAT IF" investing reel (their signature hook). Investing scenarios with real numbers, NO real people acting or talking in invented scenes.
+  Ideas: What if you put $1,000 in gold in 2000? What if everyone pulled their money from the banks tomorrow? What if the dollar lost its place as the world currency? What if you invested $10 a day from age 20? What if gold hit $10,000? What if you bought Bitcoin with your first salary?
+- 18:30 slot: the big market news of the day explained, or a timeless money / scam story on quiet days (their most shared format).
 
 ## What the reference proves (their own numbers, 18 Dec)
 | reel | views | shares | type |
