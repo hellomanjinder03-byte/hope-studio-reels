@@ -12,11 +12,14 @@
 > Day 0 = the ocean opener (SHARE_TOPICS row 121pips Dg4U3mxI20_): 3D ocean, trader wades deeper, depth marks are the
 > topics, no risk management = drowning, ends "comment I AM READY" + SAVE + SHARE, 40 s. Build it at the next studio run.
 > Then one lesson a day, each with a "DAY N" badge at top left (inside the safe area) and a one line "kal: <next topic>"
-> tease before the save box: 1 what is a candle, 2 candle colours and wicks, 3 support, 4 resistance, 5 trend (HH HL),
-> 6 downtrend (LH LL), 7 break of structure, 8 liquidity (where stops sit), 9 sweep, 10 FVG, 11 daily candle plan
-> (theliquiditylabin), 12 DXY vs gold, 13 timeframes, 14 stop loss, 15 position size, 16 1% risk, 17 risk reward,
-> 18 leverage, 19 news days, 20 full trade start to finish. Use @wot.daily remakes and Hindi references for each topic
-> where one fits. Director 3D style, Bunty voice, explain every term, every reel still stands alone. 1 a day, never a
+> tease before the save box (19 days, owner approved 18 Dec 12:18, numbers checked first): 1 what is a candle,
+> 2 candle colours and wicks, 3 support, 4 resistance, 5 trend (HH HL), 6 downtrend (LH LL), 7 break of structure,
+> 8 liquidity (where stops sit), 9 sweep, 10 FVG, 11 daily candle plan (theliquiditylabin), 12 DXY vs gold,
+> 13 timeframes, 14 the 1% risk rule (stop loss + position size in one reel: where the stop goes, then the lot size
+> that makes that stop cost 1%; stop loss and position size alone were weak, 0.6M and 0.2M views), 15 risk reward,
+> 16 leverage, 17 news days, 18 full trade start to finish, 19 recap: the whole series on one chart. Use @wot.daily
+> remakes and Hindi references for each topic
+> where one fits (check the reference really is about that topic before building). Director 3D style, Bunty voice, explain every term, every reel still stands alone. 1 a day, never a
 > re-voice of an English reel. Track the day number in gold_queue.json item ids (hi_day00, hi_day01, ...).
 
 > Before any script or scene: read PRESENTATION.md (one hero per shot, side on, colour = meaning, quiet effects).
