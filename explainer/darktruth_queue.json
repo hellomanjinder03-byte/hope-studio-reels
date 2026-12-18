@@ -1,57 +1,62 @@
 [
- {
-  "id": "fable_crab",
-  "term": "Crab mentality",
-  "sha": "70f083c9c076fd4260fe55c8df1ac172a642badb",
-  "posted": "2026-12-16 13:50",
-  "links": {
-   "dt": "https://www.instagram.com/reel/DhAUlDTut6O/",
-   "dthi": "https://www.instagram.com/reel/DhAUkL0Mc7s/"
+  {
+    "id": "fable_crab",
+    "term": "Crab mentality",
+    "sha": "70f083c9c076fd4260fe55c8df1ac172a642badb",
+    "posted": "2026-12-16 13:50",
+    "links": {
+      "dt": "https://www.instagram.com/reel/DhAUlDTut6O/",
+      "dthi": "https://www.instagram.com/reel/DhAUkL0Mc7s/"
+    }
+  },
+  {
+    "id": "fable_bird",
+    "term": "Learned helplessness",
+    "sha": "cd871b5c849afccdfc102513e842e1335d64be78",
+    "posted": "2026-12-16T20:30Z",
+    "links": {
+      "dt": "https://www.instagram.com/reel/DhBCAAdBJlv/",
+      "dthi": "https://www.instagram.com/reel/DhBCM0aCx8G/"
+    }
+  },
+  {
+    "id": "fable_sheep",
+    "term": "Bystander effect",
+    "sha": "3ac146c4d858045869fee34d59b2f3f60a39ba31",
+    "posted": "2026-12-17T08:32Z",
+    "links": {
+      "dt": "https://www.instagram.com/reel/DhCv05kKa3q/",
+      "dthi": "https://www.instagram.com/reel/DhCwT91J7Bp/"
+    }
+  },
+  {
+    "id": "fable_beaver",
+    "term": "Sunk cost fallacy",
+    "sha": "b367246c96110216b340e12e87f6d5d0ffb4476c",
+    "posted": "2026-12-17T16:31Z",
+    "links": {
+      "dt": "https://www.instagram.com/reel/DhDmjkthhbu/",
+      "dthi": "https://www.instagram.com/reel/DhDm4AIBiYD/"
+    }
+  },
+  {
+    "id": "fable_penguin",
+    "term": "Social proof",
+    "sha": "5c602932057e10ef8193a60f558761fba91f1414",
+    "posted": "2026-12-18T08:32Z",
+    "links": {
+      "dt": "https://www.instagram.com/reel/DhFUqXIyulO/",
+      "dthi": "https://www.instagram.com/reel/DhFVEvPI322/"
+    }
+  },
+  {
+    "id": "fable_deer",
+    "term": "Spotlight effect",
+    "sha": "b582d2e471ebae21e7ec51a6f6718632b0e046d4"
+  },
+  {
+    "id": "fable_fox",
+    "term": "Foot in the door",
+    "sha": "b582d2e471ebae21e7ec51a6f6718632b0e046d4"
   }
- },
- {
-  "id": "fable_bird",
-  "term": "Learned helplessness",
-  "sha": "cd871b5c849afccdfc102513e842e1335d64be78",
-  "posted": "2026-12-16T20:30Z",
-  "links": {
-   "dt": "https://www.instagram.com/reel/DhBCAAdBJlv/",
-   "dthi": "https://www.instagram.com/reel/DhBCM0aCx8G/"
-  }
- },
- {
-  "id": "fable_sheep",
-  "term": "Bystander effect",
-  "sha": "3ac146c4d858045869fee34d59b2f3f60a39ba31",
-  "posted": "2026-12-17T08:32Z",
-  "links": {
-   "dt": "https://www.instagram.com/reel/DhCv05kKa3q/",
-   "dthi": "https://www.instagram.com/reel/DhCwT91J7Bp/"
-  }
- },
- {
-  "id": "fable_beaver",
-  "term": "Sunk cost fallacy",
-  "sha": "b367246c96110216b340e12e87f6d5d0ffb4476c",
-  "posted": "2026-12-17T16:31Z",
-  "links": {
-   "dt": "https://www.instagram.com/reel/DhDmjkthhbu/",
-   "dthi": "https://www.instagram.com/reel/DhDm4AIBiYD/"
-  }
- },
- {
-  "id": "fable_penguin",
-  "term": "Social proof",
-  "sha": "5c602932057e10ef8193a60f558761fba91f1414"
- },
- {
-  "id": "fable_deer",
-  "term": "Spotlight effect",
-  "sha": "b582d2e471ebae21e7ec51a6f6718632b0e046d4"
- },
- {
-  "id": "fable_fox",
-  "term": "Foot in the door",
-  "sha": "b582d2e471ebae21e7ec51a6f6718632b0e046d4"
- }
 ]
