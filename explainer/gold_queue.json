@@ -352,6 +352,39 @@
   }
  },
  {
+  "id": "explain_3numbers",
+  "sha": "6da669c11fec547426b58da6681951c7141ab062",
+  "pages": {
+   "xau": {
+    "video": "xau/explain_3numbers.mp4",
+    "caption": "Gold moved $10. Aman lost $300 👇\n\nHe skipped 3 numbers that take 10 seconds to check. His stop was $10 away and his 0.3 lot paid $30 for every $1 gold moved. $10 x $30 = $300 at risk on a $1,000 account.\n\n3 numbers before every gold trade:\n1. Stop distance: how far your automatic exit is from entry (e.g. $10)\n2. What your lot pays per $1 move (0.01 lot = $1 at most brokers)\n3. Money at risk = 1 x 2 (e.g. $10 x $1 = $10)\nOver 1% of your account? Make the lot smaller.\n\nWhere it fails: in news spikes or Monday gaps your stop can fill at a worse price.\n\nSave this and send it to the friend who trades without a stop. Survival Kit part 1.\n\n#xauusd #goldtrading #lotsize #riskmanagement #stoploss #tradingforbeginners #learntrading #forextrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "explain_twoloss",
+  "sha": "22419988afc39b06554f0468189e38c0f3cc4999",
+  "pages": {
+   "xau": {
+    "video": "xau/explain_twoloss.mp4",
+    "caption": "The trade that cost the most wasn't a bad setup. It was an angry one 👇\n\nRevenge trading means jumping into a bigger trade right after a loss, just to win it back. Aman lost $10, then $10, then quadrupled his lot and lost $40. Two normal losses cost $20. One angry trade cost $40. With the 2 loss rule his day ends at $20 lost, not $60.\n\nMy 2 loss rule:\n1. Never raise your lot to win a loss back\n2. 2 losses today? Stop trading ($10 + $10 = done)\n3. Write down why, come back tomorrow\n\nGold Basics part 5, series complete. Save all five and send this to the friend who doubles up after a loss.\n\n#xauusd #goldtrading #tradingpsychology #revengetrading #riskmanagement #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "explain_winrate",
+  "sha": "6da669c11fec547426b58da6681951c7141ab062",
+  "pages": {
+   "xau": {
+    "video": "xau/explain_winrate.mp4",
+    "caption": "Aman won 9 of 10 trades. He still lost $60 👇\n\nMyth: a high win rate means profit. Aman took every win at $10, but his one loss had no stop and cost $150. $90 of wins minus $150 = $60 down.\n\nTrader B won only 4 of 10, but each win paid $30 and every loss was capped at $10. 40% wins and still $60 up.\n\nCheck your real edge:\n1. Your average win (e.g. $10)\n2. Your average loss (e.g. $150)\n3. Loss many times bigger than the win? A high win rate won't save you\n4. A stop on every trade\n\nWhere it fails: bigger wins need patience and you will have losing streaks.\n\nSave this and send it to the friend who brags about his win rate. Survival Kit part 2.\n\n#xauusd #goldtrading #winrate #riskreward #tradingmyths #riskmanagement #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {}
+ },
+ {
   "id": "roadmap",
   "sha": "dbaff27e231ef1f9f7b2046112bce08e09542aab",
   "series": "share_formats",
@@ -373,42 +406,6 @@
    }
   },
   "posted": {}
- },
- {
-  "id": "explain_3numbers",
-  "sha": "6da669c11fec547426b58da6681951c7141ab062",
-  "pages": {
-   "xau": {
-    "video": "xau/explain_3numbers.mp4",
-    "caption": "Gold moved $10. Aman lost $300 👇\n\nHe skipped 3 numbers that take 10 seconds to check. His stop was $10 away and his 0.3 lot paid $30 for every $1 gold moved. $10 x $30 = $300 at risk on a $1,000 account.\n\n3 numbers before every gold trade:\n1. Stop distance: how far your automatic exit is from entry (e.g. $10)\n2. What your lot pays per $1 move (0.01 lot = $1 at most brokers)\n3. Money at risk = 1 x 2 (e.g. $10 x $1 = $10)\nOver 1% of your account? Make the lot smaller.\n\nWhere it fails: in news spikes or Monday gaps your stop can fill at a worse price.\n\nSave this and send it to the friend who trades without a stop. Survival Kit part 1.\n\n#xauusd #goldtrading #lotsize #riskmanagement #stoploss #tradingforbeginners #learntrading #forextrading\n\nEducation only, not financial advice."
-   }
-  },
-  "posted": {},
-  "not_before": "2026-12-20 11:00"
- },
- {
-  "id": "explain_twoloss",
-  "sha": "22419988afc39b06554f0468189e38c0f3cc4999",
-  "pages": {
-   "xau": {
-    "video": "xau/explain_twoloss.mp4",
-    "caption": "The trade that cost the most wasn't a bad setup. It was an angry one 👇\n\nRevenge trading means jumping into a bigger trade right after a loss, just to win it back. Aman lost $10, then $10, then quadrupled his lot and lost $40. Two normal losses cost $20. One angry trade cost $40. With the 2 loss rule his day ends at $20 lost, not $60.\n\nMy 2 loss rule:\n1. Never raise your lot to win a loss back\n2. 2 losses today? Stop trading ($10 + $10 = done)\n3. Write down why, come back tomorrow\n\nGold Basics part 5, series complete. Save all five and send this to the friend who doubles up after a loss.\n\n#xauusd #goldtrading #tradingpsychology #revengetrading #riskmanagement #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
-   }
-  },
-  "posted": {},
-  "not_before": "2026-12-20 17:00"
- },
- {
-  "id": "explain_winrate",
-  "sha": "6da669c11fec547426b58da6681951c7141ab062",
-  "pages": {
-   "xau": {
-    "video": "xau/explain_winrate.mp4",
-    "caption": "Aman won 9 of 10 trades. He still lost $60 👇\n\nMyth: a high win rate means profit. Aman took every win at $10, but his one loss had no stop and cost $150. $90 of wins minus $150 = $60 down.\n\nTrader B won only 4 of 10, but each win paid $30 and every loss was capped at $10. 40% wins and still $60 up.\n\nCheck your real edge:\n1. Your average win (e.g. $10)\n2. Your average loss (e.g. $150)\n3. Loss many times bigger than the win? A high win rate won't save you\n4. A stop on every trade\n\nWhere it fails: bigger wins need patience and you will have losing streaks.\n\nSave this and send it to the friend who brags about his win rate. Survival Kit part 2.\n\n#xauusd #goldtrading #winrate #riskreward #tradingmyths #riskmanagement #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
-   }
-  },
-  "posted": {},
-  "not_before": "2026-12-20 21:00"
  },
  {
   "id": "explain_gap",
