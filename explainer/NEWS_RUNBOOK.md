@@ -20,6 +20,22 @@ Posts: 2 a day. Mix: big market news of the day explained + timeless money / sca
 - NO HIGGSFIELD (owner has no subscription, 18 Dec): everything is built in our own engines, no paid AI video.
 - Engines: director (3D scenes, phones, rooms), split.py / paper.py for charts and cards, depth3d.py fallback. VOICE = LIAM (owner picked 18 Dec 22:46 from 14 samples): `el_voice(name, texts, voice_id="TX3LPaxmHKxFdv7VOQHJ", calm=True)`, never Brian on this page. Short punchy sentences, questions, about 150 words a minute like the reference. PRESENTATION.md rules.
 
+
+## LOOK LOCK (owner, 18 Dec 22:51: "I love the colors they are using and the type of details")
+Palette, measured from their frames (guides: /tmp swatch also in media/news_palette.png):
+BASE #0D0C14 (75% of every frame) · NIGHT #121421 · NAVY #1A2443 · PAPER #EDECE2 (headlines, captions) · GOLD #D2AC61 (key word,
+key number, warm spotlights) · BRONZE #AA824A · RED #F04E61 (money down) · WINE #AB3E4D (red glows) · LIME #6FA20F (money up, tech) ·
+SAGE #9BAB91 (small labels). Never pure black, never pure white, never neon blue.
+Detail kit (every scene has 3 to 5 of these, like theirs):
+- night city through a window: a grid of lit windows, some warm, some off; skyline silhouettes
+- a warm spotlight cone from above with dust floating in it, a soft pool of light on the floor
+- small labelled props: a name plaque on a desk, a box of belongings, a stack of folders, a calculator, a calendar page, a wall clock
+- data cards with a thin glowing border, the big number in the middle, 3 or 4 small sub cards underneath (other tickers with their %)
+- a tiny tag above the main card ("TODAY · PREMARKET", "REPORTS: BOARD MOVED TO OUST HIM") in small caps
+- two line headline at the top: line 1 PAPER, line 2 the GOLD or RED or LIME word
+- karaoke caption at the bottom, the spoken key word in GOLD
+- soft vignette, light film grain, everything slightly rim lit
+
 ## Rules
 - 45 s max (all pages rule). Hook = the payoff ("Nvidia's CEO just got fired. $500 billion gone before the market opened").
 - NEWS ACCURACY: every number, date and name is checked against at least two sources published that day before the reel is built, and again before posting. If a fact cannot be confirmed, the reel does not post. Write the sources in the queue item ("sources").
