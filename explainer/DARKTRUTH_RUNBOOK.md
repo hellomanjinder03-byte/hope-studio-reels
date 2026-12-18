@@ -1,3 +1,5 @@
+> PAUSED 18 Dec 2026 23:27 by the owner: both studio and poster scheduled tasks are switched off (3 days, 13 to 438 views, 0 to 2 shares). Accounts and queue kept. Do not build or post until the owner restarts it.
+
 > OWNER 17 Dec 2026 (beaver "topic very good, explain it better"): every fable must TEACH, not just name the term. After the title: (1) the definition in plain words, said on the title beat, (2) WHY it is a trap, shown with a card (e.g. GONE EITHER WAY), (3) one test question the viewer can use (e.g. STARTING TODAY, WOULD I CHOOSE THIS?) on a card in the last beat. Set fable.PHRASE_FROM = 6 in the story file so from the title beat on the captions are 4 word phrases, not single words.
 
 > NO SHARED VIDEOS BETWEEN PAGES (owner, 18 Dec 2026): Instagram treats a second copy of the same video as a repost
