@@ -1,5 +1,13 @@
 > OWNER RULE 17 Dec 2026: topics come ONLY from SHARE_TOPICS.md (proven share winners, remade with the same structure). No invented topics.
 
+> COMMENT FOR A FREE GUIDE (owner chose 18 Dec 14:18, ALL XAU reels, English and Hindi): every reel gets its own one page
+> cheat sheet and its own one word keyword (DXY, FVG, CANDLE, RISK...; never reuse a keyword on the same page). Build it with
+> `PYTHONPATH=. python3 guide.py <name> en|hi` from guides/<name>.py (steps, one diagram, one common mistake, disclaimer),
+> look at the png, then commit guides/out/<name>_<lang>.pdf to main. Last voice line: "Comment <WORD> and I'll send you the
+> free guide. Share this with a friend who trades gold." (Hindi: "Comment karo <WORD>, free guide bhej denge. Aur gold
+> trader dost ko share karo."). End box: COMMENT <WORD> + SHARE (one box, replaces SAVE + SHARE). Caption first line:
+> "Comment <WORD> for the free <topic> cheat sheet". The keyword goes in the queue item as "keyword" and "guide" (pdf path).
+>
 > XAU HINDI OWN QUEUE (owner approved 18 Dec 10:06): new gold items list only "xau" in pages. @xauexplainedhindi gets its own
 > items (pages: {"xauhi": ...}): @wot.daily remakes and the Hindi references the owner sends (DXY, FVG, daily candle),
 > built with the director skill 3D style (director_films/), 1 a day, never a re-voice of an English reel.
