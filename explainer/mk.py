@@ -396,7 +396,7 @@ def run(ep, out, stills=None):
                            f"[3:a]aresample=44100,volume={EP.get('music_vol', 0.22)},afade=t=in:d=0.5,afade=t=out:st={total - 1.2:.2f}:d=1.2[m0];"
                            "[m0][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[m];"
                            "[2:a]aresample=44100[f];[v][m][f]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]",
-                           "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                           "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for fi in range(int(total * FPS)):
         pr.stdin.write(frame(fi).tobytes())

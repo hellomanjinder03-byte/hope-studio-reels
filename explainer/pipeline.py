@@ -34,7 +34,8 @@ ACC = {
     "de": ("instagram_weeda-blader", "29409155158710973", "deutschlanderklaert"),
     "xau": ("instagram_vamp-cheth", "28427641153578633", "xauexplained"),
     "xauhi": ("instagram_doer-bande", "29461616033498526", "xauexplainedhindi"),
-    "ms": ("instagram_elodes-betony", "29530737216547733", "gamesxau"),             # money story page (17 Dec 2026)
+    "ms": ("instagram_elodes-betony", "29530737216547733", "gamesxau"),
+    "mk": ("instagram_colin-thoric", "40796511143330769", "money.animated"),   # What If Money | Animated (18 Dec 2026)             # money story page (17 Dec 2026)
 }
 
 
