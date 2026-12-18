@@ -59,7 +59,7 @@ def s1(c, lt, d, g):
         if kx > 0.5: c.move_to(cx_ + 28, cy_ - 28); c.line_to(cx_ + 28 - 56 * (kx - 0.5) * 2, cy_ - 28 + 56 * (kx - 0.5) * 2); c.stroke()
     k = back(seg(lt, 2.2, 2.7)); a = clamp(seg(lt, 2.2, 2.5))
     if a > 0:
-        c.save(); c.translate(540, 1170); c.scale(k, k)
+        c.save(); c.translate(540, 1170); c.scale(max(k, 0.02), max(k, 0.02))
         glow(c, 0, 0, 420, RED, 0.18 * a)
         rrect(c, -340, -70, 680, 140, 26); c.set_source_rgba(*WINE, 0.35 * a); c.fill_preserve(); c.set_source_rgba(*RED, a); c.set_line_width(4); c.stroke()
         text(c, "MIDNIGHT: THE REST IS GONE", 0, 22, 52, RED, a)
@@ -106,7 +106,7 @@ def s2(c, lt, d, g):
         k = eout(seg(lt, 0.6, 1.1)); tag(c, "MOST EXPENSIVE PAINTING EVER SOLD", 540, 420 + 16 * (1 - k), PAPER, k)
     if lt > 2.7:
         k = back(seg(lt, 2.7, 3.2)); a = clamp(seg(lt, 2.7, 3.0))
-        c.save(); c.translate(780, 1080); c.rotate(-0.06); c.scale(k, k)
+        c.save(); c.translate(780, 1080); c.rotate(-0.06); c.scale(max(k, 0.02), max(k, 0.02))
         card(c, -190, -95, 380, 190, "$450.3M", "SOLD  ·  2017", GOLD, a, 96); c.restore()
 
 
@@ -149,7 +149,7 @@ def s3(c, lt, d, g):
     text(c, "JETS · ONE FOR EVERY DAY", 540, 400, 34, SAGE, k, BODY, True, track=2)
     if lt > d * 0.62:
         k = back(seg(lt, d * 0.62, d * 0.62 + 0.45)); a = clamp(seg(lt, d * 0.62, d * 0.62 + 0.3))
-        c.save(); c.translate(540, 560); c.scale(k, k); card(c, -230, -80, 460, 160, "$28.8B", "365 × $79M", GOLD, a, 88); c.restore()
+        c.save(); c.translate(540, 560); c.scale(max(k, 0.02), max(k, 0.02)); card(c, -230, -80, 460, 160, "$28.8B", "365 × $79M", GOLD, a, 88); c.restore()
 
 
 def ship(c, x, y, s, g, a=1.0):
@@ -193,7 +193,7 @@ def s4(c, lt, d, g):
     text(c, "THE BIGGEST ON EARTH", 540, 395, 34, SAGE, k, BODY, True, track=2)
     if lt > d * 0.55:
         k = back(seg(lt, d * 0.55, d * 0.55 + 0.45)); a = clamp(seg(lt, d * 0.55, d * 0.55 + 0.3))
-        c.save(); c.translate(540, 560); c.scale(k, k); card(c, -230, -80, 460, 160, "$20B", "10 × $2B", GOLD, a, 96); c.restore()
+        c.save(); c.translate(540, 560); c.scale(max(k, 0.02), max(k, 0.02)); card(c, -230, -80, 460, 160, "$20B", "10 × $2B", GOLD, a, 96); c.restore()
 
 
 def s5(c, lt, d, g):
@@ -259,7 +259,7 @@ def s7(c, lt, d, g):
     headline(c, "WHAT ARE YOU", "BUYING FIRST?", GOLD, lt)
     if lt > 1.6:
         k = back(seg(lt, 1.6, 2.1)); a = clamp(seg(lt, 1.6, 1.9))
-        c.save(); c.translate(540, 1110); c.scale(k, k)
+        c.save(); c.translate(540, 1110); c.scale(max(k, 0.02), max(k, 0.02))
         glow(c, 0, 0, 360, GOLD, 0.15 * a)
         rrect(c, -300, -64, 600, 128, 64); c.set_source_rgba(*GOLD, a); c.fill()
         text(c, "COMMENT + SHARE", 0, 22, 60, BASE, a)

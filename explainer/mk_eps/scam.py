@@ -163,7 +163,7 @@ def backdrop(c, g):
 def ticker(c, x, y, lt, t0, pct, a=1.0):
     k = back(seg(lt, t0, t0 + 0.45)); a = a * clamp(seg(lt, t0, t0 + 0.3))
     if a <= 0: return
-    c.save(); c.translate(x, y); c.scale(k, k)
+    c.save(); c.translate(x, y); c.scale(max(k, 0.02), max(k, 0.02))
     card(c, -250, -90, 500, 180, pct, "NOVA  ·  CLOSED", RED, a, 100)
     c.restore()
 
@@ -246,7 +246,7 @@ def s7(c, lt, d, g):
         k = eout(seg(lt, 3.6, 4.1)); tag(c, "HE JUST NEEDED ONE PERSON WATCHING", 540, 500, PAPER, k)
     if lt > d - 2.4:
         k = back(seg(lt, d - 2.4, d - 1.9)); a = clamp(seg(lt, d - 2.4, d - 2.1))
-        c.save(); c.translate(540, 1110); c.scale(k, k)
+        c.save(); c.translate(540, 1110); c.scale(max(k, 0.02), max(k, 0.02))
         glow(c, 0, 0, 360, GOLD, 0.15 * a)
         rrect(c, -280, -64, 560, 128, 64); c.set_source_rgba(*GOLD, a); c.fill()
         text(c, "SAVE + SHARE", 0, 22, 60, BASE, a)
