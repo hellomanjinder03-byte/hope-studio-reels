@@ -9,9 +9,9 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 ## All pages
 - DO: reels only for reach. 16 Dec, last 7 days on the 4 news pages: 71 carousels/photos got 74 views in total
   (2 shares), while 42 news reels over 12 h old got 7,594 views. Every slot should be a reel.
-- DO: the first second decides everything. Our lowest skip rates are our breakouts: xauhi crowd ceiling 35.2%,
-  xau crowd ceiling 39.6% (1,333 views), xau pips 42.4%, de Lee Majors 42.2%, xauhi lot size 46.4% (1,193 views).
-  One exception: xau Aman Day 1 broke out (1,205 views) with 61.1% skip, carried by the series and saves.
+- DO: the first second decides everything. Our lowest skip rates are scene reels: xauhi exit door 30.5%, xau exit
+  door 35.0% (1,237 views), xauhi crowd ceiling 35.5%, xau crowd ceiling 39.8% (1,362 views); de Lee Majors 42.2%.
+  Exception: xau Aman Day 1 broke out (1,209 views) with 61.1% skip, carried by the trailer's pull.
 - DO: hook in the first second with a face, a scene of the event, moving figures or a number on screen,
   never a logo, a title card or a block of warning text.
 - DO: give a named reason to send it: end with "Send this to the friend who ..." naming a real person type.
@@ -52,47 +52,52 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   "wait, what?" history or nature fact a day at 19:00, like the Sharjah skulls.
 
 ## Gold pages (xau, xauhi)
-- 17 Dec, 7 days, 11 reels per page over 12 h old: xau 87 followers (59 yesterday), 5,642 views, 32 shares,
-  82 saves; xauhi 4 followers (2 yesterday), 3,110 views, 12 shares, 28 saves.
-- Pattern: each day ONE reel gets pushed to 1,000+ reach on one page and the rest stay in a 100 to 270 reach test
-  batch. Breakouts so far: Aman trailer xau, lot size xauhi, Aman Day 1 xau, crowd ceiling xau.
-- FORMAT RANKING (17 Dec, evidence first):
-  1. CROWD stick figure stories ("series": "crowd") WIN on hold. Crowd ceiling xau
-     https://www.instagram.com/reel/DhAbe6gBK0f/ 1,333 views, 1,130 reach, 6 shares (0.53%), 18 saves (1.6%),
-     skip 39.6%, 11.7 s. xauhi https://www.instagram.com/reel/DhAbfL8ojFg/ 133 views but skip 35.2% (our lowest
-     ever), 13.5 s, 1 share. SAME topic in the old remake style the same morning: xau 187 views skip 61.8%,
-     xauhi 112 views skip 62.3%, 0 shares. The only change was the format. Only one crowd reel so far, so confirm.
-  2. AMAN series WINS on shares and saves: trailer xau https://www.instagram.com/reel/Dg8K5FtMlpS/ 1,569 views,
-     19 shares (1.5% of reach), 32 saves (2.5%); Day 1 xau https://www.instagram.com/reel/Dg-LG7uJsD8/ 1,205 views,
-     7 shares, 19 saves, but skip 61.1% and only 7.9 s. Aman gives 26 of xau's 32 shares. Weak spot: the opening.
-     On xauhi Aman is flat (trailer 135, Day 1 128). Day 2 (10.8 h old) too early to judge.
-  3. EXPLAINER money maths lessons: strongest on xauhi. Lot size xauhi https://www.instagram.com/reel/Dg9Nos8Jtfu/
-     1,193 views, 6 shares, 14 saves, skip 46.4%; pips xauhi 744 views, 3 shares. On xau the same three got 179 to
-     351 views and 0 shares, though watch time is long (pips 16.9 s, one percent 14.4 s).
-  4. DROP the "why" question lessons (14 Dec: 58.6 to 80.2% skip, 0 shares on both pages) and the scam signal
-     checklist (xau 115 views 0 shares skip 82.7%, xauhi 2.9 s watch skip 89.3%).
-  5. BUY OR SELL quiz and LEGEND (BNF) not posted yet: no data. Post each once before ranking them.
-- DO: build every chart lesson as a crowd story: buyers and sellers as stick figures pushing price, the viewer
-  WATCHES the cause, numbers update on screen (see the wot.daily study below). Hook = a visual promise
-  ("Watch a ceiling turn into a floor"), not a question and not a warning.
-- DO: rebuild queued "remake" reels (stop_sweep) and Aman chart beats in the crowd style before posting.
-- DO: fix Aman's first second: open on the moment of loss or the crowd scene, not on "Day N of 30" text. Keep the
-  Day N label in the caption and as a small corner tag only.
+- 18 Dec, 7 days, 13 reels per page over 12 h old: xau 92 followers (87 yesterday), 7,121 views, 33 shares,
+  90 saves, median 206; xauhi 4 followers (4 yesterday), 3,401 views, 12 shares, 28 saves, median 128.
+- Pattern: each day ONE reel gets pushed to 1,000+ reach on one page and the rest stay in a 100 to 280 reach test
+  batch. Breakouts so far: Aman trailer xau, lot size xauhi, Aman Day 1 xau, crowd ceiling xau, exit door xau.
+- FORMAT RANKING (18 Dec, evidence first):
+  1. SCENE stories (crowd stick figures, the exit door room) WIN on views and hold: 2 of 2 broke out on xau and they
+     hold our 4 lowest skip rates ever. Exit door xau https://www.instagram.com/reel/DhCr4ooxZ46/ 1,237 views,
+     1,039 reach, skip 35.0%, 15.7 s; xauhi https://www.instagram.com/reel/DhCr8o4FZi9/ skip 30.5% (record), 14.3 s,
+     167 views. Crowd ceiling xau https://www.instagram.com/reel/DhAbe6gBK0f/ 1,362 views, skip 39.8%; xauhi 35.5%.
+     BUT exit door got 1 share (0.10% of reach) and 5 saves (0.48%), while crowd ceiling got 6 shares (0.52%) and
+     19 saves (1.66%). Exit door explains an event (a squeeze); crowd ceiling gives a level you can use on your next
+     chart. Two reels only, so a lead, not proof: the scene earns the view, a usable rule earns the save and share.
+  2. AMAN: the trailer is still our best share and save post: https://www.instagram.com/reel/Dg8K5FtMlpS/ 1,572
+     views, 19 shares (1.51% of reach), 32 saves (2.54%). Day 1 xau 1,209 views, 7 shares, 19 saves, skip 61.1%.
+     Then it fades: Day 2 xau https://www.instagram.com/reel/DhAwQMnBWm_/ 165 views, skip 65.5%, 0 shares; xauhi 117,
+     skip 67.9%. Day 3 (10.8 h old) 180 and 107 views, skip 65.0% and 56.6%: early, but the same shape. On xauhi
+     Aman never broke out (trailer 135, Day 1 128). Keep the series only if Day 4 is rebuilt as a scene (see DO).
+  3. EXPLAINER money maths: works on xauhi only. Lot size xauhi https://www.instagram.com/reel/Dg9Nos8Jtfu/ 1,198
+     views, 6 shares, 14 saves, skip 46.3%; pips xauhi 744 views, 3 shares. On xau 181 to 354 views and 0 shares;
+     one percent xauhi only 128. Use the two clashing numbers hook, but stage the maths as a scene.
+  4. DROP: the scam checklist (skip 83.0% xau, 89.3% xauhi, 2.9 s watch), the "why" question lessons (58.9 to 80.2%
+     skip, 0 shares) and the old remake style (ceiling floor 206 and 112 views vs its crowd twin 1,362).
+  5. NO DATA yet: BUY OR SELL quiz and LEGEND (BNF) still not posted. Cheat sheet news8 (6.8 h old, 135 and 136
+     views, skip 47.9% and 49.6%) too early. gold_holiday (list) and dxy (split) post today: judge them tomorrow.
+- DO: build every chart and risk lesson as a scene the viewer WATCHES (crowd pushing price, a room, a door), with
+  numbers updating on screen. Then END on one usable rule, big on screen for 2 s ("Rule: no stop above an equal
+  high"), so the reel is worth saving. Rebuild queued remakes (stop_sweep) this way before posting.
+- DO: open on the climax, then rewind (exit door frame 1 "GOLD +$80 IN MINUTES" gave our best skip on both pages).
+  Hook = a visual promise or a money shock in frame 1, never a question, a warning or a title card.
+- DO: rebuild Aman Day 4 (held) as a crowd scene with Aman inside it, opening on his loss moment; "Day 4 of 30"
+  only as a small corner tag and in the caption. If Day 4 also stays under 300 views on xau, pause Aman days and
+  reuse Aman as the character inside scene lessons instead.
 - DO: open money lessons with two clashing money numbers in the first 5 words ("Gold moved $20. You lost $200."),
-  numbers as words in the voice, digits on screen. xauhi lot size and pips both broke out with this.
-- DO: keep posting both languages: which page breaks out is not predictable (xau got 3 breakouts, xauhi 1).
-- DO: one reel per page per slot, at least 3 hours apart (16 Dec spacing of 3 h held fine).
-- DO: chart lessons in the explainer style, 45 to 65 s, numbers as words, full animations (owner rules 15 Dec).
+  numbers as words in the voice, digits on screen.
+- DO: keep posting both languages; xauhi breaks out rarely (1 of 13) but its scenes hold best, so keep testing.
+- DO: one reel per page per slot, at least 3 hours apart. Chart lessons 40 to 65 s, numbers as words, full
+  animations (owner rules 15 Dec).
 - DO: end by naming WHO to send it to ("send this to the friend who never cuts a loss"), not just "save".
-- AVOID: buy or sell calls, price targets or "this works every time". Education only, keep the disclaimer.
-- AVOID: pure definition titles ("what is a timeframe") and "why does ..." questions; turn each into a money loss
-  story with numbers or a crowd scene.
-- AVOID: opening on warning text or a checklist (scam signals). Share format 1 needs a scene, not a list.
-- NEXT IDEAS (crowd style, education only): "Watch the stops get swept" (sellers' stops under equal lows pulled in
-  like a magnet, then price returns); "Watch a breakout run out of buyers" (the crowd thins at the top);
-  "Watch why gold bounces off the same price" (fits Aman Day 4); "Watch 100 traders lose on one news candle"
-  (spread widens, crowd scattered). Hindi hooks in the same shape: "Dekho kaise ...".
-- TEST next: one crowd reel per day at the best slot for 3 days; compare skip and shares with Aman and the quiz.
+- AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer); also
+  definition titles ("what is a timeframe"), "why does ..." questions and text list openings.
+- NEXT IDEAS (scene style, each ending on one rule): "Watch the holiday market go thin" (few traders left in the
+  room, one order moves price $20; timely before 20 Dec; rule: smaller size in thin weeks); "Watch the stops get
+  swept" (stops under equal lows pulled in like a magnet; rule: no stop right under an obvious low); "Watch a
+  breakout run out of buyers" (the crowd thins at the top); "Watch 100 traders lose on one news candle" (spread
+  widens, crowd scattered; rule: no new trade in the news minute). Hindi hooks: "Dekho kaise ...".
+- TEST next: 3 scene reels each ending on a rule card; target saves over 1% of reach with skip under 45%.
 - SHARE FORMATS (reference research 15 Dec, 58 reels from @tradinggaintg, @the_wolf.trader, @the_money_monk01,
   @dollarswithprasad, @tradingkitab, ranked by shares). What gets SENT, best first:
   1. PROTECT YOUR MONEY news + action list (gold loan auction: 5.6M views, 129K shares, 2.3% share rate).
@@ -101,7 +106,7 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   3. N THINGS CHEAT SHEET (5 candles: 1M views, 23K shares; "Which number was new for you? Comment 1 to 5").
   4. MYTH BUSTER of a viral claim + 3 rules to save (3.4% share rate, the highest rate).
   5. ONE SCREEN ROADMAP (481K views, 13K shares, 2.8%). Numbered steps, screenshot ending.
-  6. DAY N SERIES (money monk "Day 8 stop loss" 495K views) = our Aman series. Keep it daily.
+  6. DAY N SERIES (money monk "Day 8 stop loss" 495K views) = our Aman series. Ours fades after Day 1 (see above).
 - STYLE refs: @wot.daily (short sentences, pain in line 1, honest "Where it fails" beat, one sign off);
   @tradingkitab (pain question, open loop paid off at the end, numbered points, recap). Rules live in
   GOLD_RUNBOOK.md (STRICT SCRIPT, HOOK RULES).
@@ -119,6 +124,9 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 - TEST next: a money number in frame 1 ("Dh0. 10 minutes. A menu in 2 languages.") to pull skip under 60%.
 
 ## Log (newest first, one line per day)
+- 2026-12-18: followers xau 92, xauhi 4. Best of the last day: xau exit door 1,237 views 1 share 5 saves, skip 35.0%;
+  xauhi twin skip 30.5% (record). Aman Day 2 flat (165 and 117 views, skip 65.5% and 67.9%). 7 day xau 7,121 views
+  33 shares 90 saves. Main change: scene reels must end on one usable rule card; Aman Day 4 rebuilt as a scene or paused.
 - 2026-12-17: followers xau 87, xauhi 4 (news pages and hope paused, not read). Best of the last day: xau crowd
   ceiling 1,333 views 6 shares 18 saves, skip 39.6%; xauhi crowd twin skip 35.2% (lowest ever). Same topic in remake
   style 187 and 112 views. Scam signals worst ever (skip 82.7% and 89.3%). Aman Day 1 xau now 1,205 views 7 shares
@@ -127,9 +135,6 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   1,146 views 6 shares 14 saves (English twin 239). xau Aman trailer now 1,555 views 19 shares 32 saves. News 7 day
   reels 7,594 views; uk median down to 20. All 4 cyber reels under 15 views. Main change: gold hooks open with two
   clashing money numbers; news drops cyber topics.
-- 2026-12-15: followers uk 1, nz 1, uae 0, de 4, xau 3, xauhi 2, hope 4. 7 day news reels 6,938 views vs 80 views from
-  77 carousels. Top: de Lee Majors 2,132 views 4 shares 2 saves; de Serbia explosion 1,938 views. Gold early read:
-  Aman trailer best (xau 4 shares, xauhi 2 saves). Hope demo reel skip down to 50%. Main change: reels only, no carousels.
 
 ## WHY @wot.daily's SQUEEZE REEL FEELS SO DETAILED (studied 16 Dec 2026 23:35, 42 s, 291K views, 6.5K likes)
 Same length and about the same word count as ours (about 105 words). The difference is HOW each line is shown:
