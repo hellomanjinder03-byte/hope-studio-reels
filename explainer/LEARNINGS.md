@@ -87,9 +87,8 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 - DO: open money lessons with two clashing money numbers in the first 5 words ("Gold moved $20. You lost $200."),
   numbers as words in the voice, digits on screen.
 - DO: keep posting both languages; xauhi breaks out rarely (1 of 13) but its scenes hold best, so keep testing.
-- DO: one reel per page per slot, at least 3 hours apart. Chart lessons 40 to 65 s, numbers as words, full
-  animations (owner rules 15 Dec).
 - DO: end by naming WHO to send it to ("send this to the friend who never cuts a loss"), not just "save".
+- DO: one reel per page per slot, 3+ hours apart; lessons 40 to 65 s, full animations (owner rules 15 Dec).
 - AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer); also
   definition titles ("what is a timeframe"), "why does ..." questions and text list openings.
 - NEXT IDEAS (scene style, each ending on one rule): "Watch the holiday market go thin" (few traders left in the
