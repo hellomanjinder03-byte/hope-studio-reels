@@ -136,7 +136,22 @@ def render(ep, lang, out, still=None):
         if 0.05 < s < 0.95:
             c.set_source_rgba(1, 1, 1, 0.85); c.set_line_width(3); c.move_to(div, 540); c.line_to(div, BOT + 20); c.stroke()
         x.icons = (gxc, dxc)
+        alive = EP.get("alive", False)
+        if alive:   # constant motion: scrolling chart grid, a scanning price line, a slow breathing zoom on the beat
+            off = (T * 40) % 80
+            c.set_source_rgba(1, 1, 1, 0.045); c.set_line_width(1.5)
+            for gxl in range(-1, 15):
+                xx = gxl * 80 - off; c.move_to(xx, TOP - 20); c.line_to(xx, BOT); c.stroke()
+            for gyl in range(9):
+                yy = TOP + gyl * 85; c.move_to(0, yy); c.line_to(W, yy); c.stroke()
+            sy = TOP + (BOT - TOP) * (0.5 + 0.45 * math.sin(T * 0.9))
+            g = cairo.LinearGradient(0, sy - 30, 0, sy + 30); g.add_color_stop_rgba(0, *GOLD, 0); g.add_color_stop_rgba(.5, *GOLD, .07); g.add_color_stop_rgba(1, *GOLD, 0)
+            c.set_source(g); c.rectangle(0, sy - 30, W, 60); c.fill()
+            z = 1 + 0.025 * math.sin(T * 1.3) + 0.03 * ease(f)
+            c.save(); c.translate(540, 930 + 8 * math.sin(T * 0.8)); c.scale(z, z); c.translate(-540, -930)
         EP["beats"][b](x)
+        if alive:
+            c.restore()
         text(c, EP["foot"][lang], 540, BOT + 42, 20, MUTED, 0.85)
         # hook (payoff on frame 1)
         if b == 0:
