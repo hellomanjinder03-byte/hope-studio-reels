@@ -62,7 +62,7 @@ Detail kit (every scene has 3 to 5 of these, like theirs):
 1. Pull main. Read mk_queue.json. Take the FIRST item with posted null whose not_before (Dubai time) has passed. None: reply "mk queue: nothing due" and stop.
 2. Composio workbench: exec pipeline.py from GitHub raw, setup(). Confirm ACC["mk"] username is money.animated.
    url = https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/<sha>/<video>; cid = reel_container("mk", caption, url); reel_finish("mk", cid).
-   Then in a NEW cell story_post("mk", story_url, sid) with the item's story teaser (never the full reel).
+   Then in a NEW cell story_post("mk", story_url) with the item's story teaser (repeat with sid on WAIT). Never the full reel.
 3. If a publish errors, check recent_posts("mk") before any retry so nothing posts twice. Never use COMPOSIO_PROXY_EXECUTE for Instagram.
 4. Mark posted with time and permalink, commit, push (pull --rebase first).
 
