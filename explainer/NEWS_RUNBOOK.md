@@ -17,7 +17,7 @@ Posts: 2 a day. Mix: big market news of the day explained + timeless money / sca
 - A new picture every 2 to 4 s: data cards (ticker with a big red or green %, market clock "opens 9:30 am", calendar page, earnings podium, revenue then vs now), phone screen mockups (portfolio app, notifications, chat), data grids (squares that halve), office / boardroom scenes.
 - Dark navy background, one spotlight on the hero, colour only for meaning (red down, green up, gold = the key number).
 - People: GENERIC characters only ("the CEO", "the board", "the trader", "Matt"). Never a caricature or likeness of a real person, never a real person saying invented lines. Company names and real numbers are fine; no company logos, use the name in plain type.
-- Engines: director (3D scenes, phones, rooms), split.py / paper.py for charts and cards, depth3d.py fallback. Calm Brian voice, PRESENTATION.md rules.
+- Engines: director (3D scenes, phones, rooms), split.py / paper.py for charts and cards, depth3d.py fallback. VOICE = LIAM (owner picked 18 Dec 22:46 from 14 samples): `el_voice(name, texts, voice_id="TX3LPaxmHKxFdv7VOQHJ", calm=True)`, never Brian on this page. Short punchy sentences, questions, about 150 words a minute like the reference. PRESENTATION.md rules.
 
 ## Rules
 - 45 s max (all pages rule). Hook = the payoff ("Nvidia's CEO just got fired. $500 billion gone before the market opened").
