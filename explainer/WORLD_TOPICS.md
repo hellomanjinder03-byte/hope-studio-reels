@@ -95,3 +95,7 @@ el_voice_hi(..., voice="bunty"), NEVER Brian for Hindi). Accounts in pipeline.py
 
 ## QUALITY GATE (mandatory)
 Before queueing or posting ANY reel, pass every point in explainer/QA.md (run explainer/qa_sheet.py and check every frame). Never post a reel that fails it.
+
+## GLOBE LOOK (owner picked 19 Dec 2026, replaces the situation room look)
+- World Decoded must look NOTHING like money.animated. Use wdg.py (space black, 3D lit Earth, story country lifts off in ORANGE #FF6B3D, ice white text, Archivo Black headlines, glass panels with orange edge, CAP_STYLE captions). No gold, no navy rooms, no Anton.
+- Quality bar: mk_eps/wd_draft3.py. Open on the whole Earth spinning to the country, zoom in, pins and great circle arcs for places, prop scenes over the planet horizon, end zooming back out with SAVE + SHARE pill.

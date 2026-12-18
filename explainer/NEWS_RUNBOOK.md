@@ -75,3 +75,9 @@ Each night make ONE "What if" reel (slot what_if, not_before <date> 09:00) and O
 - News: the biggest market story of the day, facts checked against two sources published that day, sources listed in the queue item. Stories: next unused row of STORIES, or a remake of a high share reel from @investinganimations with our own characters.
 - No real people as characters, no invented quotes from real people, no logos. 45 s max (tempo 1.05, tail 1.2).
 - Render, loudnorm to -14 LUFS, re-encode crf 23 maxrate 8M (GitHub 100 MB limit), qa_sheet.py MOTION PASS, look at the QA sheet and fix overlaps, teaser.py for the story, push to reel-videos mk/, append to mk_queue.json with a caption (hook line, 2 short paragraphs, comment question, "Not financial advice.", 3 hashtags max, no hyphens or dashes).
+
+## MOTION RULE (owner, 19 Dec 2026): "more and more movement every single second"
+- mk.py now runs a living camera on every scene (slow push in, drift, tiny tilt) plus drifting foreground dust. Never set EP["alive"] = False on money.animated.
+- The shared city has windows switching, moving traffic lights, a blinking plane and a sweeping searchlight; spotlights sway.
+- On top of that, every scene must have a NEW thing moving or appearing at least every 1 second: a number counting, a prop sliding in, a character gesture, a coin dropping, a chart drawing. No beat may hold still longer than 1 s.
+- qa_sheet.py must say "still spans >= 1.5 s: none".

@@ -89,11 +89,24 @@ def city(c, x, y, w, h, t, dim=1.0):
             for q in range(cols):
                 on, warm = wins[k % 60]; k += 1
                 if on < 0.42: continue
-                flick = 0.75 + 0.25 * math.sin(t * 0.7 + k)
+                if math.sin(t * 0.9 + k * 2.7) > 0.93: continue      # windows switch off and on, so the city is alive
+                flick = 0.7 + 0.3 * math.sin(t * 1.6 + k)
                 col = GOLD if warm > 0.35 else hexc("#8FA6D8")
                 c.set_source_rgba(*col, (0.55 if warm > 0.35 else 0.35) * flick * dim)
                 c.rectangle(bx + 6 + q * (bw - 8) / cols, top + 14 + r_ * 26, (bw - 8) / cols - 6, 12); c.fill()
         bx += bw + _rng.uniform(4, 14) * 0 + 8
+    # moving traffic lights along the street, a blinking plane crossing the sky, a passing searchlight
+    for j in range(7):
+        u = ((t * (0.05 + 0.015 * j) + j * 0.37) % 1.2) - 0.1; d_ = 1 if j % 2 else -1
+        xx = x + (u if d_ > 0 else 1 - u) * w; yy = y + h - 10 - (j % 3) * 7
+        c.set_source_rgba(*((1, 0.95, 0.8) if d_ > 0 else (1, 0.35, 0.3)), 0.8 * dim); c.arc(xx, yy, 3, 0, 6.2832); c.fill()
+    pu = (t * 0.035) % 1.3 - 0.15; px, py = x + pu * w, y + h * 0.16 + 20 * pu
+    if math.sin(t * 7) > 0.3: c.set_source_rgba(1, 0.3, 0.3, 0.9 * dim); c.arc(px, py, 3.5, 0, 6.2832); c.fill()
+    c.set_source_rgba(1, 1, 1, 0.6 * dim); c.arc(px - 8, py, 2, 0, 6.2832); c.fill()
+    sa = -0.5 + 0.35 * math.sin(t * 0.45); sx0 = x + w * 0.25
+    c.save(); c.translate(sx0, y + h); c.rotate(sa)
+    gr = cairo.LinearGradient(0, 0, 0, -h); gr.add_color_stop_rgba(0, 1, 1, 1, 0.07 * dim); gr.add_color_stop_rgba(1, 1, 1, 1, 0)
+    c.move_to(-8, 0); c.line_to(8, 0); c.line_to(60, -h * 1.2); c.line_to(-60, -h * 1.2); c.close_path(); c.set_source(gr); c.fill(); c.restore()
     c.restore()
 
 
@@ -115,9 +128,10 @@ DUST = [(random.Random(i).random(), random.Random(i + 99).random(), random.Rando
 
 def spotlight(c, x, top, bot, w0, w1, t, a=0.22, col=GOLD):
     """warm light cone from above with dust floating inside and a pool of light on the floor"""
+    sw = 10 * math.sin(t * 0.9); x = x + sw * 0.3; a = a * (0.9 + 0.1 * math.sin(t * 3.1))
     g = cairo.LinearGradient(0, top, 0, bot); g.add_color_stop_rgba(0, *col, a); g.add_color_stop_rgba(1, *col, a * 0.25)
-    c.set_source(g); c.move_to(x - w0 / 2, top); c.line_to(x + w0 / 2, top); c.line_to(x + w1 / 2, bot); c.line_to(x - w1 / 2, bot); c.close_path(); c.fill()
-    c.save(); c.translate(x, bot); c.scale(1, 0.18); glow(c, 0, 0, w1 * 0.7, col, a * 1.6); c.restore()
+    c.set_source(g); c.move_to(x - w0 / 2, top); c.line_to(x + w0 / 2, top); c.line_to(x + w1 / 2 + sw, bot); c.line_to(x - w1 / 2 + sw, bot); c.close_path(); c.fill()
+    c.save(); c.translate(x + sw, bot); c.scale(1, 0.18); glow(c, 0, 0, w1 * 0.7, col, a * 1.6); c.restore()
     for u, v, r in DUST:
         yy = top + ((v + t * 0.018 * r) % 1) * (bot - top)
         k = (yy - top) / (bot - top); half = lerp(w0, w1, k) / 2
@@ -318,6 +332,9 @@ def finish(bgr, fi):
 
 
 # ---------- captions ----------
+CAP = {"face": HEAD, "size": 64, "key": None, "upper": True}
+
+
 def caption(c, words, lt, d, keys=()):
     """karaoke caption at the bottom: chunks of up to 4 words, spoken word in GOLD, key words GOLD always"""
     if not words: return
@@ -327,20 +344,34 @@ def caption(c, words, lt, d, keys=()):
     for L in lens: times.append(acc / tot * d * 0.94); acc += L
     cur = max(i for i, tt in enumerate(times) if tt <= lt) if lt >= 0 else 0
     ch0 = (cur // 4) * 4; chunk = words[ch0:ch0 + 4]
-    font(c, HEAD, 64); sp = 18
-    ws = [c.text_extents(w.upper())[4] for w in chunk]; tw = sum(ws) + sp * (len(chunk) - 1)
+    font(c, CAP["face"], CAP["size"]); sp = 18
+    up = (lambda w: w.upper()) if CAP["upper"] else (lambda w: w)
+    ws = [c.text_extents(up(w))[4] for w in chunk]; tw = sum(ws) + sp * (len(chunk) - 1)
     x = W / 2 - tw / 2; y = 1360
     for i, w in enumerate(chunk):
         k = ch0 + i; spoken = k <= cur
-        col = GOLD if (k == cur or any(ch.isdigit() for ch in w) or w.strip(".,?!").lower() in keys) else PAPER
+        col = (CAP["key"] or GOLD) if (k == cur or any(ch.isdigit() for ch in w) or w.strip(".,?!").lower() in keys) else PAPER
         a = 1.0 if spoken else 0.35
-        c.set_source_rgba(0, 0, 0, 0.55 * a); c.move_to(x + 3, y + 4); c.show_text(w.upper())
-        c.set_source_rgba(*col, a); c.move_to(x, y); c.show_text(w.upper()); x += ws[i] + sp
+        c.set_source_rgba(0, 0, 0, 0.55 * a); c.move_to(x + 3, y + 4); c.show_text(up(w))
+        c.set_source_rgba(*col, a); c.move_to(x, y); c.show_text(up(w)); x += ws[i] + sp
 
 
 # ---------- render ----------
+_MR = __import__("random").Random(5)
+MOTES = [(_MR.uniform(0, 1), _MR.uniform(0, 1), _MR.uniform(1.5, 4.5), _MR.uniform(0.15, 0.5), _MR.uniform(-1, 1)) for _ in range(46)]
+
+
+def motes(c, g):
+    """foreground dust that never stops drifting, so no frame is ever still"""
+    for x0, y0, r, a, w in MOTES:
+        x = (x0 * W + g * 22 * (0.5 + abs(w)) + 30 * math.sin(g * 0.7 + w * 6)) % W
+        y = (y0 * H - g * 30 * (0.4 + r / 5)) % H
+        c.arc(x, y, r, 0, 6.2832); c.set_source_rgba(1, 0.92, 0.75, a * (0.6 + 0.4 * math.sin(g * 2 + w * 9))); c.fill()
+
+
 def run(ep, out, stills=None):
     EP = importlib.import_module(f"mk_eps.{ep}").EP
+    CAP.update(EP.get("cap", {}))
     tempo, lead, gap, tail = EP.get("tempo", 1.0), EP.get("lead", 0.25), EP.get("gap", 0.2), EP.get("tail", 1.2)
     vdir = os.path.join(HERE, "media", "gold_voice")
     durs = []
@@ -357,7 +388,11 @@ def run(ep, out, stills=None):
     def scene_at(cc, i, g):
         cc.save(); cc.set_source_rgb(*BASE); cc.paint()
         lt = g - starts[i]; d = durs[i]
+        if EP.get("alive", True):   # owner 19 Dec: "more movement every single second" -> living camera on every scene
+            u = clamp(lt / max(0.5, d + gap)); z = 1.0 + 0.07 * ease(u) + 0.012 * math.sin(g * 2.3)
+            cc.translate(W / 2 + 14 * math.sin(g * 0.8 + i), H / 2 + 10 * math.cos(g * 1.1 + i)); cc.rotate(0.006 * math.sin(g * 0.6 + i)); cc.scale(z, z); cc.translate(-W / 2, -H / 2)
         EP["scenes"][i](cc, lt, d, g)
+        if EP.get("alive", True): motes(cc, g)
         cc.restore()
         if 0 <= lt <= d + gap: caption(cc, EP["lines"][i].replace("...", "").split(), lt, d, EP.get("keys", ()))
 

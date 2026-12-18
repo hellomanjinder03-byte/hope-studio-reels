@@ -1,7 +1,7 @@
 [
  {
   "id": "trillion",
-  "sha": "36bbda173bd6365bb22e13e4ce6e6275d910488a",
+  "sha": "4ee02089d28707146d74961633078423ac6ffac9",
   "slot": "what_if",
   "not_before": "2026-12-19 09:00",
   "video": "mk/trillion.mp4",
@@ -11,7 +11,7 @@
  },
  {
   "id": "scam",
-  "sha": "36bbda173bd6365bb22e13e4ce6e6275d910488a",
+  "sha": "4ee02089d28707146d74961633078423ac6ffac9",
   "slot": "news_story",
   "not_before": "2026-12-19 18:00",
   "video": "mk/scam.mp4",
@@ -21,7 +21,7 @@
  },
  {
   "id": "cashrot",
-  "sha": "fc3bc2bede5305b3a5892c4e48b63732fe34e412",
+  "sha": "4ee02089d28707146d74961633078423ac6ffac9",
   "slot": "what_if",
   "not_before": "2026-12-20 09:00",
   "video": "mk/cashrot.mp4",
@@ -32,7 +32,7 @@
  },
  {
   "id": "hundred",
-  "sha": "fc3bc2bede5305b3a5892c4e48b63732fe34e412",
+  "sha": "4ee02089d28707146d74961633078423ac6ffac9",
   "slot": "news_story",
   "not_before": "2026-12-20 18:00",
   "video": "mk/hundred.mp4",
