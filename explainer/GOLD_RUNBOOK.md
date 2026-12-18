@@ -7,6 +7,17 @@
 > and cuts reach. The English and Hindi pages may share a TOPIC, never the same visuals. A Hindi reel must be its own
 > build: different scene or setting, different characters or animal, different colour palette and camera moves, not
 > just a new voice. AI label is OFF for animated reels (pipeline.AI_LABEL_ON = False).
+>
+> XAU HINDI SERIES "TRADING ZERO SE" (owner chose 18 Dec 11:50): the Hindi page's daily reel is now a numbered series.
+> Day 0 = the ocean opener (SHARE_TOPICS row 121pips Dg4U3mxI20_): 3D ocean, trader wades deeper, depth marks are the
+> topics, no risk management = drowning, ends "comment I AM READY" + SAVE + SHARE, 40 s. Build it at the next studio run.
+> Then one lesson a day, each with a "DAY N" badge at top left (inside the safe area) and a one line "kal: <next topic>"
+> tease before the save box: 1 what is a candle, 2 candle colours and wicks, 3 support, 4 resistance, 5 trend (HH HL),
+> 6 downtrend (LH LL), 7 break of structure, 8 liquidity (where stops sit), 9 sweep, 10 FVG, 11 daily candle plan
+> (theliquiditylabin), 12 DXY vs gold, 13 timeframes, 14 stop loss, 15 position size, 16 1% risk, 17 risk reward,
+> 18 leverage, 19 news days, 20 full trade start to finish. Use @wot.daily remakes and Hindi references for each topic
+> where one fits. Director 3D style, Bunty voice, explain every term, every reel still stands alone. 1 a day, never a
+> re-voice of an English reel. Track the day number in gold_queue.json item ids (hi_day00, hi_day01, ...).
 
 > Before any script or scene: read PRESENTATION.md (one hero per shot, side on, colour = meaning, quiet effects).
 
