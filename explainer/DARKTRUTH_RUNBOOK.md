@@ -59,7 +59,7 @@ Caption: curiosity line + emoji, 2 short paragraphs (fable, then the human truth
 who..." line, 8 hashtags (#psychology #<term> #mindset #selfimprovement #darkpsychology #humanbehavior ...).
 Hindi caption in Hinglish (Roman letters). Mark the item posted (time + links) in darktruth_queue.json and push.
 
-## Story backlog (original fables, pick the next unused; add new ones freely). DONE: crab mentality, learned helplessness (fables/bird.py), bystander effect (fables/sheep.py), sunk cost (fables/beaver.py), social proof (fables/penguin.py)
+## Story backlog (original fables, pick the next unused; add new ones freely). DONE: crab mentality, learned helplessness (fables/bird.py), bystander effect (fables/sheep.py), sunk cost (fables/beaver.py), social proof (fables/penguin.py), spotlight effect (fables/deer.py), foot in the door (fables/fox.py)
 learned helplessness (a bird that never leaves its open cage) | bystander effect (a sheep in the river, the whole
 flock watches) | sunk cost (a beaver rebuilding a dam on a dry river) | social proof (penguins all jump after one) |
 spotlight effect (a deer sure every eye is on it) | boiling frog | halo effect (a wolf in a shining coat) |

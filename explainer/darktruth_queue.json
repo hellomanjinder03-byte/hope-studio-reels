@@ -43,5 +43,15 @@
   "id": "fable_penguin",
   "term": "Social proof",
   "sha": "5c602932057e10ef8193a60f558761fba91f1414"
+ },
+ {
+  "id": "fable_deer",
+  "term": "Spotlight effect",
+  "sha": "b582d2e471ebae21e7ec51a6f6718632b0e046d4"
+ },
+ {
+  "id": "fable_fox",
+  "term": "Foot in the door",
+  "sha": "b582d2e471ebae21e7ec51a6f6718632b0e046d4"
  }
 ]
