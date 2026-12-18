@@ -13,7 +13,9 @@
 > topics, no risk management = drowning, ends "comment I AM READY" + SAVE + SHARE, 40 s. Build it at the next studio run.
 > Then one lesson a day, each with a "DAY N" badge at top left (inside the safe area) and a one line "kal: <next topic>"
 > tease before the save box (19 days, owner approved 18 Dec 12:18, numbers checked first): 1 what is a candle,
-> 2 candle colours and wicks, 3 support, 4 resistance, 5 trend (HH HL), 6 downtrend (LH LL), 7 break of structure,
+> 2 candle colours and wicks (REFERENCE: generous_gyan DfKLH7VSZdO, 20.6M views, 303K shares, 52 s: 6 candle patterns, each
+> named with an everyday Hindi picture: hammer = hathoda, shooting star = ulta hathoda, three white soldiers = fauji,
+> three black crows = kaale kauve, marubozu = khamba; show each object turning into its candle), 3 support, 4 resistance, 5 trend (HH HL), 6 downtrend (LH LL), 7 break of structure,
 > 8 liquidity (where stops sit), 9 sweep, 10 FVG, 11 daily candle plan (theliquiditylabin), 12 DXY vs gold,
 > 13 timeframes, 14 the 1% risk rule (stop loss + position size in one reel: where the stop goes, then the lot size
 > that makes that stop cost 1%; stop loss and position size alone were weak, 0.6M and 0.2M views), 15 risk reward,
