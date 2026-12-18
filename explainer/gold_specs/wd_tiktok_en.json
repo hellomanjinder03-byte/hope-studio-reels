@@ -1,0 +1,405 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "handle": "@wor_lddecoded",
+ "foot": "",
+ "beats": [
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "*€1.9 BILLION* FINE",
+   "vo": "Europe just fined TikTok one point nine billion euros... not for a video, but for how it keeps you scrolling.",
+   "cap": "Europe just fined TikTok €1.9 billion... not for a video, but for how it keeps you scrolling.",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      -13.0,
+      34.0,
+      33.0,
+      64.0
+     ],
+     "cams": [
+      [
+       0,
+       [
+        -40.0,
+        15.0,
+        60.0,
+        75.0
+       ]
+      ],
+      [
+       2.4,
+       [
+        -13.0,
+        34.0,
+        33.0,
+        64.0
+       ]
+      ]
+     ],
+     "cam_dur": 1.6,
+     "steps": [
+      {
+       "at": 0.2,
+       "hl": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "HRV",
+        "CYP",
+        "CZE",
+        "DNK",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "GRC",
+        "HUN",
+        "IRL",
+        "ITA",
+        "LVA",
+        "LTU",
+        "LUX",
+        "MLT",
+        "NLD",
+        "POL",
+        "PRT",
+        "ROU",
+        "SVK",
+        "SVN",
+        "ESP",
+        "SWE"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 1.0,
+       "pin": [
+        4.35,
+        50.85
+       ],
+       "label": "BRUSSELS",
+       "col": "gold",
+       "dx": -80,
+       "dy": -40
+      },
+      {
+       "at": 2.9,
+       "props": [
+        {
+         "kind": "phone",
+         "at": [
+          -4.0,
+          44.0
+         ],
+         "s": 1.5
+        },
+        {
+         "kind": "euro",
+         "at": [
+          21.0,
+          47.0
+         ],
+         "s": 1.8,
+         "delay": 0.5,
+         "label": "€1.9 BN FINE",
+         "ldy": 30
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "WHAT THE *EU* FOUND",
+   "vo": "The EU says TikTok didn't properly check the harm of an endless feed... and videos that play on their own.",
+   "cap": "The EU says TikTok didn't properly check the harm of an endless feed... and videos that play on their own.",
+   "show": [
+    {
+     "type": "map",
+     "tall": true,
+     "view": [
+      -13.0,
+      34.0,
+      33.0,
+      64.0
+     ],
+     "ticker": [
+      "Announced 17 Dec 2026 in Brussels",
+      "Largest fine yet under the EU's Digital Services Act",
+      "Missed orders: daily penalties up to 5% of daily global turnover",
+      "TikTok says it will appeal in EU courts",
+      "Sources: European Commission, Euronews, The Next Web"
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "HRV",
+        "CYP",
+        "CZE",
+        "DNK",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "GRC",
+        "HUN",
+        "IRL",
+        "ITA",
+        "LVA",
+        "LTU",
+        "LUX",
+        "MLT",
+        "NLD",
+        "POL",
+        "PRT",
+        "ROU",
+        "SVK",
+        "SVN",
+        "ESP",
+        "SWE"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.2,
+       "props": [
+        {
+         "kind": "phone",
+         "at": [
+          -3.5,
+          40.0
+         ],
+         "s": 1.15,
+         "label": "ENDLESS FEED",
+         "ldy": 30
+        },
+        {
+         "kind": "phone",
+         "at": [
+          9.5,
+          50.5
+         ],
+         "s": 1.15,
+         "delay": 0.4
+        },
+        {
+         "kind": "phone",
+         "at": [
+          24.0,
+          45.0
+         ],
+         "s": 1.15,
+         "delay": 0.8,
+         "label": "AUTOPLAY",
+         "ldy": 30
+        }
+       ]
+      },
+      {
+       "at": 1.6,
+       "props": [
+        {
+         "kind": "counter",
+         "at": [
+          21.0,
+          59.0
+         ],
+         "value": 189,
+         "suffix": " M",
+         "col": "gold",
+         "label": "EU USERS",
+         "size": 64,
+         "dur": 2.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "WHAT MUST *CHANGE*",
+   "vo": "Now it must change that in Europe... real screen breaks, and kids off the app at night.",
+   "cap": "Now it must change that in Europe... real screen breaks, and kids off the app at night.",
+   "show": [
+    {
+     "type": "map",
+     "tall": true,
+     "view": [
+      -13.0,
+      34.0,
+      33.0,
+      64.0
+     ],
+     "ticker": [
+      "Announced 17 Dec 2026 in Brussels",
+      "Largest fine yet under the EU's Digital Services Act",
+      "Missed orders: daily penalties up to 5% of daily global turnover",
+      "TikTok says it will appeal in EU courts",
+      "Sources: European Commission, Euronews, The Next Web"
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "HRV",
+        "CYP",
+        "CZE",
+        "DNK",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "GRC",
+        "HUN",
+        "IRL",
+        "ITA",
+        "LVA",
+        "LTU",
+        "LUX",
+        "MLT",
+        "NLD",
+        "POL",
+        "PRT",
+        "ROU",
+        "SVK",
+        "SVN",
+        "ESP",
+        "SWE"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.2,
+       "props": [
+        {
+         "kind": "phone",
+         "at": [
+          -3.0,
+          43.0
+         ],
+         "s": 1.25,
+         "stop": true,
+         "label": "SCROLL STOPS",
+         "ldy": 30
+        }
+       ]
+      },
+      {
+       "at": 1.4,
+       "props": [
+        {
+         "kind": "clock",
+         "at": [
+          9.0,
+          52.5
+         ],
+         "s": 1.5,
+         "label": "SCREEN BREAKS",
+         "ldy": 30
+        }
+       ]
+      },
+      {
+       "at": 2.6,
+       "props": [
+        {
+         "kind": "phone",
+         "at": [
+          23.0,
+          45.5
+         ],
+         "s": 1.25,
+         "night": true,
+         "label": "KIDS OFF AT NIGHT",
+         "ldy": 30
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "THE *DEADLINES*",
+   "vo": "It has three months to pay... and till the end of May twenty twenty seven to send a plan.",
+   "cap": "It has 3 months to pay... and till the end of May 2027 to send a plan.",
+   "show": [
+    {
+     "type": "rules",
+     "title": "WHAT HAPPENS NEXT",
+     "items": [
+      "Pay within 3 months",
+      "Plan by end of May 2027",
+      "Miss it: daily penalties"
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "TIKTOK'S *SIDE*",
+   "vo": "TikTok strongly disagrees... and will appeal in the EU courts.",
+   "cap": "TikTok strongly disagrees... and will appeal in the EU courts.",
+   "show": [
+    {
+     "type": "cards",
+     "title": "BOTH SIDES",
+     "rows": [
+      [
+       "EU SAYS",
+       "ADDICTIVE"
+      ],
+      [
+       "TIKTOK",
+       "WILL APPEAL"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "dark",
+   "head": "",
+   "vo": "Save this, and send it to someone who can't stop scrolling.",
+   "cap": "Save this, and send it to someone who can't stop scrolling.",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE + SHARE",
+     "sub": "send it to someone who can't stop scrolling"
+    }
+   ]
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/wd_tiktok_en_0.mp3",
+  "media/gold_voice/wd_tiktok_en_1.mp3",
+  "media/gold_voice/wd_tiktok_en_2.mp3",
+  "media/gold_voice/wd_tiktok_en_3.mp3",
+  "media/gold_voice/wd_tiktok_en_4.mp3",
+  "media/gold_voice/wd_tiktok_en_5.mp3"
+ ]
+}

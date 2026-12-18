@@ -8,7 +8,9 @@ Common keys: "kind", "at": [lon, lat] or "path": [[lon, lat], ...] (movers walk/
 "face" (1 right, -1 left), "speed" (path loops per second), "delay" (s after the step).
 Kinds: soldier, un (blue helmet), prisoner (walks with a bag), crowd, tank, jet, ship, bus, truck, blast, fence (along
 "path"), flag ("stripes": [[r,g,b], ...]), building, tent, doc (treaty paper), handshake, money, barrel, plane
-(airliner), missile (along path), counter ("text" grows with the step, e.g. "1,702"), clock.
+(airliner), missile (along path), counter ("text" grows with the step, e.g. "1,702"), clock,
+phone (a feed that scrolls up forever with an autoplay icon; "stop": true freezes it with a red bar, "night": true
+dims it with a moon), euro (stack of euro notes).
 Comp level: "ticker": ["fact one", "fact two", ...] scrolls a news ticker at the bottom of the map box.
 """
 import math
@@ -223,12 +225,12 @@ def handshake(c, x, y, s, T, a=1.0, cl=(0.17, 0.42, 0.95), cr=(0.89, 0.22, 0.27)
     c.restore()
 
 
-def money(c, x, y, s, T, a=1.0):
+def money(c, x, y, s, T, a=1.0, sym="$"):
     c.save(); c.translate(x, y); c.scale(s, s)
     for i in range(4):
         rr(c, -28, -14 - i * 7, 56, 26, 3); fs(c, (0.45, 0.72, 0.42), a, 1.6)
     c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(18)
-    c.move_to(-6, -27); c.set_source_rgba(1, 1, 1, a); c.show_text("$"); c.new_path()
+    c.move_to(-6, -27); c.set_source_rgba(1, 1, 1, a); c.show_text(sym); c.new_path()
     c.restore()
 
 
@@ -253,6 +255,45 @@ def clock(c, x, y, s, T, a=1.0):
     c.arc(0, -30, 26, 0, 2 * math.pi); fs(c, (1, 1, 1), a)
     for ang, ln in ((T * 2.0, 18), (T * 0.3, 12)):
         c.move_to(0, -30); c.line_to(ln * math.sin(ang), -30 - ln * math.cos(ang)); c.set_source_rgba(*INK, a); c.set_line_width(3); c.stroke()
+    c.restore()
+
+
+def phone(c, x, y, s, T, a=1.0, age=0.0, stop=False, night=False):
+    """phone standing on (x, y): a feed of video tiles scrolling up forever (infinite scroll) with a play icon
+    (autoplay). stop: the feed eases to a halt and a red bar crosses it. night: screen dims, moon on top."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    w, h = 84, 160
+    rr(c, -w / 2, -h, w, h, 14); fs(c, (0.13, 0.13, 0.17), a, 2.4)
+    sx, sy, sw, sh = -w / 2 + 6, -h + 12, w - 12, h - 24
+    c.save(); rr(c, sx, sy, sw, sh, 6); c.clip()
+    c.rectangle(sx, sy, sw, sh); c.set_source_rgba(0.93, 0.93, 0.95, a); c.fill()
+    tile = 46.0
+    if stop:
+        tt = min(age, 1.2); dist = 34.0 * (tt - tt * tt / 2.4)
+    else:
+        dist = age * 34.0
+    off = dist % tile; base = int(dist // tile)
+    cols = [(0.95, 0.70, 0.12), (0.17, 0.42, 0.95), (0.89, 0.22, 0.27), (0.18, 0.62, 0.36)]
+    for i in range(-1, 5):
+        ty = sy + i * tile - off + 2
+        rr(c, sx + 4, ty, sw - 8, tile - 6, 5)
+        cc = cols[(i + base) % 4]; c.set_source_rgba(*cc, 0.85 * a); c.fill()
+        c.move_to(-6, ty + 12); c.line_to(8, ty + 20); c.line_to(-6, ty + 28); c.close_path()
+        c.set_source_rgba(1, 1, 1, 0.95 * a); c.fill()
+    if night:
+        c.rectangle(sx, sy, sw, sh); c.set_source_rgba(0.05, 0.07, 0.16, 0.78 * a * ease(age / 0.8)); c.fill()
+    c.restore()
+    if night:
+        k = ease(age / 0.8)
+        c.save(); c.rectangle(-60, -h - 60, 120, 70); c.arc(8, -h - 31, 13, 0, 2 * math.pi)
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.clip()
+        c.arc(0, -h - 26, 16, 0, 2 * math.pi); c.set_source_rgba(0.98, 0.84, 0.35, a * k); c.fill_preserve()
+        c.set_source_rgba(*INK, a * k); c.set_line_width(2); c.stroke(); c.restore()
+    if stop:
+        k = ease((age - 0.9) / 0.5)
+        if k > 0:
+            c.move_to(-w / 2 - 10, -h * 0.15); c.line_to(-w / 2 - 10 + (w + 20) * k, -h * 0.85)
+            c.set_source_rgba(0.89, 0.22, 0.27, a); c.set_line_width(9); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
     c.restore()
 
 
@@ -292,6 +333,14 @@ def draw_prop(c, p, P, age, T):
         for q in pts[:m:6]:
             c.move_to(q[0], q[1]); c.line_to(q[0], q[1] - 16 * s); c.set_source_rgba(*INK, a); c.set_line_width(3); c.stroke()
             c.move_to(q[0] - 5, q[1] - 12 * s); c.line_to(q[0] + 5, q[1] - 6 * s); c.set_line_width(1.5); c.stroke()
+        return
+    if kind == "phone":
+        x, y = P(*p["at"]); x += dx; y += dy
+        c.save(); c.translate(x, y); c.scale(k, k); c.translate(-x, -y)
+        phone(c, x, y, s, T, a, age, p.get("stop", False), p.get("night", False))
+        c.restore()
+        if p.get("label"):
+            chip(c, p["label"], x + p.get("ldx", 0), y + p.get("ldy", 30), a)
         return
     movers = ("prisoner", "soldier", "un", "tank", "jet", "ship", "bus", "truck", "plane", "missile", "crowd")
     if p.get("path") and kind in movers:
@@ -359,6 +408,8 @@ def one(c, kind, x, y, s, col, T, face, a, ang, i, walk=0.0):
         barrel(c, x, y, s, a)
     elif kind == "clock":
         clock(c, x, y, s, T, a)
+    elif kind == "euro":
+        money(c, x, y, s, T, a, sym="\u20ac")
 
 
 def draw_flagprop(c, p, P, age, T):
