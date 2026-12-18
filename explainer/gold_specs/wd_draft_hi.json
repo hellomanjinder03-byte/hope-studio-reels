@@ -1,0 +1,445 @@
+{
+ "format": "explain",
+ "lang": "hi",
+ "handle": "@worlddecodedhindi",
+ "foot": "",
+ "beats": [
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "*VISA* WALE SAFE?",
+   "vo": "अमेरिका आज से जवान लड़कों को ड्राफ़्ट लिस्ट में अपने आप जोड़ रहा है... तो भारतीयों का क्या?",
+   "cap": "America aaj se jawan ladkon ko draft list mein apne aap jod raha hai... toh Bharatiyon ka kya?",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      -126.0,
+      22.0,
+      -66.0,
+      52.0
+     ],
+     "cams": [
+      [
+       0,
+       [
+        -135.0,
+        -10.0,
+        100.0,
+        72.0
+       ]
+      ],
+      [
+       3.0,
+       [
+        -126.0,
+        22.0,
+        -66.0,
+        52.0
+       ]
+      ]
+     ],
+     "cam_dur": 1.8,
+     "steps": [
+      {
+       "at": 0.1,
+       "hl": [
+        "IND"
+       ],
+       "col": "orange",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.6,
+       "hl": [
+        "USA"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.3,
+       "props": [
+        {
+         "kind": "plane",
+         "path": [
+          [
+           77.0,
+           28.0
+          ],
+          [
+           20.0,
+           55.0
+          ],
+          [
+           -74.0,
+           41.0
+          ]
+         ],
+         "s": 1.0,
+         "loop": false,
+         "speed": 0.4
+        }
+       ]
+      },
+      {
+       "at": 3.4,
+       "props": [
+        {
+         "kind": "flag",
+         "at": [
+          -99.0,
+          38.5
+         ],
+         "s": 2.2,
+         "stripes": [
+          [
+           1.0,
+           0.6,
+           0.2
+          ],
+          [
+           1.0,
+           1.0,
+           1.0
+          ],
+          [
+           0.07,
+           0.53,
+           0.03
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "at": 3.9,
+       "props": [
+        {
+         "kind": "crowd",
+         "n": 3,
+         "at": [
+          -97.0,
+          32.0
+         ],
+         "s": 1.8,
+         "col": "sand"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "LIST MEIN *KAUN*",
+   "vo": "अठारह से पच्चीस साल के अमेरिकी नागरिक... और ग्रीन कार्ड वाले भारतीय भी।",
+   "cap": "18 se 25 saal ke American citizen... aur green card wale Bharatiya bhi.",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      -110.0,
+      20.0,
+      -68.0,
+      50.0
+     ],
+     "ticker": [
+      "18 Dec 2026 se laagu",
+      "Umar 18 se 26 se pehle tak",
+      "Green card wale list mein",
+      "F1 aur H1B status sahi hai toh bahar",
+      "Koi draft abhi nahi ho raha",
+      "Sources: Military.com, Fox News, National Herald"
+     ],
+     "ticker_y": 1170,
+     "from": [
+      -126.0,
+      22.0,
+      -66.0,
+      52.0
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "USA"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.3,
+       "props": [
+        {
+         "kind": "crowd",
+         "n": 4,
+         "at": [
+          -97.0,
+          36.0
+         ],
+         "s": 1.8,
+         "col": "gold",
+         "label": "US CITIZEN 18 SE 25",
+         "ldy": 46
+        }
+       ]
+      },
+      {
+       "on": "green",
+       "props": [
+        {
+         "kind": "doc",
+         "at": [
+          -84.0,
+          30.5
+         ],
+         "s": 1.8,
+         "label": "GREEN CARD",
+         "ldy": 52
+        },
+        {
+         "kind": "flag",
+         "at": [
+          -92.0,
+          30.0
+         ],
+         "s": 1.5,
+         "stripes": [
+          [
+           1.0,
+           0.6,
+           0.2
+          ],
+          [
+           1.0,
+           1.0,
+           1.0
+          ],
+          [
+           0.07,
+           0.53,
+           0.03
+          ]
+         ],
+         "delay": 0.3
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "*RAHAT* KISKO",
+   "vo": "एफ़ वन स्टूडेंट और एच वन बी वाले... स्टेटस सही है, तो बाहर हैं।",
+   "cap": "F1 student aur H1B wale... status sahi hai, toh bahar hain.",
+   "show": [
+    {
+     "type": "rules",
+     "title": "LIST SE BAHAR",
+     "items": [
+      "F1 student visa",
+      "H1B work visa",
+      "Shart: status sahi ho"
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "*GREEN CARD* WALE",
+   "vo": "ग्रीन कार्ड वाले ध्यान दें... रजिस्ट्रेशन न हुआ, तो नागरिकता पर असर पड़ सकता है।",
+   "cap": "Green card wale dhyan dein... registration na hua, toh citizenship par asar pad sakta hai.",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      -92.0,
+      28.0,
+      -68.0,
+      46.0
+     ],
+     "ticker": [
+      "18 Dec 2026 se laagu",
+      "Umar 18 se 26 se pehle tak",
+      "Green card wale list mein",
+      "F1 aur H1B status sahi hai toh bahar",
+      "Koi draft abhi nahi ho raha",
+      "Sources: Military.com, Fox News, National Herald"
+     ],
+     "ticker_y": 1170,
+     "from": [
+      -110.0,
+      20.0,
+      -68.0,
+      50.0
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "USA"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.4,
+       "props": [
+        {
+         "kind": "doc",
+         "at": [
+          -81.0,
+          37.0
+         ],
+         "s": 2.0,
+         "label": "CITIZENSHIP",
+         "ldy": 58
+        }
+       ]
+      },
+      {
+       "at": 2.6,
+       "props": [
+        {
+         "kind": "crowd",
+         "n": 3,
+         "at": [
+          -85.0,
+          34.0
+         ],
+         "s": 1.7,
+         "col": "sand"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "KYA YE *BHARTI* HAI?",
+   "vo": "तो क्या ये फ़ौज की भर्ती है? नहीं... उसके लिए कांग्रेस और राष्ट्रपति का अलग फ़ैसला चाहिए।",
+   "cap": "Toh kya ye fauj ki bharti hai? Nahi... uske liye Congress aur President ka alag faisla chahiye.",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      -86.0,
+      32.0,
+      -68.0,
+      45.0
+     ],
+     "ticker": [
+      "18 Dec 2026 se laagu",
+      "Umar 18 se 26 se pehle tak",
+      "Green card wale list mein",
+      "F1 aur H1B status sahi hai toh bahar",
+      "Koi draft abhi nahi ho raha",
+      "Sources: Military.com, Fox News, National Herald"
+     ],
+     "ticker_y": 1170,
+     "from": [
+      -100.0,
+      25.0,
+      -66.0,
+      50.0
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "USA"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.3,
+       "pin": [
+        -77.04,
+        38.9
+       ],
+       "label": "WASHINGTON",
+       "col": "red",
+       "dx": 0,
+       "dy": 0
+      },
+      {
+       "at": 0.6,
+       "props": [
+        {
+         "kind": "building",
+         "at": [
+          -76.0,
+          37.3
+         ],
+         "s": 1.6,
+         "col": "white"
+        }
+       ]
+      },
+      {
+       "on": "nahi",
+       "props": [
+        {
+         "kind": "soldier",
+         "n": 3,
+         "at": [
+          -80.5,
+          37.6
+         ],
+         "s": 1.5,
+         "col": "slate",
+         "label": "BHARTI NAHI",
+         "ldy": 36
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "",
+   "vo": "इसे सेव करो, और अमेरिका वाले दोस्त को भेजो।",
+   "cap": "Ise save karo, aur America wale dost ko bhejo.",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE KARO, SHARE KARO",
+     "sub": "America wale dost ko bhejo"
+    }
+   ]
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/wd_draft_hi_0.mp3",
+  "media/gold_voice/wd_draft_hi_1.mp3",
+  "media/gold_voice/wd_draft_hi_2.mp3",
+  "media/gold_voice/wd_draft_hi_3.mp3",
+  "media/gold_voice/wd_draft_hi_4.mp3",
+  "media/gold_voice/wd_draft_hi_5.mp3"
+ ]
+}

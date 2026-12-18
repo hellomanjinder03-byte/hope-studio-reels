@@ -1,0 +1,395 @@
+{
+ "format": "explain",
+ "lang": "en",
+ "handle": "@wor_lddecoded",
+ "foot": "",
+ "beats": [
+  {
+   "theme": "dark",
+   "accent": "gold",
+   "head": "*AUTO* DRAFT LIST",
+   "vo": "From today, America adds young men to its draft list automatically... about four million never signed up.",
+   "cap": "From today, America adds young men to its draft list automatically... about 4 million never signed up.",
+   "show": [
+    {
+     "type": "map",
+     "full": true,
+     "dark": true,
+     "view": [
+      -126.0,
+      22.0,
+      -66.0,
+      52.0
+     ],
+     "cams": [
+      [
+       0,
+       [
+        -170.0,
+        -5.0,
+        -20.0,
+        75.0
+       ]
+      ],
+      [
+       2.2,
+       [
+        -126.0,
+        22.0,
+        -66.0,
+        52.0
+       ]
+      ]
+     ],
+     "cam_dur": 1.6,
+     "steps": [
+      {
+       "at": 0.2,
+       "hl": [
+        "USA"
+       ],
+       "col": "blue",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 2.6,
+       "props": [
+        {
+         "kind": "crowd",
+         "n": 5,
+         "at": [
+          -97.0,
+          34.0
+         ],
+         "s": 1.7,
+         "col": "slate"
+        }
+       ]
+      },
+      {
+       "on": "million",
+       "props": [
+        {
+         "kind": "counter",
+         "at": [
+          -97.0,
+          43.5
+         ],
+         "value": 4,
+         "suffix": " MILLION",
+         "col": "gold",
+         "size": 60,
+         "dur": 1.0,
+         "label": "NEVER SIGNED UP"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "WHO GETS *ADDED*",
+   "vo": "Men from eighteen to twenty five... citizens, even abroad, and immigrants in the US.",
+   "cap": "Men from 18 to 25... citizens, even abroad, and immigrants in the US.",
+   "show": [
+    {
+     "type": "map",
+     "tall": true,
+     "view": [
+      -126.0,
+      22.0,
+      -66.0,
+      52.0
+     ],
+     "ticker": [
+      "Takes effect 18 Dec 2026",
+      "Ages 18 until 26",
+      "Citizens abroad and immigrants in the US included",
+      "Visa holders who keep their status: not added",
+      "Penalty for not registering: up to 5 years or a $250,000 fine",
+      "No draft is happening",
+      "Sources: Military.com, Fox News, Wall Street Journal"
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "USA"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.2,
+       "props": [
+        {
+         "kind": "crowd",
+         "n": 4,
+         "at": [
+          -100.0,
+          40.0
+         ],
+         "s": 1.7,
+         "col": "gold",
+         "label": "AGE 18 TO 25",
+         "ldy": 34
+        }
+       ]
+      },
+      {
+       "on": "abroad",
+       "props": [
+        {
+         "kind": "plane",
+         "path": [
+          [
+           -76.0,
+           40.0
+          ],
+          [
+           -68.0,
+           47.0
+          ]
+         ],
+         "s": 0.9,
+         "speed": 0.35
+        }
+       ]
+      },
+      {
+       "on": "abroad",
+       "pin": [
+        -73.5,
+        42.0
+       ],
+       "label": "EVEN ABROAD",
+       "col": "blue",
+       "dx": -150,
+       "dy": -30
+      },
+      {
+       "on": "immigrants",
+       "props": [
+        {
+         "kind": "doc",
+         "at": [
+          -115.0,
+          34.5
+         ],
+         "s": 1.6,
+         "label": "IMMIGRANTS",
+         "ldy": 40
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "THE *EXCEPTIONS*",
+   "vo": "Not on it? Women... and visa holders who keep their status.",
+   "cap": "Not on it? Women... and visa holders who keep their status.",
+   "show": [
+    {
+     "type": "cards",
+     "title": "NOT ADDED",
+     "rows": [
+      [
+       "WOMEN",
+       "EXEMPT"
+      ],
+      [
+       "STUDENT VISA",
+       "EXEMPT"
+      ],
+      [
+       "WORK VISA",
+       "EXEMPT"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "WHAT *CHANGED*",
+   "vo": "Before, men signed up themselves... skipping it could mean up to five years in prison.",
+   "cap": "Before, men signed up themselves... skipping it could mean up to 5 years in prison.",
+   "show": [
+    {
+     "type": "map",
+     "tall": true,
+     "view": [
+      -126.0,
+      22.0,
+      -66.0,
+      52.0
+     ],
+     "ticker": [
+      "Takes effect 18 Dec 2026",
+      "Ages 18 until 26",
+      "Citizens abroad and immigrants in the US included",
+      "Visa holders who keep their status: not added",
+      "Penalty for not registering: up to 5 years or a $250,000 fine",
+      "No draft is happening",
+      "Sources: Military.com, Fox News, Wall Street Journal"
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "USA"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.3,
+       "props": [
+        {
+         "kind": "doc",
+         "at": [
+          -104.0,
+          41.0
+         ],
+         "s": 1.8,
+         "label": "SIGN UP YOURSELF",
+         "ldy": 44
+        }
+       ]
+      },
+      {
+       "on": "skipping",
+       "props": [
+        {
+         "kind": "clock",
+         "at": [
+          -100.0,
+          33.0
+         ],
+         "s": 1.8,
+         "label": "UP TO 5 YEARS",
+         "ldy": 38
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "light",
+   "head": "IS IT A *DRAFT*?",
+   "vo": "So is this a draft? No... that needs Congress and the president. The last draft ended in nineteen seventy three.",
+   "cap": "So is this a draft? No... that needs Congress and the president. The last draft ended in 1973.",
+   "show": [
+    {
+     "type": "map",
+     "tall": true,
+     "view": [
+      -126.0,
+      22.0,
+      -66.0,
+      52.0
+     ],
+     "ticker": [
+      "Takes effect 18 Dec 2026",
+      "Ages 18 until 26",
+      "Citizens abroad and immigrants in the US included",
+      "Visa holders who keep their status: not added",
+      "Penalty for not registering: up to 5 years or a $250,000 fine",
+      "No draft is happening",
+      "Sources: Military.com, Fox News, Wall Street Journal"
+     ],
+     "steps": [
+      {
+       "at": 0.0,
+       "hl": [
+        "USA"
+       ],
+       "col": "slate",
+       "label": " ",
+       "dy": -9999
+      },
+      {
+       "at": 0.2,
+       "props": [
+        {
+         "kind": "soldier",
+         "n": 3,
+         "at": [
+          -100.0,
+          37.0
+         ],
+         "s": 1.6,
+         "col": "slate",
+         "label": "NO DRAFT NOW",
+         "ldy": 36
+        }
+       ]
+      },
+      {
+       "on": "congress",
+       "pin": [
+        -77.04,
+        38.9
+       ],
+       "label": "CONGRESS",
+       "col": "red",
+       "dx": -40,
+       "dy": -10
+      },
+      {
+       "on": "congress",
+       "props": [
+        {
+         "kind": "building",
+         "at": [
+          -81.0,
+          35.5
+         ],
+         "s": 1.5,
+         "col": "white"
+        }
+       ]
+      },
+      {
+       "on": "last",
+       "badge": "LAST DRAFT ENDED IN 1973",
+       "col": "ink",
+       "badge_y": 1230
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "theme": "dark",
+   "head": "",
+   "vo": "Save this, and send it to a guy who's eighteen to twenty five.",
+   "cap": "Save this, and send it to a guy who's 18 to 25.",
+   "show": [
+    {
+     "type": "save",
+     "text": "SAVE + SHARE",
+     "sub": "send it to a guy who's 18 to 25"
+    }
+   ]
+  }
+ ],
+ "voice_files": [
+  "media/gold_voice/wd_draft_en_0.mp3",
+  "media/gold_voice/wd_draft_en_1.mp3",
+  "media/gold_voice/wd_draft_en_2.mp3",
+  "media/gold_voice/wd_draft_en_3.mp3",
+  "media/gold_voice/wd_draft_en_4.mp3",
+  "media/gold_voice/wd_draft_en_5.mp3"
+ ]
+}
