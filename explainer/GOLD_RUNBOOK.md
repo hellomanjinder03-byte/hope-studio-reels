@@ -1,5 +1,10 @@
 > OWNER RULE 17 Dec 2026: topics come ONLY from SHARE_TOPICS.md (proven share winners, remade with the same structure). No invented topics.
 
+> NO SHARED VIDEOS BETWEEN PAGES (owner, 18 Dec 2026): Instagram treats a second copy of the same video as a repost
+> and cuts reach. The English and Hindi pages may share a TOPIC, never the same visuals. A Hindi reel must be its own
+> build: different scene or setting, different characters or animal, different colour palette and camera moves, not
+> just a new voice. AI label is OFF for animated reels (pipeline.AI_LABEL_ON = False).
+
 > Before any script or scene: read PRESENTATION.md (one hero per shot, side on, colour = meaning, quiet effects).
 
 > OWNER RULE 16 Dec 2026: every reel 45 s or less (lessons 35 to 40 s); the save + share line moves to the END (no early save line). See QA.md.

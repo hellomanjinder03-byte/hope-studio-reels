@@ -1,5 +1,10 @@
 > OWNER 17 Dec 2026 (beaver "topic very good, explain it better"): every fable must TEACH, not just name the term. After the title: (1) the definition in plain words, said on the title beat, (2) WHY it is a trap, shown with a card (e.g. GONE EITHER WAY), (3) one test question the viewer can use (e.g. STARTING TODAY, WOULD I CHOOSE THIS?) on a card in the last beat. Set fable.PHRASE_FROM = 6 in the story file so from the title beat on the captions are 4 word phrases, not single words.
 
+> NO SHARED VIDEOS BETWEEN PAGES (owner, 18 Dec 2026): Instagram treats a second copy of the same video as a repost
+> and cuts reach. The English and Hindi pages may share a TOPIC, never the same visuals. A Hindi reel must be its own
+> build: different scene or setting, different characters or animal, different colour palette and camera moves, not
+> just a new voice. AI label is OFF for animated reels (pipeline.AI_LABEL_ON = False).
+
 > Before any script or scene: read PRESENTATION.md (one hero per shot, side on, colour = meaning, quiet effects).
 
 > OWNER RULE 16 Dec 22:54: every reel 45 s or less (lessons aim 35 to 40 s, stories may use 45) AND full value (every on screen term explained). See QA.md "VALUE + LENGTH".

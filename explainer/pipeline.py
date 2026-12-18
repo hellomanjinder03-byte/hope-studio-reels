@@ -254,11 +254,14 @@ def reel_story(page, cid, video_url=None):
     return story_post(page, url) if url else ("STORY SKIP: pass video_url, e.g. reel_story(page, CID, URL)",)
 
 
+AI_LABEL_ON = False   # owner, 18 Dec 2026: off for our animated reels (Instagram: cartoons and animations need no label)
+
+
 def AI_LABEL(igid):
     """Every reel has an AI voiceover, so Meta requires the AI info label. The Composio tool has no
     is_ai_generated field, so the flag rides on the URL: .../<igid>/media?is_ai_generated=true#
     (the # drops the rest of the tool's path). Verified 14 Dec 2026: is_ai_generated comes back true."""
-    return f"{igid}/media?is_ai_generated=true#"
+    return f"{igid}/media?is_ai_generated=true#" if AI_LABEL_ON else igid
 
 
 def reel_container(page, caption, video_url, cover_offset_ms=600):

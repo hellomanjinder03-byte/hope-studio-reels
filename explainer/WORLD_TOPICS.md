@@ -1,5 +1,10 @@
 > OWNER 17 Dec 2026 14:03: World Decoded animations were too basic. EVERY reel now: 45 s or less (6 or 7 beats),
 
+> NO SHARED VIDEOS BETWEEN PAGES (owner, 18 Dec 2026): Instagram treats a second copy of the same video as a repost
+> and cuts reach. The English and Hindi pages may share a TOPIC, never the same visuals. A Hindi reel must be its own
+> build: different scene or setting, different characters or animal, different colour palette and camera moves, not
+> just a new voice. AI label is OFF for animated reels (pipeline.AI_LABEL_ON = False).
+
 > Before any script or scene: read PRESENTATION.md (one hero per shot, side on, colour = meaning, quiet effects).
 > SAVE + SHARE only at the END (no save beat at the start). Every map beat uses "tall": true (big stage) and carries
 > ILLUSTRATED PROPS from wdprops.py (soldiers on the front or border, prisoners or refugees walking a path, buses,
