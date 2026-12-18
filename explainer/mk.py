@@ -200,18 +200,30 @@ def person(c, x, y, s, P=None, a=1.0, rim=GOLD):
         rrect(c, lx - 26 + sx * 8, ly - 10, 56, 22, 10); c.set_source_rgba(*PAPER, a); c.fill()
         c.set_source_rgba(*SAGE, a * 0.6); c.rectangle(lx - 24 + sx * 8, ly + 6, 52, 5); c.fill()
     # back arm
+    TOP = P.get("top", HOOD); hood = P.get("hoodie", True)
     al, fl = P.get("arm_l", 0.15), P.get("fore_l", -0.2)
-    limb(-58, -390, al, 92, fl, 86, 34, lerp3(HOOD, BASE, 0.35))
+    limb(-58, -390, al, 92, fl, 86, 34, lerp3(TOP, BASE, 0.35))
     # hoodie torso
     c.move_to(-66, -400); c.curve_to(-78, -330, -74, -250, -62, -190); c.line_to(62, -190); c.curve_to(74, -250, 78, -330, 66, -400)
     c.curve_to(40, -428, -40, -428, -66, -400); c.close_path()
-    g = cairo.LinearGradient(-70, 0, 70, 0); g.add_color_stop_rgba(0, *lerp3(HOOD, BASE, 0.35), a); g.add_color_stop_rgba(0.65, *HOOD, a); g.add_color_stop_rgba(1, *lerp3(HOOD, rim, 0.35), a)
+    g = cairo.LinearGradient(-70, 0, 70, 0); g.add_color_stop_rgba(0, *lerp3(TOP, BASE, 0.35), a); g.add_color_stop_rgba(0.65, *TOP, a); g.add_color_stop_rgba(1, *lerp3(TOP, rim, 0.35), a)
     c.set_source(g); c.fill()
-    # hoodie pocket + strings + hood
-    rrect(c, -44, -262, 88, 46, 14); c.set_source_rgba(*lerp3(HOOD, BASE, 0.25), a); c.fill()
-    c.set_source_rgba(*PAPER, 0.8 * a); c.set_line_width(4)
-    for sx in (-12, 12): c.move_to(sx, -404); c.line_to(sx * 1.2, -350); c.stroke()
-    c.move_to(-46, -410); c.curve_to(-30, -385, 30, -385, 46, -410); c.set_source_rgba(*lerp3(HOOD, BASE, 0.45), a); c.set_line_width(14); c.stroke()
+    if hood:   # hoodie pocket + strings + hood
+        rrect(c, -44, -262, 88, 46, 14); c.set_source_rgba(*lerp3(TOP, BASE, 0.25), a); c.fill()
+        c.set_source_rgba(*PAPER, 0.8 * a); c.set_line_width(4)
+        for sx in (-12, 12): c.move_to(sx, -404); c.line_to(sx * 1.2, -350); c.stroke()
+        c.move_to(-46, -410); c.curve_to(-30, -385, 30, -385, 46, -410); c.set_source_rgba(*lerp3(TOP, BASE, 0.45), a); c.set_line_width(14); c.stroke()
+    else:      # jacket / shirt: collar V + shirt + buttons or lapels
+        shirt = P.get("shirt", PAPER)
+        c.move_to(-30, -414); c.line_to(0, -340); c.line_to(30, -414); c.close_path(); c.set_source_rgba(*shirt, a); c.fill()
+        if P.get("lapels"):
+            for sx in (-1, 1):
+                c.move_to(sx * 30, -414); c.line_to(sx * 4, -330); c.line_to(sx * 22, -300); c.line_to(sx * 50, -400); c.close_path()
+                c.set_source_rgba(*lerp3(TOP, BASE, 0.4), a); c.fill()
+        else:
+            for k in range(3): c.arc(0, -320 + k * 40, 4, 0, 2 * math.pi); c.set_source_rgba(*lerp3(TOP, BASE, 0.5), a); c.fill()
+        if P.get("chain"):
+            c.move_to(-16, -402); c.curve_to(-8, -372, 8, -372, 16, -402); c.set_source_rgba(*GOLD, a); c.set_line_width(3); c.stroke()
     # neck + head
     c.set_source_rgba(*lerp3(SKIN, BASE, 0.25), a); c.rectangle(-14, -440, 28, 34); c.fill()
     lk = P.get("look", 0)
@@ -222,22 +234,42 @@ def person(c, x, y, s, P=None, a=1.0, rim=GOLD):
     # ear
     c.arc(-48 + lk * 6, 4, 10, 0, 2 * math.pi); c.set_source_rgba(*lerp3(SKIN, BASE, 0.15), a); c.fill()
     # hair: messy top
-    c.move_to(-54, -4); c.curve_to(-62, -56, -20, -78, 14, -70); c.curve_to(48, -66, 64, -34, 52, -2)
-    c.curve_to(40, -26, 20, -34, -6, -30); c.curve_to(-24, -28, -40, -18, -54, -4); c.close_path()
-    c.set_source_rgba(*HAIR, a); c.fill()
+    hs = P.get("hair", "messy"); hc = P.get("hair_col", HAIR)
+    if hs == "messy":
+        c.move_to(-54, -4); c.curve_to(-62, -56, -20, -78, 14, -70); c.curve_to(48, -66, 64, -34, 52, -2)
+        c.curve_to(40, -26, 20, -34, -6, -30); c.curve_to(-24, -28, -40, -18, -54, -4); c.close_path()
+    elif hs == "slick":
+        c.move_to(-52, 2); c.curve_to(-58, -50, -30, -66, 10, -64); c.curve_to(50, -62, 60, -30, 54, 0)
+        c.curve_to(46, -24, 30, -36, 0, -38); c.curve_to(-26, -38, -44, -22, -52, 2); c.close_path()
+    else:   # receding / short
+        c.move_to(-52, 6); c.curve_to(-56, -26, -48, -40, -36, -44); c.line_to(-30, -22); c.curve_to(-40, -14, -46, -4, -52, 6); c.close_path()
+        c.move_to(52, 6); c.curve_to(56, -26, 48, -40, 36, -44); c.line_to(30, -22); c.curve_to(40, -14, 46, -4, 52, 6); c.close_path()
+    c.set_source_rgba(*hc, a); c.fill()
+    if hs == "slick":
+        c.set_source_rgba(*PAPER, 0.18 * a); c.set_line_width(3)
+        for k in range(3): c.move_to(-30 + k * 14, -54); c.curve_to(-10 + k * 14, -60, 20 + k * 10, -52, 40, -30 + k * 4); c.stroke()
     # face
     bl = P.get("blink", 0); ex = lk * 12
     for sx in (-17, 19):
         c.save(); c.translate(sx + ex, 4); c.scale(1, max(0.12, 1 - bl))
         c.arc(0, 0, 6.5, 0, 2 * math.pi); c.set_source_rgba(*BASE, a); c.fill(); c.restore()
         c.set_source_rgba(*HAIR, a); c.set_line_width(4.5); c.move_to(sx + ex - 9, -13); c.line_to(sx + ex + 9, -15); c.stroke()
+    if P.get("shades"):
+        for sx in (-17, 19):
+            rrect(c, sx + ex - 17, -8, 34, 22, 8); c.set_source_rgba(*BASE, a); c.fill()
+            c.set_source_rgba(*PAPER, 0.25 * a); c.set_line_width(2); c.move_to(sx + ex - 10, -2); c.line_to(sx + ex - 2, -2); c.stroke()
+        c.set_source_rgba(*BASE, a); c.set_line_width(4); c.move_to(-1 + ex, 0); c.line_to(3 + ex, 0); c.stroke()
+    if P.get("glasses"):
+        for sx in (-17, 19):
+            c.arc(sx + ex, 4, 15, 0, 2 * math.pi); c.set_source_rgba(*BRONZE, a); c.set_line_width(3.5); c.stroke()
+        c.move_to(-2 + ex, 4); c.line_to(4 + ex, 4); c.stroke()
     sm = P.get("smile", 0.3)
     c.set_source_rgba(*hexc("#7A4A3A"), a); c.set_line_width(4.5); c.set_line_cap(cairo.LINE_CAP_ROUND)
     c.move_to(-12 + ex, 26); c.curve_to(-4 + ex, 26 + 10 * sm, 6 + ex, 26 + 10 * sm, 14 + ex, 25 - 4 * sm); c.stroke()
     c.restore()
     # front arm (+ phone)
     ar, fr = P.get("arm_r", -0.15), P.get("fore_r", 0.2)
-    hx2, hy2 = limb(58, -390, ar, 92, fr, 86, 36, HOOD)
+    hx2, hy2 = limb(58, -390, ar, 92, fr, 86, 36, TOP)
     c.arc(hx2, hy2, 17, 0, 2 * math.pi); c.set_source_rgba(*SKIN, a); c.fill()
     if P.get("phone"):
         c.save(); c.translate(hx2 - 4, hy2 - 30); c.rotate(-0.15)
