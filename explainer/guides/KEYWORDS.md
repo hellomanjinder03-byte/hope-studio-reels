@@ -1,4 +1,5 @@
-# Comment keywords for ManyChat (XAU pages)
+# Comment keywords (XAU pages)
+THE BOT READS guides/keywords.json (repo hope-studio-autodm). Add every new keyword THERE (page, keyword, lang, link, dm); this table is for humans.
 One ManyChat rule per keyword: trigger = comment contains the keyword, on any post or reel. DM = the text below + a button to the link.
 The gold studio adds a row for every new reel and names it in its run summary, so the owner can add the rule.
 

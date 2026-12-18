@@ -7,8 +7,8 @@
 > free guide. Share this with a friend who trades gold." (Hindi: "Comment karo <WORD>, free guide bhej denge. Aur gold
 > trader dost ko share karo."). End box: COMMENT <WORD> + SHARE (one box, replaces SAVE + SHARE). Caption first line:
 > "Comment <WORD> for the free <topic> cheat sheet". The keyword goes in the queue item as "keyword" and "guide" (pdf path).
-> Delivery is ManyChat (owner sets the rules): add a row to guides/KEYWORDS.md for every new keyword and name it in the
-> run summary so the owner adds the rule BEFORE the reel posts.
+> Delivery is our own bot (repo hope-studio-autodm, owner chose 18 Dec over ManyChat): add every new keyword to
+> guides/keywords.json (page, keyword, lang, link, dm) and commit it BEFORE the reel posts. Nobody adds rules by hand.
 >
 > XAU HINDI OWN QUEUE (owner approved 18 Dec 10:06): new gold items list only "xau" in pages. @xauexplainedhindi gets its own
 > items (pages: {"xauhi": ...}): @wot.daily remakes and the Hindi references the owner sends (DXY, FVG, daily candle),
