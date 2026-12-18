@@ -1,5 +1,8 @@
 > OWNER RULE 17 Dec 2026: topics come ONLY from SHARE_TOPICS.md (proven share winners, remade with the same structure). No invented topics.
 
+> XAU HINDI OWN QUEUE (owner approved 18 Dec 10:06): new gold items list only "xau" in pages. @xauexplainedhindi gets its own
+> items (pages: {"xauhi": ...}): @wot.daily remakes and the Hindi references the owner sends (DXY, FVG, daily candle),
+> built with the director skill 3D style (director_films/), 1 a day, never a re-voice of an English reel.
 > NO SHARED VIDEOS BETWEEN PAGES (owner, 18 Dec 2026): Instagram treats a second copy of the same video as a repost
 > and cuts reach. The English and Hindi pages may share a TOPIC, never the same visuals. A Hindi reel must be its own
 > build: different scene or setting, different characters or animal, different colour palette and camera moves, not
