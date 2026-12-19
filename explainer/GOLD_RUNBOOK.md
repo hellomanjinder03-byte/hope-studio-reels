@@ -126,7 +126,7 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
    (file names like fake_breakout_en.json). Never repeat a topic. When the list runs out, invent new ones at the same level.
    If today has a big scheduled gold event (US CPI, NFP, FOMC, PCE; check with one quick web search), make ONE of the lessons
    about how that event moves gold and how to stay safe on that day. Teaching only, no prediction.
-2. CHART LESSONS USE THE EXPLAINER STYLE (owner approved 15 Dec 2026): "format": "explain" (explain.py). Copy the structure
+2. [RETIRED 19 Dec 2026 for XAU English, see XAU LOOK RULE at the bottom: use split.py] CHART LESSONS USED THE EXPLAINER STYLE (owner approved 15 Dec 2026): "format": "explain" (explain.py). Copy the structure
    of gold_specs/explain_lotsize_en.json exactly: dark hook beat with a big counting number, then light beats with a
    kinetic top line, a big headline with one *accent* word, and objects (goldbar, coins, cards with counting values and
    per row up/down icons, chart with a measure box, equation, rules, series bar). No bottom captions in this format.
