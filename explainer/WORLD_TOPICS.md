@@ -104,7 +104,12 @@ Before queueing or posting ANY reel, pass every point in explainer/QA.md (run ex
 | date | id | topic | en | hi |
 |---|---|---|---|---|
 | 2026-12-19 10:00 | wd_sulina | Drones hit 3 cargo ships off Sulina, Romania (NATO) on 18 Dec: Panama tanker on fire, all 3 from Turkey, Romania sent rescue boats, helicopter, F16s after 7 radar targets; Sulina canal = Ukraine's main grain route, 10+ ships hit nearby since October; Romania has not said who, Russia denies targeting neighbours (Reuters, Spotmedia, Cyprus Inform, UA.NEWS) | https://www.instagram.com/reel/DhHoe0AyPab/ | stopped |
+| 2026-12-19 19:50 | wd_ustroops | Trump at Mar a Lago on 18 Dec, next to President Lee Jae Myung: about 28,500 US troops could leave South Korea unless a trade and military cost deal; $90bn US trade deficit; Seoul pays 1.52 trillion won (about $1.1bn) this year; "if we can't, we'll have to leave"; US defence law limits troop cuts (Congress); Lee: more defence spending (Al Jazeera citing AP and Reuters, Korea Times, both 19 Dec) | https://www.instagram.com/reel/DhIsAcPPmod/ | stopped |
 
 > LESSON 19 Dec: jsDelivr refuses reel-videos files over about 20 MB (403), so re-encode the reel to about 19 MB
 > (crf 22, maxrate 3200k) before pushing. Push videos with a blobless shallow fetch of reel-videos plus commit-tree
 > (a full fetch of the branch times out); the GitHub contents API is blocked for writes.
+
+> LESSON 19 Dec (wd_ustroops): the Composio ElevenLabs wallet ran out mid run (23 credits left after 5 of 7 lines). The last
+> lines were voiced with the same Brian voice on the owner's own ElevenLabs account (account=EL_OWN). Single pass loudnorm
+> landed at -15.5 LUFS; a two pass loudnorm (measured values, linear=true) hits -14.
