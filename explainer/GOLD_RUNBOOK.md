@@ -252,3 +252,8 @@ Render cost: about 1.2 s a frame at --scale 0.75 --blur 1 (25 min for a 40 s ree
 - Every beat shows something on frame 1 (no empty starts), something new moves or appears every second, and numbers count up live.
 - No Aman in XAU English reels (series paused): say "he" or "a trader".
 - qa_sheet.py must say MOTION PASS, then check the sheet by eye for overlaps.
+
+## ORDER RULE (owner, 19 Dec 2026: "post the most shared first, focus on shares and saves")
+- Queue order = proven share count of the original reel, highest first. Items with "proven": false (invented topics) always sit at the END; every new proven remake the studio builds is inserted BEFORE the first "proven": false item.
+- Our own page data (19 Dec): best = gold holiday liquidity reel (44 shares, 39 saves) and the 30 day series opener (19 shares, 32 saves); invented single lessons (lot size, win rate, pips) got 0 to 1 shares. So remakes of proven reels only.
+- Next proven remakes to build: 6 golden rules (ikkatrader DgRo7SHT33W, 11K shares), FVG + golden pocket (tradinggaintg DgpRQKlRP8w), candlestick patterns guide (trading.playbook DfewtBvAltl, 30.7K), rounded bottom + golden zone (masterofbulls9 DfGWhhJBrBy, 5.3K / 1.05M).

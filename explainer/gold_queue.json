@@ -365,73 +365,6 @@
   }
  },
  {
-  "id": "explain_twoloss",
-  "sha": "32e18bbbad2377c1e80492f9ed5cd353834eafad",
-  "pages": {
-   "xau": {
-    "video": "xau/twoloss2.mp4",
-    "caption": "The trade that cost the most wasn't a bad setup. It was an angry one 👇\n\nRevenge trading means jumping into a bigger trade right after a loss, just to win it back. He lost $10, then $10, then quadrupled his lot and lost $40. Two normal losses cost $20. One angry trade cost $40. With the 2 loss rule the day ends at $20 lost, not $60.\n\nMy 2 loss rule:\n1. Never raise your lot to win a loss back\n2. 2 losses today? Stop trading ($10 + $10 = done)\n3. Write down why, come back tomorrow\n\nGold Basics part 5, series complete. Save all five and send this to the friend who doubles up after a loss.\n\n#xauusd #goldtrading #tradingpsychology #revengetrading #riskmanagement #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
-   }
-  },
-  "posted": {}
- },
- {
-  "id": "explain_winrate",
-  "sha": "747eb5abf2f585bfe9f4ffe848f19fadcf595cef",
-  "pages": {
-   "xau": {
-    "video": "xau/winrate2.mp4",
-    "caption": "He won 9 of 10 trades. He still lost $60 👇\n\nMyth: a high win rate means profit. He took every win at $10, but his one loss had no stop and cost $150. $90 of wins minus $150 = $60 down.\n\nTrader B won only 4 of 10, but each win paid $30 and every loss was capped at $10. 40% wins and still $60 up.\n\nCheck your real edge:\n1. Your average win (e.g. $10)\n2. Your average loss (e.g. $150)\n3. Loss many times bigger than the win? A high win rate won't save you\n4. A stop on every trade\n\nWhere it fails: bigger wins need patience and you will have losing streaks.\n\nSave this and send it to the friend who brags about his win rate.\n\n#xauusd #goldtrading #winrate #riskreward #tradingmyths #riskmanagement #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
-   }
-  },
-  "posted": {}
- },
- {
-  "id": "roadmap",
-  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
-  "series": "share_formats",
-  "pages": {
-   "xau": {
-    "video": "xau/roadmap2.mp4",
-    "caption": "If I had to learn gold trading from zero, this is the exact order 👇\n\n1. Basics: lot, pip, spread\n2. Risk: never more than 1% per trade\n3. Levels: mark yesterday's high, low and the Asia range every morning\n4. ONE setup: write its rules, ignore the rest\n5. 30 demo trades, write every one down\n6. Go live at 0.01 lot, then grow slowly\n\nMost people jump straight to step 6. That's why they quit.\n\nScreenshot this, and send it to a friend who's just starting.\n\n#xauusd #goldtrading #tradingroadmap #tradingforbeginners #learntrading #forextrading #daytrading #riskmanagement\n\nEducation only, not financial advice."
-   }
-  },
-  "posted": {}
- },
- {
-  "id": "explain_spread",
-  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
-  "pages": {
-   "xau": {
-    "video": "xau/spread2.mp4",
-    "caption": "Why is your trade red 1 second after you enter? 👇\n\nYour broker shows 2 prices: you buy at the higher one (ask) and sell at the lower one (bid). The gap is the spread, the broker's fee, paid the moment you enter. A $0.30 spread at 0.1 lot costs $3 straight away. On a $1 target, that is almost a third of the profit gone.\n\nBefore you click:\n1. Spread = buy price minus sell price\n2. Cost = spread x what your lot pays per $1 ($0.30 x $10 = $3)\n3. Skip entries in big news minutes, spreads can get much wider\n\n Save this and send it to the friend who scalps tiny $1 moves. Follow for part 5.\n\nExample prices, spreads vary by broker.\n\n#xauusd #goldtrading #spread #forextrading #scalping #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
-   }
-  },
-  "posted": {}
- },
- {
-  "id": "explain_gap",
-  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
-  "pages": {
-   "xau": {
-    "video": "xau/gap2.mp4",
-    "caption": "He planned to lose $5. He lost $15 👇\n\nGold stops trading on Friday night and opens again on Monday. Over the weekend news keeps coming, so Monday can open at a very different price. That jump is a gap.\n\nGold closed Friday at 4,000 (example prices). His stop was at 3,995. Monday opened at 3,985. A stop is an order, not a wall: it closes you at the first price available.\n\nMy weekend rule:\n1. A stop can't protect you from a gap\n2. Holding over the weekend? Use a smaller lot\n3. Plan for 3x: a $5 plan must survive $15\n4. Can't afford that? Close before Friday's end\n\nTo be fair, most Mondays open close to Friday's price. Big weekend news is when gaps get big.\n\nSave this and send it to the friend who holds trades all weekend.\n\n#xauusd #goldtrading #weekendgap #stoploss #riskmanagement #tradingforbeginners #learntrading #forextrading\n\nEducation only, not financial advice."
-   }
-  },
-  "posted": {}
- },
- {
-  "id": "explain_atrstop",
-  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
-  "pages": {
-   "xau": {
-    "video": "xau/atrstop2.mp4",
-    "caption": "His stop was $2 away. One normal wiggle took him out 👇\n\nEvery gold candle wiggles a few dollars for no special reason. That's noise. ATR (average true range) is simply the average size of recent candles. Here it was about $4, so a $2 stop sat inside the noise.\n\nA wider stop doesn't mean more risk. $2 stop at 0.06 lot = $12. $6 stop at 0.02 lot = $12.\n\nStop outside the noise:\n1. Check the ATR (e.g. $4)\n2. Stop about 1.5 x ATR away ($6)\n3. Lot = risk / stop: $12 / $6 = $2 per $1 = 0.02 lot\n\nWhere it fails: ATR changes all day. It shrinks in quiet hours and jumps around big news, so check it before every trade.\n\nSave this and send it to the friend whose stop always gets hit first.\n\n#xauusd #goldtrading #stoploss #atr #riskmanagement #lotsize #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
-   }
-  },
-  "posted": {}
- },
- {
   "id": "candles5",
   "sha": "684db4ac84c6a68efe22524b563869d6547c6971",
   "pages": {
@@ -441,19 +374,8 @@
    }
   },
   "posted": {},
-  "source": "remake of @tradinggaintg DgaA4qcx4Bb (27,437 shares / 67,531 likes)"
- },
- {
-  "id": "dxy2",
-  "sha": "684db4ac84c6a68efe22524b563869d6547c6971",
-  "pages": {
-   "xau": {
-    "video": "xau/dxy2.mp4",
-    "caption": "When gold and the dollar agree, the trade gets much clearer 👇\n\nGold and the DXY (US dollar index) usually move in opposite directions. That's negative correlation.\n\nThe check before a gold sell:\n1. Gold climbs into a supply zone (where sellers stepped in before)\n2. Look at the DXY: is the dollar at a demand zone (where buyers stepped in before)?\n3. Not there yet? Wait\n4. Dollar in demand AND gold reacting from supply? Both charts confirm the sell\n\nFor buys, flip it: gold at demand, dollar at supply.\n\nDXY part 2. Save this, and share it with a friend who trades gold 📤\n\nUsual relationship, not a guarantee. Example charts, not live data. Education only, not financial advice.\n\n#xauusd #goldtrading #dxy #dollarindex #supplyanddemand #forextrading #priceaction #learntrading"
-   }
-  },
-  "posted": {},
-  "source": "remake of @thetraderboy_back DeTS95DTEnT (19,918 shares / 36,295 likes)"
+  "source": "remake of @tradinggaintg DgaA4qcx4Bb (27,437 shares / 67,531 likes)",
+  "proven": "27,437 shares / 1.18M views"
  },
  {
   "id": "fvg3",
@@ -465,7 +387,99 @@
    }
   },
   "posted": {},
-  "source": "remake of @trading.playbook.official Dfhfl2XAiBm (20,013 shares / 52,802 likes)"
+  "source": "remake of @trading.playbook.official Dfhfl2XAiBm (20,013 shares / 52,802 likes)",
+  "proven": "20,013 shares / 1.11M views"
+ },
+ {
+  "id": "dxy2",
+  "sha": "684db4ac84c6a68efe22524b563869d6547c6971",
+  "pages": {
+   "xau": {
+    "video": "xau/dxy2.mp4",
+    "caption": "When gold and the dollar agree, the trade gets much clearer 👇\n\nGold and the DXY (US dollar index) usually move in opposite directions. That's negative correlation.\n\nThe check before a gold sell:\n1. Gold climbs into a supply zone (where sellers stepped in before)\n2. Look at the DXY: is the dollar at a demand zone (where buyers stepped in before)?\n3. Not there yet? Wait\n4. Dollar in demand AND gold reacting from supply? Both charts confirm the sell\n\nFor buys, flip it: gold at demand, dollar at supply.\n\nDXY part 2. Save this, and share it with a friend who trades gold 📤\n\nUsual relationship, not a guarantee. Example charts, not live data. Education only, not financial advice.\n\n#xauusd #goldtrading #dxy #dollarindex #supplyanddemand #forextrading #priceaction #learntrading"
+   }
+  },
+  "posted": {},
+  "source": "remake of @thetraderboy_back DeTS95DTEnT (19,918 shares / 36,295 likes)",
+  "proven": "19,918 shares / 812K views"
+ },
+ {
+  "id": "roadmap",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
+  "series": "share_formats",
+  "pages": {
+   "xau": {
+    "video": "xau/roadmap2.mp4",
+    "caption": "If I had to learn gold trading from zero, this is the exact order 👇\n\n1. Basics: lot, pip, spread\n2. Risk: never more than 1% per trade\n3. Levels: mark yesterday's high, low and the Asia range every morning\n4. ONE setup: write its rules, ignore the rest\n5. 30 demo trades, write every one down\n6. Go live at 0.01 lot, then grow slowly\n\nMost people jump straight to step 6. That's why they quit.\n\nScreenshot this, and send it to a friend who's just starting.\n\n#xauusd #goldtrading #tradingroadmap #tradingforbeginners #learntrading #forextrading #daytrading #riskmanagement\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": "13,666 shares / 487K views (the_wolf.trader DfjVy8puU_l)"
+ },
+ {
+  "id": "explain_twoloss",
+  "sha": "32e18bbbad2377c1e80492f9ed5cd353834eafad",
+  "pages": {
+   "xau": {
+    "video": "xau/twoloss2.mp4",
+    "caption": "The trade that cost the most wasn't a bad setup. It was an angry one 👇\n\nRevenge trading means jumping into a bigger trade right after a loss, just to win it back. He lost $10, then $10, then quadrupled his lot and lost $40. Two normal losses cost $20. One angry trade cost $40. With the 2 loss rule the day ends at $20 lost, not $60.\n\nMy 2 loss rule:\n1. Never raise your lot to win a loss back\n2. 2 losses today? Stop trading ($10 + $10 = done)\n3. Write down why, come back tomorrow\n\nGold Basics part 5, series complete. Save all five and send this to the friend who doubles up after a loss.\n\n#xauusd #goldtrading #tradingpsychology #revengetrading #riskmanagement #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it"
+ },
+ {
+  "id": "explain_winrate",
+  "sha": "747eb5abf2f585bfe9f4ffe848f19fadcf595cef",
+  "pages": {
+   "xau": {
+    "video": "xau/winrate2.mp4",
+    "caption": "He won 9 of 10 trades. He still lost $60 👇\n\nMyth: a high win rate means profit. He took every win at $10, but his one loss had no stop and cost $150. $90 of wins minus $150 = $60 down.\n\nTrader B won only 4 of 10, but each win paid $30 and every loss was capped at $10. 40% wins and still $60 up.\n\nCheck your real edge:\n1. Your average win (e.g. $10)\n2. Your average loss (e.g. $150)\n3. Loss many times bigger than the win? A high win rate won't save you\n4. A stop on every trade\n\nWhere it fails: bigger wins need patience and you will have losing streaks.\n\nSave this and send it to the friend who brags about his win rate.\n\n#xauusd #goldtrading #winrate #riskreward #tradingmyths #riskmanagement #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it"
+ },
+ {
+  "id": "explain_spread",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
+  "pages": {
+   "xau": {
+    "video": "xau/spread2.mp4",
+    "caption": "Why is your trade red 1 second after you enter? 👇\n\nYour broker shows 2 prices: you buy at the higher one (ask) and sell at the lower one (bid). The gap is the spread, the broker's fee, paid the moment you enter. A $0.30 spread at 0.1 lot costs $3 straight away. On a $1 target, that is almost a third of the profit gone.\n\nBefore you click:\n1. Spread = buy price minus sell price\n2. Cost = spread x what your lot pays per $1 ($0.30 x $10 = $3)\n3. Skip entries in big news minutes, spreads can get much wider\n\n Save this and send it to the friend who scalps tiny $1 moves. Follow for part 5.\n\nExample prices, spreads vary by broker.\n\n#xauusd #goldtrading #spread #forextrading #scalping #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it"
+ },
+ {
+  "id": "explain_gap",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
+  "pages": {
+   "xau": {
+    "video": "xau/gap2.mp4",
+    "caption": "He planned to lose $5. He lost $15 👇\n\nGold stops trading on Friday night and opens again on Monday. Over the weekend news keeps coming, so Monday can open at a very different price. That jump is a gap.\n\nGold closed Friday at 4,000 (example prices). His stop was at 3,995. Monday opened at 3,985. A stop is an order, not a wall: it closes you at the first price available.\n\nMy weekend rule:\n1. A stop can't protect you from a gap\n2. Holding over the weekend? Use a smaller lot\n3. Plan for 3x: a $5 plan must survive $15\n4. Can't afford that? Close before Friday's end\n\nTo be fair, most Mondays open close to Friday's price. Big weekend news is when gaps get big.\n\nSave this and send it to the friend who holds trades all weekend.\n\n#xauusd #goldtrading #weekendgap #stoploss #riskmanagement #tradingforbeginners #learntrading #forextrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it"
+ },
+ {
+  "id": "explain_atrstop",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
+  "pages": {
+   "xau": {
+    "video": "xau/atrstop2.mp4",
+    "caption": "His stop was $2 away. One normal wiggle took him out 👇\n\nEvery gold candle wiggles a few dollars for no special reason. That's noise. ATR (average true range) is simply the average size of recent candles. Here it was about $4, so a $2 stop sat inside the noise.\n\nA wider stop doesn't mean more risk. $2 stop at 0.06 lot = $12. $6 stop at 0.02 lot = $12.\n\nStop outside the noise:\n1. Check the ATR (e.g. $4)\n2. Stop about 1.5 x ATR away ($6)\n3. Lot = risk / stop: $12 / $6 = $2 per $1 = 0.02 lot\n\nWhere it fails: ATR changes all day. It shrinks in quiet hours and jumps around big news, so check it before every trade.\n\nSave this and send it to the friend whose stop always gets hit first.\n\n#xauusd #goldtrading #stoploss #atr #riskmanagement #lotsize #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it"
  },
  {
   "id": "aman_day04",
