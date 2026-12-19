@@ -48,5 +48,27 @@
     "caption": "What if your parents saved $100 a month for you until you turned 18, then stopped forever? 👶\n\n$21,600 put in. At a cautious 8% a year it grows to about $48,009 by 18. Leave it alone and by 65 it is worth over $2 million.\n\nStart at 30 instead with the same $100 a month until 65: you put in $42,000, twice as much, and end with about $229,000.\n\nTime mattered more than the money. Send this to someone who just became a parent 👇\n\n8% a year is an assumption, below the stock market's long run average, and not guaranteed. Not financial advice.\n\n#money #investing #compounding",
     "sources": "own math at 8%: FV of $100/month x 216 = $48,009; x(1+8%/12)^564 = $2,036,326; $100/month x 420 = $229,388",
     "posted": null
+  },
+  {
+    "id": "gold2000",
+    "sha": "73553e8d7061e8ddab005eb81a31121cc35117d7",
+    "slot": "what_if",
+    "not_before": "2026-12-21 09:00",
+    "video": "mk/gold2000.mp4",
+    "story": "mk/gold2000_story.mp4",
+    "caption": "What if you put $1,000 into gold in 2000 and just forgot about it? 🪙\n\nIn January 2000 gold cost about $285 an ounce, so $1,000 bought about 3.5 ounces. By 2011 gold hit about $1,900 and your pile was worth about $6,600. Then it crashed almost half. By the end of 2015 it was worth about $3,700, and most people sold.\n\nToday gold is about $3,650 an ounce, even after falling this year. That same $1,000 is now worth about $12,800, almost 13 times your money.\n\nWould you have held through the crash? 👇\n\nPast prices, rounded. Gold can fall too. Not financial advice.\n\n#gold #investing #money",
+    "sources": "Gold today: Kitco spot $3,656.90 (19 Dec 2026, kitco.com/price/gold); COMEX Dec settle $3,659.10 and Kitco spot (Eastern Herald 'Gold Price Today, Dec 20, 2026', 19 Dec 2026); close $3,657.90 (FinanceFeeds, 19 Dec 2026). Gold over $4,800 in April 2026 (Fortune) and $4,334.85 a year ago (Eastern Herald) -> fell this year. Jan 2000 average $285 (LBMA via metalcharts.org). LBMA PM peak $1,895 (Sep 2011), low about $1,049 (Dec 2015). Math: 1000/285 = 3.51 oz; x1,895 = $6,649; x1,050 = $3,684; x3,657 = $12,832.",
+    "posted": null
+  },
+  {
+    "id": "brothers",
+    "sha": "73553e8d7061e8ddab005eb81a31121cc35117d7",
+    "slot": "news_story",
+    "not_before": "2026-12-21 18:00",
+    "video": "mk/brothers.mp4",
+    "story": "mk/brothers_story.mp4",
+    "caption": "Four brothers get $1,000 each. One year later, one of them sells $607,360 of milk a year 🐄\n\nSon 1 buys one cow: $5 of milk a day, $1,825 a year. Son 2 rents 5 cows at $200 each: $9,125 a year. Son 3 rents 5, sells a year of their milk upfront at 20% off, and uses that $7,300 to rent 36 more: 41 cows, $59,860 a year.\n\nSon 4 pools the family's $4,000 for 20 cows, sells their milk upfront for $29,200, rents 146 more, then borrows $50,000 on those contracts for 250 more. 416 cows, $607,360 of milk a year. Same start, different thinking. But borrowing multiplies losses too: if the cows get sick, he still owes the bank.\n\nWhich son are you? Comment 1, 2, 3 or 4 👇\n\nA story for learning. Numbers are milk sales before costs. Not financial advice.\n\n#money #business #mindset",
+    "sources": "Story reel (STORIES row FOUR BROTHERS, owner sent 18 Dec). Own math at $5 milk/cow/day, $200 rent/cow/year, upfront sale at 80%: 1x1,825=$1,825; 5x1,825=$9,125; 5x1,460=$7,300 -> 36 cows -> 41x1,460=$59,860; 20x1,460=$29,200 -> 146 cows; $50,000 -> 250 cows; 416x1,460=$607,360.",
+    "posted": null
   }
 ]
