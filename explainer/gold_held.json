@@ -16,5 +16,75 @@
    }
   },
   "held_reason": "16 Dec: same topic, stick figure format and story beats as @wot.daily's 291K view short squeeze reel posted 14 Dec; Instagram ranks the original over close copies. Rework as an original gold story before posting."
+ },
+ {
+  "id": "explain_twoloss",
+  "sha": "32e18bbbad2377c1e80492f9ed5cd353834eafad",
+  "pages": {
+   "xau": {
+    "video": "xau/twoloss2.mp4",
+    "caption": "The trade that cost the most wasn't a bad setup. It was an angry one 👇\n\nRevenge trading means jumping into a bigger trade right after a loss, just to win it back. He lost $10, then $10, then quadrupled his lot and lost $40. Two normal losses cost $20. One angry trade cost $40. With the 2 loss rule the day ends at $20 lost, not $60.\n\nMy 2 loss rule:\n1. Never raise your lot to win a loss back\n2. 2 losses today? Stop trading ($10 + $10 = done)\n3. Write down why, come back tomorrow\n\nGold Basics part 5, series complete. Save all five and send this to the friend who doubles up after a loss.\n\n#xauusd #goldtrading #tradingpsychology #revengetrading #riskmanagement #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it",
+  "held_reason": "owner 19 Dec: made up topic, no proven share record. Do not post."
+ },
+ {
+  "id": "explain_winrate",
+  "sha": "747eb5abf2f585bfe9f4ffe848f19fadcf595cef",
+  "pages": {
+   "xau": {
+    "video": "xau/winrate2.mp4",
+    "caption": "He won 9 of 10 trades. He still lost $60 👇\n\nMyth: a high win rate means profit. He took every win at $10, but his one loss had no stop and cost $150. $90 of wins minus $150 = $60 down.\n\nTrader B won only 4 of 10, but each win paid $30 and every loss was capped at $10. 40% wins and still $60 up.\n\nCheck your real edge:\n1. Your average win (e.g. $10)\n2. Your average loss (e.g. $150)\n3. Loss many times bigger than the win? A high win rate won't save you\n4. A stop on every trade\n\nWhere it fails: bigger wins need patience and you will have losing streaks.\n\nSave this and send it to the friend who brags about his win rate.\n\n#xauusd #goldtrading #winrate #riskreward #tradingmyths #riskmanagement #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it",
+  "held_reason": "owner 19 Dec: made up topic, no proven share record. Do not post."
+ },
+ {
+  "id": "explain_spread",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
+  "pages": {
+   "xau": {
+    "video": "xau/spread2.mp4",
+    "caption": "Why is your trade red 1 second after you enter? 👇\n\nYour broker shows 2 prices: you buy at the higher one (ask) and sell at the lower one (bid). The gap is the spread, the broker's fee, paid the moment you enter. A $0.30 spread at 0.1 lot costs $3 straight away. On a $1 target, that is almost a third of the profit gone.\n\nBefore you click:\n1. Spread = buy price minus sell price\n2. Cost = spread x what your lot pays per $1 ($0.30 x $10 = $3)\n3. Skip entries in big news minutes, spreads can get much wider\n\n Save this and send it to the friend who scalps tiny $1 moves. Follow for part 5.\n\nExample prices, spreads vary by broker.\n\n#xauusd #goldtrading #spread #forextrading #scalping #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it",
+  "held_reason": "owner 19 Dec: made up topic, no proven share record. Do not post."
+ },
+ {
+  "id": "explain_gap",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
+  "pages": {
+   "xau": {
+    "video": "xau/gap2.mp4",
+    "caption": "He planned to lose $5. He lost $15 👇\n\nGold stops trading on Friday night and opens again on Monday. Over the weekend news keeps coming, so Monday can open at a very different price. That jump is a gap.\n\nGold closed Friday at 4,000 (example prices). His stop was at 3,995. Monday opened at 3,985. A stop is an order, not a wall: it closes you at the first price available.\n\nMy weekend rule:\n1. A stop can't protect you from a gap\n2. Holding over the weekend? Use a smaller lot\n3. Plan for 3x: a $5 plan must survive $15\n4. Can't afford that? Close before Friday's end\n\nTo be fair, most Mondays open close to Friday's price. Big weekend news is when gaps get big.\n\nSave this and send it to the friend who holds trades all weekend.\n\n#xauusd #goldtrading #weekendgap #stoploss #riskmanagement #tradingforbeginners #learntrading #forextrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it",
+  "held_reason": "owner 19 Dec: made up topic, no proven share record. Do not post."
+ },
+ {
+  "id": "explain_atrstop",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
+  "pages": {
+   "xau": {
+    "video": "xau/atrstop2.mp4",
+    "caption": "His stop was $2 away. One normal wiggle took him out 👇\n\nEvery gold candle wiggles a few dollars for no special reason. That's noise. ATR (average true range) is simply the average size of recent candles. Here it was about $4, so a $2 stop sat inside the noise.\n\nA wider stop doesn't mean more risk. $2 stop at 0.06 lot = $12. $6 stop at 0.02 lot = $12.\n\nStop outside the noise:\n1. Check the ATR (e.g. $4)\n2. Stop about 1.5 x ATR away ($6)\n3. Lot = risk / stop: $12 / $6 = $2 per $1 = 0.02 lot\n\nWhere it fails: ATR changes all day. It shrinks in quiet hours and jumps around big news, so check it before every trade.\n\nSave this and send it to the friend whose stop always gets hit first.\n\n#xauusd #goldtrading #stoploss #atr #riskmanagement #lotsize #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
+   }
+  },
+  "posted": {},
+  "proven": false,
+  "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it",
+  "held_reason": "owner 19 Dec: made up topic, no proven share record. Do not post."
  }
 ]
