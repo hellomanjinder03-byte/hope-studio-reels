@@ -1,44 +1,48 @@
 [
- {
-  "id": "trillion",
-  "sha": "fe5aa6f411dcce6582d154700088fd24315051f2",
-  "slot": "what_if",
-  "not_before": "2026-12-19 09:00",
-  "video": "mk/trillion.mp4",
-  "story": "mk/trillion_story.mp4",
-  "caption": "What if you had $1 trillion and only 24 hours to spend it? 💸\n\nNo giving it away. No investing. Whatever is left at midnight is gone.\n\nThe most expensive painting ever sold: $450.3M. A private jet for every day of the year: about $28.8B. Ten of the biggest cruise ships on Earth: $20B.\n\nYou have still spent less than 5%. To hit zero you would need to spend $11.5 million every second.\n\nWhat are you buying first? 👇\n\nPrices are rough estimates. Just for fun, not financial advice.\n\n#money #whatif #finance",
-  "posted": null
- },
- {
-  "id": "scam",
-  "sha": "fe5aa6f411dcce6582d154700088fd24315051f2",
-  "slot": "news_story",
-  "not_before": "2026-12-19 18:00",
-  "video": "mk/scam.mp4",
-  "story": "mk/scam_story.mp4",
-  "caption": "The smartest scam ever: a stranger sent him $50,000 for a few text messages 🤯\n\nDay 1, Matt texts 1,024 people about one stock. Half are told it closes green, half are told red. Whoever got the wrong call never hears from him again. He repeats it every day with the people who are left.\n\nAfter 10 days one man is left, and to him Matt has been right 10 times in a row. So he pays $50,000 for the next tip.\n\nMatt never predicted anything. If someone shows you a perfect record, ask how many people got the other message.\n\nSend this to the friend who trusts every trading tip 👇\n\nA story for education. Not financial advice.\n\n#scam #trading #money",
-  "posted": null
- },
- {
-  "id": "cashrot",
-  "sha": "fe5aa6f411dcce6582d154700088fd24315051f2",
-  "slot": "what_if",
-  "not_before": "2026-12-20 09:00",
-  "video": "mk/cashrot.mp4",
-  "story": "mk/cashrot_story.mp4",
-  "caption": "What if you kept $10,000 in cash for 10 years? 💵\n\nPrices in the US rose about 3.5% this year. At that pace, your $10,000 only buys what about $7,089 buys today after 10 years. You never spent a cent and still lost $2,911 of buying power.\n\nThe same $10,000 invested at the stock market's long run average of about 10% a year would be around $25,937. Not guaranteed, but it grows faster than prices.\n\nWhere is your money sitting right now? 👇\n\nExample numbers. Not financial advice.\n\n#money #inflation #investing",
-  "sources": "US CPI 3.7% Sep 2026 (BLS via tradingeconomics, usinflationcalculator); S&P 500 ~10% a year since 1957 (Fidelity, Motley Fool)",
-  "posted": null
- },
- {
-  "id": "hundred",
-  "sha": "fe5aa6f411dcce6582d154700088fd24315051f2",
-  "slot": "news_story",
-  "not_before": "2026-12-20 18:00",
-  "video": "mk/hundred.mp4",
-  "story": "mk/hundred_story.mp4",
-  "caption": "What if your parents saved $100 a month for you until you turned 18, then stopped forever? 👶\n\n$21,600 put in. At a cautious 8% a year it grows to about $48,009 by 18. Leave it alone and by 65 it is worth over $2 million.\n\nStart at 30 instead with the same $100 a month until 65: you put in $42,000, twice as much, and end with about $229,000.\n\nTime mattered more than the money. Send this to someone who just became a parent 👇\n\n8% a year is an assumption, below the stock market's long run average, and not guaranteed. Not financial advice.\n\n#money #investing #compounding",
-  "sources": "own math at 8%: FV of $100/month x 216 = $48,009; x(1+8%/12)^564 = $2,036,326; $100/month x 420 = $229,388",
-  "posted": null
- }
+  {
+    "id": "trillion",
+    "sha": "fe5aa6f411dcce6582d154700088fd24315051f2",
+    "slot": "what_if",
+    "not_before": "2026-12-19 09:00",
+    "video": "mk/trillion.mp4",
+    "story": "mk/trillion_story.mp4",
+    "caption": "What if you had $1 trillion and only 24 hours to spend it? 💸\n\nNo giving it away. No investing. Whatever is left at midnight is gone.\n\nThe most expensive painting ever sold: $450.3M. A private jet for every day of the year: about $28.8B. Ten of the biggest cruise ships on Earth: $20B.\n\nYou have still spent less than 5%. To hit zero you would need to spend $11.5 million every second.\n\nWhat are you buying first? 👇\n\nPrices are rough estimates. Just for fun, not financial advice.\n\n#money #whatif #finance",
+    "posted": {
+      "at": "2026-12-19 09:32 Dubai",
+      "permalink": "https://www.instagram.com/reel/DhHlH8IyYsO/",
+      "story": "17874955026678199"
+    }
+  },
+  {
+    "id": "scam",
+    "sha": "fe5aa6f411dcce6582d154700088fd24315051f2",
+    "slot": "news_story",
+    "not_before": "2026-12-19 18:00",
+    "video": "mk/scam.mp4",
+    "story": "mk/scam_story.mp4",
+    "caption": "The smartest scam ever: a stranger sent him $50,000 for a few text messages 🤯\n\nDay 1, Matt texts 1,024 people about one stock. Half are told it closes green, half are told red. Whoever got the wrong call never hears from him again. He repeats it every day with the people who are left.\n\nAfter 10 days one man is left, and to him Matt has been right 10 times in a row. So he pays $50,000 for the next tip.\n\nMatt never predicted anything. If someone shows you a perfect record, ask how many people got the other message.\n\nSend this to the friend who trusts every trading tip 👇\n\nA story for education. Not financial advice.\n\n#scam #trading #money",
+    "posted": null
+  },
+  {
+    "id": "cashrot",
+    "sha": "fe5aa6f411dcce6582d154700088fd24315051f2",
+    "slot": "what_if",
+    "not_before": "2026-12-20 09:00",
+    "video": "mk/cashrot.mp4",
+    "story": "mk/cashrot_story.mp4",
+    "caption": "What if you kept $10,000 in cash for 10 years? 💵\n\nPrices in the US rose about 3.5% this year. At that pace, your $10,000 only buys what about $7,089 buys today after 10 years. You never spent a cent and still lost $2,911 of buying power.\n\nThe same $10,000 invested at the stock market's long run average of about 10% a year would be around $25,937. Not guaranteed, but it grows faster than prices.\n\nWhere is your money sitting right now? 👇\n\nExample numbers. Not financial advice.\n\n#money #inflation #investing",
+    "sources": "US CPI 3.7% Sep 2026 (BLS via tradingeconomics, usinflationcalculator); S&P 500 ~10% a year since 1957 (Fidelity, Motley Fool)",
+    "posted": null
+  },
+  {
+    "id": "hundred",
+    "sha": "fe5aa6f411dcce6582d154700088fd24315051f2",
+    "slot": "news_story",
+    "not_before": "2026-12-20 18:00",
+    "video": "mk/hundred.mp4",
+    "story": "mk/hundred_story.mp4",
+    "caption": "What if your parents saved $100 a month for you until you turned 18, then stopped forever? 👶\n\n$21,600 put in. At a cautious 8% a year it grows to about $48,009 by 18. Leave it alone and by 65 it is worth over $2 million.\n\nStart at 30 instead with the same $100 a month until 65: you put in $42,000, twice as much, and end with about $229,000.\n\nTime mattered more than the money. Send this to someone who just became a parent 👇\n\n8% a year is an assumption, below the stock market's long run average, and not guaranteed. Not financial advice.\n\n#money #investing #compounding",
+    "sources": "own math at 8%: FV of $100/month x 216 = $48,009; x(1+8%/12)^564 = $2,036,326; $100/month x 420 = $229,388",
+    "posted": null
+  }
 ]
