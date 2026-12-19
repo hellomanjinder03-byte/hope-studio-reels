@@ -99,3 +99,12 @@ Before queueing or posting ANY reel, pass every point in explainer/QA.md (run ex
 ## GLOBE LOOK (owner picked 19 Dec 2026, replaces the situation room look)
 - World Decoded must look NOTHING like money.animated. Use wdg.py (space black, 3D lit Earth, story country lifts off in ORANGE #FF6B3D, ice white text, Archivo Black headlines, glass panels with orange edge, CAP_STYLE captions). No gold, no navy rooms, no Anton.
 - Quality bar: mk_eps/wd_draft3.py. Open on the whole Earth spinning to the country, zoom in, pins and great circle arcs for places, prop scenes over the planet horizon, end zooming back out with SAVE + SHARE pill.
+
+## POST LOG (globe look, English only)
+| date | id | topic | en | hi |
+|---|---|---|---|---|
+| 2026-12-19 10:00 | wd_sulina | Drones hit 3 cargo ships off Sulina, Romania (NATO) on 18 Dec: Panama tanker on fire, all 3 from Turkey, Romania sent rescue boats, helicopter, F16s after 7 radar targets; Sulina canal = Ukraine's main grain route, 10+ ships hit nearby since October; Romania has not said who, Russia denies targeting neighbours (Reuters, Spotmedia, Cyprus Inform, UA.NEWS) | https://www.instagram.com/reel/DhHoe0AyPab/ | stopped |
+
+> LESSON 19 Dec: jsDelivr refuses reel-videos files over about 20 MB (403), so re-encode the reel to about 19 MB
+> (crf 22, maxrate 3200k) before pushing. Push videos with a blobless shallow fetch of reel-videos plus commit-tree
+> (a full fetch of the branch times out); the GitHub contents API is blocked for writes.
