@@ -388,11 +388,11 @@
  },
  {
   "id": "roadmap",
-  "sha": "dbaff27e231ef1f9f7b2046112bce08e09542aab",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
   "series": "share_formats",
   "pages": {
    "xau": {
-    "video": "xau/roadmap.mp4",
+    "video": "xau/roadmap2.mp4",
     "caption": "If I had to learn gold trading from zero, this is the exact order 👇\n\n1. Basics: lot, pip, spread\n2. Risk: never more than 1% per trade\n3. Levels: mark yesterday's high, low and the Asia range every morning\n4. ONE setup: write its rules, ignore the rest\n5. 30 demo trades, write every one down\n6. Go live at 0.01 lot, then grow slowly\n\nMost people jump straight to step 6. That's why they quit.\n\nScreenshot this, and send it to a friend who's just starting.\n\n#xauusd #goldtrading #tradingroadmap #tradingforbeginners #learntrading #forextrading #daytrading #riskmanagement\n\nEducation only, not financial advice."
    }
   },
@@ -400,33 +400,33 @@
  },
  {
   "id": "explain_spread",
-  "sha": "3a6ce0a4bae294c46709fad44d9afa28d6ef70cf",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
   "pages": {
    "xau": {
-    "video": "xau/explain_spread.mp4",
-    "caption": "Why is your trade red 1 second after you enter? 👇\n\nYour broker shows 2 prices: you buy at the higher one (ask) and sell at the lower one (bid). The gap is the spread, the broker's fee, paid the moment you enter. A $0.30 spread at 0.1 lot costs $3 straight away. On a $1 target, that is almost a third of the profit gone.\n\nBefore you click:\n1. Spread = buy price minus sell price\n2. Cost = spread x what your lot pays per $1 ($0.30 x $10 = $3)\n3. Skip entries in big news minutes, spreads can get much wider\n\nGold Basics part 4. Save this and send it to the friend who scalps tiny $1 moves. Follow for part 5.\n\nExample prices, spreads vary by broker.\n\n#xauusd #goldtrading #spread #forextrading #scalping #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
+    "video": "xau/spread2.mp4",
+    "caption": "Why is your trade red 1 second after you enter? 👇\n\nYour broker shows 2 prices: you buy at the higher one (ask) and sell at the lower one (bid). The gap is the spread, the broker's fee, paid the moment you enter. A $0.30 spread at 0.1 lot costs $3 straight away. On a $1 target, that is almost a third of the profit gone.\n\nBefore you click:\n1. Spread = buy price minus sell price\n2. Cost = spread x what your lot pays per $1 ($0.30 x $10 = $3)\n3. Skip entries in big news minutes, spreads can get much wider\n\n Save this and send it to the friend who scalps tiny $1 moves. Follow for part 5.\n\nExample prices, spreads vary by broker.\n\n#xauusd #goldtrading #spread #forextrading #scalping #tradingforbeginners #learntrading #daytrading\n\nEducation only, not financial advice."
    }
   },
   "posted": {}
  },
  {
   "id": "explain_gap",
-  "sha": "6da669c11fec547426b58da6681951c7141ab062",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
   "pages": {
    "xau": {
-    "video": "xau/explain_gap.mp4",
-    "caption": "Aman planned to lose $5. He lost $15 👇\n\nGold stops trading on Friday night and opens again on Monday. Over the weekend news keeps coming, so Monday can open at a very different price. That jump is a gap.\n\nGold closed Friday at 4,000 (example prices). Aman's stop was at 3,995. Monday opened at 3,985. A stop is an order, not a wall: it closes you at the first price available.\n\nMy weekend rule:\n1. A stop can't protect you from a gap\n2. Holding over the weekend? Use a smaller lot\n3. Plan for 3x: a $5 plan must survive $15\n4. Can't afford that? Close before Friday's end\n\nTo be fair, most Mondays open close to Friday's price. Big weekend news is when gaps get big.\n\nSave this and send it to the friend who holds trades all weekend. Survival Kit part 3.\n\n#xauusd #goldtrading #weekendgap #stoploss #riskmanagement #tradingforbeginners #learntrading #forextrading\n\nEducation only, not financial advice."
+    "video": "xau/gap2.mp4",
+    "caption": "He planned to lose $5. He lost $15 👇\n\nGold stops trading on Friday night and opens again on Monday. Over the weekend news keeps coming, so Monday can open at a very different price. That jump is a gap.\n\nGold closed Friday at 4,000 (example prices). His stop was at 3,995. Monday opened at 3,985. A stop is an order, not a wall: it closes you at the first price available.\n\nMy weekend rule:\n1. A stop can't protect you from a gap\n2. Holding over the weekend? Use a smaller lot\n3. Plan for 3x: a $5 plan must survive $15\n4. Can't afford that? Close before Friday's end\n\nTo be fair, most Mondays open close to Friday's price. Big weekend news is when gaps get big.\n\nSave this and send it to the friend who holds trades all weekend.\n\n#xauusd #goldtrading #weekendgap #stoploss #riskmanagement #tradingforbeginners #learntrading #forextrading\n\nEducation only, not financial advice."
    }
   },
   "posted": {}
  },
  {
   "id": "explain_atrstop",
-  "sha": "6da669c11fec547426b58da6681951c7141ab062",
+  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
   "pages": {
    "xau": {
-    "video": "xau/explain_atrstop.mp4",
-    "caption": "Aman's stop was $2 away. One normal wiggle took him out 👇\n\nEvery gold candle wiggles a few dollars for no special reason. That's noise. ATR (average true range) is simply the average size of recent candles. Here it was about $4, so a $2 stop sat inside the noise.\n\nA wider stop doesn't mean more risk. $2 stop at 0.06 lot = $12. $6 stop at 0.02 lot = $12.\n\nStop outside the noise:\n1. Check the ATR (e.g. $4)\n2. Stop about 1.5 x ATR away ($6)\n3. Lot = risk / stop: $12 / $6 = $2 per $1 = 0.02 lot\n\nWhere it fails: ATR changes all day. It shrinks in quiet hours and jumps around big news, so check it before every trade.\n\nSave this and send it to the friend whose stop always gets hit first. Survival Kit part 4.\n\n#xauusd #goldtrading #stoploss #atr #riskmanagement #lotsize #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
+    "video": "xau/atrstop2.mp4",
+    "caption": "His stop was $2 away. One normal wiggle took him out 👇\n\nEvery gold candle wiggles a few dollars for no special reason. That's noise. ATR (average true range) is simply the average size of recent candles. Here it was about $4, so a $2 stop sat inside the noise.\n\nA wider stop doesn't mean more risk. $2 stop at 0.06 lot = $12. $6 stop at 0.02 lot = $12.\n\nStop outside the noise:\n1. Check the ATR (e.g. $4)\n2. Stop about 1.5 x ATR away ($6)\n3. Lot = risk / stop: $12 / $6 = $2 per $1 = 0.02 lot\n\nWhere it fails: ATR changes all day. It shrinks in quiet hours and jumps around big news, so check it before every trade.\n\nSave this and send it to the friend whose stop always gets hit first.\n\n#xauusd #goldtrading #stoploss #atr #riskmanagement #lotsize #tradingforbeginners #learntrading\n\nEducation only, not financial advice."
    }
   },
   "posted": {}

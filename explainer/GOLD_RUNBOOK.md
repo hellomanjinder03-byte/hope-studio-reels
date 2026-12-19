@@ -244,3 +244,11 @@ direction sheet first, `direct.mjs check` must pass) plus director_films/<id>/ov
 labels. Fallback engine without the skill: depth3d.py + depth_eps/. First example: bubble_hi (awaiting owner approval;
 nothing queues until he approves). English page and every other page keep their current plan.
 Render cost: about 1.2 s a frame at --scale 0.75 --blur 1 (25 min for a 40 s reel) on the 2 core workspace.
+
+## XAU LOOK RULE (owner, 19 Dec 2026: "old animations are boring and not following our rules")
+- The white card "explain" format (explain.py, cards/rules/equation beats, 70 to 96 s) is RETIRED for XAU English. Never queue it again.
+- Every XAU reel is built on split.py with "alive": True (moving grid, scanning line, breathing zoom), black gold chart stage, 45 s or less (aim 35 to 40), Brian calm.
+- Quality bar episodes: split_eps/twoloss2.py, winrate2.py, spread2.py, gap2.py, atrstop2.py, roadmap2.py, candles5.py, fvg3.py, dxy2.py. Shared helpers: split_eps/kit.py (hero candles, zones, notes, badges, save box).
+- Every beat shows something on frame 1 (no empty starts), something new moves or appears every second, and numbers count up live.
+- No Aman in XAU English reels (series paused): say "he" or "a trader".
+- qa_sheet.py must say MOTION PASS, then check the sheet by eye for overlaps.
