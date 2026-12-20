@@ -70,4 +70,14 @@ each remake is queued). Never leave a slot empty: if no remake is ready, the old
 | DONE 19 Dec (fvg3, split.py) | trading.playbook.official | Dfhfl2XAiBm | 3 bullish FVGs: candle 3 closes in candle 2's top wick = pullback to 50% then up; far above = breakaway; inside candle 2's body = fills and reverses (IFVG) | 20,013 / 52,802 | 1.11M |
 | next | trading.playbook.official | DfewtBvAltl | candlestick patterns master (scan 19 Dec) | 30,728 / 104,912 | 1.77M |
 | next | tradinggaintg | DgXX94Jxvk_ | trader grew about 12 lakh rupees to about 1,300 crore, risk management was his weapon (story, reported facts only) | 45,769 / 90,053 | 2.79M |
-| next | masterofbulls9 | DfGWhhJBrBy | rounded bottom + Fibonacci golden zone | 5,284 / 32,990 | 1.05M |
+| DONE 20 Dec (roundbottom, split.py) EN | masterofbulls9 | DfGWhhJBrBy | rounded bottom + Fibonacci golden zone (wordless; first breakout over the rim fails, wait for the 0.5 to 0.618 pullback) | 5,345 / 33,458 | 1.05M |
+
+## XAU HINDI rows (HI), scan 20 Dec 2026 (ranked by shares; never a topic the English page posted in the last 30 days)
+| done? | page | code | topic | shares / likes | views |
+|---|---|---|---|---|---|
+| DONE 20 Dec (goldloan_hi, split.py) (HI) | tradinggaintg | DgfLyAoxTni | banks auction pledged gold: LTV breaks when gold falls, margin call, 3 things to do today (news facts re checked the day it was made) | 129,923 / 97,007 | 5.6M |
+| DONE 20 Dec (whatis_hi, split.py) (HI) | tradewith_gopal | DhARLKFBnQm | Day 1: what is trading (buy + sell, 4 markets, candles OHLC, skill not gambling, learn then demo) | 64,239 / 210,015 | 4.1M |
+| DONE 20 Dec (types_hi, split.py) (HI) | tradewith_gopal | DhC2m6aOi09 | 4 trader types by hold time, same $100, cricket T20/ODI/Test/series, choose by your life | 8,516 / 40,782 | 487K |
+| next (HI) | tradinggaintg | DgXX94Jxvk_ | 12 lakh to 1,300 crore (Kotegawa), risk management maths; CHECK: the 4 rules are the page's example, not his documented rules, so tell it as a risk plan, not as his | 46,133 / 90,604 | 2.8M |
+| next (HI) | dollarswithprasad | Dg2V6cHvskG | Trading Day 1 from zero: buy, sell, shares, candles (close to whatis_hi, use later or skip) | 11,711 / 32,875 | 923K |
+| skip for now (HI) | 121pips | DhFvqSkTYfR / DhIRHRSTo60 / DhKuzz8T8l5 | liquidity (auto driver), FVG (station master), order block (dosa counter): English posted sweep, fvg3 and steps3 within 30 days | 16,778 / 14,296 / 3,104 | |

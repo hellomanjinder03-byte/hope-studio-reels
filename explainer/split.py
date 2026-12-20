@@ -99,10 +99,13 @@ class X:
 def render(ep, lang, out, still=None):
     EP = importlib.import_module(f"split_eps.{ep}").EP
     fs, ds = D3._voices(EP["voice"][lang])
+    tempo = EP.get("tempo", {}).get(lang, 1.0)   # optional speed up of the read (keeps a reel under 45 s without re voicing)
+    gap = EP.get("gap", GAP)
+    ds = [d / tempo for d in ds]
     caps = EP["cap"][lang]; assert len(caps) == len(ds)
     starts, t = [], 0.3
     for d in ds:
-        starts.append(t); t += d + GAP
+        starts.append(t); t += d + gap
     total = t + 0.6
     words = [A.word_times(l, d) for l, d in zip(caps, ds)]
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
@@ -114,7 +117,7 @@ def render(ep, lang, out, still=None):
         b2.set_source(g); b2.paint()
 
     def frame(T):
-        b = max(0, sum(1 for s in starts if s <= T) - 1); D = ds[b] + GAP; tl = T - starts[b]; f = clamp(tl / D)
+        b = max(0, sum(1 for s in starts if s <= T) - 1); D = ds[b] + gap; tl = T - starts[b]; f = clamp(tl / D)
         x = X(); x.T, x.b, x.f, x.c, x.lang, x.EP = T, b, f, c, lang, EP
         x.ws = lambda w, nth=0: D3._wfrac(words[b], D, w, nth)
         x.k = lambda a, d=0.08: clamp((f - a) / d)
@@ -132,8 +135,9 @@ def render(ep, lang, out, still=None):
         c.set_source_surface(bg, 0, 0); c.paint()
         # icons and names (follow their panel)
         gxc = (x.gold_r[0] + x.gold_r[2]) / 2; dxc = (x.dxy_r[0] + x.dxy_r[2]) / 2
-        gold_icon(c, gxc, 430, 0.9); text(c, "XAU/USD", gxc, 510, 34, WHITE, 1, "anton")
-        dollar_icon(c, dxc, 430, 0.9); text(c, "DXY", dxc, 510, 34, WHITE, 1, "anton")
+        if EP.get("icons", True):   # an episode may draw its own header instead (Hindi builds, 20 Dec)
+            gold_icon(c, gxc, 430, 0.9); text(c, "XAU/USD", gxc, 510, 34, WHITE, 1, "anton")
+            dollar_icon(c, dxc, 430, 0.9); text(c, "DXY", dxc, 510, 34, WHITE, 1, "anton")
         if 0.05 < s < 0.95:
             c.set_source_rgba(1, 1, 1, 0.85); c.set_line_width(3); c.move_to(div, 540); c.line_to(div, BOT + 20); c.stroke()
         x.icons = (gxc, dxc)
@@ -190,7 +194,8 @@ def render(ep, lang, out, still=None):
     sr = 44100; n = int(total * sr) + sr
 
     def load(p):
-        w = f"{tmp}/a.wav"; subprocess.run([FF, "-y", "-loglevel", "error", "-i", p, "-ar", str(sr), "-ac", "1", w], check=True)
+        w = f"{tmp}/a.wav"; af = ["-af", f"atempo={tempo}"] if tempo != 1.0 else []
+        subprocess.run([FF, "-y", "-loglevel", "error", "-i", p] + af + ["-ar", str(sr), "-ac", "1", w], check=True)
         return sf.read(w, dtype="float32")[0]
     voice = np.zeros(n, np.float32)
     for s0, fp in zip(starts, fs):
