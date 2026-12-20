@@ -199,3 +199,13 @@ def save_card(c, k, y=900):
 
 def counter(v, fmt="{:,.0f}"):
     return fmt.format(v)
+
+
+def gcard(c, x, y, w, h, a=1.0, r=22, tint=None):
+    """premium frosted glass card (pair with d3.bg glass rect): milky white, top sheen, champagne hairline, soft shadow"""
+    if a <= 0: return
+    for i in range(8):
+        rrect(c, x - i * 2, y + 10 - i * 1.2, w + i * 4, h + i * 3, r + i); c.set_source_rgba(0.05, 0.08, 0.08, 0.018 * a); c.fill()
+    rrect(c, x, y, w, h, r); c.set_source_rgba(*(tint or (0.985, 0.975, 0.955)), 0.78 * a); c.fill_preserve()
+    gr = cairo.LinearGradient(0, y, 0, y + h); gr.add_color_stop_rgba(0, 1, 1, 1, 0.35 * a); gr.add_color_stop_rgba(0.4, 1, 1, 1, 0); c.set_source(gr); c.fill()
+    rrect(c, x + 0.75, y + 0.75, w - 1.5, h - 1.5, r); c.set_source_rgba(*CHAMP, 0.85 * a); c.set_line_width(1.5); c.stroke()
