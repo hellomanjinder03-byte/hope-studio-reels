@@ -108,7 +108,8 @@ def render(ep, lang, out, still=None):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
     bg = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); b2 = cairo.Context(bg)
     b2.set_source_rgb(0.025, 0.028, 0.045); b2.paint()
-    for gx, col in ((270, (0.9, 0.65, 0.15)), (810, (0.1, 0.7, 0.4))):
+    glow = EP.get("glow", {}).get(lang, ((0.9, 0.65, 0.15), (0.1, 0.7, 0.4)))
+    for gx, col in ((270, glow[0]), (810, glow[1])):
         g = cairo.RadialGradient(gx, 900, 0, gx, 900, 520); g.add_color_stop_rgba(0, *col, 0.10); g.add_color_stop_rgba(1, *col, 0)
         b2.set_source(g); b2.paint()
 
@@ -196,7 +197,12 @@ def render(ep, lang, out, still=None):
         a = load(fp); i0 = int(s0 * sr); voice[i0:i0 + len(a)] += a[: n - i0]
     voice = voice / max(1e-6, np.abs(voice).max()) * 0.95
     sf.write(f"{tmp}/v.wav", voice[: int(total * sr)], sr)
-    trk = os.path.join(HERE, "media", "music", EP.get("music", "m02_lofi_focus.mp3"))
+    mus = EP.get("music")
+    if not mus:   # a different library track per reel (crc of the voice prefix), like the other engines
+        import zlib
+        lib = sorted(f for f in os.listdir(os.path.join(HERE, "media", "music")) if f.endswith(".mp3"))
+        mus = lib[zlib.crc32(EP["voice"][lang].encode()) % len(lib)]
+    trk = os.path.join(HERE, "media", "music", mus)
     pr = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-i", f"{tmp}/v.wav", "-stream_loop", "-1", "-i", trk, "-filter_complex",
                            f"[1:a]aresample=44100,asplit=2[v][sc];[2:a]aresample=44100,volume=0.12,afade=t=out:st={total - 1:.2f}:d=1[m0];"

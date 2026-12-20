@@ -14,7 +14,7 @@ def b0(x):
         rr(c, 150, y0, 330, 80, 14); c.set_source_rgba(*RED, k); c.fill()
         c.rectangle(150, y0 + 60, 330, 20); c.fill()
         text(c, L["lab"]["dec"], 315, y0 + 56, 34, (1, 1, 1), k, "bold", "c")
-        n = 14
+        n = L["lab"].get("n", 14)
         text(c, str(n), 315, y0 + 250, 150, INK, k, "bold", "c")
         mono(c, L["lab"]["left"], 315, y0 + 320, 26, INK, k, "c")
     # trading meter draining
@@ -257,14 +257,14 @@ LAB_EN = {"dec": "DEC 2026", "left": "DAYS LEFT", "activity": "GOLD ACTIVITY", "
           "recap": ["Holidays: bank traders are away", "Year end: funds lock profits", "No big news, no direction",
                     "Low volume is NOT low risk"],
           "rule": "CUT LOT SIZE OR TAKE A BREAK"}
-LAB_HI = {"dec": "DEC 2026", "left": "DIN BAAKI", "activity": "GOLD ACTIVITY", "almost": "LAGBHAG BAND",
+LAB_HI = {"dec": "DEC 2026", "left": "CHRISTMAS", "n": 25, "activity": "GOLD ACTIVITY", "almost": "LAGBHAG BAND",
           "every": "HAR SAAL", "vol": "GOLD VOLUME · DECEMBER", "drop": "20 DEC KE BAAD", "closed": "BROKERS BAND",
           "r1": "HOLIDAYS", "desks": "BANK TRADING DESKS", "ooo": "CHHUTTI PE", "gone": "MARKET MOVERS GAAYAB",
           "r2": "YEAR END · BADE FUNDS", "funds": "BADE FUNDS", "books": "SAAL CLOSE", "locked": "PROFIT LOCK",
-          "newtrade": "NAYI TRADE", "r3": "KOI BADA NEWS NAHI", "calendar": "NEWS CALENDAR", "nodir": "DIRECTION NAHI",
+          "newtrade": "NAYI TRADE", "r3": "FED MEETING HO CHUKI", "calendar": "NEWS CALENDAR", "nodir": "DIRECTION NAHI",
           "lowvol": "KAM VOLUME", "lowrisk": "KAM RISK", "buyp": "BUY PRICE", "sellp": "SELL PRICE",
           "spread": "SPREAD", "stop": "TUMHARA STOP LOSS", "stophit": "STOP HIT",
-          "recap": ["Holidays: bank traders chhutti pe", "Year end: funds profit lock karte", "News nahi, direction nahi",
+          "recap": ["Holidays: bank traders chhutti pe", "Year end: funds profit lock karte", "Fed ho chuki, direction nahi",
                     "Kam volume matlab kam risk NAHI"],
           "rule": "LOT SIZE KAM YA BREAK LO"}
 
@@ -276,24 +276,24 @@ EN_CAP = ["In two weeks, gold trading almost stops. Every single year.",
           "But low volume isn't low risk. Spreads widen, price spikes, and stops get hit.",
           "So cut your lot size, or take a break. Save this, and share it with a trader friend."]
 EN_VO = [s.replace("December 20", "December twentieth") for s in EN_CAP]
-HI_CAP = ["Do hafte mein gold trading almost band. Aur ye har saal hota hai.",
+HI_CAP = ["Christmas se pehle hi gold trading almost band. Aur ye har saal hota hai.",
           "20 December ke baad volume bahut gir jaata hai. Christmas aur New Year pe zyadatar brokers pe gold band rehta hai.",
           "Pehla reason: holidays. Gold ko move karne wale bade bank traders chhutti pe chale jaate hain.",
           "Doosra reason: bade funds apna saal close karte hain. Profit lock, nayi trades band.",
-          "Teesra reason: Fed ke baad koi bada news nahi. News nahi, to direction nahi.",
+          "Teesra reason: Fed ki meeting ho chuki hai. Bada trigger nahi, to direction nahi.",
           "Par kam volume ka matlab kam risk nahi. Spread badhta hai, price spike karta hai, aur stop loss bina wajah hit hote hain.",
           "To lot size kam karo, ya break lo. Ise save karo aur trader dost ke saath share karo."]
-HI_VO = ["दो हफ़्ते में गोल्ड ट्रेडिंग लगभग बंद। और ये हर साल होता है।",
+HI_VO = ["क्रिसमस से पहले ही गोल्ड ट्रेडिंग लगभग बंद। और ये हर साल होता है।",
          "बीस दिसंबर के बाद वॉल्यूम बहुत गिर जाता है। क्रिसमस और न्यू ईयर पे ज़्यादातर ब्रोकर्स पे गोल्ड बंद रहता है।",
          "पहला रीज़न: हॉलिडेज़। गोल्ड को मूव करने वाले बड़े बैंक ट्रेडर्स छुट्टी पे चले जाते हैं।",
          "दूसरा रीज़न: बड़े फ़ंड्स अपना साल क्लोज़ करते हैं। प्रॉफ़िट लॉक, नई ट्रेड्स बंद।",
-         "तीसरा रीज़न: फ़ेड के बाद कोई बड़ी न्यूज़ नहीं। न्यूज़ नहीं, तो डायरेक्शन नहीं।",
+         "तीसरा रीज़न: फ़ेड की मीटिंग हो चुकी है। बड़ा ट्रिगर नहीं, तो डायरेक्शन नहीं।",
          "पर कम वॉल्यूम का मतलब कम रिस्क नहीं। स्प्रेड बढ़ता है, प्राइस स्पाइक करता है, और स्टॉप लॉस बिना वजह हिट होते हैं।",
          "तो लॉट साइज़ कम करो, या ब्रेक लो। इसे सेव करो और ट्रेडर दोस्त के साथ शेयर करो।"]
 
 SEC_EN = ["GOLD · DECEMBER", "DECEMBER CALENDAR", "REASON 1 · HOLIDAYS", "REASON 2 · YEAR END", "REASON 3 · NO BIG NEWS",
           "CAREFUL", "WHAT TO DO"]
-SEC_HI = ["GOLD · DECEMBER", "DECEMBER CALENDAR", "REASON 1 · HOLIDAYS", "REASON 2 · YEAR END", "REASON 3 · NEWS NAHI",
+SEC_HI = ["GOLD · DECEMBER", "DECEMBER CALENDAR", "REASON 1 · HOLIDAYS", "REASON 2 · YEAR END", "REASON 3 · TRIGGER NAHI",
           "DHYAN DO", "KYA KARE"]
 
 EP = {
@@ -306,7 +306,7 @@ EP = {
     "hi": {"cap": HI_CAP, "vo": HI_VO, "lab": LAB_HI, "sec": SEC_HI, "dots": 3, "dotlabel": "3 REASONS",
            "dotmap": {2: 1, 3: 2, 4: 3, 5: 3, 6: 3},
            "keys": {0: ["band.", "saal"], 1: ["volume", "band"], 2: ["holidays.", "chhutti"], 3: ["profit"],
-                    4: ["news", "direction"], 5: ["risk", "stop"], 6: ["lot", "break", "share"]},
+                    4: ["meeting", "direction"], 5: ["risk", "stop"], 6: ["lot", "break", "share"]},
            "w": {"every": "har", "20": "20", "brokers": "brokers", "bank": "bank", "vacation": "chhutti", "close": "close",
                  "lock": "lock", "stop": "nayi", "direction": "direction", "spreads": "spread", "spikes": "spike",
                  "hit": "hit", "cut": "lot", "save": "save"}},
