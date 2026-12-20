@@ -74,5 +74,27 @@
     "caption": "Four brothers get $1,000 each. One year later, one of them sells $607,360 of milk a year 🐄\n\nSon 1 buys one cow: $5 of milk a day, $1,825 a year. Son 2 rents 5 cows at $200 each: $9,125 a year. Son 3 rents 5, sells a year of their milk upfront at 20% off, and uses that $7,300 to rent 36 more: 41 cows, $59,860 a year.\n\nSon 4 pools the family's $4,000 for 20 cows, sells their milk upfront for $29,200, rents 146 more, then borrows $50,000 on those contracts for 250 more. 416 cows, $607,360 of milk a year. Same start, different thinking. But borrowing multiplies losses too: if the cows get sick, he still owes the bank.\n\nWhich son are you? Comment 1, 2, 3 or 4 👇\n\nA story for learning. Numbers are milk sales before costs. Not financial advice.\n\n#money #business #mindset",
     "sources": "Story reel (STORIES row FOUR BROTHERS, owner sent 18 Dec). Own math at $5 milk/cow/day, $200 rent/cow/year, upfront sale at 80%: 1x1,825=$1,825; 5x1,825=$9,125; 5x1,460=$7,300 -> 36 cows -> 41x1,460=$59,860; 20x1,460=$29,200 -> 146 cows; $50,000 -> 250 cows; 416x1,460=$607,360.",
     "posted": null
+  },
+  {
+    "id": "bankrun",
+    "sha": "222fedb279d6239ff8ee4918aa67878de213a725",
+    "slot": "what_if",
+    "not_before": "2026-12-22 09:00",
+    "video": "mk/bankrun.mp4",
+    "story": "mk/bankrun_story.mp4",
+    "caption": "What if everyone went to the bank tomorrow and asked for all their money back? 🏦\n\nAmericans keep about $20 trillion in their banks. But all the paper dollars in existence add up to about $2.5 trillion, roughly 13 cents for every dollar in the bank. Most of the rest has been lent out as home, car and business loans.\n\nIn March 2023, people tried to pull $42 billion out of one bank, Silicon Valley Bank, in a single day. The next day it was shut down. In a real panic the central bank lends cash to banks, and deposits are insured up to $250,000 per person, per bank.\n\nWould you keep your money in the bank or under the mattress? 👇\n\nUS figures, rounded. Not financial advice.\n\n#money #banking #finance",
+    "sources": "US commercial bank deposits $19,929.2B (Federal Reserve H.8, week ending 2 Dec 2026, seasonally adjusted); loans and leases $14,311.7B (same table). Currency in circulation $2,524.3B (FRED WCURCIR, week of 16 Dec 2026); 2,524 / 19,929 = 12.7% -> 13 cents. SVB: customers tried to pull $42B on Thu 9 Mar 2023 (Bloomberg, Fortune, Axios 11 Mar 2023), closed by regulators Fri 10 Mar 2023. FDIC insures $250,000 per depositor, per bank. Checked 20 Dec 2026.",
+    "posted": null
+  },
+  {
+    "id": "btchalf",
+    "sha": "222fedb279d6239ff8ee4918aa67878de213a725",
+    "slot": "news_story",
+    "not_before": "2026-12-22 18:00",
+    "video": "mk/btchalf.mp4",
+    "story": "mk/btchalf_story.mp4",
+    "caption": "Bitcoin lost almost half its value in 2026, while the stock market went up 📉\n\nOne bitcoin cost about $87,600 on January 1. This weekend it is about $46,000. $1,000 put in on New Year's Day is now worth just over $500.\n\nThe 20 biggest US crypto company stocks fell about 45% on average. Coinbase lost about 59%. Strategy, the company that kept buying bitcoin and now holds about 853,500 coins, lost about 61%. Seven of the twenty fell even harder than bitcoin itself.\n\nIs this a sale or a warning? Tell us in the comments 👇\n\nPrices as of 19 and 20 Dec 2026, rounded. Not financial advice.\n\n#bitcoin #crypto #investing",
+    "sources": "Published 20 Dec 2026: BSCN via cryptonews.net (03:33 UTC): bitcoin $87,575 on 1 Jan to $45,715 on 19 Dec (CoinGecko), down 47.8%; Bloomberg 48%; top 20 US crypto stocks median almost 45% (44.8%), 18 of 20 down, 7 fell more than bitcoin; Coinbase down 58.6%, Strategy 61.1%, Circle 42.5%, Robinhood 35.3%, Bitdeer 69.4%, IREN 62.5%, Riot up 45.1%, Hut 8 up 39.1%; S&P 500 up 6.7%. GNcrypto (14:37 UTC): crypto stocks median about 45%, bitcoin down nearly 50%, Coinbase 59%, Circle 43%, Strategy more than 60%, holds up to 853,500 BTC. Bitcoin.com (13:30 UTC, citing Bloomberg): same figures, BTC about $46,710. MarketAlleys brief 20 Dec: BTC $46,384. Math: 1000 x 45,715 / 87,575 = $522.",
+    "posted": null
   }
 ]
