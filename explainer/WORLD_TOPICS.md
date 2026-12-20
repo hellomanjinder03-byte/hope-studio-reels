@@ -105,6 +105,11 @@ Before queueing or posting ANY reel, pass every point in explainer/QA.md (run ex
 |---|---|---|---|---|
 | 2026-12-19 10:00 | wd_sulina | Drones hit 3 cargo ships off Sulina, Romania (NATO) on 18 Dec: Panama tanker on fire, all 3 from Turkey, Romania sent rescue boats, helicopter, F16s after 7 radar targets; Sulina canal = Ukraine's main grain route, 10+ ships hit nearby since October; Romania has not said who, Russia denies targeting neighbours (Reuters, Spotmedia, Cyprus Inform, UA.NEWS) | https://www.instagram.com/reel/DhHoe0AyPab/ | stopped |
 | 2026-12-19 19:50 | wd_ustroops | Trump at Mar a Lago on 18 Dec, next to President Lee Jae Myung: about 28,500 US troops could leave South Korea unless a trade and military cost deal; $90bn US trade deficit; Seoul pays 1.52 trillion won (about $1.1bn) this year; "if we can't, we'll have to leave"; US defence law limits troop cuts (Congress); Lee: more defence spending (Al Jazeera citing AP and Reuters, Korea Times, both 19 Dec) | https://www.instagram.com/reel/DhIsAcPPmod/ | stopped |
+| 2026-12-20 09:58 | wd_japan | Japan cabinet (PM Sanae Takaichi) approved a record defence plan on 18 Dec, a year early: about 66.3 trillion yen (about $411bn) for 2027 to 2031, about 54% more than the 43 trillion yen 2022 plan; missile submarines, goal of 80,000 drones a year by 2030, interceptors for hypersonic weapons (over 5x speed of sound); decision on nuclear powered subs by March 2028 (engine, not weapons); plan calls China the greatest challenge; China: "neo militarism", North Korea criticised; three non nuclear principles kept (The Defense Post, HNGN, Latin Times, PiQ, Japan Times / Jiji) | https://www.instagram.com/reel/DhKM9o7BUV0/ | stopped |
+
+> LESSON 20 Dec (wd_japan): Brian calm reads about 2.5 words a second, so a 45 s reel needs about 110 words of script
+> (the first 150 word draft came out at 62 s and 6 lines had to be voiced again). mk.py captions now shrink long chunks to fit.
+> The generic person() figure is a man: never label it as a named woman (used the plan document as the hero instead).
 
 > LESSON 19 Dec: jsDelivr refuses reel-videos files over about 20 MB (403), so re-encode the reel to about 19 MB
 > (crf 22, maxrate 3200k) before pushing. Push videos with a blobless shallow fetch of reel-videos plus commit-tree

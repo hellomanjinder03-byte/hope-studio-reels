@@ -347,6 +347,8 @@ def caption(c, words, lt, d, keys=()):
     font(c, CAP["face"], CAP["size"]); sp = 18
     up = (lambda w: w.upper()) if CAP["upper"] else (lambda w: w)
     ws = [c.text_extents(up(w))[4] for w in chunk]; tw = sum(ws) + sp * (len(chunk) - 1)
+    if tw > 900:   # long chunks shrink to fit inside the frame instead of clipping at the edges
+        font(c, CAP["face"], CAP["size"] * 900 / tw); ws = [c.text_extents(up(w))[4] for w in chunk]; tw = sum(ws) + sp * (len(chunk) - 1)
     x = W / 2 - tw / 2; y = 1360
     for i, w in enumerate(chunk):
         k = ch0 + i; spoken = k <= cur
