@@ -102,7 +102,7 @@ const M = {
   grass: new T.MeshStandardMaterial({ color: 0x4f8a52, roughness: 0.9 }),
   water: new T.MeshPhysicalMaterial({ color: 0x1f7c86, normalMap: waterN, normalScale: new T.Vector2(0.3, 0.3), roughness: 0.22, metalness: 0.0, clearcoat: 0.6, clearcoatRoughness: 0.08, envMapIntensity: 0.9 }),
   lake: new T.MeshPhysicalMaterial({ color: 0x2a8e98, normalMap: waterN, normalScale: new T.Vector2(0.2, 0.2), roughness: 0.15, metalness: 0.0, clearcoat: 0.8, envMapIntensity: 1.0 }),
-  gold: new T.MeshStandardMaterial({ color: P.gold, metalness: 1, roughness: 0.22, envMapIntensity: 1.4 }),
+  gold: new T.MeshStandardMaterial({ color: 0xe6c25a, metalness: 0.8, roughness: 0.3, envMapIntensity: 1.4, emissive: 0x6a4a18, emissiveIntensity: 0.5 }),
   white: new T.MeshPhysicalMaterial({ color: 0xf7f4ee, roughness: 0.35, clearcoat: 0.4 }),
   steel: new T.MeshStandardMaterial({ color: P.steel, metalness: 0.6, roughness: 0.3, envMapIntensity: 1.2 }),
   chrome: new T.MeshPhysicalMaterial({ color: 0xdfe6ea, metalness: 1, roughness: 0.08, clearcoat: 1, envMapIntensity: 1.8 }),
@@ -341,12 +341,13 @@ const WHEEL = new T.Group(); (function () {
   // garden strip down the middle of each frond
   for (let i = 0; i < 16; i++) { const side = i % 2 ? 1 : -1, k = i >> 1; const gs = new T.Mesh(new T.PlaneGeometry(1180, 14), M.grass); gs.rotation.x = -Math.PI / 2; gs.rotation.z = side * 0.32; gs.position.set(side * 700, 0.3, -1250 + k * 180); g.add(gs); }
   // hotels along the crescent
-  for (let i = 0; i < 14; i++) { const a = Math.PI * 1.08 + i * (Math.PI * 0.84 / 13); if (Math.abs(a - Math.PI * 1.5) < 0.06) continue; const r = 1780; const ht = tower(-7300 + Math.cos(a) * r, SHORE - 3200 - 250 + Math.sin(a) * r, 30 + rnd() * 30, 60, 30, 'box', TM[(rnd() * 2) | 0 ? 1 : 5], -a + Math.PI / 2); }
+  for (let i = 0; i < 14; i++) { const a = Math.PI * 1.08 + i * (Math.PI * 0.84 / 13); if (Math.abs(a - Math.PI * 1.5) < 0.06) continue; const r = 1780; const ht = tower(-7300 + Math.cos(a) * r, SHORE - 3200 - 250 + Math.sin(a) * r, 30 + rnd() * 30, 60, 30, 'box', TM[(rnd() * 2) | 0 ? 1 : 5], -a + Math.PI / 2); (window.__hotels = window.__hotels || []).push(ht); }
   // Atlantis: twin towers joined by an arch, coral pink
   const at = new T.Group(); at.position.set(0, 0, -2080); g.add(at); const pink = towerMat(2, 0xf3c3ae); pink.map = pink.map.clone(); pink.map.repeat.set(3, 3); pink.map.needsUpdate = true;
   for (const x of [-34, 34]) { shadow(add(new T.Mesh(new T.BoxGeometry(40, 90, 30), pink), x, 45, 0, at)); shadow(add(new T.Mesh(new T.BoxGeometry(90, 50, 26), pink), x * 2.4, 25, 0, at)); }
   const arch = new T.Mesh(new T.TorusGeometry(26, 6, 8, 32, Math.PI), pink); arch.position.y = 72; at.add(arch);
   shadow(add(new T.Mesh(new T.BoxGeometry(80, 14, 30), pink), 0, 104, 0, at));
+  LM.atlantis = at;
   LM.palm = g;
 })();
 { const n = window.__palmI(); palmMeshes.forEach((m) => { m.count = n; m.instanceMatrix.needsUpdate = true; }); }
@@ -420,7 +421,7 @@ const SALIK = new T.Group(); SALIK.position.set(-600, 0, SZR); S.add(SALIK);
 const GW = {};
 (function () {
   // green verges along Sheikh Zayed Road and the park strips
-  for (const z of [SZR - 50, SZR + 50]) plane(28000, 16, M.grass, 0, 0.45, z);
+  for (const z of [SZR - 40, SZR + 40]) plane(28000, 14, M.grass, 0, 0.45, z);
   plane(28000, 8, M.grass, 0, 0.5, SZR);
   // desalination plant on the coast
   const dp = new T.Group(); dp.position.set(5200, 0, SHORE + 140); S.add(dp); GW.desal = dp;
@@ -450,19 +451,20 @@ const GW = {};
   GW.pumps = []; GW.pipes.forEach((p) => { for (let u = 0.2; u < 0.95; u += 0.25) { const q = p.curve.getPoint(u); const b = add(shadow(new T.Mesh(new T.BoxGeometry(14, 8, 10), hall)), q.x + 14, 4, q.z, S); const l = add(new T.Mesh(new T.SphereGeometry(3, 10, 8), new T.MeshBasicMaterial({ color: 0x6ff3ff, transparent: true, opacity: 0 })), q.x + 14, 10, q.z); GW.pumps.push({ b, l, u }); } });
   // sprinklers on the verges and in the park
   GW.spr = []; const sp = new T.InstancedMesh(new T.SphereGeometry(0.9, 6, 4), new T.MeshBasicMaterial({ color: 0xbff8ff, transparent: true, opacity: 0.9, depthWrite: false, blending: T.AdditiveBlending }), 6000); S.add(sp); GW.sprMesh = sp;
-  for (let x = -1500; x <= 1500; x += 60) for (const z of [SZR - 50, SZR + 50]) GW.spr.push([x, z]);
+  for (let x = -1500; x <= 1500; x += 50) for (const z of [SZR - 40, SZR + 40]) GW.spr.push([x, z]);
   for (let a = 0; a < Math.PI * 2; a += 0.35) GW.spr.push([Math.cos(a) * 120, Math.sin(a) * 120]);
 })();
 // DIFC: The Gate (a square arch), towers around Gate Avenue, the courts, and a glowing boundary
 const DIFC = {};
 (function () {
   const gx = 1150, gz = SZR + 340, g = new T.Group(); g.position.set(gx, 0, gz); g.rotation.y = 0.0; S.add(g); DIFC.gate = g;
-  const stone = new T.MeshPhysicalMaterial({ color: 0xd9cdb8, roughness: 0.55, clearcoat: 0.2 });
+  const stone = new T.MeshPhysicalMaterial({ color: 0xd9cdb8, roughness: 0.55, clearcoat: 0.2, emissive: 0x4a3c2a, emissiveIntensity: 0.6 });
   const sh = new T.Shape(); sh.moveTo(-45, 0); sh.lineTo(45, 0); sh.lineTo(45, 86); sh.lineTo(-45, 86); sh.lineTo(-45, 0);
   const hole = new T.Path(); hole.moveTo(-24, 14); hole.lineTo(-24, 62); hole.lineTo(24, 62); hole.lineTo(24, 14); hole.lineTo(-24, 14); sh.holes.push(hole);
   const geo = new T.ExtrudeGeometry(sh, { depth: 86, bevelEnabled: false }); geo.translate(0, 0, -43);
   const gm = towerMat(1); gm.map = gm.map.clone(); gm.map.repeat.set(1 / 12, 1 / 12); gm.emissiveMap = gm.emissiveMap.clone(); gm.emissiveMap.repeat.set(1 / 12, 1 / 12);
   shadow(add(new T.Mesh(geo, gm), 0, 0, 0, g));
+  shadow(add(new T.Mesh(new T.BoxGeometry(94, 3, 90), stone), 0, 87.5, 0, g)); add(new T.Mesh(new T.BoxGeometry(96, 1.2, 92), M.gold), 0, 89.4, 0, g);
   const glass = towerMat(3); for (const x of [-46, 46]) shadow(add(new T.Mesh(uvScale(new T.BoxGeometry(2, 84, 84), 3, 3), glass), x, 43, 0, g));
   add(new T.Mesh(new T.BoxGeometry(48, 1, 86), new T.MeshBasicMaterial({ color: 0xffd28a })), 0, 61.5, 0, g);
   // Gate Avenue towers
@@ -569,6 +571,7 @@ function apply(t, s) {
   // Palm construction controls: s.palm = {cres, fronds, villas, rain, crane, waves}
   { const pp = Object.assign({ cres: 1, fronds: 1, villas: 1, rain: 0, crane: 0, waves: 1 }, s.palm || {});
     PB.cres.position.y = -14 + 14 * pp.cres; PB.cres.visible = pp.cres > 0.01;
+    (window.__hotels || []).forEach((h) => { h.visible = pp.villas > 0.02; h.scale.y = Math.max(0.001, pp.villas); }); LM.atlantis.visible = pp.villas > 0.02; LM.atlantis.scale.y = Math.max(0.001, pp.villas);
     PB.rocks.forEach(([x, z, sc, r], i) => { const on = Math.max(0, Math.min(1, pp.cres * 1.25 - (i / PB.rocks.length) * 0.25)); PB.d.position.set(x, -4 + 7 * on, z); PB.d.rotation.set(r, r * 1.7, 0); PB.d.scale.setScalar(sc * Math.max(0.001, on)); PB.d.updateMatrix(); PB.boulders.setMatrixAt(i, PB.d.matrix); });
     PB.boulders.instanceMatrix.needsUpdate = true; PB.d.scale.setScalar(1);
     PB.waves.forEach((m, i) => { const u = ((t * 0.08 + i / PB.waves.length) % 1); const r = CR1 + 40 + (1 - u) * 520; m.scale.set(r, r, 1); m.material.opacity = pp.waves * pp.cres * 0.55 * Math.sin(u * Math.PI); });

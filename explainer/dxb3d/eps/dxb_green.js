@@ -12,8 +12,8 @@ const K = [
   C(S[3] - 0.2, [TX + 340, 300, TZ + 440], [TX, 0, TZ - 40], 45),
   C(S[3] + 2.2, [5600, 3300, 5600], [2000, 0, 900], 45),
   C(S[4] - 0.2, [5300, 3100, 5300], [1800, 0, 800], 45),
-  C(S[4] + 1.0, [130, 7, SZR + 64], [-60, 1, SZR + 50], 52),
-  C(S[5] - 0.2, [100, 7, SZR + 64], [-90, 1, SZR + 50], 52),
+  C(S[4] + 1.0, [160, 12, SZR - 20], [-60, 1, SZR - 42], 50),
+  C(S[5] - 0.2, [120, 12, SZR - 20], [-100, 1, SZR - 42], 50),
   C(S[5] + 2.0, [-600, 46, SZR + 26], [400, 6, SZR + 40], 50),
   C(TIMING.total + 1, [-760, 52, SZR + 26], [300, 6, SZR + 40], 50),
 ];
@@ -26,6 +26,6 @@ window.SHOT = (t) => {
   const far = t > S[3] && t < S[4] + 0.6;
   return Object.assign(s, { tod: 1.15, sunAz: -2.25, exposure: 1.2, sx: far ? 2000 : s.look[0], sz: far ? 900 : s.look[2], green: { pipes: t > S[3] ? pipes : 0, pumps: t > S[3] ? pumps : 0, spray },
     fogNear: far ? 9000 : 4000, fogFar: far ? 40000 : 30000,
-    pts: { desal: [DX, 60, DZ], plant: [TX - 40, 10, TZ - 60], verge: [60, 2, SZR + 50], park: [0, 3, 120], city: [0, 300, 0] } });
+    pts: { desal: [DX, 60, DZ], plant: [TX - 40, 10, TZ - 60], verge: [60, 2, SZR - 40], park: [0, 3, 120], city: [0, 300, 0] } });
 };
 })();
