@@ -10,6 +10,7 @@ import cairocffi as cairo
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
 _EP = {"id": None}
+ENV = dict(os.environ, WORLD=os.environ.get("WORLD", "world2.js"))
 _cache = {}
 _anch = {}
 
@@ -31,8 +32,8 @@ def render(ep, which="all", parts=2):
     out = f"/tmp/{ep}_bg"; os.makedirs(out, exist_ok=True)
     js = os.path.join(HERE, "dxb3d", "render.mjs")
     if which != "all":
-        subprocess.run(["node", js, ep, out, which], check=True, cwd=os.path.join(HERE, "dxb3d")); return out
-    ps = [subprocess.Popen(["node", js, ep, out, "all", "1", f"{k}/{parts}"], cwd=os.path.join(HERE, "dxb3d")) for k in range(parts)]
+        subprocess.run(["node", js, ep, out, which], check=True, cwd=os.path.join(HERE, "dxb3d"), env=ENV); return out
+    ps = [subprocess.Popen(["node", js, ep, out, "all", "1", f"{k}/{parts}"], cwd=os.path.join(HERE, "dxb3d"), env=ENV) for k in range(parts)]
     for p in ps: p.wait()
     return out
 
@@ -53,7 +54,8 @@ def grade(img):
     bloom = cv2.resize(cv2.GaussianBlur(small, (0, 0), 6), (W, H)); f = f + bloom * 0.55
     lum = f.mean(axis=2, keepdims=True)
     f = f + (lum - 0.5) * np.array([0.03, 0.01, -0.03], np.float32)          # warm highlights, cool shadows (BGR)
-    f = (f - 0.5) * 1.05 + 0.5
+    f = lum + (f - lum) * 1.12
+    f = (f - 0.5) * 1.06 + 0.5
     if _vig is None:
         yy, xx = np.mgrid[0:H, 0:W]; r = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.45) / (H * 0.7)) ** 2)
         _vig = (1 - 0.28 * np.clip(r, 0, 1) ** 2.2)[..., None].astype(np.float32)

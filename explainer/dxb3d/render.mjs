@@ -5,7 +5,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const [ep, out, which = 'all', scale = '1', part = '0/1'] = process.argv.slice(2);
 const timing = JSON.parse(fs.readFileSync(`/tmp/${ep}_timing.json`, 'utf8'));
 const html = path.join(HERE, `_${ep}.html`);
-fs.writeFileSync(html, `<!doctype html><html><body style="margin:0;background:#000"><script>window.TIMING=${JSON.stringify(timing)};</script><script src="three.js"></script><script src="gulf.js"></script><script src="eps/common.js"></script><script src="eps/${ep}.js"></script><script src="world.js"></script></body></html>`);
+fs.writeFileSync(html, `<!doctype html><html><body style="margin:0;background:#000"><script>window.TIMING=${JSON.stringify(timing)};</script><script src="three.js"></script><script src="gulf.js"></script><script src="eps/common.js"></script><script src="eps/${ep}.js"></script><script src="${process.env.WORLD || "world.js"}"></script></body></html>`);
 fs.mkdirSync(out, { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dxb3d-'));
 const p = spawn('google-chrome', ['--headless=new', '--remote-debugging-pipe', `--user-data-dir=${tmp}`, '--no-first-run', '--hide-scrollbars', '--mute-audio', '--force-color-profile=srgb', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--allow-file-access-from-files', '--no-sandbox', 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
@@ -27,4 +27,4 @@ for (const [j, i] of frames.entries()) {
 }
 fs.writeFileSync(path.join(out, `anchors_${part.replace('/', 'of')}.json`), JSON.stringify(anchors));
 console.log('done', frames.length, ((Date.now() - ts) / 1000).toFixed(0) + 's', errs.join('\n'));
-p.kill('SIGKILL'); fs.rmSync(tmp, { recursive: true, force: true });
+p.kill('SIGKILL'); setTimeout(() => { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch {} }, 500);

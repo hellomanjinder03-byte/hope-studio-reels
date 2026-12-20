@@ -209,3 +209,74 @@ def gcard(c, x, y, w, h, a=1.0, r=22, tint=None):
     rrect(c, x, y, w, h, r); c.set_source_rgba(*(tint or (0.985, 0.975, 0.955)), 0.78 * a); c.fill_preserve()
     gr = cairo.LinearGradient(0, y, 0, y + h); gr.add_color_stop_rgba(0, 1, 1, 1, 0.35 * a); gr.add_color_stop_rgba(0.4, 1, 1, 1, 0); c.set_source(gr); c.fill()
     rrect(c, x + 0.75, y + 0.75, w - 1.5, h - 1.5, r); c.set_source_rgba(*CHAMP, 0.85 * a); c.set_line_width(1.5); c.stroke()
+
+
+# ---------- v2 design language (owner 21 Dec 2026: premium, not dull): dark smoked glass, gold hairlines, ivory serif
+NAVY = hexc("#0A1824"); GOLD2 = hexc("#E2B65C"); GOLD3 = hexc("#F5D78E"); IVORY2 = hexc("#FBF6EC"); MUTE2 = hexc("#AFC0C9")
+DCAP2 = {"face": "Inter", "size": 50, "key": GOLD2, "upper": False, "band": NAVY, "ink": IVORY2, "bold": True, "shadow": 0.35}
+
+
+def dcard(c, x, y, w, h, a=1.0, r=26, gold=True):
+    """smoked glass card: pair with d3.bg glass rect so the city blurs behind it"""
+    if a <= 0: return
+    for i in range(10):
+        rrect(c, x - i * 2, y + 12 - i, w + i * 4, h + i * 2.5, r + i); c.set_source_rgba(0, 0, 0, 0.025 * a); c.fill()
+    rrect(c, x, y, w, h, r); c.set_source_rgba(*NAVY, 0.62 * a); c.fill_preserve()
+    gr = cairo.LinearGradient(0, y, 0, y + h); gr.add_color_stop_rgba(0, 1, 1, 1, 0.16 * a); gr.add_color_stop_rgba(0.35, 1, 1, 1, 0.02 * a); gr.add_color_stop_rgba(1, 1, 1, 1, 0.0)
+    c.set_source(gr); c.fill()
+    rrect(c, x + 0.75, y + 0.75, w - 1.5, h - 1.5, r)
+    gl = cairo.LinearGradient(x, y, x + w, y + h); gl.add_color_stop_rgba(0, *GOLD3, (0.95 if gold else 0.35) * a); gl.add_color_stop_rgba(0.5, *GOLD2, (0.45 if gold else 0.15) * a); gl.add_color_stop_rgba(1, *GOLD3, (0.9 if gold else 0.3) * a)
+    c.set_source(gl); c.set_line_width(1.6); c.stroke()
+
+
+def kicker(c, s, x, y, a, align="l", size=19):
+    small(c, s, x, y, size, GOLD2, a, align, 5)
+
+
+def title2(c, s, x, y, size, a, col=None, align="l"):
+    serif(c, s, x, y, size, col or IVORY2, a, align)
+
+
+def hero(c, kick, l1, l2, lt, y=250, a=1.0):
+    """hook title over the 3D scene: gold kicker, two ivory serif lines, a short gold rule; soft shadow behind"""
+    k0, k1, k2 = eout(seg(lt, 0.0, 0.4)), eout(seg(lt, 0.1, 0.55)), eout(seg(lt, 0.22, 0.7))
+    g = cairo.RadialGradient(540, y + 80, 0, 540, y + 80, 520); g.add_color_stop_rgba(0, 0.02, 0.05, 0.08, 0.45 * k1 * a); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+    c.set_source(g); c.rectangle(0, y - 200, W, 600); c.fill()
+    kicker(c, kick, 540, y, k0 * a, "c", 22)
+    serif(c, l1, 540, y + 92 + 18 * (1 - k1), 86, IVORY2, k1 * a)
+    serif(c, l2, 540, y + 182 + 18 * (1 - k2), 86, GOLD3, k2 * a)
+    c.set_source_rgba(*GOLD2, k2 * a); c.rectangle(540 - 50 * k2, y + 222, 100 * k2, 2.5); c.fill()
+
+
+def chip(c, x, y, big, lab, a, w=290, h=150):
+    if a <= 0: return
+    s = 0.92 + 0.08 * back(a); c.save(); c.translate(x, y); c.scale(s, s); c.translate(-x, -y)
+    dcard(c, x - w / 2, y - h / 2, w, h, a)
+    serif(c, big, x, y + 16, 64, GOLD3, a); small(c, lab, x, y + 52, 17, MUTE2, a, "c", 4); c.restore()
+
+
+def label(c, x, y, ax, ay, name, sub, a, col=None):
+    """leader line from a 3D anchor to a smoked glass label card at (x, y) top left"""
+    if a <= 0: return
+    w = max(300, 24 * len(name) + 70); h = 112 if sub else 80
+    ex = x if ax > x + w / 2 else x + w
+    c.set_source_rgba(*GOLD3, 0.9 * a); c.set_line_width(2); c.move_to(ax, ay); c.line_to(ex, y + h / 2); c.stroke()
+    glow(c, ax, ay, 30, GOLD3, 0.9 * a); c.arc(ax, ay, 7, 0, 6.2832); c.set_source_rgba(*IVORY2, a); c.fill()
+    s = 0.94 + 0.06 * back(a); c.save(); c.translate(x + w / 2, y + h / 2); c.scale(s, s); c.translate(-x - w / 2, -y - h / 2)
+    dcard(c, x, y, w, h, a, 20)
+    if col: c.set_source_rgba(*col, a); rrect(c, x + 20, y + 22, 5, h - 44, 2.5); c.fill()
+    serif(c, name, x + 40, y + (54 if sub else 52), 40, IVORY2, a, "l")
+    if sub: small(c, sub, x + 40, y + 88, 17, GOLD2, a, "l", 3)
+    c.restore()
+    return (x, y, w, h)
+
+
+def save2(c, k, y=980):
+    """the one SAVE + SHARE box, in the v2 language"""
+    if k <= 0: return
+    a = clamp(k * 2); s = 0.9 + 0.1 * back(clamp(k))
+    w, h = 520, 150
+    c.save(); c.translate(W / 2, y); c.scale(s, s); c.translate(-W / 2, -y)
+    dcard(c, W / 2 - w / 2, y - h / 2, w, h, a, 30)
+    serif(c, "Save + Share", W / 2, y + 22, 72, GOLD3, a)
+    c.restore()
