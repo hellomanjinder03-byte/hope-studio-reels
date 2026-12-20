@@ -396,7 +396,7 @@
  },
  {
   "id": "dxy2",
-  "sha": "684db4ac84c6a68efe22524b563869d6547c6971",
+  "sha": "6497cd33658ba10b1de57c701b79d19a588af701",
   "pages": {
    "xau": {
     "video": "xau/dxy2.mp4",
@@ -409,7 +409,7 @@
  },
  {
   "id": "roadmap",
-  "sha": "ae3cbed7422b0bb11a103baa1bde94f7350f274a",
+  "sha": "6497cd33658ba10b1de57c701b79d19a588af701",
   "series": "share_formats",
   "pages": {
    "xau": {
@@ -422,7 +422,7 @@
  },
  {
   "id": "rules6",
-  "sha": "e742a01f801ce83c852ad4ffa429bf445238a0a5",
+  "sha": "6497cd33658ba10b1de57c701b79d19a588af701",
   "pages": {
    "xau": {
     "video": "xau/rules6.mp4",
@@ -435,7 +435,7 @@
  },
  {
   "id": "goldpocket",
-  "sha": "e742a01f801ce83c852ad4ffa429bf445238a0a5",
+  "sha": "6497cd33658ba10b1de57c701b79d19a588af701",
   "pages": {
    "xau": {
     "video": "xau/goldpocket.mp4",
@@ -448,7 +448,7 @@
  },
  {
   "id": "box",
-  "sha": "e742a01f801ce83c852ad4ffa429bf445238a0a5",
+  "sha": "6497cd33658ba10b1de57c701b79d19a588af701",
   "pages": {
    "xau": {
     "video": "xau/box.mp4",
