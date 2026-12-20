@@ -332,29 +332,29 @@ def finish(bgr, fi):
 
 
 # ---------- captions ----------
-CAP = {"face": HEAD, "size": 64, "key": None, "upper": True}
+CAP = {"face": HEAD, "size": 64, "key": None, "upper": True, "band": None, "ink": None, "bold": False, "shadow": 0.55}
 
 
 def caption(c, words, lt, d, keys=()):
     """karaoke caption at the bottom: chunks of up to 4 words, spoken word in GOLD, key words GOLD always"""
     if not words: return
-    g = cairo.LinearGradient(0, 1230, 0, 1420); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(0.45, *BASE, 0.78); g.add_color_stop_rgba(1, *BASE, 0.9)
+    g = cairo.LinearGradient(0, 1230, 0, 1420); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(0.45, *(CAP["band"] or BASE), 0.78); g.add_color_stop_rgba(1, *(CAP["band"] or BASE), 0.9)
     c.set_source(g); c.rectangle(0, 1230, W, 190); c.fill()
     lens = [len(w) + 2 for w in words]; tot = sum(lens); acc = 0; times = []
     for L in lens: times.append(acc / tot * d * 0.94); acc += L
     cur = max(i for i, tt in enumerate(times) if tt <= lt) if lt >= 0 else 0
     ch0 = (cur // 4) * 4; chunk = words[ch0:ch0 + 4]
-    font(c, CAP["face"], CAP["size"]); sp = 18
+    font(c, CAP["face"], CAP["size"], CAP["bold"]); sp = 18
     up = (lambda w: w.upper()) if CAP["upper"] else (lambda w: w)
     ws = [c.text_extents(up(w))[4] for w in chunk]; tw = sum(ws) + sp * (len(chunk) - 1)
     if tw > 900:   # long chunks shrink to fit inside the frame instead of clipping at the edges
-        font(c, CAP["face"], CAP["size"] * 900 / tw); ws = [c.text_extents(up(w))[4] for w in chunk]; tw = sum(ws) + sp * (len(chunk) - 1)
+        font(c, CAP["face"], CAP["size"] * 900 / tw, CAP["bold"]); ws = [c.text_extents(up(w))[4] for w in chunk]; tw = sum(ws) + sp * (len(chunk) - 1)
     x = W / 2 - tw / 2; y = 1360
     for i, w in enumerate(chunk):
         k = ch0 + i; spoken = k <= cur
-        col = (CAP["key"] or GOLD) if (k == cur or any(ch.isdigit() for ch in w) or w.strip(".,?!").lower() in keys) else PAPER
+        col = (CAP["key"] or GOLD) if (k == cur or any(ch.isdigit() for ch in w) or w.strip(".,?!").lower() in keys) else (CAP["ink"] or PAPER)
         a = 1.0 if spoken else 0.35
-        c.set_source_rgba(0, 0, 0, 0.55 * a); c.move_to(x + 3, y + 4); c.show_text(up(w))
+        c.set_source_rgba(0, 0, 0, CAP["shadow"] * a); c.move_to(x + 3, y + 4); c.show_text(up(w))
         c.set_source_rgba(*col, a); c.move_to(x, y); c.show_text(up(w)); x += ws[i] + sp
 
 
@@ -394,7 +394,7 @@ def run(ep, out, stills=None):
             u = clamp(lt / max(0.5, d + gap)); z = 1.0 + 0.07 * ease(u) + 0.012 * math.sin(g * 2.3)
             cc.translate(W / 2 + 14 * math.sin(g * 0.8 + i), H / 2 + 10 * math.cos(g * 1.1 + i)); cc.rotate(0.006 * math.sin(g * 0.6 + i)); cc.scale(z, z); cc.translate(-W / 2, -H / 2)
         EP["scenes"][i](cc, lt, d, g)
-        if EP.get("alive", True): motes(cc, g)
+        if EP.get("alive", True) and EP.get("motes", True): motes(cc, g)
         cc.restore()
         if 0 <= lt <= d + gap: caption(cc, EP["lines"][i].replace("...", "").split(), lt, d, EP.get("keys", ()))
 
