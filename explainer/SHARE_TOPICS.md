@@ -80,4 +80,8 @@ each remake is queued). Never leave a slot empty: if no remake is ready, the old
 | DONE 20 Dec (types_hi, split.py) (HI) | tradewith_gopal | DhC2m6aOi09 | 4 trader types by hold time, same $100, cricket T20/ODI/Test/series, choose by your life | 8,516 / 40,782 | 487K |
 | next (HI) | tradinggaintg | DgXX94Jxvk_ | 12 lakh to 1,300 crore (Kotegawa), risk management maths; CHECK: the 4 rules are the page's example, not his documented rules, so tell it as a risk plan, not as his | 46,133 / 90,604 | 2.8M |
 | next (HI) | dollarswithprasad | Dg2V6cHvskG | Trading Day 1 from zero: buy, sell, shares, candles (close to whatis_hi, use later or skip) | 11,711 / 32,875 | 923K |
+| DONE 20 Dec (terms_hi, split.py) (HI) | trading_with_gs | DeX-j9ovQAf | 50 trading terms glossary, cut to 12 beginner words each with a live mini chart | 65,827 / 79,960 | 2.7M |
+| DONE 20 Dec (prep_hi, split.py) (HI) | tradewithsampati | DgQSLZuB4fW | 15 minute pre market checklist (Nifty), moved to gold: calendar, DXY, yesterday high low, Asian range | 34,552 / 83,725 | 3.8M |
+| next (HI) | tradewith_gopal | Dgbk9MHo0Dy | Warren Buffett's 5 golden rules (check every quote is really his before building) | 20,024 / 73,658 | 1.1M |
+| next (HI) | trading_with_gs | DeX-j9ovQAf | terms part 2 (the next 12 words: leverage, margin, spread, pip, lot, slippage...) | 65,827 / 79,960 | 2.7M |
 | skip for now (HI) | 121pips | DhFvqSkTYfR / DhIRHRSTo60 / DhKuzz8T8l5 | liquidity (auto driver), FVG (station master), order block (dosa counter): English posted sweep, fvg3 and steps3 within 30 days | 16,778 / 14,296 / 3,104 | |
