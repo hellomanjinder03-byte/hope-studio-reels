@@ -261,3 +261,11 @@ Render cost: about 1.2 s a frame at --scale 0.75 --blur 1 (25 min for a 40 s ree
 
 ## STORY TEASER CHECK (19 to 20 Dec slip: 4 remakes posted without Stories because no _story.mp4 was committed)
 - Every queued video MUST have <name>_story.mp4 (teaser.py) in the SAME reel-videos commit as the reel, because story_post looks for it next to the video URL at that sha. Before queueing, HEAD-check the teaser URL returns 200.
+
+## XAU HINDI PLAN (owner, 20 Dec 2026 21:40: "give it more time, keep Hindi and English content different")
+- @xauexplainedhindi KEEPS posting, 3 a day like English, but ALWAYS different topics from the English page.
+- Hindi topics ONLY from Hindi or Hinglish gold/trading reels with the most shares (e.g. 121pips, tradinggaintg, generous_gyan gold topics, tradewith_gopal, dollarswithprasad, the_money_monk01, thetraderboy_back), found by the twice daily idea scout (IDEAS_SCOUT.md) or a fresh scan ranked by shares. No made up topics.
+- Never reuse a topic the English page posted in the last 30 days. Mark Hindi rows in SHARE_TOPICS.md with "(HI)".
+- Hindi voice: el_voice_hi, "bunty" for lessons, "viraj" for stories. Never an English voice for Hindi. Everyday spoken Hindi, trading words in English letters. Roman captions.
+- Build: split.py ("alive": True) for chart lessons, or the engine that best matches the reference (crowd/story engines are fine for Hindi story reels). 45 s max, MOTION PASS, Story teaser in the same commit.
+- Queue Hindi items with "pages": {"xauhi": {...}} only.
