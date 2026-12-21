@@ -86,5 +86,19 @@
   "proven": false,
   "note": "invented topic: posts only after proven remakes; studio puts new proven remakes ahead of it",
   "held_reason": "owner 19 Dec: made up topic, no proven share record. Do not post."
+ },
+ {
+  "id": "box",
+  "sha": "6497cd33658ba10b1de57c701b79d19a588af701",
+  "pages": {
+   "xau": {
+    "video": "xau/box.mp4",
+    "caption": "This one box can make gold trading much simpler 👇\n\n1. Daily chart: draw a box from yesterday's high to yesterday's low, with a line through the middle\n2. 15 minute chart: price at the top of the box? Look for sells, target the bottom\n3. Price at the bottom? Look for buys, target the top\n4. Price in the middle? Do nothing\n\nThe entry: at the bottom, a fast drop then a small green candle with a long wick below (sellers trapped). Enter when price breaks above that candle, stop just below it, target the top of the box.\n\nSave this, and share it with a trader friend 📤\n\nExample chart, not live data. Education only, not financial advice.\n\n#xauusd #goldtrading #boxtheory #previousdayhigh #priceaction #daytrading #learntrading"
+   }
+  },
+  "posted": {},
+  "source": "remake of @thetraderboy_back Dd-sPPXzikN",
+  "proven": "5,119 shares / 250K views",
+  "held_reason": "22 Dec: replaced by boxquiz (same lesson, quiz hook of the 151K share original). Old version had a small chart in an empty frame and no hook."
  }
 ]
