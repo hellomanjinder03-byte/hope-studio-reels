@@ -13,3 +13,8 @@ window.E = {
     return { cam: [cx + Math.cos(ang + drift) * dist, h, cz + Math.sin(ang + drift) * dist], look: [cx, ly, cz], fov };
   },
 };
+// keys: [[t, [cam xyz], [look xyz], fov], ...] eased between keys, with a gentle drift
+E.path = (K, drift = 2) => (t) => { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const a = K[i], b = K[i + 1], u = E.ease((t - a[0]) / (b[0] - a[0])), L = (x, y) => x + (y - x) * u;
+  return { cam: [0, 1, 2].map((j) => L(a[1][j], b[1][j]) + drift * Math.sin(t * 0.5 + j * 1.7)), look: [0, 1, 2].map((j) => L(a[2][j], b[2][j])), fov: L(a[3] ?? 44, b[3] ?? 44) }; };
+E.fw = (x, z) => [260 + x * Math.cos(-0.35) - z * Math.sin(-0.35), 330 + x * Math.sin(-0.35) + z * Math.cos(-0.35)];

@@ -34,6 +34,16 @@ Topics come only from proven most shared Dubai reels. Remake them in our own loo
 | dxb_palm | Why the Palm doesn't wash away | @sellingdxb_team Palm breakwater DgrgX1Ts8jB, 1,737 shares |
 | dxb_green | How Dubai stays green (recycled water) | @sellingdxb_team DgpVjnwMeUo, 782 shares |
 | dxb_difc | DIFC, English courts inside Dubai | @mattkarevan De6rf-KqR0u, 18.5K shares |
+| dxb_windows | Who cleans the Burj Khalifa's 24,000 windows | @foundersarchive window cleaning reels, 27M and 20M views |
+| dxb_metro | Who drives the driverless metro | Dubai Metro reels, 3.5M views |
+| dxb_airtaxi | DXB to Marina in 10 minutes by air taxi | flying taxi reels, 8.3M views |
+| dxb_rain | How the UAE makes rain (cloud seeding) | cloud seeding reels, 3.6M views |
+| dxb_plates | The 55 million dirham number plate | plate auction reels, 5.4M and 3.7M views |
+| dxb_fountain | How the Dubai Fountain works | fountain maintenance reels, 9K likes |
+| dxb_police | Why Dubai Police drives supercars | police supercar reels, 1.8M views |
+| dxb_roads | How Sheikh Zayed Road keeps moving (Salik) | Dubai roads explained reels, 5M views |
+
+3D notes: camera near plane is 3 m, keep the camera at least 3.5 m from any car. `s.clear` hides traffic near parked cars, `s.dense` packs Sheikh Zayed Road traffic into a window, `s.key` sets the car key light.
 
 ## Next proven topics
 - AC power after sunset (@sellingdxb_team Dgsk0MdMpZb, 4,564 shares; transcript empty, research the facts first)

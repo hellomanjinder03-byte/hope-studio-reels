@@ -26,11 +26,11 @@ def info(c, x, y, w, h, a, kick, big, sub=None, col=None):
 
 def s0(c, lt, d, g):
     k1, k2 = eout(seg(lt, 1.6, 2.0)), eout(seg(lt, 2.3, 2.7))
-    d3.bg(EPID, c, g, [(120, 640, 400, 120, k1), (560, 640, 400, 120, k2)])
+    d3.bg(EPID, c, g, [(120, 1060, 400, 120, k1), (560, 1060, 400, 120, k2)])
     hero(c, "Palm Jumeirah", "Why doesn't it", "wash away?", lt, 230)
     for (x, k, s_) in ((120, k1, "No concrete"), (560, k2, "No steel")):
         if k <= 0: continue
-        dcard(c, x, 640, 400, 120, k, 22); serif(c, s_, x + 200, 716, 48, IVORY2, k)
+        dcard(c, x, 1060, 400, 120, k, 22); serif(c, s_, x + 200, 1136, 48, IVORY2, k)
 
 
 def s1(c, lt, d, g):

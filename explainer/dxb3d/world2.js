@@ -203,6 +203,29 @@ for (let i = 0; i < 6; i++) {
   g.visible = false; S.add(g); BANDS.push({ g, m, lo, hi });
 }
 
+// ================= Burj window cleaning: 12 cradles (3 wings x 4) on cables from rooftop tracks, cleaners, rope climbers near the top
+const WIN = { g: [], climbers: [] };
+(function () {
+  const wingLen = (w, y) => { for (let k = 0; k < 10; k++) { const top = Math.min(600, 170 + k * 46 + w * 15.5); if (y < top) return 58 * Math.pow(1 - k / 10.5, 0.85) + 8; } return 12; };
+  WIN.wingLen = wingLen;
+  const cradleM = new T.MeshStandardMaterial({ color: 0xe9eef2, metalness: 0.5, roughness: 0.35 }), orange = new T.MeshStandardMaterial({ color: 0xff8a2a, roughness: 0.6, emissive: 0x552200, emissiveIntensity: 0.4 });
+  const cableM = new T.MeshBasicMaterial({ color: 0x2b2f35 });
+  for (let wg = 0; wg < 3; wg++) for (let i = 0; i < 4; i++) {
+    const a = wg * 2 * Math.PI / 3 + Math.PI / 2, dir = new T.Vector3(-Math.sin(a), 0, -Math.cos(a)), side = new T.Vector3(Math.cos(a), 0, -Math.sin(a));
+    const g = new T.Group(); S.add(g);
+    const c = new T.Group(); g.add(c);
+    add(shadow(new T.Mesh(new T.BoxGeometry(7, 1.2, 2.6), cradleM)), 0, 0, 0, c); add(new T.Mesh(new T.BoxGeometry(7, 1.1, 0.15), orange), 0, 1.1, 1.2, c);
+    for (const x of [-3.4, 3.4]) add(new T.Mesh(new T.BoxGeometry(0.15, 1.1, 2.6), cradleM), x, 1.1, 0, c);
+    for (const x of [-1.6, 1.6]) { add(new T.Mesh(new T.CapsuleGeometry(0.32, 1.0, 4, 8), orange), x, 1.4, 0, c); add(new T.Mesh(new T.SphereGeometry(0.3, 8, 6), new T.MeshStandardMaterial({ color: 0xffffff })), x, 2.3, 0, c); }
+    const cab = add(new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 1, 4), cableM), 0, 0, 0, g); const cab2 = add(new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 1, 4), cableM), 0, 0, 0, g);
+    c.scale.setScalar(1.7); WIN.g.push({ g, c, cab, cab2, wg, i, dir, side, a });
+  }
+  // rooftop-style rails at levels 40, 73 and 109 (horizontal tracks on the wing tips)
+  for (const y of [151, 276, 412]) for (let wg = 0; wg < 3; wg++) { const a = wg * 2 * Math.PI / 3 + Math.PI / 2, L = wingLen(wg, y - 1); const r = new T.Mesh(new T.BoxGeometry(26, 1.4, 1.4), M.steel); r.position.set(-Math.sin(a) * (L + 1.2), y, -Math.cos(a) * (L + 1.2)); r.rotation.y = a; S.add(r); }
+  // rope access climbers near the top of the core
+  for (let i = 0; i < 4; i++) { const g = new T.Group(); S.add(g); add(new T.Mesh(new T.CapsuleGeometry(0.3, 0.9, 4, 8), new T.MeshStandardMaterial({ color: 0xff8a2a, emissive: 0x552200, emissiveIntensity: 0.5 })), 0, 0, 0, g);
+    g.children[0].scale.setScalar(2.4); const rope = add(new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 1, 4), new T.MeshBasicMaterial({ color: 0xf2f2f2 })), 0, 0, 0, g); WIN.climbers.push({ g, rope, a: i * Math.PI / 2 + 0.3 }); }
+})();
 // ================= towers
 const TOWERS = new T.Group(); S.add(TOWERS); const BEACONS = [];
 function crown(g, h, w, d, kind) {
@@ -263,12 +286,21 @@ const LM = {};
 // Address Downtown: curved tower with a stepped crown by the lake
 (function () { const g = tower(620, 120, 302, 44, 30, 'oval', TM[3], -0.5); const c = new T.Mesh(new T.CylinderGeometry(10, 16, 60, 24), M.steel); c.position.y = 330; g.add(c); LM.address = g; })();
 // Dubai Fountain: jets in the lake that dance
-const JETS = []; (function () {
-  const geo = new T.CylinderGeometry(0.8, 2.2, 1, 8, 1, true); geo.translate(0, 0.5, 0);
-  const mat = new T.MeshBasicMaterial({ color: 0xe8f6ff, transparent: true, opacity: 0.75, blending: T.AdditiveBlending, depthWrite: false });
-  const n = 90, inst = new T.InstancedMesh(geo, mat, n); S.add(inst);
-  for (let i = 0; i < n; i++) { const u = i / (n - 1), x = -330 + u * 660, z = Math.sin(u * Math.PI * 2) * 60; JETS.push({ x, z, u }); }
-  LM.jets = inst; })();
+// Dubai Fountain (owner topic 21 Dec): 275 m long, five circles and two arcs, shooters fire up, oarsmen swing,
+// 6,600 lights and 25 projectors. Lake frame: centre (260, 330), long axis rotated -0.35.
+const JETS = []; const FT = {};
+(function () {
+  const geo = new T.CylinderGeometry(0.35, 1.5, 1, 8, 1, true); geo.translate(0, 0.5, 0);
+  FT.mat = new T.MeshBasicMaterial({ color: 0xeaf7ff, transparent: true, opacity: 0.55, blending: T.AdditiveBlending, depthWrite: false });
+  const add_ = (x, z, g, u) => JETS.push({ x, z, g, u });
+  for (let i = 0; i <= 60; i++) { const u = i / 60, x = -137 + u * 274; add_(x, 36 * Math.sin(u * Math.PI), 'arcA', u); add_(x, -36 * Math.sin(u * Math.PI), 'arcB', u); }
+  [-110, -55, 0, 55, 110].forEach((cx, ci) => { const r = [14, 18, 24, 18, 14][ci]; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; add_(cx + Math.cos(a) * r, Math.sin(a) * r, 'c' + ci, i / 14); } });
+  FT.inst = new T.InstancedMesh(geo, FT.mat, JETS.length); S.add(FT.inst);
+  FT.mist = new T.InstancedMesh(new T.SphereGeometry(1, 10, 8), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.07, blending: T.AdditiveBlending, depthWrite: false }), JETS.length); S.add(FT.mist);
+  FT.lights = new T.InstancedMesh(new T.CircleGeometry(2.2, 12), new T.MeshBasicMaterial({ color: 0xffe2a8, transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false }), JETS.length); S.add(FT.lights);
+  FT.w = (x, z) => [260 + x * Math.cos(-0.35) - z * Math.sin(-0.35), 330 + x * Math.sin(-0.35) + z * Math.cos(-0.35)];
+  LM.jets = FT.inst;
+})();
 // Emirates Towers: two triangular towers with sloped tops
 (function () {
   for (const [x, z, h, s] of [[1800, SZR + 140, 355, 46], [1920, SZR + 200, 309, 40]]) {
@@ -323,68 +355,86 @@ const WHEEL = new T.Group(); (function () {
   WHEEL.userData.rim = rim;
   const isl = new T.Mesh(new T.CylinderGeometry(260, 280, 4, 48), M.stone); isl.position.y = 0; WHEEL.add(isl);
 })();
-// Palm Jumeirah with villas, palms and Atlantis on the crescent
+// ================= Palm Jumeirah, real layout (owner 21 Dec: "structure is not right"):
+// a 2 km trunk from the shore, 16 fronds fanning out from the trunk plus the spine, frond tips on a circle,
+// and the crescent breakwater wrapping around the top with openings at both ends; Atlantis at the crescent apex.
+const PALMX = -7300, PCZ = SHORE - 3000, PRH = 1700, CR0 = 2160, CR1 = 2300, PHI = 128 * Math.PI / 180;
+const PP = (phi, r) => [PALMX + r * Math.sin(phi), PCZ - r * Math.cos(phi)];   // phi from north, clockwise seen from above
+const PB = { fronds: [], hotels: [] };
 (function () {
-  const g = new T.Group(); g.position.set(-7300, 0.4, SHORE - 3200); S.add(g);
-  const sandM = new T.MeshStandardMaterial({ color: 0xe6cf9e, roughness: 1 });
-  const trunk = new T.Mesh(new T.PlaneGeometry(240, 3000), sandM); trunk.rotation.x = -Math.PI / 2; g.add(trunk);
-  const villa = new T.InstancedMesh(new T.BoxGeometry(14, 8, 12), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, emissive: 0xffd9a0, emissiveIntensity: 0.25 }), 1400); g.add(villa);
-  const pools = new T.InstancedMesh(new T.BoxGeometry(7, 0.6, 4), new T.MeshBasicMaterial({ color: 0x3fd6e8 }), 1400); g.add(pools); const VC = [0xf6efe3, 0xe9d8bf, 0xf2e6d6, 0xd9c7aa];
+  const sandM = new T.MeshStandardMaterial({ color: 0xead3a2, roughness: 1 }), beachM = new T.MeshStandardMaterial({ color: 0xf3e2bd, roughness: 1 });
+  const villa = new T.InstancedMesh(new T.BoxGeometry(16, 8, 13), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, emissive: 0xffd9a0, emissiveIntensity: 0.25 }), 2600);
+  const roof = new T.InstancedMesh(new T.BoxGeometry(17, 1.2, 14), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), 2600);
+  const pools = new T.InstancedMesh(new T.BoxGeometry(8, 0.6, 4), new T.MeshBasicMaterial({ color: 0x3fd6e8 }), 2600);
+  S.add(villa); S.add(roof); S.add(pools); PB.villas = [villa, roof, pools];
+  const VC = [0xf6efe3, 0xe9d8bf, 0xf2e6d6, 0xd9c7aa], RC = [0xb5643c, 0x9c5a3a, 0xd8cfc0, 0x6f6a64];
   const d = new T.Object3D(); let vi = 0;
-  for (let i = 0; i < 16; i++) { const side = i % 2 ? 1 : -1, k = i >> 1; const fz = -1250 + k * 180, ang = side * 0.32;
-    const f = new T.Mesh(new T.PlaneGeometry(1300, 60), sandM); f.rotation.x = -Math.PI / 2; f.rotation.z = ang; f.position.set(side * 650, 0, fz); g.add(f);
-    const ca = Math.cos(ang), sa = Math.sin(ang);
-    for (let u = -640; u <= 640; u += 24) for (const v of [-22, 22]) { const x = side * 650 + u * ca - v * sa, z = fz - u * sa - v * ca; if (Math.abs(x) < 150) continue;
-      d.position.set(x, 4, z); d.rotation.set(0, ang, 0); d.updateMatrix(); if (vi < 1400) { villa.setMatrixAt(vi, d.matrix); villa.setColorAt(vi, CLR(VC[(rnd() * 4) | 0])); d.position.set(x + Math.sign(v) * 9 * Math.sin(ang), 0.8, z + Math.sign(v) * 9 * Math.cos(ang)); d.updateMatrix(); pools.setMatrixAt(vi, d.matrix); vi++; }
-      if (rnd() < 0.35) window.__palmPut(-7300 + x - v * 0.4 * sa, SHORE - 3200 + z - v * 0.4 * ca, 0.8); } }
-  villa.count = vi; pools.count = vi;
-  // garden strip down the middle of each frond
-  for (let i = 0; i < 16; i++) { const side = i % 2 ? 1 : -1, k = i >> 1; const gs = new T.Mesh(new T.PlaneGeometry(1180, 14), M.grass); gs.rotation.x = -Math.PI / 2; gs.rotation.z = side * 0.32; gs.position.set(side * 700, 0.3, -1250 + k * 180); g.add(gs); }
-  // hotels along the crescent
-  for (let i = 0; i < 14; i++) { const a = Math.PI * 1.08 + i * (Math.PI * 0.84 / 13); if (Math.abs(a - Math.PI * 1.5) < 0.06) continue; const r = 1780; const ht = tower(-7300 + Math.cos(a) * r, SHORE - 3200 - 250 + Math.sin(a) * r, 30 + rnd() * 30, 60, 30, 'box', TM[(rnd() * 2) | 0 ? 1 : 5], -a + Math.PI / 2); (window.__hotels = window.__hotels || []).push(ht); }
-  // Atlantis: twin towers joined by an arch, coral pink
-  const at = new T.Group(); at.position.set(0, 0, -2080); g.add(at); const pink = towerMat(2, 0xf3c3ae); pink.map = pink.map.clone(); pink.map.repeat.set(3, 3); pink.map.needsUpdate = true;
-  for (const x of [-34, 34]) { shadow(add(new T.Mesh(new T.BoxGeometry(40, 90, 30), pink), x, 45, 0, at)); shadow(add(new T.Mesh(new T.BoxGeometry(90, 50, 26), pink), x * 2.4, 25, 0, at)); }
-  const arch = new T.Mesh(new T.TorusGeometry(26, 6, 8, 32, Math.PI), pink); arch.position.y = 72; at.add(arch);
-  shadow(add(new T.Mesh(new T.BoxGeometry(80, 14, 30), pink), 0, 104, 0, at));
+  function strip(x0, z0, x1, z1, w, mat, y, h) { const L = Math.hypot(x1 - x0, z1 - z0), a = Math.atan2(z1 - z0, x1 - x0);
+    const m = new T.Mesh(new T.BoxGeometry(L, h, w), mat); m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); m.rotation.y = -a; m.receiveShadow = true; S.add(m);
+    const cap = new T.Mesh(new T.CylinderGeometry(w / 2, w / 2, h, 24), mat); cap.position.set(x1, y, z1); cap.receiveShadow = true; S.add(cap); return [m, cap]; }
+  // trunk: from the shore bridge to the top of the crown
+  const tTop = PCZ - PRH * 0.92;
+  PB.fronds.push(...strip(PALMX, SHORE - 120, PALMX, tTop, 360, beachM, 0.4, 2), ...strip(PALMX, SHORE - 120, PALMX, tTop, 300, sandM, 1.6, 2.4));
+  add(new T.Mesh(new T.BoxGeometry(40, 3, 240), M.white), PALMX, 3, SHORE - 10);
+  // monorail down the middle of the trunk
+  add(shadow(new T.Mesh(new T.BoxGeometry(5, 2, SHORE - 120 - tTop), M.white)), PALMX, 14, (SHORE - 120 + tTop) / 2);
+  // apartment blocks along the trunk (the Shoreline and Golden Mile)
+  for (let z = SHORE - 300; z > PCZ + 700; z -= 70) for (const sx of [-1, 1]) PB.hotels.push(tower(PALMX + sx * (95 + rnd() * 20), z, 30 + rnd() * 25, 40, 50, 'box', TM[(rnd() * 3) | 0 ? 2 : 5]));
+  // 16 fronds fanning out: roots along the trunk, tips on the crown circle
+  for (const side of [-1, 1]) for (let k = 0; k < 8; k++) {
+    const phi = (14 + k * 16.5) * Math.PI / 180, rz = PCZ - PRH * 0.55 * Math.cos(phi), [tx, tz] = PP(side * phi, PRH);
+    const x0 = PALMX + side * 150, z0 = rz;
+    PB.fronds.push(...strip(x0, z0, tx, tz, 96, beachM, 0.4, 2), ...strip(x0, z0, tx, tz, 66, sandM, 1.6, 2.4));
+    const gs = strip(x0, z0, tx, tz, 10, M.grass, 2.9, 0.2); PB.fronds.push(...gs);
+    const L = Math.hypot(tx - x0, tz - z0), ux = (tx - x0) / L, uz = (tz - z0) / L, nx = -uz, nz = ux, ang = Math.atan2(uz, ux);
+    for (let s = 40; s < L - 20; s += 26) for (const v of [-1, 1]) { if (vi >= 2600) break;
+      const x = x0 + ux * s + nx * v * 19, z = z0 + uz * s + nz * v * 19;
+      d.position.set(x, 6.8, z); d.rotation.set(0, -ang, 0); d.updateMatrix(); villa.setMatrixAt(vi, d.matrix); villa.setColorAt(vi, CLR(VC[(rnd() * 4) | 0]));
+      d.position.y = 11.4; d.updateMatrix(); roof.setMatrixAt(vi, d.matrix); roof.setColorAt(vi, CLR(RC[(rnd() * 4) | 0]));
+      d.position.set(x + nx * v * 13, 3.2, z + nz * v * 13); d.updateMatrix(); pools.setMatrixAt(vi, d.matrix); vi++;
+    }
+  }
+  villa.count = roof.count = pools.count = vi;
+  // hotels along the inside of the crescent
+  for (let i = 0; i < 22; i++) { const phi = -1.95 + i * (3.9 / 21); if (Math.abs(phi) < 0.12) continue; const [x, z] = PP(phi, (CR0 + CR1) / 2); PB.hotels.push(tower(x, z, 28 + rnd() * 40, 70, 34, 'box', TM[(rnd() * 2) | 0 ? 1 : 5], -phi)); }
+  // Atlantis at the apex of the crescent: twin wings, a central arch, the royal suite bridge on top
+  const [ax, az] = PP(0, (CR0 + CR1) / 2); const at = new T.Group(); at.position.set(ax, 0, az); S.add(at);
+  const pink = towerMat(2, 0xf3c3ae); pink.map = pink.map.clone(); pink.map.repeat.set(3, 3); pink.map.needsUpdate = true;
+  for (const x of [-38, 38]) { shadow(add(new T.Mesh(new T.BoxGeometry(44, 100, 34), pink), x, 50, 0, at)); shadow(add(new T.Mesh(new T.BoxGeometry(110, 56, 30), pink), x * 2.6, 28, 0, at)); add(new T.Mesh(new T.ConeGeometry(14, 24, 4), M.gold), x, 112, 0, at); }
+  const arch = new T.Mesh(new T.TorusGeometry(30, 7, 10, 32, Math.PI), pink); arch.position.y = 78; at.add(arch);
+  shadow(add(new T.Mesh(new T.BoxGeometry(90, 16, 34), pink), 0, 114, 0, at));
   LM.atlantis = at;
-  LM.palm = g;
 })();
 { const n = window.__palmI(); palmMeshes.forEach((m) => { m.count = n; m.instanceMatrix.needsUpdate = true; }); }
 
 // ================= Palm construction story pieces (rock breakwater, waves, rainbowing dredgers, crane barge)
-const PALMX = -7300, PALMZ = SHORE - 3200, CRZ = PALMZ - 250, CR0 = 1700, CR1 = 1860, CA0 = Math.PI * 1.04, CA1 = Math.PI * 1.96;
-const PB = {};
 (function () {
   const rockTex = canvasTex(256, 256, (g, w2, h2) => { g.fillStyle = '#8a8073'; g.fillRect(0, 0, w2, h2); for (let i = 0; i < 900; i++) { const v = 90 + rnd() * 90; g.fillStyle = `rgb(${v + 10},${v},${v - 12})`; g.beginPath(); g.ellipse(rnd() * w2, rnd() * h2, 3 + rnd() * 7, 2 + rnd() * 5, rnd() * 3, 0, 6.3); g.fill(); } });
   rockTex.repeat.set(40, 2);
-  const sh = new T.Shape(); sh.absarc(0, 0, CR1, CA0, CA1, false); sh.absarc(0, 0, CR0, CA1, CA0, true);
-  const cg = new T.ExtrudeGeometry(sh, { depth: 8, bevelEnabled: true, bevelThickness: 2, bevelSize: 12, bevelSegments: 3, curveSegments: 96 }); cg.rotateX(-Math.PI / 2);
-  const cres = shadow(new T.Mesh(cg, [new T.MeshStandardMaterial({ color: 0xe9d2a2, roughness: 1 }), new T.MeshStandardMaterial({ color: 0xffffff, map: rockTex, roughness: 0.95 })]));
-  cres.position.set(PALMX, -6, CRZ); cres.scale.z = -1; S.add(cres); PB.cres = cres;
-  // boulders along the outer face
-  const n = 1800, bg = new T.IcosahedronGeometry(4, 0), bm = new T.InstancedMesh(bg, new T.MeshStandardMaterial({ color: 0x8f8476, roughness: 0.95, flatShading: true }), n); const d = new T.Object3D(); PB.rocks = [];
-  for (let i = 0; i < n; i++) { const a = CA0 + (CA1 - CA0) * (i / n), r = CR1 + 6 + rnd() * 14; PB.rocks.push([PALMX + Math.cos(a) * r, CRZ + Math.sin(a) * r, 0.6 + rnd() * 0.9, rnd() * 6]); }
-  S.add(bm); bm.castShadow = true; PB.boulders = bm; PB.d = d;
-  // surf: white rings rolling in toward the crescent
-  PB.waves = []; for (let i = 0; i < 4; i++) { const m = new T.Mesh(new T.RingGeometry(1, 1.006, 160, 1, CA0, CA1 - CA0), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide })); m.rotation.x = Math.PI / 2; m.position.set(PALMX, 0.2, CRZ); S.add(m); PB.waves.push(m); }
-  const foam = new T.Mesh(new T.RingGeometry(CR1 + 8, CR1 + 30, 160, 1, CA0, CA1 - CA0), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false, side: T.DoubleSide })); foam.rotation.x = Math.PI / 2; foam.position.set(PALMX, 0.25, CRZ); S.add(foam); PB.foam = foam;
-  // dredgers spraying sand (rainbowing)
+  const th0 = Math.PI / 2 - PHI, th1 = Math.PI / 2 + PHI;   // shape angles: theta = 90 deg minus phi
+  const sh = new T.Shape(); sh.absarc(0, 0, CR1, th0, th1, false); sh.absarc(0, 0, CR0, th1, th0, true);
+  const cg = new T.ExtrudeGeometry(sh, { depth: 8, bevelEnabled: true, bevelThickness: 2, bevelSize: 14, bevelSegments: 3, curveSegments: 128 }); cg.rotateX(-Math.PI / 2);
+  const cres = shadow(new T.Mesh(cg, [new T.MeshStandardMaterial({ color: 0xead3a2, roughness: 1 }), new T.MeshStandardMaterial({ color: 0xffffff, map: rockTex, roughness: 0.95 })]));
+  cres.position.set(PALMX, -6, PCZ); S.add(cres); PB.cres = cres;
+  const n = 2200, bm = new T.InstancedMesh(new T.IcosahedronGeometry(4, 0), new T.MeshStandardMaterial({ color: 0x8f8476, roughness: 0.95, flatShading: true }), n); PB.rocks = []; PB.d = new T.Object3D();
+  for (let i = 0; i < n; i++) { const phi = -PHI + 2 * PHI * (i / n), [x, z] = PP(phi, CR1 + 8 + rnd() * 14); PB.rocks.push([x, z, 0.6 + rnd() * 0.9, rnd() * 6]); }
+  S.add(bm); bm.castShadow = true; PB.boulders = bm;
+  PB.waves = []; for (let i = 0; i < 4; i++) { const m = new T.Mesh(new T.RingGeometry(1, 1.005, 200, 1, th0, th1 - th0), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.set(PALMX, 0.2, PCZ); S.add(m); PB.waves.push(m); }
+  const foam = new T.Mesh(new T.RingGeometry(CR1 + 10, CR1 + 34, 200, 1, th0, th1 - th0), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false, side: T.DoubleSide })); foam.rotation.x = -Math.PI / 2; foam.position.set(PALMX, 0.25, PCZ); S.add(foam); PB.foam = foam;
   PB.ships = []; const hull = new T.MeshPhysicalMaterial({ color: 0xc23b2f, roughness: 0.5, clearcoat: 0.4 }), deckM = new T.MeshStandardMaterial({ color: 0xf2efe8 });
-  const sandM = new T.MeshStandardMaterial({ color: 0xe7c98e, roughness: 1, transparent: true, opacity: 0.95 });
-  for (const [sx, sz, ry] of [[PALMX - 900, PALMZ - 700, 0.0], [PALMX + 900, PALMZ - 200, Math.PI]]) {
-    const g = new T.Group(); g.position.set(sx, 0, sz); g.rotation.y = ry; S.add(g);
-    add(shadow(new T.Mesh(new T.BoxGeometry(120, 10, 26), hull)), 0, 4, 0, g); add(new T.Mesh(new T.BoxGeometry(30, 16, 22), deckM), -40, 16, 0, g); add(new T.Mesh(new T.CylinderGeometry(2, 2, 14, 8), deckM), -48, 30, 0, g);
-    const jet = new T.InstancedMesh(new T.SphereGeometry(11, 8, 6), sandM, 60); g.add(jet); PB.ships.push({ g, jet });
-  }
-  // crane barge placing rocks
-  const cb = new T.Group(); cb.position.set(PALMX + Math.cos(Math.PI * 1.3) * (CR1 + 90), 0, CRZ + Math.sin(Math.PI * 1.3) * (CR1 + 90)); S.add(cb);
+  const jetM = new T.MeshStandardMaterial({ color: 0xe7c98e, roughness: 1, transparent: true, opacity: 0.95 });
+  PB.shipPos = [[PALMX - 1950, PCZ + 150, Math.PI], [PALMX + 1950, PCZ - 250, 0]];
+  for (const [sx, sz, ry] of PB.shipPos) { const g = new T.Group(); g.position.set(sx, 0, sz); g.rotation.y = ry; S.add(g);
+    add(shadow(new T.Mesh(new T.BoxGeometry(120, 10, 26), hull)), 0, 4, 0, g); add(new T.Mesh(new T.BoxGeometry(30, 16, 22), deckM), 40, 16, 0, g); add(new T.Mesh(new T.CylinderGeometry(2, 2, 14, 8), deckM), 48, 30, 0, g);
+    const jet = new T.InstancedMesh(new T.SphereGeometry(11, 8, 6), jetM, 60); g.add(jet); PB.ships.push({ g, jet }); }
+  const [bx, bz] = PP(-50 * Math.PI / 180, CR1 + 110); PB.barge = [bx, bz];
+  const cb = new T.Group(); cb.position.set(bx, 0, bz); cb.rotation.y = 50 * Math.PI / 180; S.add(cb);
   add(shadow(new T.Mesh(new T.BoxGeometry(60, 6, 30), new T.MeshStandardMaterial({ color: 0x3a4652, roughness: 0.6 }))), 0, 2, 0, cb);
-  const boom = new T.Group(); boom.position.set(10, 6, 0); cb.add(boom);
-  const yel = new T.MeshStandardMaterial({ color: 0xf2b632, roughness: 0.5, metalness: 0.3 });
+  const boom = new T.Group(); boom.position.set(10, 6, 0); cb.add(boom); const yel = new T.MeshStandardMaterial({ color: 0xf2b632, roughness: 0.5, metalness: 0.3 });
   add(new T.Mesh(new T.BoxGeometry(12, 12, 12), yel), 0, 6, 0, boom); const arm = add(new T.Mesh(new T.BoxGeometry(3, 3, 80), yel), 0, 30, -30, boom); arm.rotation.x = 0.7;
   const cable = add(new T.Mesh(new T.CylinderGeometry(0.25, 0.25, 1, 4), M.steel), 0, 0, 0, boom); const rock = add(new T.Mesh(new T.IcosahedronGeometry(6, 0), new T.MeshStandardMaterial({ color: 0x8f8476, flatShading: true })), 0, 0, 0, boom);
   PB.crane = { cb, boom, cable, rock };
+  window.PALM = { PX: PALMX, CZ: PCZ, RH: PRH, R0: CR0, R1: CR1, barge: PB.barge, ships: PB.shipPos, pp: PP };
 })();
 
 // ================= life: traffic, metro, boats
@@ -482,6 +532,151 @@ const DIFC = {};
   DIFC.fill = plane(840, 620, fillM, gx, 1.2, gz + 90);
 })();
 
+// ================= Metro control room (Al Rashidiya), a separate set far below the city
+const OCC = {};
+(function () {
+  const g = new T.Group(); g.position.set(0, -40000, 0); g.visible = false; S.add(g); OCC.g = g;
+  const floorM = new T.MeshStandardMaterial({ color: 0x1a2230, roughness: 0.4, metalness: 0.2 }), wallM = new T.MeshStandardMaterial({ color: 0x0e1520, roughness: 0.8 });
+  add(new T.Mesh(new T.BoxGeometry(80, 1, 60), floorM), 0, -0.5, 0, g);
+  const back = add(new T.Mesh(new T.BoxGeometry(80, 22, 1), wallM), 0, 11, -24, g);
+  for (const x of [-40, 40]) add(new T.Mesh(new T.BoxGeometry(1, 22, 60), wallM), x, 11, 0, g);
+  add(new T.Mesh(new T.BoxGeometry(80, 1, 60), wallM), 0, 22, 0, g);
+  // the video wall: a network map that redraws every frame (red and green lines, stations, moving trains)
+  const cv2 = document.createElement('canvas'); cv2.width = 2048; cv2.height = 640; OCC.cv = cv2; OCC.ctx = cv2.getContext('2d');
+  OCC.tex = new T.CanvasTexture(cv2); OCC.tex.colorSpace = T.SRGBColorSpace; OCC.tex.wrapS = T.RepeatWrapping; OCC.tex.repeat.x = -1;
+  const wall = new T.Mesh(new T.CylinderGeometry(30, 30, 12, 64, 1, true, Math.PI * 0.75, Math.PI * 0.5), new T.MeshBasicMaterial({ map: OCC.tex, side: T.BackSide }));
+  wall.position.set(0, 10, 6); g.add(wall);
+  const scr = new T.MeshBasicMaterial({ color: 0x7fd8ff }), deskM = new T.MeshStandardMaterial({ color: 0x2a3444, roughness: 0.5 }), person = new T.MeshStandardMaterial({ color: 0x3a4658, roughness: 0.7 }), head = new T.MeshStandardMaterial({ color: 0xc9a07a, roughness: 0.8 });
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { if (r * 6 + i >= 18) continue; const x = -20 + i * 8, z = -4 + r * 9;
+    add(new T.Mesh(new T.BoxGeometry(6, 1.0, 2.2), deskM), x, 1.0, z, g);
+    for (const dx of [-1.6, 0, 1.6]) { const m = add(new T.Mesh(new T.PlaneGeometry(1.4, 0.9), scr), x + dx, 2.1, z - 0.6, g); m.rotation.x = -0.15; }
+    add(new T.Mesh(new T.CapsuleGeometry(0.35, 0.8, 4, 8), person), x, 1.6, z + 1.3, g); add(new T.Mesh(new T.SphereGeometry(0.26, 10, 8), head), x, 2.45, z + 1.3, g); }
+  OCC.lamp = new T.PointLight(0x9fd0ff, 600, 90, 1.3); OCC.lamp.position.set(0, 14, -6); g.add(OCC.lamp); const l2 = new T.PointLight(0xffd9a8, 300, 70, 1.4); l2.position.set(0, 12, 20); g.add(l2);
+  OCC.draw = (t) => { const c = OCC.ctx; c.fillStyle = '#06101c'; c.fillRect(0, 0, 2048, 640);
+    c.strokeStyle = 'rgba(80,140,200,0.15)'; c.lineWidth = 1; for (let x = 0; x < 2048; x += 64) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 640); c.stroke(); } for (let y = 0; y < 640; y += 64) { c.beginPath(); c.moveTo(0, y); c.lineTo(2048, y); c.stroke(); }
+    const red = [[80, 520], [300, 470], [600, 420], [900, 330], [1150, 260], [1400, 200], [1650, 170], [1960, 120]], green = [[700, 90], [900, 180], [1080, 250], [1150, 260], [1260, 350], [1400, 470], [1620, 560]];
+    const line = (pts, col) => { c.strokeStyle = col; c.lineWidth = 10; c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
+    line(red, '#e0413a'); line(green, '#3cc36a');
+    const along = (pts, u) => { const n = pts.length - 1, f = u * n, i = Math.min(n - 1, Math.floor(f)), k = f - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k]; };
+    [[red, 35], [green, 20]].forEach(([pts, ns]) => { for (let i = 0; i <= ns; i++) { const [x, y] = along(pts, i / ns); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x, y, 6, 0, 7); c.fill(); } });
+    [[red, 9], [green, 6]].forEach(([pts, nt], li) => { for (let i = 0; i < nt; i++) { const u = ((i / nt) + t * 0.01 * (i % 2 ? 1 : -1) + 5) % 1; const [x, y] = along(pts, u); c.fillStyle = '#ffd36a'; c.shadowColor = '#ffd36a'; c.shadowBlur = 16; c.fillRect(x - 10, y - 10, 20, 20); c.shadowBlur = 0; } });
+    c.fillStyle = 'rgba(160,210,255,0.8)'; c.font = '28px sans-serif'; c.fillText('RED LINE', 90, 590); c.fillText('GREEN LINE', 1500, 610); OCC.tex.needsUpdate = true; };
+})();
+// metro: a proper nose on the end cars, red line stripe
+(function () { const nose = new T.MeshPhysicalMaterial({ color: 0xeef2f4, metalness: 0.4, roughness: 0.2, clearcoat: 1 }), glassN = new T.MeshPhysicalMaterial({ color: 0x0f1a24, metalness: 0.3, roughness: 0.05, clearcoat: 1 });
+  for (const [x, s] of [[-12.5, -1], [4 * 23 + 12.5, 1]]) {
+    const g0 = new T.BoxGeometry(6, 3.4, 3.5, 6, 4, 4); const pa = g0.attributes.position;
+    for (let i = 0; i < pa.count; i++) { const u = (pa.getX(i) / 6 + 0.5); const f = u; pa.setY(i, pa.getY(i) * (1 - 0.35 * f * f) - 0.25 * f * f); pa.setZ(i, pa.getZ(i) * (1 - 0.18 * f * f)); if (pa.getY(i) > 0.4) pa.setX(i, pa.getX(i) - 1.6 * f * f * (pa.getY(i) - 0.4) / 1.3); }
+    g0.computeVertexNormals(); if (s < 0) g0.scale(-1, 1, 1);
+    const n = new T.Mesh(g0, nose); n.position.set(x + s * 0.0, 0, 0); TRAIN.add(n);
+    const ws = new T.Mesh(new T.PlaneGeometry(1.9, 2.6), glassN); ws.position.set(x + s * 2.3, 0.75, 0); ws.rotation.y = s * Math.PI / 2; ws.rotation.x = 0; ws.rotateX(-0.55); TRAIN.add(ws); }
+  const red = new T.MeshBasicMaterial({ color: 0xd8342c }); for (let i = 0; i < 5; i++) add(new T.Mesh(new T.BoxGeometry(19, 0.3, 3.56), red), i * 23, -1.05, 0, TRAIN); })();
+// Salik scanners: a light cone under the gantry flashes as each car passes
+const SAL = { cones: [] };
+(function () { for (let l = 0; l < 12; l++) { const m = new T.Mesh(new T.ConeGeometry(1.8, 9, 16, 1, true), new T.MeshBasicMaterial({ color: 0x7fe0ff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })); m.position.set(-600, 5, SZR + (l - 5.5) * LANE); S.add(m); SAL.cones.push(m); } })();
+// ================= Supercars (plates and police reels): real proportions, wheels, lights, Dubai plates, optional police livery
+const CARS3 = [];
+function plateTex(code, num) { return canvasTex(520, 110, (g, w2, h2) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w2, h2); g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(3, 3, w2 - 6, h2 - 6);
+  g.fillStyle = '#c8102e'; g.font = 'bold 20px sans-serif'; g.fillText('DUBAI', 18, 40); g.fillStyle = '#111'; g.font = 'bold 54px sans-serif'; g.fillText(code, 22, 96);
+  g.font = 'bold 84px sans-serif'; g.textAlign = 'right'; g.fillText(num, w2 - 26, 92); }, false); }
+function makeCar(opt) {
+  const g = new T.Group(); S.add(g);
+  const paint = new T.MeshPhysicalMaterial({ color: opt.color ?? 0x101418, metalness: 0.7, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.6 });
+  const sh = new T.Shape(); sh.moveTo(-2.3, 0.32); sh.lineTo(2.25, 0.32); sh.quadraticCurveTo(2.42, 0.36, 2.4, 0.62); sh.lineTo(1.25, 0.86); sh.quadraticCurveTo(0.6, 1.12, 0.05, 1.16); sh.lineTo(-0.7, 1.14); sh.quadraticCurveTo(-1.6, 1.05, -2.25, 0.86); sh.quadraticCurveTo(-2.42, 0.6, -2.3, 0.32);
+  const body = new T.ExtrudeGeometry(sh, { depth: 1.9, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 4, curveSegments: 24 }); body.translate(0, 0, -0.95);
+  const b = shadow(new T.Mesh(body, paint)); g.add(b);
+  const gs = new T.Shape(); gs.moveTo(1.15, 0.88); gs.quadraticCurveTo(0.55, 1.08, 0.05, 1.1); gs.lineTo(-0.6, 1.09); gs.quadraticCurveTo(-1.3, 1.02, -1.6, 0.9); gs.lineTo(1.15, 0.88);
+  const glass = new T.ExtrudeGeometry(gs, { depth: 1.7, bevelEnabled: false }); glass.translate(0, 0.02, -0.85);
+  g.add(new T.Mesh(glass, new T.MeshPhysicalMaterial({ color: 0x0a0f14, metalness: 0.2, roughness: 0.05, clearcoat: 1, envMapIntensity: 2 })));
+  const tyre = new T.MeshStandardMaterial({ color: 0x151515, roughness: 0.9 }), rim = new T.MeshStandardMaterial({ color: 0xcfd6dc, metalness: 1, roughness: 0.2 });
+  for (const x of [1.45, -1.4]) for (const z of [-0.98, 0.98]) { const wh = new T.Group(); wh.position.set(x, 0.36, z); g.add(wh);
+    const ty = new T.Mesh(new T.CylinderGeometry(0.36, 0.36, 0.3, 28), tyre); ty.rotation.x = Math.PI / 2; wh.add(ty);
+    const rm = new T.Mesh(new T.CylinderGeometry(0.25, 0.25, 0.32, 10), rim); rm.rotation.x = Math.PI / 2; wh.add(rm); }
+  const head = new T.MeshBasicMaterial({ color: 0xf4fbff }), tail = new T.MeshBasicMaterial({ color: 0xff2a20 });
+  for (const z of [-0.65, 0.65]) { add(new T.Mesh(new T.BoxGeometry(0.06, 0.07, 0.5), head), 2.4, 0.66, z, g).rotation.y = 0.2 * Math.sign(z); }
+  add(new T.Mesh(new T.BoxGeometry(0.05, 0.06, 1.8), tail), -2.36, 0.8, 0, g);
+  const pm = new T.MeshBasicMaterial({ map: plateTex(opt.code ?? 'P', opt.num ?? '7') });
+  const pr = add(new T.Mesh(new T.PlaneGeometry(0.52, 0.11), pm), -2.47, 0.56, 0, g); pr.rotation.y = -Math.PI / 2;
+  const pf = add(new T.Mesh(new T.PlaneGeometry(0.52, 0.11), pm), 2.52, 0.45, 0, g); pf.rotation.y = Math.PI / 2;
+  const car = { g, paint, pm, setPlate: (c, n) => { pm.map = plateTex(c, n); pm.needsUpdate = true; } };
+  if (opt.police) {
+    const green = new T.MeshBasicMaterial({ color: 0x0b6b3a });
+    for (const z of [-1.0, 1.0]) { add(new T.Mesh(new T.BoxGeometry(4.2, 0.16, 0.02), green), -0.05, 0.62, z * 1.03, g); add(new T.Mesh(new T.BoxGeometry(3.6, 0.06, 0.02), new T.MeshBasicMaterial({ color: 0xc9a24f })), 0, 0.52, z * 1.03, g);
+      const txt = canvasTex(256, 64, (c, w2, h2) => { c.fillStyle = 'rgba(0,0,0,0)'; c.clearRect(0, 0, w2, h2); c.fillStyle = '#0b6b3a'; c.font = 'bold 44px sans-serif'; c.textAlign = 'center'; c.fillText('POLICE', w2 / 2, 48); }, false);
+      const tp = add(new T.Mesh(new T.PlaneGeometry(1.1, 0.28), new T.MeshBasicMaterial({ map: txt, transparent: true })), -0.2, 0.78, z * 1.045, g); tp.rotation.y = z > 0 ? 0 : Math.PI; }
+    const bar = add(new T.Group(), 0.15, 1.2, 0, g); car.lr = add(new T.Mesh(new T.BoxGeometry(0.2, 0.08, 0.5), new T.MeshBasicMaterial({ color: 0xff2020 })), 0, 0, -0.27, bar); car.lb = add(new T.Mesh(new T.BoxGeometry(0.2, 0.08, 0.5), new T.MeshBasicMaterial({ color: 0x2060ff })), 0, 0, 0.27, bar);
+  }
+  CARS3.push(car); return car;
+}
+const KEY = new T.SpotLight(0xfff1dc, 0, 40, 0.6, 0.6, 1.2); S.add(KEY); S.add(KEY.target); const RIM = new T.PointLight(0x8fc8ff, 0, 30, 1.5); S.add(RIM);
+const SUPER = makeCar({ color: 0x0c0d10, code: 'P', num: '7' }), SUPER2 = makeCar({ color: 0xb8892f, code: 'AA', num: '9' }), POLICE = makeCar({ color: 0xf6f7f8, police: true, code: '', num: '999' });
+const PATROL = (() => { const c = makeCar({ color: 0xf6f7f8, police: true, code: '', num: '999' }); c.g.scale.set(1.05, 1.25, 1.05); return c; })();
+// ================= Air taxi: eVTOL with six tilting rotors, vertiports at DXB and Dubai Marina, the airport
+const AIR = {};
+(function () {
+  const g = new T.Group(); S.add(g); AIR.g = g;
+  const white = new T.MeshPhysicalMaterial({ color: 0xf6f8fa, metalness: 0.2, roughness: 0.25, clearcoat: 1 }), navy = new T.MeshStandardMaterial({ color: 0x14223a, roughness: 0.4 }), glassM = new T.MeshPhysicalMaterial({ color: 0x0b1620, roughness: 0.05, metalness: 0.3, clearcoat: 1 });
+  const fus = new T.Mesh(new T.CapsuleGeometry(0.85, 5.8, 8, 20), white); fus.rotation.z = Math.PI / 2; fus.scale.set(1, 1, 0.9); g.add(fus);
+  const can = new T.Mesh(new T.SphereGeometry(0.9, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2.2), glassM); can.position.set(2.2, 0.25, 0); can.scale.set(1.8, 0.9, 0.95); g.add(can);
+  add(new T.Mesh(new T.BoxGeometry(1.4, 0.18, 11.6), white), 0.2, 0.9, 0, g);
+  for (const s of [-1, 1]) { const v = add(new T.Mesh(new T.BoxGeometry(1.2, 0.12, 2.6), white), -3.4, 1.0, s * 1.0, g); v.rotation.x = -s * 0.6; }
+  add(new T.Mesh(new T.BoxGeometry(5.5, 0.08, 0.02), navy), 0, -0.1, 0.78, g); add(new T.Mesh(new T.BoxGeometry(5.5, 0.08, 0.02), navy), 0, -0.1, -0.78, g);
+  AIR.rotors = [];
+  const pos = [[0.6, 1.0, -5.2], [0.6, 1.0, -2.6], [0.6, 1.0, 2.6], [0.6, 1.0, 5.2], [-3.6, 1.7, -2.0], [-3.6, 1.7, 2.0]];
+  pos.forEach(([x, y, z]) => { const p = new T.Group(); p.position.set(x, y, z); g.add(p);
+    add(new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 1.4, 12), white), 0, 0, 0, p).rotation.z = Math.PI / 2;
+    const disc = new T.Group(); disc.position.set(0.0, 0.45, 0); p.add(disc);
+    for (let b = 0; b < 5; b++) { const bl = new T.Mesh(new T.BoxGeometry(1.35, 0.03, 0.16), navy); bl.position.x = 0.65; const arm = new T.Group(); arm.rotation.y = b * Math.PI * 2 / 5; arm.add(bl); disc.add(arm); }
+    const blur = new T.Mesh(new T.CircleGeometry(1.4, 32), new T.MeshBasicMaterial({ color: 0xbfd6e6, transparent: true, opacity: 0.18, depthWrite: false, side: T.DoubleSide })); blur.rotation.x = -Math.PI / 2; disc.add(blur);
+    AIR.rotors.push({ p, disc }); });
+  AIR.nav = [add(new T.Mesh(new T.SphereGeometry(0.15, 8, 6), new T.MeshBasicMaterial({ color: 0xff3030 })), 0.2, 0.9, -5.85, g), add(new T.Mesh(new T.SphereGeometry(0.15, 8, 6), new T.MeshBasicMaterial({ color: 0x30ff60 })), 0.2, 0.9, 5.85, g)];
+  g.scale.setScalar(1.0);
+  // vertiports: building with a lit landing deck on the roof
+  function vport(x, z, rot) { const v = new T.Group(); v.position.set(x, 0, z); v.rotation.y = rot; S.add(v);
+    shadow(add(new T.Mesh(new T.BoxGeometry(70, 22, 46), towerMat(3)), 0, 11, 0, v)); add(new T.Mesh(new T.CylinderGeometry(19, 19, 1.2, 48), new T.MeshStandardMaterial({ color: 0x2b3440, roughness: 0.7 })), 0, 22.6, 0, v);
+    add(new T.Mesh(new T.TorusGeometry(15, 0.35, 8, 64), new T.MeshBasicMaterial({ color: 0x9fe8ff })), 0, 23.3, 0, v).rotation.x = Math.PI / 2;
+    const hT = canvasTex(128, 128, (c, w2, h2) => { c.clearRect(0, 0, w2, h2); c.fillStyle = '#ffffff'; c.fillRect(30, 20, 16, 88); c.fillRect(82, 20, 16, 88); c.fillRect(30, 56, 68, 16); }, false);
+    const hp = add(new T.Mesh(new T.PlaneGeometry(14, 14), new T.MeshBasicMaterial({ map: hT, transparent: true })), 0, 23.3, 0, v); hp.rotation.x = -Math.PI / 2;
+    return v; }
+  AIR.dxb = [7200, 1700]; AIR.mar = [-9150, SHORE + 380];
+  vport(AIR.dxb[0], AIR.dxb[1], 0.2); vport(AIR.mar[0], AIR.mar[1], -0.3);
+  // Dubai International: runways, a long terminal, parked jets
+  for (const dz of [0, 380]) plane(4200, 60, M.asphalt, 9600, 0.45, 2700 + dz, 0.1);
+  const term = shadow(new T.Mesh(new T.CylinderGeometry(60, 60, 900, 24, 1, false, 0, Math.PI), new T.MeshPhysicalMaterial({ color: 0xdfe8ee, metalness: 0.6, roughness: 0.2, clearcoat: 1, emissive: 0xffe2b0, emissiveIntensity: 0.25 })));
+  term.rotation.z = Math.PI / 2; term.rotation.y = 0.1; term.scale.set(1, 1, 0.45); term.position.set(9000, 0, 2200); S.add(term);
+  const jetM = new T.MeshPhysicalMaterial({ color: 0xf4f6f8, roughness: 0.3, clearcoat: 0.6 }), tailM = new T.MeshStandardMaterial({ color: 0xc8102e });
+  for (let i = 0; i < 8; i++) { const j = new T.Group(); j.position.set(8650 + i * 95, 0, 2330 + (i % 2) * 10); j.rotation.y = Math.PI / 2 + 0.1; S.add(j);
+    const f = new T.Mesh(new T.CapsuleGeometry(3.2, 60, 6, 14), jetM); f.rotation.z = Math.PI / 2; f.position.y = 5; j.add(f);
+    add(new T.Mesh(new T.BoxGeometry(10, 0.8, 62), jetM), 2, 4, 0, j); add(new T.Mesh(new T.BoxGeometry(8, 12, 0.6), tailM), -30, 11, 0, j); }
+  AIR.path = new T.CatmullRomCurve3([[AIR.dxb[0], 26, AIR.dxb[1]], [AIR.dxb[0] - 200, 220, AIR.dxb[1] - 300], [4000, 420, -300], [1200, 480, -1100], [-2500, 430, -1300], [-6500, 380, -1250], [AIR.mar[0] + 400, 160, AIR.mar[1] - 100], [AIR.mar[0], 26, AIR.mar[1]]].map((p) => new T.Vector3(...p)));
+  window.AIRP = (u) => { const v = AIR.path.getPointAt(Math.max(0, Math.min(1, u))); return [v.x, v.y, v.z]; }; window.AIRV = { dxb: AIR.dxb, mar: AIR.mar };
+})();
+// ================= Cloud seeding: cumulus clouds, a twin turboprop with salt flares, rain shafts, a Doppler radar
+const RN = {};
+(function () {
+  const C0 = new T.Vector3(22000, 0, 16000); RN.c = C0;
+  const cm = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xffe6d0, emissiveIntensity: 0.18 });
+  const n = 1400, cl = new T.InstancedMesh(new T.IcosahedronGeometry(1, 2), cm, n); const d = new T.Object3D(); let k = 0; RN.clouds = [];
+  for (let c = 0; c < 7; c++) { const cx = C0.x + (c - 3) * 900 + (rnd() - 0.5) * 300, cz = C0.z + (rnd() - 0.5) * 1600, base = 1500 + rnd() * 200, big = c === 3 ? 1.7 : 0.8 + rnd() * 0.6; RN.clouds.push([cx, base, cz, big]);
+    for (let i = 0; i < 190 && k < n; i++) { const u = rnd(), r = (1 - u * 0.6) * 380 * big; const a = rnd() * 6.283; const y = base + Math.pow(u, 0.8) * 1100 * big;
+      d.position.set(cx + Math.cos(a) * r * rnd(), y, cz + Math.sin(a) * r * rnd()); d.scale.setScalar((90 + rnd() * 140) * big * (1 - u * 0.4)); d.updateMatrix(); cl.setMatrixAt(k++, d.matrix); } }
+  cl.count = k; S.add(cl); RN.cloudMesh = cl;
+  const p = new T.Group(); S.add(p); RN.plane = p; const wm = new T.MeshPhysicalMaterial({ color: 0xf2f4f6, roughness: 0.3, clearcoat: 0.6 }), red = new T.MeshStandardMaterial({ color: 0xc8102e });
+  const f = new T.Mesh(new T.CapsuleGeometry(0.9, 11, 8, 16), wm); f.rotation.z = Math.PI / 2; p.add(f);
+  add(new T.Mesh(new T.BoxGeometry(2.2, 0.25, 17), wm), 0.6, 0.1, 0, p); add(new T.Mesh(new T.BoxGeometry(1.4, 0.2, 5.6), wm), -6.0, 2.4, 0, p); add(new T.Mesh(new T.BoxGeometry(1.8, 2.6, 0.2), red), -6.1, 1.2, 0, p);
+  RN.props = []; for (const z of [-3.2, 3.2]) { add(new T.Mesh(new T.CapsuleGeometry(0.45, 2.4, 6, 12), wm), 1.6, 0.0, z, p).rotation.z = Math.PI / 2; const pr = add(new T.Mesh(new T.CircleGeometry(1.4, 24), new T.MeshBasicMaterial({ color: 0x9aa8b4, transparent: true, opacity: 0.25, side: T.DoubleSide, depthWrite: false })), 3.0, 0, z, p); pr.rotation.y = Math.PI / 2; RN.props.push(pr); }
+  for (const z of [-5.5, -4.7, 4.7, 5.5]) add(new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.9, 8), red), 0.6, -0.4, z, p).rotation.z = Math.PI / 2;
+  p.scale.setScalar(3.0);
+  RN.flare = new T.InstancedMesh(new T.SphereGeometry(1, 8, 6), new T.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.85, blending: T.AdditiveBlending, depthWrite: false }), 400); S.add(RN.flare);
+  RN.smoke = new T.InstancedMesh(new T.SphereGeometry(1, 8, 6), new T.MeshStandardMaterial({ color: 0xd9dde2, transparent: true, opacity: 0.35, depthWrite: false }), 400); S.add(RN.smoke);
+  RN.rain = new T.InstancedMesh(new T.CylinderGeometry(0.6, 0.6, 30, 4), new T.MeshBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.35, depthWrite: false }), 3000); S.add(RN.rain);
+  RN.drops = []; for (let i = 0; i < 3000; i++) RN.drops.push([C0.x + (rnd() - 0.5) * 1100, C0.z + (rnd() - 0.5) * 1100, rnd()]);
+  const rd = new T.Group(); rd.position.set(C0.x - 2400, 0, C0.z + 2600); S.add(rd); RN.radar = rd;
+  add(new T.Mesh(new T.CylinderGeometry(4, 6, 30, 12), M.white), 0, 15, 0, rd); add(new T.Mesh(new T.SphereGeometry(9, 24, 16), M.white), 0, 36, 0, rd);
+  RN.beam = add(new T.Mesh(new T.ConeGeometry(500, 3800, 32, 1, true), new T.MeshBasicMaterial({ color: 0x6fe8a0, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })), 0, 36, 0, rd);
+  RN.beam.geometry.translate(0, -1900, 0); RN.beam.geometry.rotateX(Math.PI / 2 + 0.25);
+})();
+
 // ================= UAE map table (real emirate borders), far from the city
 const MAP = new T.Group(); MAP.position.set(0, -20000, 0); MAP.visible = false; S.add(MAP);
 const MAPK = 600, mf = Math.cos(24.5 * Math.PI / 180);
@@ -555,8 +750,8 @@ function apply(t, s) {
   // Burj bands
   BANDS.forEach((b, i) => { const d = (s.bands || [])[i]; if (!d || d.a <= 0) { b.g.visible = false; return; } b.g.visible = true; b.lo.constant = -d.y0; b.hi.constant = d.y1; b.m.color.set(d.col); b.m.emissive.set(d.col); b.m.opacity = 0.7 * d.a; b.m.emissiveIntensity = 0.7 + 0.6 * (d.pulse ? (0.5 + 0.5 * Math.sin(t * 5)) : 1); });
   // traffic
-  CARS.forEach((c, i) => { const r = c.r, dir = c.lane < r.lanes / 2 ? 1 : -1; const s_ = ((c.off + dir * c.v * t * 2.2) % r.L + r.L) % r.L; const lo = (c.lane - r.lanes / 2 + 0.5) * LANE;
-    const x = r.x0 + Math.cos(r.a) * s_ - Math.sin(r.a) * lo, z = r.z0 + Math.sin(r.a) * s_ + Math.cos(r.a) * lo; d3.position.set(x, 1.3, z); d3.rotation.set(0, -r.a + (dir < 0 ? Math.PI : 0), 0); d3.updateMatrix(); carBody.setMatrixAt(i, d3.matrix);
+  CARS.forEach((c, i) => { const r = c.r, dir = c.lane < r.lanes / 2 ? 1 : -1; let s_ = ((c.off + dir * c.v * t * 2.2) % r.L + r.L) % r.L; if (s.dense && r === ROADS[0]) { const W = s.dense[1]; s_ = s.dense[0] + 14000 - W / 2 + (((c.off * 7.3 + dir * c.v * t * 2.2) % W) + W) % W; } const lo = (c.lane - r.lanes / 2 + 0.5) * LANE;
+    const x = r.x0 + Math.cos(r.a) * s_ - Math.sin(r.a) * lo, z = r.z0 + Math.sin(r.a) * s_ + Math.cos(r.a) * lo; d3.position.set(x, (s.clear && Math.hypot(x - s.clear[0], z - s.clear[1]) < s.clear[2]) ? -50 : 1.3, z); d3.rotation.set(0, -r.a + (dir < 0 ? Math.PI : 0), 0); d3.updateMatrix(); carBody.setMatrixAt(i, d3.matrix);
     d3.translateX(2.35); d3.updateMatrix(); carHead.setMatrixAt(i, d3.matrix); d3.translateX(-4.7); d3.updateMatrix(); carTail.setMatrixAt(i, d3.matrix); });
   carBody.instanceMatrix.needsUpdate = carHead.instanceMatrix.needsUpdate = carTail.instanceMatrix.needsUpdate = true;
   M.head.color = CLR(P.head).multiplyScalar(0.4 + 1.4 * L); M.tail.color = CLR(P.tail).multiplyScalar(0.4 + 1.4 * L);
@@ -564,19 +759,34 @@ function apply(t, s) {
   BOATS.forEach((o) => { o.b.position.x = o.x0 + Math.cos(-o.b.rotation.y) * o.v * t * 3; o.b.position.z = o.z0 + Math.sin(-o.b.rotation.y) * o.v * t * 3; o.b.position.y = 0.4 * Math.sin(t * 1.3 + o.x0); });
   WHEEL.userData.rim.rotation.z = t * 0.02;
   waterN.offset.set(t * 0.004, t * 0.006);
-  // fountain: a travelling wave of jets, on during "show" moments
-  const show = s.fountain ?? 1;
-  JETS.forEach((j, i) => { const hgt = show * (20 + 70 * Math.max(0, Math.sin(t * 2.2 - j.u * 9)) ** 2 + 25 * Math.max(0, Math.sin(t * 3.7 + j.u * 20))); d3.position.set(260 + j.x * Math.cos(-0.35) - j.z * Math.sin(-0.35), 0.5, 330 + j.x * Math.sin(-0.35) + j.z * Math.cos(-0.35)); d3.rotation.set(0, 0, 0); d3.scale.set(1, Math.max(0.01, hgt), 1); d3.updateMatrix(); LM.jets.setMatrixAt(i, d3.matrix); });
-  LM.jets.instanceMatrix.needsUpdate = true; d3.scale.set(1, 1, 1);
+  // fountain: s.fnt = {on, mode: 0 wave, 1 tall shooters, 2 oarsmen dance, 3 rings, col, lights, hi: group to highlight}
+  { const f = Object.assign({ on: s.fountain ?? 1, mode: 0, col: 0xeaf7ff, lights: 0.6, hi: null }, s.fnt || {});
+    FT.mat.color.set(f.col); FT.lights.material.color.set(f.col === 0xeaf7ff ? 0xffe2a8 : f.col);
+    JETS.forEach((j, i) => {
+      let h = 0, tilt = 0; const ring = j.g[0] === 'c';
+      if (f.mode === 0) h = 18 + 60 * Math.max(0, Math.sin(t * 2.2 - j.u * 9)) ** 2 + (ring ? 20 : 0);
+      else if (f.mode === 1) h = ring ? 30 + 20 * Math.sin(t * 3 + i) : 40 + 110 * Math.max(0, Math.sin(t * 1.4 - j.u * 2.0)) ** 0.6;
+      else if (f.mode === 2) { h = 45 + 15 * Math.sin(t * 2 + j.u * 5); tilt = 0.55 * Math.sin(t * 2.4 + j.u * 7 + (j.g === 'arcB' ? Math.PI : 0)); }
+      else { h = ring ? 50 + 40 * Math.max(0, Math.sin(t * 3 - +j.g[1])) : 12 + 6 * Math.sin(t * 4 + i); }
+      if (f.hi && !j.g.startsWith(f.hi)) h *= 0.35;
+      h *= f.on;
+      const [x, z] = FT.w(j.x, j.z);
+      d3.position.set(x, 0.8, z); d3.rotation.set(0, -0.35, tilt); d3.scale.set(1, Math.max(0.01, h), 1); d3.updateMatrix(); FT.inst.setMatrixAt(i, d3.matrix);
+      const ty = Math.cos(tilt) * h;
+      d3.position.set(x - Math.sin(tilt) * h * Math.cos(-0.35), ty, z + Math.sin(tilt) * h * Math.sin(-0.35)); d3.rotation.set(0, 0, 0); d3.scale.setScalar(Math.max(0.01, f.on * (2 + h * 0.035))); d3.updateMatrix(); FT.mist.setMatrixAt(i, d3.matrix);
+      d3.position.set(x, 0.9, z); d3.rotation.set(-Math.PI / 2, 0, 0); d3.scale.setScalar(Math.max(0.01, f.lights * f.on)); d3.updateMatrix(); FT.lights.setMatrixAt(i, d3.matrix); });
+    FT.inst.instanceMatrix.needsUpdate = FT.mist.instanceMatrix.needsUpdate = FT.lights.instanceMatrix.needsUpdate = true; d3.rotation.set(0, 0, 0); d3.scale.set(1, 1, 1); }
+
   // Palm construction controls: s.palm = {cres, fronds, villas, rain, crane, waves}
   { const pp = Object.assign({ cres: 1, fronds: 1, villas: 1, rain: 0, crane: 0, waves: 1 }, s.palm || {});
     PB.cres.position.y = -14 + 14 * pp.cres; PB.cres.visible = pp.cres > 0.01;
-    (window.__hotels || []).forEach((h) => { h.visible = pp.villas > 0.02; h.scale.y = Math.max(0.001, pp.villas); }); LM.atlantis.visible = pp.villas > 0.02; LM.atlantis.scale.y = Math.max(0.001, pp.villas);
+    PB.hotels.forEach((h) => { h.visible = pp.villas > 0.02; h.scale.y = Math.max(0.001, pp.villas); }); LM.atlantis.visible = pp.villas > 0.02; LM.atlantis.scale.y = Math.max(0.001, pp.villas);
     PB.rocks.forEach(([x, z, sc, r], i) => { const on = Math.max(0, Math.min(1, pp.cres * 1.25 - (i / PB.rocks.length) * 0.25)); PB.d.position.set(x, -4 + 7 * on, z); PB.d.rotation.set(r, r * 1.7, 0); PB.d.scale.setScalar(sc * Math.max(0.001, on)); PB.d.updateMatrix(); PB.boulders.setMatrixAt(i, PB.d.matrix); });
-    PB.boulders.instanceMatrix.needsUpdate = true; PB.d.scale.setScalar(1);
+    PB.boulders.instanceMatrix.needsUpdate = true;
     PB.waves.forEach((m, i) => { const u = ((t * 0.08 + i / PB.waves.length) % 1); const r = CR1 + 40 + (1 - u) * 520; m.scale.set(r, r, 1); m.material.opacity = pp.waves * pp.cres * 0.55 * Math.sin(u * Math.PI); });
     PB.foam.material.opacity = (0.35 + 0.2 * Math.sin(t * 2)) * pp.cres * pp.waves;
-    LM.palm.children.forEach((ch) => { if (ch.isInstancedMesh) { ch.visible = pp.villas > 0.02; ch.scale.set(1, Math.max(0.001, pp.villas), 1); } else if (ch.geometry && ch.geometry.type === 'PlaneGeometry') { ch.position.y = -6 + 6 * pp.fronds; } });
+    PB.fronds.forEach((m) => { if (m.userData.y0 === undefined) m.userData.y0 = m.position.y; m.position.y = m.userData.y0 - 7 * (1 - pp.fronds); m.visible = pp.fronds > 0.01; });
+    PB.villas.forEach((m) => { m.visible = pp.villas > 0.02; m.scale.y = Math.max(0.001, pp.villas); });
     PB.ships.forEach((o, k) => { o.g.visible = pp.rain > 0.01; for (let i = 0; i < 60; i++) { const u = ((i / 60) + t * 0.35) % 1; d3.position.set(-60 - u * 420 * pp.rain, 20 + Math.sin(u * Math.PI) * 160 * pp.rain, 0); d3.rotation.set(0, 0, 0); d3.scale.setScalar(pp.rain * (0.6 + u)); d3.updateMatrix(); o.jet.setMatrixAt(i, d3.matrix); } o.jet.instanceMatrix.needsUpdate = true; d3.scale.setScalar(1); });
     const cr = PB.crane; cr.cb.visible = pp.crane > 0.01; const drop = (t * 0.25) % 1; const ry = 60 - drop * 62; cr.rock.position.set(0, ry, -60); cr.cable.position.set(0, (ry + 52) / 2 + 2, -60); cr.cable.scale.y = Math.max(1, 52 - ry); cr.boom.rotation.y = 0.15 * Math.sin(t * 0.5); }
   // green water story controls: s.green = {pipes, pumps, spray}; DIFC: s.difc = {edge}
@@ -587,6 +797,37 @@ function apply(t, s) {
     let n = 0; if (gr.spray > 0) GW.spr.forEach(([x, z], si) => { const a0 = t * 1.2 + si; for (let j = 0; j < 18 && n < 6000; j++) { const u = ((j / 18) + t * 0.9) % 1, dir = a0 + Math.sin(t + j) * 0.25; d3.position.set(x + Math.cos(dir) * u * 18 * gr.spray, 0.5 + Math.sin(u * Math.PI) * 5, z + Math.sin(dir) * u * 14 * gr.spray); d3.rotation.set(0, 0, 0); d3.scale.setScalar(gr.spray * (1.2 - u * 0.5)); d3.updateMatrix(); GW.sprMesh.setMatrixAt(n++, d3.matrix); } });
     GW.sprMesh.count = n; GW.sprMesh.instanceMatrix.needsUpdate = true; d3.scale.setScalar(1);
     const df = Object.assign({ edge: 0 }, s.difc || {}); DIFC.edge.material.opacity = df.edge; DIFC.dash.offset.x = -t * 0.4; DIFC.fill.material.opacity = 0.12 * df.edge; }
+  // window cleaning: s.win = {on, prog 0..1 (cradles travel down), climb 0..1}
+  { const wn = Object.assign({ on: 0, prog: 0, climb: 0 }, s.win || {});
+    WIN.g.forEach((o) => { o.g.visible = wn.on > 0.01; if (!o.g.visible) return;
+      const top = [585, 470, 360, 250][o.i] - 8 * o.wg, span = [110, 110, 110, 230][o.i];
+      const y = top - span * wn.prog + 0.6 * Math.sin(t * 1.3 + o.i);
+      const L = WIN.wingLen(o.wg, y) - 3.5, off = (o.i % 2 ? 1 : -1) * 4;
+      o.c.position.set(o.dir.x * L + o.side.x * off, y, o.dir.z * L + o.side.z * off); o.c.rotation.y = o.a;
+      const hTop = Math.min(600, top + 40), len = hTop - y;
+      [o.cab, o.cab2].forEach((cb, k) => { const sx = (k ? 3 : -3); cb.position.set(o.c.position.x + o.side.x * sx, y + len / 2, o.c.position.z + o.side.z * sx); cb.scale.y = len; }); });
+    WIN.climbers.forEach((c, i) => { c.g.visible = wn.climb > 0.01; const y = 700 - 40 * ((wn.climb + i * 0.23) % 1); const r = 15 - 6 * Math.min(1, y / 660) + 0.8; const rr = y > 660 ? 6.2 : r;
+      c.g.position.set(Math.cos(c.a) * rr, y, Math.sin(c.a) * rr); c.rope.position.set(0, (740 - y) / 2, 0); c.rope.scale.y = 740 - y; }); }
+  // metro control room, Salik flashes, supercars, air taxi, cloud seeding
+  OCC.g.visible = !!s.occ; if (s.occ) OCC.draw(t);
+  { const sl = s.salik ?? 0; SAL.cones.forEach((c) => (c.material.opacity *= 0.82));
+    if (sl > 0) CARS.forEach((c, i) => { if (c.r !== ROADS[0]) return; const m = new T.Matrix4(); carBody.getMatrixAt(i, m); const x = m.elements[12], z = m.elements[14]; if (Math.abs(x + 600) < 5) { const l = Math.round((z - SZR) / LANE + 5.5); if (l >= 0 && l < 12) SAL.cones[l].material.opacity = 0.75 * sl; } }); }
+  CARS3.forEach((c) => (c.g.visible = false)); KEY.intensity = 0; RIM.intensity = 0;
+  for (const [key, car] of [['car', SUPER], ['car2', SUPER2], ['police', POLICE], ['patrol', PATROL]]) { const o = s[key]; if (!o) continue; car.g.visible = true; car.g.position.set(...o.p); car.g.rotation.y = o.ry ?? 0;
+    KEY.intensity = s.key ?? 900; KEY.position.set(o.p[0] + 6, o.p[1] + 7, o.p[2] + 6); KEY.target.position.set(...o.p); KEY.target.updateMatrixWorld(); RIM.intensity = (s.key ?? 900) * 0.25; RIM.position.set(o.p[0] - 5, o.p[1] + 3, o.p[2] - 5);
+    if (o.plate && car._pl !== o.plate.join()) { car.setPlate(...o.plate); car._pl = o.plate.join(); }
+    if (car.lr) { const ph = Math.sin(t * 9) > 0; car.lr.material.color.set(ph ? 0xff2020 : 0x330000); car.lb.material.color.set(ph ? 0x001033 : 0x2060ff); } }
+  { const a = s.air; AIR.g.visible = !!a; if (a) { const u = Math.max(0, Math.min(1, a.u)); const p0 = AIR.path.getPointAt(u), p1 = AIR.path.getPointAt(Math.min(1, u + 0.002)); AIR.g.position.copy(p0); if (a.y !== undefined) AIR.g.position.y = a.y;
+      const yaw = Math.atan2(-(p1.z - p0.z), p1.x - p0.x); AIR.g.rotation.set(0, a.yaw ?? yaw, 0); AIR.g.scale.setScalar(a.scale ?? 1);
+      AIR.rotors.forEach((r, i) => { r.p.rotation.z = -(a.tilt ?? 0) * Math.PI / 2; r.disc.rotation.y = t * 40 + i; }); AIR.nav.forEach((n) => (n.visible = Math.sin(t * 6) > 0)); } }
+  { const r = s.rain; RN.plane.visible = RN.flare.visible = RN.smoke.visible = RN.rain.visible = RN.cloudMesh.visible = !!r;
+    if (r) { const c = RN.c; const u = r.fly ?? 0; RN.plane.position.set(c.x - 2400 + u * 4800, r.py ?? 1650, c.z - 300 + Math.sin(u * 3) * 200); RN.plane.rotation.set(0.04 * Math.sin(t), 0, 0.03 * Math.sin(t * 0.7));
+      RN.props.forEach((p) => (p.rotation.x = t * 30));
+      for (let i = 0; i < 400; i++) { const age = i / 400; const on = (r.flares ?? 0) > 0 ? 1 : 0; const z = (i % 2 ? 1 : -1) * 15; d3.position.set(RN.plane.position.x - age * 900 * on, RN.plane.position.y - 5 + age * 60, RN.plane.position.z + z + Math.sin(i) * 6 * age); d3.rotation.set(0, 0, 0);
+        d3.scale.setScalar(on * (1 - age) * 4 + 0.001); d3.updateMatrix(); RN.flare.setMatrixAt(i, d3.matrix); d3.scale.setScalar(on * (4 + age * 30) * (1 - age * 0.5) + 0.001); d3.updateMatrix(); RN.smoke.setMatrixAt(i, d3.matrix); }
+      RN.flare.instanceMatrix.needsUpdate = RN.smoke.instanceMatrix.needsUpdate = true;
+      const rr = r.rain ?? 0; RN.drops.forEach(([x, z, o], i) => { const y = 1500 - (((t * 0.35 + o) % 1) * 1500); d3.position.set(x, y, z); d3.scale.setScalar(rr > 0 ? 1 : 0.0001); d3.updateMatrix(); RN.rain.setMatrixAt(i, d3.matrix); }); RN.rain.instanceMatrix.needsUpdate = true; d3.scale.setScalar(1);
+      RN.beam.material.opacity = 0.12 * (r.radar ?? 0); RN.radar.rotation.y = t * 0.8; } }
   // map
   MAP.visible = !!s.map; if (s.map) { if (!MAP.children.length) buildMap(window.GULF);
     for (const k in EMESH) { const e = EMESH[k], up = (s.lift || {})[k] ?? 0, dim = s.dim ?? 0, hi = (s.glow || {})[k] ?? 0;
@@ -598,6 +839,7 @@ function apply(t, s) {
   for (const [k, y] of Object.entries(s.ys || {})) A['y' + k] = proj(new T.Vector3(0, y, 0));
   for (const [k, v] of Object.entries(s.pts || {})) A[k] = proj(new T.Vector3(...v));
   A.train = proj(TRAIN.position.clone().add(new T.Vector3(46, 0, 0)));
+  if (WIN.g[1].g.visible) A.cradle = proj(WIN.g[1].c.position.clone()); if (WIN.climbers[0].g.visible) A.climber = proj(WIN.climbers[0].g.position.clone());
   return A;
 }
 window.DXB = { ready: true, frame(t, q = 0.93) { const s = window.SHOT(t); const a = apply(t, s); R.render(S, cam); return { j: cv.toDataURL('image/jpeg', q).split(',')[1], a }; } };
