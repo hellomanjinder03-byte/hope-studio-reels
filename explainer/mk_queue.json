@@ -78,10 +78,10 @@
     "caption": "Four brothers get $1,000 each. One year later, one of them sells $607,360 of milk a year 🐄\n\nSon 1 buys one cow: $5 of milk a day, $1,825 a year. Son 2 rents 5 cows at $200 each: $9,125 a year. Son 3 rents 5, sells a year of their milk upfront at 20% off, and uses that $7,300 to rent 36 more: 41 cows, $59,860 a year.\n\nSon 4 pools the family's $4,000 for 20 cows, sells their milk upfront for $29,200, rents 146 more, then borrows $50,000 on those contracts for 250 more. 416 cows, $607,360 of milk a year. Same start, different thinking. But borrowing multiplies losses too: if the cows get sick, he still owes the bank.\n\nWhich son are you? Comment 1, 2, 3 or 4 👇\n\nA story for learning. Numbers are milk sales before costs. Not financial advice.\n\n#money #business #mindset",
     "sources": "Story reel (STORIES row FOUR BROTHERS, owner sent 18 Dec). Own math at $5 milk/cow/day, $200 rent/cow/year, upfront sale at 80%: 1x1,825=$1,825; 5x1,825=$9,125; 5x1,460=$7,300 -> 36 cows -> 41x1,460=$59,860; 20x1,460=$29,200 -> 146 cows; $50,000 -> 250 cows; 416x1,460=$607,360.",
     "posted": {
-    "at": "2026-12-21 18:30 Dubai",
-    "permalink": "https://www.instagram.com/reel/DhNsW2QhJPk/",
-    "story": "17875595313678199"
-   }
+      "at": "2026-12-21 18:30 Dubai",
+      "permalink": "https://www.instagram.com/reel/DhNsW2QhJPk/",
+      "story": "17875595313678199"
+    }
   },
   {
     "id": "bankrun",
@@ -103,6 +103,28 @@
     "story": "mk/btchalf_story.mp4",
     "caption": "Bitcoin lost almost half its value in 2026, while the stock market went up 📉\n\nOne bitcoin cost about $87,600 on January 1. This weekend it is about $46,000. $1,000 put in on New Year's Day is now worth just over $500.\n\nThe 20 biggest US crypto company stocks fell about 45% on average. Coinbase lost about 59%. Strategy, the company that kept buying bitcoin and now holds about 853,500 coins, lost about 61%. Seven of the twenty fell even harder than bitcoin itself.\n\nIs this a sale or a warning? Tell us in the comments 👇\n\nPrices as of 19 and 20 Dec 2026, rounded. Not financial advice.\n\n#bitcoin #crypto #investing",
     "sources": "Published 20 Dec 2026: BSCN via cryptonews.net (03:33 UTC): bitcoin $87,575 on 1 Jan to $45,715 on 19 Dec (CoinGecko), down 47.8%; Bloomberg 48%; top 20 US crypto stocks median almost 45% (44.8%), 18 of 20 down, 7 fell more than bitcoin; Coinbase down 58.6%, Strategy 61.1%, Circle 42.5%, Robinhood 35.3%, Bitdeer 69.4%, IREN 62.5%, Riot up 45.1%, Hut 8 up 39.1%; S&P 500 up 6.7%. GNcrypto (14:37 UTC): crypto stocks median about 45%, bitcoin down nearly 50%, Coinbase 59%, Circle 43%, Strategy more than 60%, holds up to 853,500 BTC. Bitcoin.com (13:30 UTC, citing Bloomberg): same figures, BTC about $46,710. MarketAlleys brief 20 Dec: BTC $46,384. Math: 1000 x 45,715 / 87,575 = $522.",
+    "posted": null
+  },
+  {
+    "id": "minpay",
+    "sha": "887b75cb810c32a640a0e6ed14a3f515683cd720",
+    "slot": "what_if",
+    "not_before": "2026-12-23 09:00",
+    "video": "mk/minpay.mp4",
+    "story": "mk/minpay_story.mp4",
+    "caption": "What if you only ever paid the minimum on your credit card? 💳\n\nSay you owe $5,000 at 22% a year. A common minimum is the interest plus 1% of what you owe, about $142 in month one. But $92 of that is interest, so your debt only drops by $50.\n\nPaying only the minimum takes over 19 years. You pay back about $13,100, and $8,100 of it is interest. Pay a fixed $200 a month instead and you are debt free in under 3 years, with about $1,750 in interest.\n\nHow long would your card take? Tell us in the comments 👇\n\nExample maths, rounded. Card rates and minimum rules differ by card. Not financial advice.\n\n#creditcard #debtfree #money",
+    "sources": "Our own month by month maths: $5,000 at 22% a year, minimum = interest + 1% of balance (floor $25): first minimum $141.67 (interest $91.67, principal $50), paid off in 230 months (19 years 2 months), total paid $13,100, interest $8,100. Fixed $200 a month: 34 months, interest $1,750. 22% sits between US card averages: Bankrate 19.77% (2 Dec 2026) and LendingTree 24.00% for new offers (updated 9 Dec 2026). Checked 22 Dec 2026.",
+    "posted": null
+  },
+  {
+    "id": "rates5",
+    "sha": "887b75cb810c32a640a0e6ed14a3f515683cd720",
+    "slot": "news_story",
+    "not_before": "2026-12-23 18:00",
+    "video": "mk/rates5.mp4",
+    "story": "mk/rates5_story.mp4",
+    "caption": "Borrowing money just got more expensive 📈\n\nAmerica's ten year rate, what the US government pays to borrow for ten years, hit 5.01% on Monday. Traders now see about an 83% chance the Fed raises rates again in January. Its rate is already 4% to 4.25% after two hikes this year, because prices are still rising almost 4% a year.\n\nWhat it means for you: a $300,000 home loan over 30 years costs about $1,799 a month at 6% and about $1,996 at 7%. That is about $197 more every month, or over $70,000 in total. Credit cards and car loans cost more too, while savers can earn more.\n\nWould you borrow at 7%? Comment YES or NO 👇\n\nRates as of 21 Dec 2026. The loan example is our own maths, rounded. Not financial advice.\n\n#interestrates #mortgage #money",
+    "sources": "Published 21 Dec 2026: AP closing bell by Stan Choe (wptf.com 17:21): 10 year Treasury yield rose to 5.01% from 4.98%; Cryptonomist (19:00 UTC): 10 year 5.011%, CME FedWatch nearly 83% odds of a quarter point January hike, Fed range 4.00% to 4.25% after its December hike, second since Labor Day, November PCE expected 3.7%; Investrade market review 21 Dec: 10 year about 5.01 to 5.02%, 83% chance of a January hike. Fed hike to 4.00% to 4.25% on 9 Dec 2026, second of 2026 after September: US Bank 9 Dec 2026 (PCE 3.8% in October), CNBC 9 Dec 2026. Loan maths: $300,000, 30 years: 6% = $1,798.65, 7% = $1,995.91, difference $197.26 x 360 = $71,012.",
     "posted": null
   }
 ]

@@ -99,3 +99,6 @@ Each night make ONE "What if" reel (slot what_if, not_before <date> 09:00) and O
 - Use the hook kit in mk.py: punch() zoom kicks, shake(), flash(), rings() phone buzz, rain() falling cash, burst() cash exploding out, bill()/coin(), plus counters that roll live (balance, months, $ saved) and props that drop in with a thud.
 - Reference hooks: trillion (buzz, phone flies up, balance rolls to $1 TRILLION, cheer + cash rain, 24h countdown), scam (texts pop in, SENT $50,000 slams, cash bursts out), cashrot (10 bundles thump down with counter, years flip, padlock slams), hundred (mobile spins, coin drops every 0.3 s, month counter).
 - Cheering pose for person(): arm_r 2.4, fore_r 0.6, arm_l -2.4, fore_l -0.6.
+
+## STUDIO LOG
+- 22 Dec 2026: minpay (what if, credit card minimum, 23 Dec 09:00) and rates5 (news: 10 year rate 5.01%, January hike odds 83%, 23 Dec 18:00). "$10 a day from age 20" was dropped: too close to hundred. Liam calm reads run long: keep scripts near 105 words, and trim long pauses with ffmpeg silenceremove (stop_duration 0.3, keep 0.3) into a new prefix (minpay2, rates5c) instead of re-voicing.
