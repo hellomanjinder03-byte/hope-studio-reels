@@ -11,10 +11,10 @@ function cam(t) {
   if (t < S[2] + 1.5) return { c: [p[0] - 420, 1150, p[2] - 820], l: [p[0] + 10, p[1] - 40, p[2]], fov: 15 };
   if (t < S[3]) { const v = k(t, S[2] + 1.5, S[3]); return { c: [C[0] - 1500 + 300 * v, 350, C[2] - 2700], l: [C[0], 1200 - 400 * v, C[2]], fov: 50 }; }
   if (t < S[4]) { const v = k(t, S[3], S[4]); return { c: [RD[0] - 600 - 300 * v, 260 + 120 * v, RD[2] - 600], l: [C[0], 1300, C[2]], fov: 52 }; }
-  const v = k(t, S[4], TIMING.total); return { c: [C[0] - 2600 - 500 * v, 380 + 100 * v, C[2] - 3200 - 300 * v], l: [C[0], 1100, C[2]], fov: 52 };
+  const v = k(t, S[4], TIMING.total); return { c: [-900 - 400 * v, 220 + 60 * v, 4200 - 300 * v], l: [0, 1000, -1500], fov: 50, city: 1 };
 }
-window.SHOT = (t) => { const c = cam(t), u = fly(t), p = PP(u), rain = k(t, S[2] + 2.5, S[3] + 1.5);
-  return { cam: c.c.map((x, j) => x + 3 * Math.sin(t * 0.5 + j * 1.7)), look: c.l, fov: c.fov, tod: 0.95, sunAz: -2.2, exposure: 1.12, fogNear: 1e5, fogFar: 2e5,
-    rain: { py: 1380, fly: u, flares: (t > F0 + 0.5 && t < S[3]) ? 1 : 0, rain, radar: (t < F0 + 1 || (t > S[3] && t < S[4])) ? 1 : 0 },
+window.SHOT = (t) => { const c = cam(t), u = fly(t), p = PP(u), rain = c.city ? 1 : k(t, S[2] + 2.5, S[3] + 1.5);
+  return { cam: c.c.map((x, j) => x + 3 * Math.sin(t * 0.5 + j * 1.7)), look: c.l, fov: c.fov, tod: c.city ? 1.15 : 0.95, sunAz: -2.2, exposure: 1.12, fogNear: c.city ? 3000 : 1e5, fogFar: c.city ? 30000 : 2e5,
+    rain: { dark: c.city ? 1 : 0, off: c.city ? [-22000, -18200] : [0, 0], py: 1380, fly: c.city ? 2 : u, flares: (t > F0 + 0.5 && t < S[3]) ? 1 : 0, rain, radar: (t < F0 + 1 || (t > S[3] && t < S[4])) ? 1 : 0 },
     pts: { plane: p, radar: [RD[0], 20, RD[2]], cloud: [C[0], 1900, C[2]] } }; };
 })();

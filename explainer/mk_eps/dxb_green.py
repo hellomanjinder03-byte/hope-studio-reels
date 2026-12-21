@@ -24,7 +24,7 @@ def info(c, x, y, w, h, a, kick, big, sub=None, col=None):
 
 
 def s0(c, lt, d, g):
-    ka = eout(seg(lt, 1.8, 2.3))
+    ka = 0 if d3.in_foot(EPID, g) else eout(seg(lt, 1.8, 2.3))
     ax, ay = d3.anc(EPID, g, "verge")
     d3.bg(EPID, c, g, [(80, 900, 420, 112, ka)] if ka > 0 else [])
     hero(c, "Dubai explained", "A desert,", "this green?", lt, 230)
@@ -71,3 +71,13 @@ EP = {"voice": "dxb_green", "lines": LINES, "tempo": 1.0, "lead": 0.2, "gap": 0.
       "scenes": [s0, s1, s2, s3, s4, s5], "music": "m05_ambient_piano.mp3", "music_vol": 0.14,
       "sfx": lambda starts, durs: [(s - 0.15, "whoosh", -28) for s in starts[1:]],
       "keys": ("desert", "green", "drinking", "seawater", "energy", "flush", "recycled", "pumping", "irrigation", "verge")}
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, S[1], "highway-in-the-dubai-marina-on-a-sunny-day-28704.mp4", 0.0, "full", 0.5, 0.05),
+            (S[5] + 2.4, T + 0.1, "dubai-skyscrapers-and-highway-28641.mp4", 0.0, "full", 0.5, 0.05)]
+
+
+EP["foot"] = FOOT

@@ -3,7 +3,8 @@ views). Facts: National Centre of Meteorology (NCM) runs the UAE Research Progra
 network of Doppler weather radars spots suitable convective clouds and pilots fire hygroscopic (salt) flares into
 them; the salt particles help water vapour condense so droplets grow heavy enough to fall; NCM operates four seeding
 aircraft and seven Doppler radars; seeding can raise rainfall by about 10 to 25 percent in suitable clouds (NCM via
-Gulf News, The National, Khaleej Times)."""
+Gulf News, The National, Khaleej Times); the UAE averages about 100 mm of rain a year (NCM via The National, Mar 2026;
+Khaleej Times). Real footage: Mixkit free licence (Burj time lapse, desert rainstorm, storm clouds, rainy highway, skyline)."""
 from dxbkit import *
 import math
 
@@ -18,9 +19,10 @@ CY = hexc("#7FE0FF")
 
 
 def s0(c, lt, d, g):
-    k = eout(seg(lt, 1.6, 2.1))
-    paint(EPID, c, g, [lab(EPID, g, "cloud", 560, 1000, "This cloud", "about to be seeded", k, CY)])
+    k = eout(seg(lt, 2.6, 3.0))
+    paint(EPID, c, g, rects=[(240, 1000, 600, 130, k)])
     hero(c, "UAE", "Making rain", "on purpose", lt, 230)
+    chip(c, 540, 1065, "Very little rain", "about 100 mm a year", k, 600, 130)
 
 
 def s1(c, lt, d, g):
@@ -66,3 +68,14 @@ def s5(c, lt, d, g):
 
 
 EP = ep("dxb_rain", LINES, [s0, s1, s2, s3, s4, s5], ("rain", "clouds", "radar", "plane", "salt", "flares", "vapour", "drops", "four", "aircraft", "seven", "doppler", "10", "25", "percent", "purpose"))
+
+
+def FOOT(tm):
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, 2.7, "dubai-burj-khalifa-tower-time-lapse-20109.mp4", 1.0, "full", 0.5, 0.06),
+            (2.7, S[1], "rainstorm-clouds-approaching-the-desert-9592.mp4", 1.0, "full", 0.5, 0.05),
+            (S[2], S[3], "dark-storm-clouds-and-rain-20749.mp4", 2.0, "full", 0.5, 0.04),
+            (S[5] + 2.6, T + 0.1, "dubai-city-skyscrapers-and-the-burj-khalifa-20114.mp4", 1.0, "full", 0.62, 0.05)]
+
+
+EP["foot"] = FOOT

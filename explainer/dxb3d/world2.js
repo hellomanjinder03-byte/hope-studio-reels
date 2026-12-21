@@ -822,7 +822,7 @@ function apply(t, s) {
       const yaw = Math.atan2(-(p1.z - p0.z), p1.x - p0.x); AIR.g.rotation.set(0, a.yaw ?? yaw, 0); AIR.g.scale.setScalar(a.scale ?? 1);
       AIR.rotors.forEach((r, i) => { r.p.rotation.z = -(a.tilt ?? 0) * Math.PI / 2; r.disc.rotation.y = t * 40 + i; }); AIR.nav.forEach((n) => (n.visible = Math.sin(t * 6) > 0)); } }
   { const r = s.rain; RN.plane.visible = RN.flare.visible = RN.smoke.visible = RN.rain.visible = RN.cloudMesh.visible = !!r;
-    if (r) { const c = RN.c; const u = r.fly ?? 0; RN.plane.position.set(c.x - 2400 + u * 4800, r.py ?? 1650, c.z - 300 + Math.sin(u * 3) * 200); RN.plane.rotation.set(0.04 * Math.sin(t), 0, 0.03 * Math.sin(t * 0.7));
+    if (r) { const o = r.off || [0, 0]; RN.cloudMesh.material.color.setHex(r.dark ? 0x7d858f : 0xffffff); RN.cloudMesh.material.emissiveIntensity = r.dark ? 0.04 : 0.18; RN.cloudMesh.position.set(o[0], 0, o[1]); RN.rain.position.set(o[0], 0, o[1]); const c = RN.c; const u = r.fly ?? 0; RN.plane.position.set(c.x + o[0] - 2400 + u * 4800, r.py ?? 1650, c.z + o[1] - 300 + Math.sin(u * 3) * 200); RN.plane.rotation.set(0.04 * Math.sin(t), 0, 0.03 * Math.sin(t * 0.7));
       RN.props.forEach((p) => (p.rotation.x = t * 30));
       for (let i = 0; i < 400; i++) { const age = i / 400; const on = (r.flares ?? 0) > 0 ? 1 : 0; const z = (i % 2 ? 1 : -1) * 15; d3.position.set(RN.plane.position.x - age * 900 * on, RN.plane.position.y - 5 + age * 60, RN.plane.position.z + z + Math.sin(i) * 6 * age); d3.rotation.set(0, 0, 0);
         d3.scale.setScalar(on * (1 - age) * 4 + 0.001); d3.updateMatrix(); RN.flare.setMatrixAt(i, d3.matrix); d3.scale.setScalar(on * (4 + age * 30) * (1 - age * 0.5) + 0.001); d3.updateMatrix(); RN.smoke.setMatrixAt(i, d3.matrix); }

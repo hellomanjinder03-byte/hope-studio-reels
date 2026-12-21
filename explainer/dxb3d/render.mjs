@@ -18,7 +18,8 @@ await send('Page.navigate', { url: pathToFileURL(html).href + `?scale=${scale}` 
 const ev = async (e) => { const r = await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }, sessionId); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
 const t0 = Date.now(); while (!(await ev('!!(window.DXB&&DXB.ready)'))) { if (errs.length) { console.error(errs.join('\n')); process.exit(1); } if (Date.now() - t0 > 120000) { console.error('timeout', errs); process.exit(1); } await new Promise((r) => setTimeout(r, 200)); }
 const FPS = 30, N = Math.ceil(timing.total * FPS);
-let frames; if (which === 'all') { const [k, n] = part.split('/').map(Number); frames = []; for (let i = k; i < N; i += n) frames.push(i); } else frames = which.split(',').map((s) => Math.round(+s * FPS));
+const SKIP = JSON.parse(process.env.SKIP || '[]'); const skip = (i) => SKIP.some(([a, b]) => i / FPS >= a - 0.1 && i / FPS <= b + 0.1);
+let frames; if (which === 'all') { const [k, n] = part.split('/').map(Number); frames = []; for (let i = k; i < N; i += n) if (!skip(i)) frames.push(i); } else frames = which.split(',').map((s) => Math.round(+s * FPS));
 const anchors = {}; const ts = Date.now();
 for (const [j, i] of frames.entries()) {
   const r = await ev(`DXB.frame(${(i / FPS).toFixed(5)})`);

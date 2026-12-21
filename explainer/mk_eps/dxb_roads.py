@@ -54,3 +54,16 @@ def s5(c, lt, d, g):
 
 
 EP = ep("dxb_roads", LINES, [s0, s1, s2, s3, s4, s5], ("sheikh", "zayed", "salik", "booths", "gates", "tag", "12", "lanes", "4", "6", "peak", "2007", "beep"))
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, S[1], "big-highway-in-dubai-city-39441.mp4", 0.0, "full", 0.5, 0.05),
+            (S[3], S[4], "dubai-city-roads-with-traffic-28705.mp4", 0.0, "full", 0.5, 0.05),
+            (S[4], S[4] + 3.6, "aerial-view-of-dubai-city-traffic-28600.mp4", 0.0, "full", 0.5, 0.05),
+            (S[4] + 3.6, S[5], "fast-traffic-on-the-highway-bridge-on-dubai-28702.mp4", 0.0, "full", 0.5, 0.05),
+            (S[5] + 2.0, T + 0.1, "roads-with-traffic-in-dubais-night-28601.mp4", 0.0, "full", 0.5, 0.04)]
+
+
+EP["foot"] = FOOT

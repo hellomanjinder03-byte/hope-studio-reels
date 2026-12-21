@@ -56,3 +56,14 @@ def s5(c, lt, d, g):
 
 
 EP = ep("dxb_airtaxi", LINES, [s0, s1, s2, s3, s4, s5], ("dubai", "marina", "10", "minutes", "air", "taxi", "joby", "helicopter", "plane", "tilt", "320", "vertiports", "45", "downtown", "palm"))
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(S[4], S[5], "dubai-city-roads-with-traffic-28705.mp4", 0.0, "full", 0.5, 0.05),
+            (S[5], S[5] + 2.8, "downtown-dubai-cityscape-from-above-20211.mp4", 0.0, "full", 0.5, 0.05),
+            (S[5] + 2.8, T + 0.1, "landscape-of-the-palm-jumeirah-in-dubai-30985.mp4", 2.0, "full", 0.5, 0.05)]
+
+
+EP["foot"] = FOOT

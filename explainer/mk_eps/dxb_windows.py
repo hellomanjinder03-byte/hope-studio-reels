@@ -58,3 +58,14 @@ def s5(c, lt, d, g):
 
 
 EP = ep("dxb_windows", LINES, [s0, s1, s2, s3, s4, s5], ("24,000", "windows", "machines", "rails", "twelve", "13", "36", "cleaners", "climbers", "ropes", "three", "months", "again"))
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, S[1], "burj-khalifa-skyscraper-time-lapse-31033.mp4", 0.0, "full", 0.5, 0.06),
+            (S[4], S[5], "dubai-burj-khalifa-tower-time-lapse-20109.mp4", 2.0, "full", 0.5, 0.05),
+            (S[5], T + 0.1, "burj-khalifa-lit-up-at-night-in-the-city-36290.mp4", 0.0, "full", 0.5, 0.04)]
+
+
+EP["foot"] = FOOT

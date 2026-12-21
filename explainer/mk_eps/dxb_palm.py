@@ -92,3 +92,13 @@ EP = {"voice": "dxb_palm", "lines": LINES, "tempo": 1.0, "lead": 0.2, "gap": 0.3
       "scenes": [s0, s1, s2, s3, s4, s5], "music": "m05_ambient_piano.mp3", "music_vol": 0.14,
       "sfx": lambda starts, durs: [(s - 0.15, "whoosh", -28) for s in starts[1:]],
       "keys": ("palm", "concrete", "steel", "wall", "crescent", "rock", "crane", "diver", "gps", "sand", "rainbowing", "waves", "fronds")}
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, 4.0, "landscape-of-the-palm-jumeirah-in-dubai-30985.mp4", 0.0, "full", 0.5, 0.05),
+            (S[5] + 3.0, T + 0.1, "the-palm-jumeirah-landscape-at-night-30980.mp4", 0.0, "full", 0.5, 0.05)]
+
+
+EP["foot"] = FOOT

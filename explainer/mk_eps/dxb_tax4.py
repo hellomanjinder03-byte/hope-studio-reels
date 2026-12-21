@@ -105,3 +105,14 @@ EP = {"voice": "dxb_tax", "lines": LINES, "tempo": 1.0, "lead": 0.2, "gap": 0.35
       "scenes": [s0, s1, s2, s3, s4, s5], "music": "m05_ambient_piano.mp3", "music_vol": 0.14,
       "sfx": lambda starts, durs: [(s - 0.15, "whoosh", -28) for s in starts[1:]],
       "keys": ("zero", "income", "tax", "oil", "fees", "salik", "parking", "visas", "licences", "vat", "corporate", "city")}
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, 3.5, "businessman-on-mobile-phone-in-dubai-street-8941.mp4", 1.0, "full", 0.55, 0.04),
+            (3.5, S[1], "dubai-city-roads-with-traffic-28705.mp4", 0.0, "full", 0.5, 0.05),
+            (S[5] + 2.5, T + 0.1, "night-view-of-burj-kalifa-and-the-city-of-dubai-39451.mp4", 0.0, "full", 0.5, 0.05)]
+
+
+EP["foot"] = FOOT

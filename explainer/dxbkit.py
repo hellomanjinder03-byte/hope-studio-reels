@@ -29,7 +29,7 @@ def lab_rect(l):
 
 
 def paint(EPID, c, g, labs=(), rects=(), save=0):
-    labs = [l for l in labs if l]
+    labs = [l for l in labs if l and not d3.in_foot(EPID, g)]
     rr = [lab_rect(l) for l in labs] + [r for r in rects if r[4] > 0]
     if save > 0: rr.append((280, 905, 520, 150, eout(save)))
     d3.bg(EPID, c, g, rr)

@@ -57,3 +57,14 @@ def s5(c, lt, d, g):
 
 
 EP = ep("dxb_fountain", LINES, [s0, s1, s2, s3, s4, s5], ("fountain", "150", "275", "circles", "arcs", "shooters", "oarsmen", "6,600", "lights", "projectors", "83,000", "bellagio"))
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, 4.5, "dubai-burj-khalifa-at-night-and-fountain-20112.mp4", 0.0, "full", 0.5, 0.05),
+            (S[3], S[4], "downtown-dubai-lake-with-fontaine-at-night-30995.mp4", 0.5, "full", 0.5, 0.05),
+            (S[5] + 2.5, T + 0.1, "burj-khalifa-skyscraper-at-night-and-fountain-20111.mp4", 0.0, "full", 0.5, 0.05)]
+
+
+EP["foot"] = FOOT

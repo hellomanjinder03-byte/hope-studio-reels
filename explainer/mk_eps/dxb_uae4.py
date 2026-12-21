@@ -92,3 +92,14 @@ EP = {"voice": "dxb_uae2", "lines": LINES, "tempo": 1.07, "lead": 0.2, "gap": 0.
       "scenes": [s0, s1, s2, s3, s4, s5, s6], "music": "m05_ambient_piano.mp3", "music_vol": 0.14,
       "sfx": lambda starts, durs: [(s - 0.15, "whoosh", -28) for s in starts[1:]],
       "keys": ("dubai", "country", "capital", "uae", "emirates", "abu", "dhabi", "ajman", "sharjah", "fujairah", "khaimah", "quwain", "oil", "hub")}
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, S[1], "dubai-city-skyscrapers-and-the-burj-khalifa-20114.mp4", 1.0, "full", 0.62, 0.05),
+            (S[5] + 3.5, S[6], "dubai-marina-time-lapse-20206.mp4", 1.0, "full", 0.5, 0.05),
+            (S[6] + 3.0, T + 0.1, "dubai-city-skyscrapers-time-lapse-20113.mp4", 0.0, "full", 0.6, 0.05)]
+
+
+EP["foot"] = FOOT

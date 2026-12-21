@@ -54,7 +54,7 @@ def s4(c, lt, d, g):
 
 def s5(c, lt, d, g):
     km = eout(seg(lt, 0.4, 0.9)) * (1 - eout(seg(lt, 2.6, 3.0))); kt = eout(seg(lt, 1.6, 2.0)) * (1 - eout(seg(lt, 3.4, 3.8)))
-    ks = seg(lt, d - 2.4, d - 1.8); kf = eout(seg(lt, 3.6, 4.1))
+    ks = seg(lt, d - 2.4, d - 1.8); kf = eout(seg(lt, 3.6, 4.1)) * (1 - eout(seg(lt, d - 2.8, d - 2.4)))
     paint(c, g, [L(g, "mech", "Machines", "Plant and broadcast floors", km, -1, MUTE2, 120), L(g, "tip", "828 m", "The spire tip", kt, 1, GOLD3, 120)],
           [(395, 640, 290, 150, kf)] + ([(280, 905, 520, 150, eout(ks))] if ks > 0 else []))
     chip(c, 540, 715, "163 floors", "828 metres", kf, 290, 150)
@@ -65,3 +65,13 @@ EP = {"voice": "dxb_burj", "lines": LINES, "tempo": 1.06, "lead": 0.2, "gap": 0.
       "scenes": [s0, s1, s2, s3, s4, s5], "music": "m05_ambient_piano.mp3", "music_vol": 0.14,
       "sfx": lambda starts, durs: [(s - 0.15, "whoosh", -28) for s in starts[1:]],
       "keys": ("burj", "khalifa", "armani", "hotel", "residences", "homes", "offices", "restaurant", "lounge", "spire")}
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, S[1], "dubai-burj-khalifa-tower-time-lapse-20109.mp4", 0.0, "full", 0.5, 0.06),
+            (S[5] + 3.8, T + 0.1, "burj-khalifa-lit-up-at-night-in-the-city-36290.mp4", 0.0, "full", 0.5, 0.05)]
+
+
+EP["foot"] = FOOT

@@ -71,3 +71,15 @@ def s5(c, lt, d, g):
 
 
 EP = ep("dxb_metro", LINES, [s0, s1, s2, s3, s4, s5], ("metro", "driver", "computers", "control", "rashidiya", "jebel", "radio", "20", "screens", "90", "55", "stations", "cab"))
+
+
+def FOOT(tm):
+    """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
+    S, T = tm["starts"], tm["total"]
+    return [(0.0, S[1], "fast-travel-in-the-dubai-metro-30182.mp4", 4.0, "full", 0.5, 0.03),
+            (S[2], S[2] + 3.8, "dubai-train-station-and-highway-with-fast-traffic-20210.mp4", 0.0, "full", 0.4, 0.05),
+            (S[4], S[5], "big-highway-in-dubai-city-39441.mp4", 0.0, "full", 0.5, 0.04),
+            (S[5], T + 0.1, "fast-travel-in-the-dubai-metro-30182.mp4", 14.0, "full", 0.5, 0.03)]
+
+
+EP["foot"] = FOOT
