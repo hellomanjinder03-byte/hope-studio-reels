@@ -86,7 +86,7 @@ def FOOT(tm):
     """real Dubai footage (Mixkit free licence) for the hook, the place shots and the ending"""
     S, T = tm["starts"], tm["total"]
     return [(0.0, S[1], "city-street-traffic-and-burj-khalifa-in-background-20116.mp4", 0.5, "full", 0.55, 0.05),
-            (S[4], S[4] + 3.8, "dubai-businessman-in-sunglasses-on-mobile-phone-8972.mp4", 2.0, "full", 0.5, 0.04),
+            (S[4], S[4] + 3.8, "dubai-cityscape-in-daytime-20208.mp4", 1.0, "full", 0.5, 0.05),
             (S[5] + 2.0, T + 0.1, "city-buildings-and-burj-khalifa-at-night-20118.mp4", 0.0, "full", 0.55, 0.05)]
 
 

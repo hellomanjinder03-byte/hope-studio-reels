@@ -79,6 +79,7 @@ def s5(c, lt, d, g):
     ks = seg(lt, d - 2.4, d - 1.8)
     rects = []
     labs = []
+    if d3.in_foot(EPID, g): k1 = k2 = 0
     if k1 > 0: ax, ay = d3.anc(EPID, g, "crest"); labs.append((120, 330, ax, ay, "Takes the waves", "The crescent", k1, hexc("#7FC8E8")))
     if k2 > 0: bx, by = d3.anc(EPID, g, "frond"); labs.append((560, 1080, bx, by, "Calm water", "The fronds", k2, GOLD2))
     for l in labs: rects.append((l[0], l[1], max(300, 24 * len(l[4]) + 70), 112, l[6]))

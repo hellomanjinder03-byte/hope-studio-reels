@@ -60,6 +60,7 @@ def s4(c, lt, d, g):
 
 def s5(c, lt, d, g):
     k1 = eout(seg(lt, 0.6, 1.0)) * (1 - eout(seg(lt, d - 3.0, d - 2.6))); ks = seg(lt, d - 2.4, d - 1.8)
+    if d3.in_foot(EPID, g): k1 = 0
     ax, ay = d3.anc(EPID, g, "verge")
     rects = ([(90, 420, 470, 112, k1)] if k1 > 0 else []) + ([(280, 905, 520, 150, eout(ks))] if ks > 0 else [])
     d3.bg(EPID, c, g, rects)
