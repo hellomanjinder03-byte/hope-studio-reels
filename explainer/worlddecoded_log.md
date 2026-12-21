@@ -9,3 +9,4 @@
 | 2026-12-18 19:50 | wd_draft | US starts automatic draft registration for men 18 to 25 (from 18 Dec 2026; about 4 million never signed up; citizens abroad and immigrants included; visa holders who keep status and women not added; not a draft, needs Congress and the president; last draft ended 1973), Hindi leads with Indians: green card holders on the list, F1 and H1B out, citizenship risk | https://www.instagram.com/reel/DhGHT5mheih/ | https://www.instagram.com/reel/DhGHUWThXqw/ |
 | 2026-12-19 10:00 | wd_sulina | Drones hit 3 cargo ships off Sulina, Romania (globe look) | https://www.instagram.com/reel/DhHoe0AyPab/ | stopped |
 | 2026-12-20 09:58 | wd_japan | Japan approves record $411bn defence plan, China protests (globe look) | https://www.instagram.com/reel/DhKM9o7BUV0/ | stopped |
+| 2026-12-21 20:00 | wd_gitmo | The US base inside Cuba that Cuba cannot end, Guantanamo Bay (globe look) | https://www.instagram.com/reel/DhN2Z2myc5n/ | stopped |
