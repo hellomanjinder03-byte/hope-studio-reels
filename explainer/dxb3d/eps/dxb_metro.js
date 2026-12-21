@@ -1,11 +1,11 @@
 // The driverless Dubai Metro: an empty cab, the Al Rashidiya control centre, radio train control, the network.
 (function () {
 const S = TIMING.starts, D = TIMING.durs, k = (t, a, b) => E.ease(E.seg(t, a, b));
-const SZR = -700, VZ = SZR + 52, TRX = 1000, OY = -40000;
+const SZR = -700, VZ = SZR + 52, TRX = 3060, OY = -40000;
 const tx = (t) => (((t * 28 + TRX + 4000) % 9000) - 4500);
 function cam(t) {
   const x = tx(t) + 103.5;   // front of the leading car
-  if (t < S[1]) { const u = k(t, 0, S[1]); return { cam: [x + 46 - 14 * u, 22 - 2 * u, VZ - 34 + 8 * u], look: [x - 4, 16, VZ], fov: 44 }; }
+  if (t < S[1]) { const u = k(t, 0, S[1]); return { cam: [x + 38 - 10 * u, 19.5 - 1 * u, VZ - 15 + 3 * u], look: [x - 12, 16.5, VZ], fov: 46 }; }
   if (t < S[2]) { const u = k(t, S[1], S[2]); return { cam: [6 - 8 * u, OY + 7 + u, 26 - 4 * u], look: [0, OY + 9, -6], fov: 58 }; }
   if (t < S[3]) { const u = k(t, S[2], S[3]); return { cam: [x - 70 + 30 * u, 34, SZR - 50], look: [x - 40, 16, VZ], fov: 48 }; }
   if (t < S[4]) { const u = k(t, S[3], S[4]); return { cam: [-24 + 12 * u, OY + 16, 30], look: [0, OY + 4, 0], fov: 56 }; }

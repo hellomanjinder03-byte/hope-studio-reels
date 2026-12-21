@@ -447,11 +447,37 @@ const CARS = []; for (let i = 0; i < NC; i++) { const r = ROADS[i % 3 === 0 ? 0 
 const TRAIN = new T.Group(); (function () {
   const via = shadow(new T.Mesh(new T.BoxGeometry(28000, 2.5, 9), M.white)); via.position.set(0, 13, SZR + 52); S.add(via);
   const pil = new T.InstancedMesh(new T.CylinderGeometry(1.4, 1.8, 13, 8), M.white, 500); const d = new T.Object3D(); for (let i = 0; i < 500; i++) { d.position.set(-14000 + i * 56, 6.5, SZR + 52); d.updateMatrix(); pil.setMatrixAt(i, d.matrix); } S.add(pil);
-  const body = new T.MeshPhysicalMaterial({ color: 0xeef2f4, metalness: 0.4, roughness: 0.2, clearcoat: 1 }), win = new T.MeshBasicMaterial({ color: 0xfff0d0 }), stripe = new T.MeshBasicMaterial({ color: 0x1e8f86 });
-  for (let i = 0; i < 5; i++) { add(shadow(new T.Mesh(new T.CapsuleGeometry(1.7, 19, 4, 12), body)), i * 23, 0, 0, TRAIN).rotation.z = Math.PI / 2; add(new T.Mesh(new T.BoxGeometry(18, 0.9, 3.5), win), i * 23, 0.5, 0, TRAIN); add(new T.Mesh(new T.BoxGeometry(19, 0.35, 3.55), stripe), i * 23, -0.6, 0, TRAIN); }
+  // Dubai Metro car (Red Line style): white and silver shell, continuous dark glass window band, grey skirt, bogies
+  const body = new T.MeshPhysicalMaterial({ color: 0xf4f6f7, metalness: 0.15, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0x3a3f44, emissiveIntensity: 0.6 });
+  const glassB = new T.MeshPhysicalMaterial({ color: 0x0b1118, metalness: 0.5, roughness: 0.06, clearcoat: 1 });
+  const skirt = new T.MeshStandardMaterial({ color: 0x5d646b, roughness: 0.6 }), dark = new T.MeshStandardMaterial({ color: 0x1a1d21, roughness: 0.7 });
+  const inner = new T.MeshBasicMaterial({ color: 0xffe7c2 }), doorM = new T.MeshStandardMaterial({ color: 0xc9ced3, metalness: 0.2, roughness: 0.4, emissive: 0x30353a, emissiveIntensity: 0.5 });
+  const sec = new T.Shape(); const hw = 1.5, hh = 1.75, r = 0.55;
+  sec.moveTo(-hw + r, -hh); sec.lineTo(hw - r, -hh); sec.quadraticCurveTo(hw, -hh, hw, -hh + r); sec.lineTo(hw, hh - r); sec.quadraticCurveTo(hw, hh, hw - r, hh); sec.lineTo(-hw + r, hh); sec.quadraticCurveTo(-hw, hh, -hw, hh - r); sec.lineTo(-hw, -hh + r); sec.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+  const carG = new T.ExtrudeGeometry(sec, { depth: 21, bevelEnabled: false, curveSegments: 6 }); carG.rotateY(Math.PI / 2); carG.translate(-10.5, 0, 0);
+  for (let i = 0; i < 5; i++) {
+    const x = i * 23; shadow(add(new T.Mesh(carG, body), x, 0, 0, TRAIN));
+    for (const sd of [-1, 1]) {
+      add(new T.Mesh(new T.BoxGeometry(20.2, 1.15, 0.06), glassB), x, 0.55, sd * 1.52, TRAIN);
+      add(new T.Mesh(new T.BoxGeometry(19.4, 0.5, 0.02), inner), x, 0.45, sd * 1.49, TRAIN).material = new T.MeshBasicMaterial({ color: 0xffe7c2, transparent: true, opacity: 0.18 });
+      for (let d = 0; d < 4; d++) { add(new T.Mesh(new T.BoxGeometry(1.5, 2.6, 0.05), doorM), x - 7.5 + d * 5, -0.15, sd * 1.53, TRAIN); add(new T.Mesh(new T.BoxGeometry(1.3, 1.0, 0.07), glassB), x - 7.5 + d * 5, 0.5, sd * 1.535, TRAIN); }
+      add(new T.Mesh(new T.BoxGeometry(21, 0.45, 0.05), skirt), x, -1.5, sd * 1.5, TRAIN);
+    }
+    add(new T.Mesh(new T.BoxGeometry(18, 0.35, 2.4), skirt), x, 1.85, 0, TRAIN);
+    for (const bx of [-7, 7]) add(new T.Mesh(new T.BoxGeometry(3, 0.8, 2.6), dark), x + bx, -2.1, 0, TRAIN);
+    if (i < 4) add(new T.Mesh(new T.BoxGeometry(2.2, 3.0, 2.7), dark), x + 11.5, -0.05, 0, TRAIN);
+  }
   TRAIN.position.set(0, 16.5, SZR + 52); S.add(TRAIN);
   // stations: gold shell pods
-  for (const x of [-2600, 0, 2600]) { const st = new T.Mesh(new T.CylinderGeometry(9, 9, 80, 24, 1, false, 0, Math.PI), M.gold); st.rotation.z = Math.PI / 2; st.rotation.y = Math.PI / 2; st.position.set(x, 18, SZR + 52); S.add(st); }
+  const ribT = canvasTex(64, 512, (g, w2, h2) => { g.fillStyle = '#c9a25a'; g.fillRect(0, 0, w2, h2); for (let y = 0; y < h2; y += 32) { g.fillStyle = '#e7c98a'; g.fillRect(0, y, w2, 6); g.fillStyle = '#9c7a3e'; g.fillRect(0, y + 6, w2, 2); } });
+  ribT.wrapS = ribT.wrapT = T.RepeatWrapping; ribT.repeat.set(8, 1);
+  const shellM = new T.MeshPhysicalMaterial({ map: ribT, metalness: 0.75, roughness: 0.28, clearcoat: 0.6, side: T.DoubleSide });
+  for (const x of [-2600, 0, 2600]) { const st = new T.Group(); st.position.set(x, 12, SZR + 52); S.add(st);
+    const sh = new T.Mesh(new T.SphereGeometry(1, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), shellM); sh.scale.set(58, 15, 17); shadow(add(sh, 0, 1.2, 0, st));
+    add(new T.Mesh(new T.BoxGeometry(110, 1.2, 30), M.white), 0, 1.0, 0, st);
+    for (const z of [-9.5, 9.5]) add(new T.Mesh(new T.BoxGeometry(100, 0.5, 5), new T.MeshStandardMaterial({ color: 0xd8dde1 })), 0, 2.2, z, st);
+    const band = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 48, 1, true), new T.MeshBasicMaterial({ color: 0xffe2a8, transparent: true, opacity: 0.55, side: T.DoubleSide })); band.scale.set(57.5, 1.2, 16.7); add(band, 0, 2.4, 0, st);
+    for (let k = -2; k <= 2; k++) add(new T.Mesh(new T.BoxGeometry(6, 12, 12), M.white), k * 20, -6, 0, st); }
 })();
 const BOATS = []; (function () {
   const hull = new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.2, clearcoat: 1 }), deck = new T.MeshStandardMaterial({ color: 0x2b3a44 }), wakeM = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, depthWrite: false });
@@ -562,15 +588,19 @@ const OCC = {};
     [[red, 9], [green, 6]].forEach(([pts, nt], li) => { for (let i = 0; i < nt; i++) { const u = ((i / nt) + t * 0.01 * (i % 2 ? 1 : -1) + 5) % 1; const [x, y] = along(pts, u); c.fillStyle = '#ffd36a'; c.shadowColor = '#ffd36a'; c.shadowBlur = 16; c.fillRect(x - 10, y - 10, 20, 20); c.shadowBlur = 0; } });
     c.fillStyle = 'rgba(160,210,255,0.8)'; c.font = '28px sans-serif'; c.fillText('RED LINE', 90, 590); c.fillText('GREEN LINE', 1500, 610); OCC.tex.needsUpdate = true; };
 })();
-// metro: a proper nose on the end cars, red line stripe
-(function () { const nose = new T.MeshPhysicalMaterial({ color: 0xeef2f4, metalness: 0.4, roughness: 0.2, clearcoat: 1 }), glassN = new T.MeshPhysicalMaterial({ color: 0x0f1a24, metalness: 0.3, roughness: 0.05, clearcoat: 1 });
-  for (const [x, s] of [[-12.5, -1], [4 * 23 + 12.5, 1]]) {
-    const g0 = new T.BoxGeometry(6, 3.4, 3.5, 6, 4, 4); const pa = g0.attributes.position;
-    for (let i = 0; i < pa.count; i++) { const u = (pa.getX(i) / 6 + 0.5); const f = u; pa.setY(i, pa.getY(i) * (1 - 0.35 * f * f) - 0.25 * f * f); pa.setZ(i, pa.getZ(i) * (1 - 0.18 * f * f)); if (pa.getY(i) > 0.4) pa.setX(i, pa.getX(i) - 1.6 * f * f * (pa.getY(i) - 0.4) / 1.3); }
-    g0.computeVertexNormals(); if (s < 0) g0.scale(-1, 1, 1);
-    const n = new T.Mesh(g0, nose); n.position.set(x + s * 0.0, 0, 0); TRAIN.add(n);
-    const ws = new T.Mesh(new T.PlaneGeometry(1.9, 2.6), glassN); ws.position.set(x + s * 2.3, 0.75, 0); ws.rotation.y = s * Math.PI / 2; ws.rotation.x = 0; ws.rotateX(-0.55); TRAIN.add(ws); }
-  const red = new T.MeshBasicMaterial({ color: 0xd8342c }); for (let i = 0; i < 5; i++) add(new T.Mesh(new T.BoxGeometry(19, 0.3, 3.56), red), i * 23, -1.05, 0, TRAIN); })();
+// metro: Dubai Metro cab ends, a raked white nose with a black glass face and LED headlights
+(function () { const nose = new T.MeshPhysicalMaterial({ color: 0xf4f6f7, metalness: 0.15, roughness: 0.3, clearcoat: 1, emissive: 0x3a3f44, emissiveIntensity: 0.6 }), face = new T.MeshPhysicalMaterial({ color: 0x06090d, metalness: 0.6, roughness: 0.04, clearcoat: 1 });
+  const hl = new T.MeshBasicMaterial({ color: 0xfff6de }), red = new T.MeshBasicMaterial({ color: 0xd8342c });
+  const prof = new T.Shape(); prof.moveTo(0, -1.75); prof.lineTo(2.2, -1.75); prof.quadraticCurveTo(3.1, -1.7, 3.15, -0.9); prof.quadraticCurveTo(3.1, 0.6, 2.2, 1.35); prof.quadraticCurveTo(1.4, 1.75, 0, 1.75); prof.lineTo(0, -1.75);
+  const ng = new T.ExtrudeGeometry(prof, { depth: 2.7, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.15, bevelSegments: 4, curveSegments: 18 }); ng.translate(0, 0, -1.35);
+  const fp = new T.Shape(); fp.moveTo(2.95, -0.55); fp.quadraticCurveTo(3.17, 0.0, 3.12, 0.35); fp.quadraticCurveTo(2.95, 0.95, 2.2, 1.4); fp.quadraticCurveTo(1.6, 1.68, 0.9, 1.78); fp.lineTo(0.9, 1.55); fp.lineTo(2.9, -0.55);
+  const fg = new T.ExtrudeGeometry(fp, { depth: 2.75, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 2, curveSegments: 18 }); fg.translate(0, 0, -1.375);
+  for (const [x, sd] of [[-10.5, -1], [4 * 23 + 10.5, 1]]) {
+    const g = new T.Group(); g.position.set(x, 0, 0); if (sd < 0) g.scale.x = -1; TRAIN.add(g);
+    shadow(add(new T.Mesh(ng, nose), 0, 0, 0, g)); add(new T.Mesh(fg, face), 0.04, 0, 0, g);
+    for (const z of [-1.0, 1.0]) { add(new T.Mesh(new T.BoxGeometry(0.1, 0.16, 0.5), hl), 3.1, -0.95, z, g); add(new T.Mesh(new T.BoxGeometry(0.08, 0.06, 0.6), red), 3.12, -1.2, z, g); }
+    const pl = new T.PointLight(0xfff2d8, 40, 30, 1.6); pl.position.set(4.2, -0.9, 0); g.add(pl); }
+})();
 // Salik scanners: a light cone under the gantry flashes as each car passes
 const SAL = { cones: [] };
 (function () { for (let l = 0; l < 12; l++) { const m = new T.Mesh(new T.ConeGeometry(1.8, 9, 16, 1, true), new T.MeshBasicMaterial({ color: 0x7fe0ff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })); m.position.set(-600, 5, SZR + (l - 5.5) * LANE); S.add(m); SAL.cones.push(m); } })();
