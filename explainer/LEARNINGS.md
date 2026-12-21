@@ -9,9 +9,9 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 ## All pages
 - DO: reels only for reach. 16 Dec, last 7 days on the 4 news pages: 71 carousels/photos got 74 views in total
   (2 shares), while 42 news reels over 12 h old got 7,594 views. Every slot should be a reel.
-- DO: the first second decides everything. Our lowest skip rates are scene reels: xauhi exit door 30.5%, xau exit
-  door 35.3% (1,278 views), xauhi crowd ceiling 35.5%, xau crowd ceiling 39.8% (1,382 views); de Lee Majors 42.2%.
-  But reach also comes from a reason to send: xau gold holiday broke out (2,497 views) with 54.7% skip.
+- DO: scenes hold best in the first second: xauhi exit door 30.5% skip, xau exit door 35.5%, xauhi crowd ceiling 36.0%.
+  But a low skip alone does not bring reach: xau pips had 42.9% skip and 198 views, while fvg3 had 70.7% and 1,925.
+  A reason to save or send matters as much as the hook.
 - DO: hook in the first second with a face, a scene of the event, moving figures or a number on screen,
   never a logo, a title card or a block of warning text.
 - DO: give a named reason to send it: end with "Send this to the friend who ..." naming a real person type.
@@ -52,58 +52,59 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   "wait, what?" history or nature fact a day at 19:00, like the Sharjah skulls.
 
 ## Gold pages (xau, xauhi)
-- 20 Dec, 7 days, reels over 12 h old: xau 19 reels, 158 followers (121 yesterday, +37, best day yet), 15,639 views,
-  12,792 reach, 106 shares, 207 saves, median 311 (19 Dec: 10,282 views, 66 shares, 143 saves on 16 reels).
-  xauhi 16 reels, 5 followers (6 yesterday, 1 lost), 4,680 views, 14 shares, 31 saves, median 132.
-- PROBLEM: xauhi has had NO new reel since 18 Dec 07:55 (bubble_hi). Every queue item since then (stop_sweep, quiz,
-  3numbers, candles5, fvg3, dxy2, roadmap, rules6, goldpocket, box) has an xau page only. The Hindi page is idle.
-- FORMAT RANKING (20 Dec, evidence first):
-  1. TIMELY CALENDAR WARNING + NUMBERED REASONS + ACTION (still #1, still one post): gold_holiday xau
-     https://www.instagram.com/reel/DhFQ5k4hmaD/ kept growing on day 2: 4,437 views (2,497 yesterday), 3,455 reach,
-     54 shares (1.56% of reach), 51 saves (1.48%), 3 comments, skip 52.4%, 15.7 s. Alone it is 28% of xau's 7 day views.
-     Hook = a date coming for everyone; 3 numbered reasons, one honest risk, an action, a recap. Hindi twin not posted.
-  2. WATCH THE TRAP + RULE (stop_sweep, scene of the stop hunt ending on a rule): https://www.instagram.com/reel/DhF582NhfJM/
-     1,229 views, 1,074 reach, 7 shares (0.65%), 21 saves (1.96%, best save rate of any 1,000+ view reel), 22.0 s
-     watch, skip 45.4%. Proof that a scene plus a usable rule earns saves, as 19 Dec predicted.
-  3. BUY OR SELL quiz now judged (30.7 h): https://www.instagram.com/reel/DhGVrc9TEp0/ 1,452 views, 1,186 reach,
-     7 shares (0.59%), 16 saves (1.35%), 2 comments, 23.0 s watch, skip 57.1%. Passes the bar (1,000+ views, over 1%
-     saves): keep it as a weekly series. Comments are still low; ask for the answer earlier.
-  4. SCENE stories (crowd stick figures, exit door): best holds, weak shares. Crowd ceiling xau
-     https://www.instagram.com/reel/DhAbe6gBK0f/ 1,392 views, 6 shares (0.51%), 19 saves (1.63%), skip 39.9%;
-     exit door xau https://www.instagram.com/reel/DhCr4ooxZ46/ 1,288 views, 1 share, 6 saves, skip 35.5%.
-     Hindi 3D bubble_hi https://www.instagram.com/reel/DhFQy8NpcmK/ now 1,030 views, skip 40.6%, 15.7 s, 2 shares.
-  5. AMAN: trailer 1,585 views, 19 shares (1.50%), 32 saves; Day 1 1,222 views, 7 shares, 20 saves. Days 2 and 3
-     183 and 224 views on xau, 117 and 108 on xauhi. DROP the daily Day N series; keep Aman only as a character inside
-     money maths (explain_3numbers "Aman lost $300" https://www.instagram.com/reel/DhH1X6Yhhb8/ 605 views, 4 shares
-     (0.76%), 6 saves, skip 60.9%, at 16.8 h: middling).
-  6. EXPLAINER money maths: works on xauhi only (lot size xauhi https://www.instagram.com/reel/Dg9Nos8Jtfu/ 1,198 views,
-     6 shares, 14 saves; English twin 278 views, 0 shares).
-  7. DROP: scam checklists (skip 81.4% xau, 89.3% xauhi), "why" question openings (56.5 to 80.2% skip, 0 shares),
-     old remake ceiling floor (223 and 113 views vs its crowd twin 1,392). LEGEND (BNF) still not posted: no data.
-  Early, under 12 h, NOT ranked: fvg3 (6.8 h) 1,612 views, 13 shares, 30 saves, skip 72.8%, 8.9 s; candles5 (10.8 h)
-  699 views, 4 shares, 14 saves, skip 66.0%. Numbered lists may win saves despite high skip: judge tomorrow.
-- DO (new, top priority): post every gold reel on BOTH pages. When a reel goes to xau, its Hindi twin goes to xauhi
-  the same day (3+ h apart from other xauhi posts). If no Hindi spec exists, build one before queueing the English.
-- DO: post the Hindi gold_holiday twin today or tomorrow while still true (before 24 Dec), hook changed to the real
-  days left ("Christmas se pehle ..."). Check every date before posting.
-- DO: one TIMELY WARNING reel a week tied to a real date (year end thin market, first US jobs report of January,
-  next Fed decision, a long weekend). Verify the date from the official source (BLS, Federal Reserve) first. Shape:
-  date hook, 3 numbered reasons, one honest risk, one action, recap card, "send this to the friend who trades gold".
-- DO: build chart and risk lessons as a scene the viewer WATCHES (crowd, a room, the stop hunt), numbers live on
-  screen, then END on one usable rule, big for 2 s. stop_sweep shows this gets saves (1.96%).
-- DO: open on the climax, then rewind; or two clashing money numbers in the first 5 words ("Gold moved $20. You lost
-  $200."). Hook = a visual promise, a money shock or a real date, never a question, a warning or a title card.
-- DO: end by naming WHO to send it to. One reel per page per slot, 3+ hours apart; lessons 40 to 65 s (owner, 15 Dec).
-- AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer; the quiz explains
-  a pattern, never calls the market); definition titles, "why does ..." questions, text list openings.
-- NEXT IDEAS: "Christmas week: 3 things that change on your gold chart" (spread, gaps, fake moves; timely now);
-  "First jobs report of 2027: what one candle can do to your stop" (verify date); quiz 02 on a wick pattern;
-  "Watch 100 traders lose on one news candle" (rule: no new trade in the news minute); "Watch a breakout run out of
-  buyers". Hindi TEST: holiday, stop sweep ("Dekho kaise stop loss saaf hote hain") and quiz twins (target 500+ views).
-- SHARE FORMATS (reference research 15 Dec, 58 reels from 5 gold pages, ranked by shares): 1. protect your money news
-  + action list (proven by gold_holiday); 2. legend trader story; 3. N things cheat sheet; 4. myth buster + 3 rules;
-  5. one screen roadmap; 6. Day N series (ours fades after Day 1). STYLE refs: @wot.daily (pain in line 1, "Where it
-  fails" beat), @tradingkitab (open loop, numbered points, recap).
+- 21 Dec, 7 days, reels over 12 h old: xau 22 reels, 171 followers (158 yesterday, +13; the day before was +37), 20,908
+  views, 17,141 reach, 153 shares, 292 saves, median 570 (20 Dec: 15,639 views, 106 shares, 207 saves, median 311).
+  xauhi 17 reels, 6 followers (+1), 4,837 views, 18 shares, 31 saves, median 135. xauhi posts again since 20 Dec.
+- FORMAT RANKING (21 Dec, evidence first):
+  1. TIMELY CALENDAR WARNING + NUMBERED REASONS + ACTION (#1, but one post only): gold_holiday xau
+     https://www.instagram.com/reel/DhFQ5k4hmaD/ 5,205 views on day 3 (4,437 yesterday), 4,017 reach, 67 shares (1.67%),
+     63 saves (1.57%), skip 52.7%, 15.6 s. That is 25% of xau's 7 day views and 44% of its shares.
+  2. NUMBERED CHART LISTS, remakes of proven share posts (NEW, best repeatable format: 3 of 3 passed 1,000 views; together
+     4,323 views, 34 shares (0.93%), 70 saves (1.92%)). dxy2 https://www.instagram.com/reel/DhKaMclBUoH/ 1,337 views
+     at 16.8 h, 17 shares (1.49%), 15 saves, skip 64.9%. fvg3 https://www.instagram.com/reel/DhI6ElIhyC9/ 1,925 views,
+     13 shares (0.83%), 39 saves (2.48%, best save rate of any 1,000+ view lesson), skip 70.7%, 9.9 s. candles5
+     https://www.instagram.com/reel/DhIek6WhCyt/ 1,061 views, only 4 shares (0.43%), 16 saves, skip 64.2%.
+     fvg3 and dxy2 give a DECISION ("3 gaps, 3 different trades"; "both charts agree or wait"); candles5 only names shapes.
+  3. WATCH THE TRAP + RULE: stop_sweep https://www.instagram.com/reel/DhF582NhfJM/ 1,231 views, 7 shares (0.65%),
+     21 saves (1.95%), 22.0 s, skip 45.4%. Flat since yesterday.
+  4. BUY OR SELL quiz: https://www.instagram.com/reel/DhGVrc9TEp0/ 1,455 views, 7 shares (0.59%), 16 saves (1.35%),
+     2 comments, 22.9 s (longest watch), skip 57.2%. Flat since yesterday. Keep weekly; one post is not a trend.
+  5. CROWD and scene stories: best holds, weak shares. xau ceiling https://www.instagram.com/reel/DhAbe6gBK0f/ 1,394 views,
+     6 shares (0.51%), 19 saves, skip 40.1%; xau exit door 1,289 views, 1 share, skip 35.5%. Best fit for xauhi (see below).
+  6. EXPLAINER money maths: weak on xau (4 reels, 1,618 views, 4 shares, 0.30%; best is 3numbers, 756 views). On xauhi
+     lot size https://www.instagram.com/reel/Dg9Nos8Jtfu/ 1,199 views, 6 shares, 14 saves and pips 746 views.
+  7. DROP: AMAN Day N (trailer 1,589 views and Day 1 1,222, then Days 2 and 3 only 183 and 224; xauhi 108 to 135 all
+     along), scam checklists (skip 81.4% and 89.3%), "why" question openings, old remake ceiling. LEGEND (BNF): not posted, no data.
+  Early, under 12 h, NOT ranked: roadmap xau https://www.instagram.com/reel/DhLDe2xI-G8/ (10.8 h) 612 views, 6 shares,
+  10 saves, skip 61.6%; crowd_fakeout xauhi https://www.instagram.com/reel/DhLDcG7smia/ (10.8 h) 1,153 views, 0 shares,
+  5 saves, skip 40.8%. Judge both tomorrow.
+- SKIP RATE READS DIFFERENTLY PER PAGE (rank correlation with views, small sample): xau -0.20 (weak), xauhi -0.69 (strong).
+  On xau shares (0.89) and saves (0.90) move with views, so a useful list beats a pretty hook. On xauhi the hook decides.
+- TWINS DO NOT CARRY OVER: no topic judged so far passed 1,000 views on both pages (holiday 5,205 and 154, crowd ceiling
+  1,394 and 136, exit door 1,289 and 167, lot size 279 and 1,199). The holiday twin https://www.instagram.com/reel/DhKaMoUhoSp/
+  had 4 shares on 127 reach (3.15%): people send it, but it got no reach. So yesterday's "every reel on both pages" is softened.
+- DO (top priority, xau): one numbered chart list a day that ends in a decision: "N versions of X, N different actions" or
+  "2 things must agree, or wait". Each item gets its own picture and its own action. Prefer remakes with proven shares.
+- DO (xauhi): fill the page with its own proven Hindi topics and crowd scenes first, English twins second. All 4 xauhi reels
+  over 700 views open on a scene or a money shock (skip 40.6% to 49.4%), none on a list. Give each an ending worth
+  sending: bubble_hi 1,030 views had only 2 shares.
+- DO: post crowd_fakeout on xau too (still waiting in the queue); it is the only fair test of crowd against lists there.
+- DO: one TIMELY WARNING reel a week tied to a real date (thin year end market, first US jobs report of January, next Fed
+  decision). Verify the date at the official source (BLS, Federal Reserve). Shape: date hook, 3 numbered reasons, one honest
+  risk, one action, recap card, "send this to the friend who trades gold".
+- DO: scenes the viewer WATCHES (a crowd, the stop hunt) with live numbers must END on one usable rule, big for 2 s.
+- DO: hook = a visual promise, a count ("3 gaps, 3 trades"), a money shock or a real date. End by naming WHO to send it to.
+  One reel per page per slot, 3+ hours apart; lessons 40 to 65 s (owner, 15 Dec).
+- AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer; quiz and lists explain a
+  pattern, never call the market); definition titles, "why does ..." questions, lists that only name things.
+- NEXT IDEAS xau: "3 wicks at the same level, 3 different meanings"; "Gold up and dollar up together: 3 checks before you
+  trust it"; "4 stop loss spots on one chart, only 1 survives the sweep"; "Christmas week: 3 things that change on your gold
+  chart" (timely now); quiz 02 on a wick pattern; "First jobs report of 2027: what one candle can do to your stop".
+  xauhi: goldloan_hi first (a real family money worry, already queued); crowd "Sabne stop loss ek hi jagah lagaya"
+  (rule at the end); "$10 ka move, $300 ka loss" as a scene.
+- SHARE FORMATS (reference research 15 Dec, 58 reels, 5 gold pages): 1. protect your money news + action list; 2. legend
+  trader story; 3. N things cheat sheet (now proven here); 4. myth buster + 3 rules; 5. one screen roadmap. STYLE refs:
+  @wot.daily (pain in line 1, "Where it fails" beat), @tradingkitab (open loop, numbered points, recap).
 
 ## Hope Studio (hope)
 - 16 Dec, 5 reels over 12 h old in 7 days, 4 followers: 115 views in total, median 24, 0 shares, 0 saves.
@@ -118,6 +119,10 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 - TEST next: a money number in frame 1 ("Dh0. 10 minutes. A menu in 2 languages.") to pull skip under 60%.
 
 ## Log (newest first, one line per day)
+- 2026-12-21: followers xau 171 (+13), xauhi 6 (+1). Best new post judged: xau dxy2 1,337 views 17 shares 15 saves (16.8 h).
+  Gold holiday still climbing: 5,205 views 67 shares 63 saves. fvg3 1,925 views 39 saves (2.48%). Hindi holiday twin 154 views.
+  7 day xau 20,908 views 153 shares 292 saves (22 reels); xauhi 4,837 views 18 shares 31 saves (17 reels). Main change:
+  numbered chart lists that end in a decision become the daily xau format; xauhi gets its own topics before English twins.
 - 2026-12-20: followers xau 158 (+37), xauhi 5 (1 lost; no xauhi post since 18 Dec). gold holiday kept growing: 4,437
   views 54 shares 51 saves. stop_sweep 1,229 views 21 saves (1.96%). Quiz judged: 1,452 views 16 saves, kept. 7 day xau
   15,639 views 106 shares 207 saves (19 reels). Main change: every gold reel ships on both pages; Aman Day N series dropped.
@@ -127,14 +132,8 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 - 2026-12-18: followers xau 92, xauhi 4. Best of the last day: xau exit door 1,237 views 1 share 5 saves, skip 35.0%;
   xauhi twin skip 30.5% (record). Aman Day 2 flat (165 and 117 views, skip 65.5% and 67.9%). 7 day xau 7,121 views
   33 shares 90 saves. Main change: scene reels must end on one usable rule card; Aman Day 4 rebuilt as a scene or paused.
-- 2026-12-17: followers xau 87, xauhi 4 (news pages and hope paused, not read). Best of the last day: xau crowd
-  ceiling 1,333 views 6 shares 18 saves, skip 39.6%; xauhi crowd twin skip 35.2% (lowest ever). Same topic in remake
-  style 187 and 112 views. Scam signals worst ever (skip 82.7% and 89.3%). Aman Day 1 xau now 1,205 views 7 shares
-  19 saves. Main change: crowd stick figure style becomes the default for chart lessons; scam lists dropped.
-- 2026-12-16: followers uk 1, nz 1, uae 0, de 4, xau 59, xauhi 2, hope 4. Best of the last day: xauhi lot size
-  1,146 views 6 shares 14 saves (English twin 239). xau Aman trailer now 1,555 views 19 shares 32 saves. News 7 day
-  reels 7,594 views; uk median down to 20. All 4 cyber reels under 15 views. Main change: gold hooks open with two
-  clashing money numbers; news drops cyber topics.
+- 2026-12-17: followers xau 87, xauhi 4. xau crowd ceiling 1,333 views 6 shares 18 saves. Scam signals worst skip ever.
+- 2026-12-16: followers xau 59, xauhi 2, hope 4, de 4, uk 1, nz 1, uae 0. xauhi lot size 1,146 views; news 7 day reels 7,594 views.
 
 ## WHY @wot.daily's SQUEEZE REEL FEELS SO DETAILED (studied 16 Dec 2026 23:35, 42 s, 291K views, 6.5K likes)
 Same length and about the same word count as ours (about 105 words). The difference is HOW each line is shown:
