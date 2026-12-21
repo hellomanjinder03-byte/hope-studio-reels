@@ -19,5 +19,12 @@
   "lang": "en",
   "link": "https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/explainer/guides/out/box_en.pdf",
   "dm": "Here is your free daily box cheat sheet. Draw it every morning before you trade gold."
+ },
+ {
+  "page": "xau",
+  "keyword": "CANDLE",
+  "lang": "en",
+  "link": "https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/main/explainer/guides/out/candle_en.pdf",
+  "dm": "Here is your free 3 candle cheat sheet. Wait for the next candle to confirm before you enter."
  }
 ]

@@ -100,5 +100,23 @@
   "source": "remake of @thetraderboy_back Dd-sPPXzikN",
   "proven": "5,119 shares / 250K views",
   "held_reason": "22 Dec: replaced by boxquiz (same lesson, quiz hook of the 151K share original). Old version had a small chart in an empty frame and no hook."
+ },
+ {
+  "id": "steps3",
+  "sha": "18d0282cc8c9891e65df1e6195a22bf4202d867c",
+  "source": "remake of @ikkatrader_official DgkE8dnzdbc (800 shares / 1,822 likes)",
+  "proven": "800 shares / 1,894 likes, ratio 0.42",
+  "pages": {
+   "xau": {
+    "video": "xau/steps3.mp4",
+    "caption": "Three charts, three steps. That's one clean gold entry 👇\n\n1. One hour chart: price dips under the last low, then closes back inside. That's a sweep: the stop losses under that low just got hit. The high nobody has touched yet is your target.\n2. 15 minute chart: wait for the same sweep again.\n3. 5 minute chart: the last red candle before the jump is the order block. Enter when price comes back to it. Stop just below the sweep.\n\nWhere it fails: a candle closing below the sweep low means the idea is dead. Get out.\n\nFor sells, flip it: a sweep of a high, target the untouched low.\n\nSave this, and share it with a friend who trades gold 📤\n\n#xauusd #goldtrading #liquiditysweep #orderblock #smartmoneyconcepts #priceaction #daytrading #learntrading\n\nExample charts, not live data. Education only, not financial advice."
+   },
+   "xauhi": {
+    "video": "xauhi/steps3.mp4",
+    "caption": "Teen chart, teen step. Bas itni si hai ek clean gold entry 👇\n\n1. One hour chart: price pichle high ke upar gaya aur wapas andar close hua. Yahi hai sweep: us high ke upar wale stop loss hit ho gaye. Jis low ko abhi tak kisi ne nahi chhua, wahi target hai.\n2. 15 minute chart: wahi sweep dobara dhoondho.\n3. 5 minute chart: girne se pehle ki aakhri green candle hi order block hai. Price wapas wahan aaye to entry. Stop loss sweep ke theek upar.\n\nKab fail hota hai: candle sweep high ke upar close hui, to idea khatam. Bahar niklo.\n\nBuy ke liye ulta: low ka sweep, target anchhua high.\n\nIse save karo, aur gold trader dost ke saath share karo 📤\n\n#xauusd #goldtrading #liquiditysweep #orderblock #tradinghindi #forextradingindia #priceaction #learntrading\n\nExample chart, live data nahi. Sirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {},
+  "held_reason": "22 Dec: only 800 shares on the original, below the thousands bar; the last two low share remakes (goldpocket, roundbottom) flopped at about 155 views."
  }
 ]

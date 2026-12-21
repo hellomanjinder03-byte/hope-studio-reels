@@ -556,6 +556,20 @@
   }
  },
  {
+  "id": "candlequiz",
+  "sha": "320f6c3f3ba4cb8188e0c2ce5153c0229468ba78",
+  "source": "format of @the.rumers Buy or Sell quizzes (50,239 / 48,225 shares); topic from priyanshu.trdr DSuXOQfD3BK (1.33M shares) hammer / shooting star",
+  "proven": "50K share quiz format + 1.33M share candlestick topic (22 Dec scan)",
+  "keyword": "CANDLE",
+  "guide": "guides/out/candle_en.pdf",
+  "pages": {
+   "xau": {
+    "video": "xau/candlequiz.mp4",
+    "caption": "Comment CANDLE for the free 3 candle cheat sheet 🕯️\n\nBuy or sell? Answer before the reveal 👇\n\n1. Shooting star at the top of a rally: long wick on top, buyers got slammed back down. Think sell\n2. Hammer at the bottom of a drop: long wick below, buyers took it all back. Think buy\n3. Doji: tiny body, wicks on both sides. Nobody is in control. Wait for the next candle\n\nAlways wait for the next candle to confirm before you enter.\n\nComment CANDLE and I'll send you the cheat sheet. Share this with a friend who trades gold.\n\nEducation only, not financial advice.\n\n#xauusd #goldtrading #candlestickpatterns #priceaction #tradingforbeginners"
+   }
+  }
+ },
+ {
   "id": "aman_day04",
   "series": "aman",
   "not_before": "2099-01-01 00:00",
@@ -615,22 +629,5 @@
   "posted": {
    "xauhi": "https://www.instagram.com/reel/DhLDcG7smia/"
   }
- },
- {
-  "id": "steps3",
-  "sha": "18d0282cc8c9891e65df1e6195a22bf4202d867c",
-  "source": "remake of @ikkatrader_official DgkE8dnzdbc (800 shares / 1,822 likes)",
-  "proven": "800 shares / 1,894 likes, ratio 0.42",
-  "pages": {
-   "xau": {
-    "video": "xau/steps3.mp4",
-    "caption": "Three charts, three steps. That's one clean gold entry 👇\n\n1. One hour chart: price dips under the last low, then closes back inside. That's a sweep: the stop losses under that low just got hit. The high nobody has touched yet is your target.\n2. 15 minute chart: wait for the same sweep again.\n3. 5 minute chart: the last red candle before the jump is the order block. Enter when price comes back to it. Stop just below the sweep.\n\nWhere it fails: a candle closing below the sweep low means the idea is dead. Get out.\n\nFor sells, flip it: a sweep of a high, target the untouched low.\n\nSave this, and share it with a friend who trades gold 📤\n\n#xauusd #goldtrading #liquiditysweep #orderblock #smartmoneyconcepts #priceaction #daytrading #learntrading\n\nExample charts, not live data. Education only, not financial advice."
-   },
-   "xauhi": {
-    "video": "xauhi/steps3.mp4",
-    "caption": "Teen chart, teen step. Bas itni si hai ek clean gold entry 👇\n\n1. One hour chart: price pichle high ke upar gaya aur wapas andar close hua. Yahi hai sweep: us high ke upar wale stop loss hit ho gaye. Jis low ko abhi tak kisi ne nahi chhua, wahi target hai.\n2. 15 minute chart: wahi sweep dobara dhoondho.\n3. 5 minute chart: girne se pehle ki aakhri green candle hi order block hai. Price wapas wahan aaye to entry. Stop loss sweep ke theek upar.\n\nKab fail hota hai: candle sweep high ke upar close hui, to idea khatam. Bahar niklo.\n\nBuy ke liye ulta: low ka sweep, target anchhua high.\n\nIse save karo, aur gold trader dost ke saath share karo 📤\n\n#xauusd #goldtrading #liquiditysweep #orderblock #tradinghindi #forextradingindia #priceaction #learntrading\n\nExample chart, live data nahi. Sirf education ke liye, financial advice nahi."
-   }
-  },
-  "posted": {}
  }
 ]
