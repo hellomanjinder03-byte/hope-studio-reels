@@ -640,6 +640,7 @@ const AIR = {};
     return v; }
   AIR.dxb = [7200, 1700]; AIR.mar = [-9150, SHORE + 380];
   vport(AIR.dxb[0], AIR.dxb[1], 0.2); vport(AIR.mar[0], AIR.mar[1], -0.3);
+  TOWERS.children.forEach((g) => { if (Math.hypot(g.position.x - AIR.mar[0], g.position.z - AIR.mar[1]) < 120) g.visible = false; });
   // Dubai International: runways, a long terminal, parked jets
   for (const dz of [0, 380]) plane(4200, 60, M.asphalt, 9600, 0.45, 2700 + dz, 0.1);
   const term = shadow(new T.Mesh(new T.CylinderGeometry(60, 60, 900, 24, 1, false, 0, Math.PI), new T.MeshPhysicalMaterial({ color: 0xdfe8ee, metalness: 0.6, roughness: 0.2, clearcoat: 1, emissive: 0xffe2b0, emissiveIntensity: 0.25 })));

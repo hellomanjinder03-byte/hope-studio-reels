@@ -31,7 +31,7 @@ def s1(c, lt, d, g):
 def s2(c, lt, d, g):
     k = eout(seg(lt, 0.4, 0.9)); n = int(12 * eout(seg(lt, 0.6, d * 0.6)))
     paint(EPID, c, g, rects=[(240, 250, 600, 230, k)])
-    if k > 0: dcard(c, 240, 250, 600, 230, k); kicker(c, "One gate", 540, 305, k, "c"); serif(c, f"{n} lanes", 540, 400, 84, GOLD3, k); small(c, "among the widest in the world", 540, 448, 17, MUTE2, k, "c", 3)
+    if k > 0: dcard(c, 240, 250, 600, 230, k); kicker(c, "One gate", 540, 305, k, "c"); serif(c, f"{max(n, 1)} lane" + ("s" if n > 1 else ""), 540, 400, 84, GOLD3, k); small(c, "among the widest in the world", 540, 448, 17, MUTE2, k, "c", 3)
 
 
 def s3(c, lt, d, g):
@@ -43,7 +43,7 @@ def s3(c, lt, d, g):
 def s4(c, lt, d, g):
     k = eout(seg(lt, 0.4, 0.9)); yr = int(2000 + 7 * eout(seg(lt, 0.5, 1.4)))
     paint(EPID, c, g, rects=[(140, 250, 800, 230, k)])
-    info(c, 140, 250, 800, 230, k, "Since", f"July {yr}", "to ease this road and spread the traffic")
+    info(c, 140, 250, 800, 230, k, "Since", "July 2007", "to ease this road and spread the traffic")
 
 
 def s5(c, lt, d, g):

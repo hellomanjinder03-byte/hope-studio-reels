@@ -1,7 +1,7 @@
 // The driverless Dubai Metro: an empty cab, the Al Rashidiya control centre, radio train control, the network.
 (function () {
 const S = TIMING.starts, D = TIMING.durs, k = (t, a, b) => E.ease(E.seg(t, a, b));
-const SZR = -700, VZ = SZR + 52, TRX = 294, OY = -40000;
+const SZR = -700, VZ = SZR + 52, TRX = 1000, OY = -40000;
 const tx = (t) => (((t * 28 + TRX + 4000) % 9000) - 4500);
 function cam(t) {
   const x = tx(t) + 103.5;   // front of the leading car

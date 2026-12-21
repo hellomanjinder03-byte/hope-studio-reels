@@ -42,7 +42,7 @@ def s2(c, lt, d, g):
 
 def s3(c, lt, d, g):
     a1 = eout(seg(lt, 0.6, 1.1)); a2 = eout(seg(lt, d * 0.62, d * 0.62 + 0.4))
-    paint(EPID, c, g, [lab(EPID, g, "plate2", 600, 1000, "AA 9" if a2 <= 0 else "D 5", "Dh 38 million" if a2 <= 0 else "Dh 33 million", a1, GOLD3)],
+    paint(EPID, c, g, [lab(EPID, g, "plate2", 120, 1180, "AA 9" if a2 <= 0 else "D 5", "Dh 38 million" if a2 <= 0 else "Dh 33 million", a1, GOLD3)],
           rects=[(80, 250, 440, 200, a1), (560, 250, 440, 200, a2)])
     two(c, a1, a2, [("Dh 38m", "AA 9", GOLD3), ("Dh 33m", "D 5", GOLD3)])
 

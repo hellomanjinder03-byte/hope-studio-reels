@@ -12,9 +12,11 @@ function cam(t, P, s) {
   if (t >= S[4] && t < S[5]) { const v = k(t, S[4], S[5]); return { c: [-560 - 120 * v, 380, SZR - 60], l: [-640 - 120 * v, 0, SZR], fov: 42, p }; }
   if (t < U0) { const a = 0.6 + t * 0.12; return { c: [p[0] + 34 * Math.cos(a), p[1] + 6 - 4 * s.lift, p[2] + 34 * Math.sin(a)], l: [p[0], p[1] + 1, p[2]], fov: 40, p }; }
   if (t >= S[5]) { const v = k(t, S[5], TIMING.total); return { c: [P.mar[0] + 45 + 50 * v, 52 + 40 * v, P.mar[1] - 55 - 40 * v], l: [P.mar[0], 28, P.mar[1]], fov: 44, p: [P.mar[0], 26, P.mar[1]] }; }
+  if (t > U1 - 4) { const v = k(t, U1 - 4, S[4]); const w = k(t, U1 - 4, U1 - 0.3); return { c: [P.mar[0] - 75 + 20 * v, 62 - 14 * v, P.mar[1] + 85 - 25 * v], l: [P.mar[0] + 160 * (1 - w), 26 + 80 * (1 - w), P.mar[1] - 50 * (1 - w)], fov: 50, p }; }
   const q = AIRP(Math.min(1, s.u + 0.004)), dx = q[0] - p[0], dz = q[2] - p[2], L = Math.hypot(dx, dz) || 1, bx = -dx / L, bz = -dz / L;
   const side = 0.5 + 0.5 * Math.sin(t * 0.3);
-  return { c: [p[0] + bx * 30 - bz * (14 + 10 * side), p[1] + 7, p[2] + bz * 30 + bx * (14 + 10 * side)], l: [p[0] - bx * 8, p[1], p[2] - bz * 8], fov: 46, p };
+  const b = 0, d = 1;
+  return { c: [p[0] + (bx * 30 - bz * (14 + 10 * side)) * d, p[1] + 7 + 80 * b, p[2] + (bz * 30 + bx * (14 + 10 * side)) * d], l: [p[0] - bx * 8 * d, p[1] - 4 * b, p[2] - bz * 8 * d], fov: 46, p };
 }
 window.SHOT = (t) => {
   const P = window.AIRV || { dxb: [7200, 1700], mar: [-9150, -1120] }, s = st(t), c = window.AIRP ? cam(t, P, s) : { c: [0, 100, 0], l: [0, 0, 0], fov: 40, p: [0, 0, 0] };
