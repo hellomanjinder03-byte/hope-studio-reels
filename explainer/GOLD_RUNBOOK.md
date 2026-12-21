@@ -269,3 +269,9 @@ Render cost: about 1.2 s a frame at --scale 0.75 --blur 1 (25 min for a 40 s ree
 - Hindi voice: el_voice_hi, "bunty" for lessons, "viraj" for stories. Never an English voice for Hindi. Everyday spoken Hindi, trading words in English letters. Roman captions.
 - Build: split.py ("alive": True) for chart lessons, or the engine that best matches the reference (crowd/story engines are fine for Hindi story reels). 45 s max, MOTION PASS, Story teaser in the same commit.
 - Queue Hindi items with "pages": {"xauhi": {...}} only.
+
+## 22 DEC LESSON (owner: "the 2 recent posts performed really bad, you will kill my page reach")
+- goldpocket (proven by likes only) and roundbottom (5K shares) got 155 to 159 views, 0 shares, 5 to 7 s watch time. Niche jargon topics with weak hooks.
+- New bar: source reel must have 10K+ shares (prefer 50K+). Likes alone never count. steps3 (800 shares) moved to held.
+- Formats that work for this page: quizzes (buy_or_sell_01 had the longest watch time, 22.9 s), timely warnings (gold_holiday 5.4K views), candlestick and beginner topics. Hook must ask the viewer a question or show the payoff in frame 1.
+- Next: boxquiz (the.rumers 151K shares), candlequiz (the.rumers quiz format 50K + priyanshu.trdr candles 1.33M).
