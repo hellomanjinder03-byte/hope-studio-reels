@@ -127,11 +127,12 @@ Before queueing or posting ANY reel, pass every point in explainer/QA.md (run ex
 | 2026-12-20 19:53 | wd_crimeabridge | Crimean Bridge attacked again overnight 19 to 20 Dec: Russia's installed Crimea head Sergei Aksyonov says Ukraine fired 200+ drones and missiles at it (Russia's claim, unverified), traffic stopped, Ukraine has not commented; second attack in days (Fri 18 Dec, rail halted for hours); November strikes dropped part of the road into the water, only trains cross since; bridge links Russia to Crimea (annexed from Ukraine 2014), a symbol of Moscow's control; holiday ceasefire starts 24 Dec (Al Jazeera, Irish Times / Bloomberg, Kyiv Independent, LIGA.net, all 20 Dec) | https://www.instagram.com/reel/DhLRMbIzjGE/ | stopped |
 | 2026-12-21 10:00 | wd_unleader | UN has no agreed next leader: Guterres's term ends 31 Dec; 15 member Security Council held 11 informal votes, no winner; the 5 veto countries can each block anyone; top candidate got 10 of 15 votes with 2 vetoes against; council meets 21 Dec on a stand in for about two months, favourite Catherine Pollard (Guyana), would be first woman to lead the UN; last stand in 1961 (MercoPress and Sudan Tribune, both 21 Dec; Al Jazeera, Kyiv Independent 19 Dec; Swissinfo / EFE 18 Dec) | https://www.instagram.com/reel/DhMyMxFIRkE/ | stopped |
 | 2026-12-21 20:00 | wd_gitmo | The US base inside Cuba that Cuba can't end: Guantanamo Bay, 45 square miles, leased 1903 as a coaling stop, 1934 treaty ends only if both agree or the US leaves, about $4,085 a year, checks not cashed after 1959, Cuba calls it illegal. News: hundreds more US troops to go there in the coming weeks, Pentagon says training, no operation ordered; Cuba open to talks and updating defence plans (Diario Libre, La Jornada, Moncloa, Uncovered Investigates citing NBC, CBS, NPR, all 21 Dec; Al Jazeera 20 Dec; Fox News 17 Dec; history NPR, VICE, Wikipedia, Mental Floss) | https://www.instagram.com/reel/DhN2Z2myc5n/ | stopped |
+| 2026-12-22 10:05 | wd_pollard | First woman to run the UN in 81 years: Security Council (15 countries) unanimously recommended Catherine Pollard (Guyana, 66, at the UN since 1989, runs its budget) on Mon 21 Dec as caretaker secretary general, 1 Jan to 28 Feb; 11 failed attempts at a full time pick, any of the 5 veto powers can block; resolution bars her from the permanent job; 193 member General Assembly must approve; Guterres leaves 31 Dec (Al Jazeera, ABC News, both 22 Dec) | https://www.instagram.com/reel/DhPXQwOy9UF/ | stopped |
 
 > LESSON 21 Dec (wd_gitmo): horizon() shows Arctic Canada behind prop scenes when lat is 24 to 40; pass lat about -42 to see the
 > Caribbean at the edge. On the opening zoom, turn to the country faster than you zoom or it slides out of frame. Draw headlines
 > after falling props. Reusable props there: base(), padlock(), key(), check(), warship(), soldier(), baymap().
-> FOLLOW UP: Security Council was still reported as "expected" to appoint Pollard on 21 Dec; check the result. Cuba: check for news.
+> FOLLOW UP: Pollard result posted 22 Dec (wd_pollard). Cuba: check for news (government says GDP falls about 12% in 2026, Taipei Times 20 Dec).
 
 > LESSON 21 Dec (wd_unleader): the living camera zooms 7%, so headlines at y=262 drift into the top bar by the end of a scene;
 > use y=302 (the hl() wrapper in wd_unleader.py). Loudness that hits target: acompressor (as below), then volume to about -13.2 LUFS,
@@ -154,3 +155,7 @@ Before queueing or posting ANY reel, pass every point in explainer/QA.md (run ex
 > LESSON 19 Dec (wd_ustroops): the Composio ElevenLabs wallet ran out mid run (23 credits left after 5 of 7 lines). The last
 > lines were voiced with the same Brian voice on the owner's own ElevenLabs account (account=EL_OWN). Single pass loudnorm
 > landed at -15.5 LUFS; a two pass loudnorm (measured values, linear=true) hits -14.
+
+> LESSON 22 Dec (wd_pollard): Composio took a few minutes to connect at the start; keep retrying ToolSearch "composio" while building.
+> Hook frame 1 must show the story country: open FAR already turned to it (lon -48 for Guyana) and light it from frame 0.
+> loudnorm I=-12.7 after the acompressor landed at -14.3 LUFS, TP -1.4. Reusable: bust() leader token, timeline(), gflag() (Guyana), ballotbox(), budget().
