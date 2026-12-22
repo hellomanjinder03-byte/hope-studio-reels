@@ -200,7 +200,7 @@ SKIP the episode if gold_queue.json still holds an Aman episode not yet posted o
    URL = https://raw.githubusercontent.com/hellomanjinder03-byte/hope-studio-reels/<sha>/<video>
    `print(reel_container(page, caption, URL))` then `print(reel_finish(page, CID))` (call reel_finish again on WAIT).
    Then, in a NEW cell, `print(reel_story(page, CID, URL))` (ALWAYS pass the same video URL; a lost URL is why stories were skipped on 15 Dec) to share it to Stories. OWNER RULE: a Story NEVER shows the full reel (he wants viewers to visit the page). The render writes a short teaser `<name>_story.mp4` next to the reel (explainer/teaser.py: the hook, then a "watch the full video, tap our name above" card). Commit it with the reel; story_post only ever posts that teaser and skips the Story if it is missing (on STORY WAIT call `story_post(page, sid=SID)` again).
-   On "ERR publish", check recent_posts(page) before retrying so nothing posts twice.
+   reel_container() refuses a caption already posted in the last 15 posts ("STOP already posted"): then record that link as posted and move to the next item. On "ERR publish", check recent_posts(page) before retrying so nothing posts twice.
 3. Record each permalink in that item's "posted" (clone the repo in the shell, edit explainer/gold_queue.json, commit, push).
 4. Queue empty for a page: post nothing and say so. Never make or render reels in a poster run.
 

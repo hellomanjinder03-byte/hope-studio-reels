@@ -272,6 +272,12 @@ def reel_container(page, caption, video_url, cover_offset_ms=600):
     info, e = _run("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username"}, acc)
     if (info or {}).get("data", {}).get("username") != uname:
         return ("STOP wrong account", info, e)
+    # DUPLICATE GUARD (22 Dec: boxquiz was posted twice on xau): never post a caption whose first line matches one of the last 15 posts
+    first = (caption or "").strip().split("\n")[0].strip()[:60]
+    rp, _e = _run("INSTAGRAM_GET_IG_USER_MEDIA", {"ig_user_id": igid, "fields": "id,permalink,caption", "limit": 15}, acc)
+    for x in ((rp or {}).get("data") or {}).get("data") or []:
+        if first and (x.get("caption") or "").strip().split("\n")[0].strip()[:60] == first:
+            return ("STOP already posted", x.get("permalink"), "mark this item posted with that link and take the next one")
     cont, e = _run("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": AI_LABEL(igid), "media_type": "REELS", "video_url": video_url,
                                                    "caption": caption, "share_to_feed": True,
                                                    "thumb_offset": cover_offset_ms}, acc)
