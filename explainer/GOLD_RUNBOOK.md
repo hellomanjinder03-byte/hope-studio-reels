@@ -275,3 +275,9 @@ Render cost: about 1.2 s a frame at --scale 0.75 --blur 1 (25 min for a 40 s ree
 - New bar: source reel must have 10K+ shares (prefer 50K+). Likes alone never count. steps3 (800 shares) moved to held.
 - Formats that work for this page: quizzes (buy_or_sell_01 had the longest watch time, 22.9 s), timely warnings (gold_holiday 5.4K views), candlestick and beginner topics. Hook must ask the viewer a question or show the payoff in frame 1.
 - Next: boxquiz (the.rumers 151K shares), candlequiz (the.rumers quiz format 50K + priyanshu.trdr candles 1.33M).
+
+## OWNER RULE 22 DEC 19:35 (story style rebuild)
+"Make sure you copy the reels which already have a lot of share count." Every xau reel is a remake of a reel with
+10K+ shares (prefer 50K+), built in the STORY style (characters acting out every line, like stop_sweep 22.1 s watch,
+buy_or_sell_01 22.9 s, Aman 15 s). Plain chart list reels (split.py) held only 5 to 8 s: do not use them for xau.
+Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,133 shares). Show the owner before posting.
