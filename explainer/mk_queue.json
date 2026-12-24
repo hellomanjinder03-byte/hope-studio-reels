@@ -149,7 +149,12 @@
     "story": "mk/penny_story.mp4",
     "caption": "$1 million today, or one penny that doubles every day for 30 days? 🪙\n\nThe penny looks silly for weeks: $5.12 on day 10, about $5,243 on day 20. Then it explodes. It passes $1 million on day 28 and ends at about $5.37 million on day 30. Half of it arrives on the very last day.\n\nInvesting works the same way, just slower. At 8% a year, money doubles about every 9 years. $10,000 at 25 grows to about $320,000 by 70, but only about $80,000 if you stop at 52. The big doublings come last.\n\nThe million or the penny? Comment your pick 👇\n\n8% a year is an example, not a promise. Our own maths, rounded. Not financial advice.\n\n#compounding #investing #money",
     "sources": "Our own maths: day n = 1 cent x 2^(n-1); day 10 $5.12, day 20 $5,242.88, day 28 $1,342,177.28, day 29 $2,684,354.56, day 30 $5,368,709.12 (day 30 adds exactly half). 8% a year is an example: 72 / 8 = 9 years to double; $10,000 x 1.08^27 = $79,881 (age 52), x 1.08^45 = $319,205 (age 70).",
-    "posted": null
+    "posted": {
+      "at": "2026-12-24 09:34 Dubai",
+      "permalink": "https://www.instagram.com/reel/DhUdLv0AiTk/",
+      "media_id": "18105243356452587",
+      "story": "17876320257678199"
+    }
   },
   {
     "id": "chipban",
