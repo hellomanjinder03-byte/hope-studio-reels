@@ -10,3 +10,4 @@
 | 2026-12-19 10:00 | wd_sulina | Drones hit 3 cargo ships off Sulina, Romania (globe look) | https://www.instagram.com/reel/DhHoe0AyPab/ | stopped |
 | 2026-12-20 09:58 | wd_japan | Japan approves record $411bn defence plan, China protests (globe look) | https://www.instagram.com/reel/DhKM9o7BUV0/ | stopped |
 | 2026-12-21 20:00 | wd_gitmo | The US base inside Cuba that Cuba cannot end, Guantanamo Bay (globe look) | https://www.instagram.com/reel/DhN2Z2myc5n/ | stopped |
+| 2026-12-24 09:58 | wd_polandcash | Poland: fill your car and keep cash at home over Christmas after record cyberattacks (globe look) | https://www.instagram.com/reel/DhUfBA3NtD7/ | stopped |
