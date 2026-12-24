@@ -596,33 +596,6 @@
   }
  },
  {
-  "id": "overtrade_hi",
-  "sha": "95d4d3bd9ef86ee90df5de54634d141db59ea734",
-  "series": "story",
-  "source": "remake of @bihari.das_trading DILd1UvzDYp (22,507 shares / 62,506 likes, 1.13M views), same structure (profit made early, keeps clicking from boredom, every click digs a pit, mind problem not chart problem, patience not addiction) as a desk story, plus 2 fixes they skip",
-  "proven": "22,507 shares / 62,506 likes",
-  "pages": {
-   "xauhi": {
-    "video": "xauhi/overtrade_hi.mp4",
-    "caption": "2 trades mein profit ho gaya tha. Phir bhi usne laptop band nahi kiya 👇\n\nTrade 3, 4, 5... paisa kamaane ke liye nahi, bore hone se bachne ke liye. Ise kehte hain overtrading.\n\nHar click par lagta tha kaam ho raha hai. Shaam tak din ka saara profit gaya aur account laal mein. Usi din uske dost ne 2 trades ke baad laptop band kar diya tha.\n\nOvertrading chart ki problem nahi, mann ki problem hai. Isliye zyada chart dekhne se nahi rukti.\n\n2 rule likh kar screen par chipka do:\n1. Din mein maximum 3 trades\n2. Din ka target ya 2 loss, phir laptop band\n\nTrading patience ka game hai, addiction ka nahi.\n\nUs dost ko bhejo jo profit ke baad bhi click karta rehta hai 📤 aur save karo 📌\n\n#xauusd #goldtrading #tradinghindi #forextradingindia #overtrading #tradingpsychology #tradingmistakes #learntrading\n\nExample numbers. Sirf education ke liye, financial advice nahi."
-   }
-  },
-  "posted": {}
- },
- {
-  "id": "types_hi",
-  "sha": "d8025a5be4437fe7370127c7b7bca2af436ef254",
-  "source": "remake of @tradewith_gopal DhC2m6aOi09 (8,516 shares / 40,782 likes, 487K views)",
-  "proven": "8,516 shares / 40,782 likes",
-  "pages": {
-   "xauhi": {
-    "video": "xauhi/types_hi.mp4",
-    "caption": "4 trader, same gold trade, same $100 profit. Phir bhi chaaron alag type ke 👇\n\nType ka formula: tum trade kitni der hold karte ho.\n1. Scalper: minutes ke trade, jaise T20.\n2. Intraday: ek din mein andar bahar, jaise ODI.\n3. Swing: kuch din se kuch hafte, jaise test match.\n4. Positional: hafton se mahino tak, jaise poori series.\n\nChhota move to bada lot, bada move to chhota lot. Lot matlab trade ka size.\n\nSach baat: jitna fast paisa, utna fast loss. Type apni life se chuno, doosron ki screen dekh ke nahi. Job hai to swing ya positional. Ek hi type pe practice karo, aur stop loss har trade mein.\n\nComment mein batao, tum kaun se trader ho? Save karo, aur us dost ko share karo jo har minute chart dekhta hai 📤\n\n#xauusd #goldtrading #scalping #swingtrading #intraday #tradinghindi #forextradingindia #learntrading\n\nExample numbers. Sirf education ke liye, financial advice nahi."
-   }
-  },
-  "posted": {}
- },
- {
   "id": "roundbottom",
   "sha": "d8025a5be4437fe7370127c7b7bca2af436ef254",
   "source": "remake of @masterofbulls9 DfGWhhJBrBy (5,345 shares / 33,458 likes, 1.05M views)",
@@ -796,5 +769,117 @@
   "posted": {
    "xau": "https://www.instagram.com/reel/DhTNWGahtCv/"
   }
+ },
+ {
+  "id": "wkday",
+  "sha": "ad659dcdf8c852674fbde07503cf641e2ef5607c",
+  "series": "lesson",
+  "source": "remake of @thetraderkaushik DOI0RXTDGyq (61,325 shares / 103,542 likes, 2.24M views), same 5 day structure (range, breakout, trend, reversal, trap) on our live gold chart, plus a where it fails beat",
+  "proven": "61,325 shares / 103,542 likes",
+  "pages": {
+   "xau": {
+    "video": "xau/wkday.mp4",
+    "caption": "Gold has a mood for every weekday. Most traders never notice it 👇\n\nA habit many gold traders see, week after week:\n1. MONDAY: often quiet. Big traders are just back, so price drifts sideways in a range.\n2. TUESDAY: often the breakout. Price leaves Monday's range and picks a side.\n3. WEDNESDAY: the trend often keeps going. Trade with it, not against it.\n4. THURSDAY: moves often turn. A reversal means price changes direction.\n5. FRIDAY: fake breakouts. Price pokes past a level, hits the stop losses (automatic exits), then snaps back.\n\nWhere it fails: big news like the US jobs report breaks the pattern. It's a habit, not a rule.\n\nSave this before Monday 📌 and share it with the friend who trades gold every day 📤\n\n#xauusd #goldtrading #tradingtips #priceaction #forextrading #daytrading #learntrading #tradingeducation\n\nExample charts of common habits, not live data. Education only, not financial advice."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "dbl",
+  "sha": "ad659dcdf8c852674fbde07503cf641e2ef5607c",
+  "series": "story",
+  "source": "English take on @tradingstation_academy DhKrBxLPV0P (55,691 shares / 220,657 likes, 3.2M views): same beats (buy, drop, add more, luck, warning) as a lucky day vs normal day split screen; own look, different from the Hindi avgdown_hi build",
+  "proven": "55,691 shares / 220,657 likes",
+  "pages": {
+   "xau": {
+    "video": "xau/dbl.mp4",
+    "caption": "He doubled down when gold fell. Here's how that ends on a normal day 👇\n\nHe bought 1 lot at 100. Price dropped to 95. Instead of getting out, he bought 2 more. That's averaging down: adding to a losing trade.\n\nLucky day: gold bounces and he feels like a genius.\nNormal day: gold keeps falling. 3 lots lose 3 times as fast. At 85 the broker closes everything. That's a margin call: not enough money left in the account to hold the trade.\n\nThe rule:\n1. Set your stop loss (automatic exit) before you enter\n2. Stop hit? You're out. Small loss, next setup\n3. Never add to a losing trade\n\nSave this before your next trade 📌 and send it to the friend who never cuts a loss 📤\n\n#xauusd #goldtrading #riskmanagement #tradingmistakes #stoploss #tradingpsychology #forextrading #learntrading\n\nExample numbers (1 lot = 100 oz), not live data. Education only, not financial advice."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "newyear",
+  "sha": "ad659dcdf8c852674fbde07503cf641e2ef5607c",
+  "series": "timely",
+  "source": "timely warning in the structure of gold_holiday, a remake of @tradewith_gopal DgeZb6Cxf_D (4,674 shares / 5,962 likes, 157K views) that became our best reel (5,979 views, 82 shares); LEARNINGS 24 Dec top priority. Dates checked 24 Dec: CME gold closed 1 Jan 2027, reopens Sun 3 Jan 17:00 CT; BLS jobs report Fri 8 Jan 08:30 ET",
+  "proven": "4,674 shares / 5,962 likes (our remake gold_holiday: 82 shares, 5,979 views)",
+  "not_before": "2026-12-24 17:00",
+  "pages": {
+   "xau": {
+    "video": "xau/newyear.mp4",
+    "caption": "New Year week: 3 things change on your gold chart 👇\n\n1. Thin market. Big banks are on holiday, so fewer orders wait in the market. The spread (the gap between the buy and sell price) gets wider and price can spike.\n2. New Year's Day is closed. Gold futures are shut on Friday 1 January and reopen early Monday 4 January, Dubai time. The open can jump. That jump is a gap.\n3. The first big US news of 2027: the jobs report, Friday 8 January, 5:30 pm Dubai.\n\nThe risk: thin markets can hit your stop loss (automatic exit) on a move that means nothing.\n\nWhat to do:\n• Trade smaller\n• Don't hold big trades into New Year's Day\n• Mark Friday 8 January\n\nSave this 📌 and send it to the friend who trades gold over the holidays 📤\n\n#xauusd #goldtrading #newyear #tradingtips #forextrading #nfp #riskmanagement #daytrading\n\nDates checked 24 Dec 2026 (CME holiday hours, BLS schedule). Your broker's hours may differ. Example chart. Education only, not financial advice."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "bnf_hi",
+  "sha": "ad659dcdf8c852674fbde07503cf641e2ef5607c",
+  "series": "story",
+  "source": "remake of @tradinggaintg DgXX94Jxvk_ (45,769 shares / 90,053 likes, 2.79M views), same order (payoff number, humble start, how he picked trades, cut losses fast, 2005 broker error day, result, the rule for you); facts as widely reported, rupees approx",
+  "proven": "45,769 shares / 90,053 likes",
+  "pages": {
+   "xauhi": {
+    "video": "xauhi/bnf_hi.mp4",
+    "caption": "12 lakh se 1,300 crore. Aur uska hathiyaar tha risk management 👇\n\nJapan, saal 2000. Takashi Kotegawa ke paas sirf 16 lakh yen the (lagbhag $13,600).\nWoh aise share pakadta jo apne average (pichhle dino ka normal bhaav) se bahut neeche gir chuke hote.\nAsli raaz: trade galat hui to turant bahar. Chhota loss, phir agle setup ka wait.\n8 December 2005: ek broker ki galti se market mein panic. Usne shaant rehkar kharida aur minuton mein lagbhag 2 billion yen kamaye.\nReports ke mutabik 2008 tak lagbhag $153 million. Par aisi kahani laakhon mein ek hai.\n\nTumhare liye rule:\n1. Trade se pehle stop loss (automatic exit) lagao\n2. Hit ho to band karo\n3. Stop loss kabhi aage mat khiskao\n\nSave karo 📌 aur us dost ko bhejo jo kabhi loss cut nahi karta 📤\n\n#xauusd #goldtrading #tradinghindi #forextradingindia #riskmanagement #tradingstory #stoploss #learntrading\n\nFigures as widely reported, rupees approx (aaj ke rate par). Sirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "samosa_hi",
+  "sha": "ad659dcdf8c852674fbde07503cf641e2ef5607c",
+  "series": "lesson",
+  "source": "remake of @paisa.chaipe DhA5QLgibwL (27,092 shares / 81,601 likes, 1.44M views), same order (last samosa auction, next day glut, demand and supply), moved to gold (what brings buyers and sellers, bid and ask)",
+  "proven": "27,092 shares / 81,601 likes",
+  "pages": {
+   "xauhi": {
+    "video": "xauhi/samosa_hi.mp4",
+    "caption": "15 ka samosa 40 mein kyun bika? Gold ka price bhi aise hi banta hai 👇\n\nCanteen mein aakhri samosa: ek bola 20, doosra 25, teesra 40! Samosa wahi, bas khareedne wale zyada.\nAgle din 50 samose, khareedne wale sirf 5. Dukaandaar bola: 10 mein le lo.\n\nYahi hai demand aur supply:\n1. Buyers zyada = price upar\n2. Sellers zyada = price neeche\n\nGold mein buyers kab badhte hain: interest rate cut ki ummeed, war ka darr, shaadi ka season.\nSellers kab badhte hain: dollar strong ho, ya log panic mein bechein.\n\nScreen par do bhaav: BID (jis par log khareedna chahte hain) aur ASK (jis par bechna). Dono mile, deal hui, wahi naya price.\n\nAb batao: central banks gold khareed rahe hon, to gold upar ya neeche? Comment karo 👇\n\nSave karo 📌 aur us dost ko bhejo jo sochta hai gold ko koi ek aadmi chalata hai 📤\n\n#xauusd #goldtrading #tradinghindi #forextradingindia #demandandsupply #goldprice #learntrading #tradingbasics\n\nExample numbers, not live prices. Sirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "overtrade_hi",
+  "sha": "95d4d3bd9ef86ee90df5de54634d141db59ea734",
+  "series": "story",
+  "source": "remake of @bihari.das_trading DILd1UvzDYp (22,507 shares / 62,506 likes, 1.13M views), same structure (profit made early, keeps clicking from boredom, every click digs a pit, mind problem not chart problem, patience not addiction) as a desk story, plus 2 fixes they skip",
+  "proven": "22,507 shares / 62,506 likes",
+  "pages": {
+   "xauhi": {
+    "video": "xauhi/overtrade_hi.mp4",
+    "caption": "2 trades mein profit ho gaya tha. Phir bhi usne laptop band nahi kiya 👇\n\nTrade 3, 4, 5... paisa kamaane ke liye nahi, bore hone se bachne ke liye. Ise kehte hain overtrading.\n\nHar click par lagta tha kaam ho raha hai. Shaam tak din ka saara profit gaya aur account laal mein. Usi din uske dost ne 2 trades ke baad laptop band kar diya tha.\n\nOvertrading chart ki problem nahi, mann ki problem hai. Isliye zyada chart dekhne se nahi rukti.\n\n2 rule likh kar screen par chipka do:\n1. Din mein maximum 3 trades\n2. Din ka target ya 2 loss, phir laptop band\n\nTrading patience ka game hai, addiction ka nahi.\n\nUs dost ko bhejo jo profit ke baad bhi click karta rehta hai 📤 aur save karo 📌\n\n#xauusd #goldtrading #tradinghindi #forextradingindia #overtrading #tradingpsychology #tradingmistakes #learntrading\n\nExample numbers. Sirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "shaadi_hi",
+  "sha": "ad659dcdf8c852674fbde07503cf641e2ef5607c",
+  "series": "story",
+  "source": "remake of @geosukhwant Dg38fIwutAg (21,650 shares / 26,812 likes, 469K views), same key line (only the jewellery keeps value after the wedding) with an example Rs 15 lakh wedding; WGC report (Jan 2023): brides buy about half of India's gold jewellery",
+  "proven": "21,650 shares / 26,812 likes",
+  "pages": {
+   "xauhi": {
+    "video": "xauhi/shaadi_hi.mp4",
+    "caption": "Shaadi ka saara kharcha ek raat mein zero. Sirf ek cheez agli subah bhi value rakhti hai 👇\n\nExample: 15 lakh ki shaadi. Tent, khaana, kapde, decoration, photo... agle din inki resale value lagbhag zero.\nBachta hai sirf sona. World Gold Council ki report ke hisaab se India ki lagbhag aadhi gold jewellery shaadi ke liye bikti hai.\n\nGold ka bhaav upar neeche hota hai, lekin raat bhar mein zero nahi hota.\n\nPar dhyaan do:\n1. Jewellery par making charge aur 3% GST lagta hai, bechte waqt yeh wapas nahi milta\n2. Value ke liye coin ya bar, pehenne ke liye jewellery\n3. Shaadi ka loan matlab saalon tak EMI\n\nRule: kharch se pehle poochho, kya kal bhi iski value hogi?\n\nSave karo 📌 aur us dost ko bhejo jiske ghar shaadi aane wali hai 📤\n\n#xauusd #goldtrading #tradinghindi #forextradingindia #goldinvestment #personalfinance #shaadi #moneytips\n\nExample numbers. WGC report (2023). Sirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
+ },
+ {
+  "id": "types_hi",
+  "sha": "d8025a5be4437fe7370127c7b7bca2af436ef254",
+  "source": "remake of @tradewith_gopal DhC2m6aOi09 (8,516 shares / 40,782 likes, 487K views)",
+  "proven": "8,516 shares / 40,782 likes",
+  "pages": {
+   "xauhi": {
+    "video": "xauhi/types_hi.mp4",
+    "caption": "4 trader, same gold trade, same $100 profit. Phir bhi chaaron alag type ke 👇\n\nType ka formula: tum trade kitni der hold karte ho.\n1. Scalper: minutes ke trade, jaise T20.\n2. Intraday: ek din mein andar bahar, jaise ODI.\n3. Swing: kuch din se kuch hafte, jaise test match.\n4. Positional: hafton se mahino tak, jaise poori series.\n\nChhota move to bada lot, bada move to chhota lot. Lot matlab trade ka size.\n\nSach baat: jitna fast paisa, utna fast loss. Type apni life se chuno, doosron ki screen dekh ke nahi. Job hai to swing ya positional. Ek hi type pe practice karo, aur stop loss har trade mein.\n\nComment mein batao, tum kaun se trader ho? Save karo, aur us dost ko share karo jo har minute chart dekhta hai 📤\n\n#xauusd #goldtrading #scalping #swingtrading #intraday #tradinghindi #forextradingindia #learntrading\n\nExample numbers. Sirf education ke liye, financial advice nahi."
+   }
+  },
+  "posted": {}
  }
 ]
