@@ -210,5 +210,27 @@
   "caption": "The kid who cheats on every test might end up the richest. Not for the reason you think. 🧠\n\nHe never studies, but he knows which teacher leaves the answers out and who trades notes for a bag of chips. He spends three hours hiding answers in a gum wrapper for a fifteen minute test. That's not lazy. That's a brain studying how a system works and finding the gap.\n\nCheating is wrong, and it gets you caught. But the same skill, seeing where things break, is what people pay for: a slow delivery, a messy shop, a bill nobody understands. Fix the gap and people pay you.\n\nDo you know a kid like this? Send this to them 👇\n\nA story with our own characters. Not financial advice.\n\n#money #mindset #business",
   "sources": "Story reel (STORIES row: THE KID WHO CHEATS MIGHT END UP RICHEST, owner sent 18 Dec, reference innerthinkings Df25E6JTO_3), our own characters and wording, no news facts. Angle per runbook: never praises cheating, lands on aim that brain at real problems people pay to fix. Chosen over news: 24 Dec was a quiet half day (Santa rally, chip bill signing repeats chipban, bitcoin slump repeats btchalf).",
   "posted": null
+ },
+ {
+  "id": "kidmillion",
+  "sha": "921875eae967d109dca504f4595a8ff10b90e475",
+  "slot": "what_if",
+  "not_before": "2026-12-27 09:00",
+  "video": "mk/kidmillion.mp4",
+  "story": "mk/kidmillion_story.mp4",
+  "caption": "$100 a month from birth. Stop at 18. Never add another dollar. 👶\n\nThree parents put $50, $75 or $100 a month into the stock market from the day their child is born, and stop at 18. Growing 7% a year after rising prices, the accounts hold about $21,000, $32,000 and $42,000.\n\nThen nobody adds a single dollar for 47 years. At 65: about $506,000, about $760,000, and over $1,000,000 in today's money, from just $21,600 put in. Time did the rest.\n\nWhich amount could you start with? Comment 50, 75 or 100 👇 and send this to a parent you know.\n\nOur own maths: 216 monthly deposits at 7% a year, then 47 years of growth. 7% is an example, not a promise, and markets go up and down. Not financial advice.\n\n#investing #compoundinterest #money",
+  "sources": "Example maths, no news facts (STORIES row: WHAT IF YOU INVESTED FOR YOUR CHILD FROM BIRTH, deadliftdividends DeSGw2ey7jX, our own staging and wording). Monthly rate 1.07^(1/12) minus 1 = 0.5654%, 216 deposits at month end: $50 = $21,046, $75 = $31,569, $100 = $42,092. Times 1.07^47 = 24.046: $506,064, $759,096, $1,012,127. Put in $100 x 216 = $21,600. 7% is a real (after inflation) example return, so values are in today's money.",
+  "posted": null
+ },
+ {
+  "id": "fisher",
+  "sha": "921875eae967d109dca504f4595a8ff10b90e475",
+  "slot": "news_story",
+  "not_before": "2026-12-27 18:00",
+  "video": "mk/fisher.mp4",
+  "story": "mk/fisher_story.mp4",
+  "caption": "The fisherman won the argument. Then the storm came. 🎣\n\nA rich man tells a fisherman to catch more, buy boats, build a company, sell it and retire to fish on a quiet beach all day. The fisherman smiles: that's what I'm doing right now. Great answer.\n\nBut one storm or one sick month and he has nothing saved. The rich man's path doesn't just buy a beach, it buys safety. You don't need a fleet. You need your enough number, and enough savings to protect it.\n\nWhat's your enough number a month? Comment it 👇 and send this to a friend who needs it.\n\nAn old story told with our own characters. Not financial advice.\n\n#money #mindset #savings",
+  "sources": "Story reel (STORIES row: THE FISHERMAN AND THE BUSINESSMAN, mrstickman_1 Dfz4RVFqjMM), an old folk parable in our own words and characters, no real names or quotes, no news facts, no invented figures ('millions' stays a word; the $ amounts on the last card are clearly examples cycling). Chosen over news: 25 Dec was Christmas Day, US and most markets closed, no big story confirmable with two same day sources.",
+  "posted": null
  }
 ]
