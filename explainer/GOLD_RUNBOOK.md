@@ -281,3 +281,10 @@ Render cost: about 1.2 s a frame at --scale 0.75 --blur 1 (25 min for a 40 s ree
 10K+ shares (prefer 50K+), built in the STORY style (characters acting out every line, like stop_sweep 22.1 s watch,
 buy_or_sell_01 22.9 s, Aman 15 s). Plain chart list reels (split.py) held only 5 to 8 s: do not use them for xau.
 Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,133 shares). Show the owner before posting.
+
+## 25 DEC STUDIO NOTE
+- split.py word cues: x.ws("Buy.") never matches (the word is compared without its punctuation), so the cue silently
+  falls back to 30% of the beat. Write bare words, and pass nth when a word repeats ("buy" also matches "buyers").
+- Keep lower stage content (y > 850) left of x 930: Instagram's right buttons sit there (charts now end at 930).
+- xauhi got 2 reels, not 3: the remaining 10K+ HI rows were an EN repeat (4 phases ~ roadmap) or the same time map as
+  sona24_hi. The next scout should look for fresh Hindi people/story reels (legend, money mistake) for xauhi.
