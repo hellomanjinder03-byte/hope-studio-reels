@@ -52,57 +52,56 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   "wait, what?" history or nature fact a day at 19:00, like the Sharjah skulls.
 
 ## Gold pages (xau, xauhi)
-- 25 Dec, 7 days, reels over 12 h old: xau 17 reels, 188 followers (+9 in a day, after +1, +1), 18,945 views,
-  15,570 reach, 175 shares, 287 saves, median 843. xauhi 13 reels, 10 followers (+0), 7,267 views, 36 shares,
-  58 saves, median 157. (The 7 day window rolls, so totals are not a straight trend.)
-- NEW, xau slump broken: wkday https://www.instagram.com/reel/DhUtXBFh3d4/ at 16.8 h: 1,716 views, 1,444 reach,
-  21 shares (1.45%), 52 saves (3.60%, the best save rate xau has ever had), skip 58.6%, 10.8 s. First new xau reel over
-  1,000 since dxy2 (20 Dec), and +9 followers came the same day. It is a TIME MAP: "a mood for every weekday".
-- BIG PATTERN: xau's two best reels are both about WHEN, not WHAT: gold_holiday (6,054) and wkday (1,716). People save
-  and send a calendar they can use this week. Concept lessons with no time hook stay at 198 to 306 views.
-- FORMAT RANKING (25 Dec, evidence first):
-  1. TIME MAP / CALENDAR (when gold moves, numbered, ends in an action): gold_holiday https://www.instagram.com/reel/DhFQ5k4hmaD/
-     6,054 views, 82 shares (1.76%), 69 saves (1.48%); wkday 1,716 views, 52 saves (3.60%). Early: newyear
-     https://www.instagram.com/reel/DhVyAwUOrx9/ 676 views, 4 shares, 3 saves, skip 56.9% at 6.8 h (judge tomorrow).
-  2. NUMBERED CHART LIST THAT ENDS IN A DECISION: fvg3 https://www.instagram.com/reel/DhI6ElIhyC9/ 1,956 views,
-     40 saves (2.52%); dxy2 https://www.instagram.com/reel/DhKaMclBUoH/ 1,357 views, 18 shares (1.55%).
-  3. LEGEND (xauhi, first test): bnf_hi https://www.instagram.com/reel/DhUteEigf3X/ at 16.8 h: 1,187 views, 1,041 reach,
-     skip 35.6% (xauhi's lowest ever), 13.7 s, but 4 shares (0.38%) and 5 saves (0.48%). A legend hooks, like the stories.
-  4. MONEY MISTAKE STORY (xauhi): avgdown_hi https://www.instagram.com/reel/DhQodFvwRmn/ 1,378 views, skip 41.1%, 18.0 s,
-     6 shares, 2 saves. Early: overtrade_hi https://www.instagram.com/reel/DhVyCD4BVBy/ 1,124 views, 3 shares, 6 saves at 6.8 h.
-     On xauhi, people (story, legend, crowd) bring reach every time: 1,378, 1,187, 1,170, 1,124, 1,034. Nothing else passes 340.
-     The gap on xauhi is sends and saves, not reach.
-  5. HINDI CHEAT SHEET: terms_hi https://www.instagram.com/reel/DhNoKZwgGhL/ 1,268 views, 17 shares (1.51%), 40 saves
-     (3.54%): still xauhi's only reel that people save and send.
-  6. WATCH THE TRAP + RULE: stop_sweep https://www.instagram.com/reel/DhF582NhfJM/ 1,241 views, 21 saves, 22.1 s.
-  7. QUIZ (BUY OR SELL): quiz 01 https://www.instagram.com/reel/DhGVrc9TEp0/ 1,469 views, 22.8 s; boxquiz 297. One win, one flop.
-  8. CROWD on xau: crowd_fakeout https://www.instagram.com/reel/DhQoc05waml/ 175 views. On xauhi the same crowd got 1,170.
-  9. DROP: plain concept lessons (vol4 229, trend2 198 at 34.8 h, amd 281, hundred_hi 112, paper_hi 337 with 0 saves),
-     sequels, AMAN Day N, scam checklists, Hindi price/money news without a person (goldloan_hi 128; samosa_hi 181 at 10.8 h).
-  ENGLISH STORY ON xau, early: dbl https://www.instagram.com/reel/DhVWrhZPUuN/ 306 views, 0 shares at 10.8 h. The avgdown story
-  that won on xauhi is not carrying to xau so far. Judge tomorrow; if under 500, stories stay xauhi only.
-- TWINS DO NOT CARRY OVER: no topic has passed 1,000 views on both pages. xau wins with time maps and chart decisions,
-  xauhi wins with people. Build each queue on its own winners.
-- SKIP RATE: on xau shares and saves follow views, not skip (wkday 58.6%, fvg3 70.4%). On xauhi low skip gets reach
-  (bnf 35.6%, avgdown 41.1%, crowd 40.8%), but the saves come from cheat sheets. Aim for both in one reel.
-- DO (xau, top priority): one TIME MAP a week, refilled now. Ideas, each with every date and time verified at the
-  official source: "Gold's 24 hours in Dubai time: when Asia, London and New York move it"; "The 5 US news days of
-  January 2027 that move gold" (BLS, Federal Reserve calendars); "First trading day of the month: 3 things to watch".
-  Shape: time hook in frame 1, numbered beats, one honest risk, one action, recap card, "send this to the friend who trades gold".
+- 26 Dec, 7 days, reels over 12 h old: xau 17 reels, 196 followers (+8 in a day, after +9), 13,696 views, 11,612 reach,
+  93 shares, 215 saves, median 767. xauhi 15 reels, 10 followers (+0, flat for 4 days), 8,856 views, 46 shares, 67 saves,
+  median 234. (gold_holiday, 6,054 views, has rolled out of the 7 day window, so the totals fell; not a real slump.)
+- CONFIRMED, TIME MAPS WIN ON xau: newyear https://www.instagram.com/reel/DhVyAwUOrx9/ at 30.8 h: 1,565 views, 1,301 reach,
+  9 shares, 16 saves, skip 53.2%, 14.2 s (it was 676 at 6.8 h, so it kept growing). wkday https://www.instagram.com/reel/DhUtXBFh3d4/
+  at 40.8 h: 1,856 views, 23 shares (1.47%), 58 saves (3.71%, xau record). Three of xau's top 4 reels ever are about WHEN.
+- EARLY, HINDI TIME MAP: sona24_hi https://www.instagram.com/reel/DhYW0UzBbTg/ ("Raat 11 baje bhi gold ka bhaav kyun badalta
+  hai?") at only 6.8 h: 1,121 views, 12 saves, 5 shares, 25.2 s average watch (the longest on either page ever), skip 53.9%.
+  Under 12 h, so not judged yet, but it is the first xauhi reel without a person to pass 400 views. Judge tomorrow.
+- FORMAT RANKING (26 Dec, evidence first):
+  1. TIME MAP / CALENDAR (when gold moves, numbered, ends in an action): gold_holiday 6,054 views, 82 shares; wkday 1,856,
+     58 saves; newyear 1,565, 16 saves. Best saves per reach on xau by far.
+  2. NUMBERED CHART LIST THAT ENDS IN A DECISION: fvg3 https://www.instagram.com/reel/DhI6ElIhyC9/ 1,957 views, 40 saves
+     (2.52%); dxy2 https://www.instagram.com/reel/DhKaMclBUoH/ 1,359 views, 18 shares (1.55%, best share rate on xau this week).
+     basebox https://www.instagram.com/reel/DhXSGFRgA1M/ at 16.8 h: 753 views, 2 shares, 10 saves, skip 67.1% (middling).
+  3. HINDI CHEAT SHEET: terms_hi https://www.instagram.com/reel/DhNoKZwgGhL/ 1,272 views, 17 shares (1.50%), 40 saves (3.54%):
+     still xauhi's only judged reel that people save and send.
+  4. PEOPLE STORIES AND LEGENDS (reach, not saves): xauhi shaadi_hi https://www.instagram.com/reel/DhXSGbDh-ZB/ at 16.8 h:
+     1,232 views, 9 shares (0.83%, best story share rate), 5 saves, skip 44.3%, 14.0 s. avgdown_hi 1,378 views 2 saves;
+     bnf_hi legend 1,192 views, skip 35.7%, 5 saves; overtrade_hi 1,147 views, 3 shares, 6 saves. NEW: the English story
+     works for reach on xau too: dbl https://www.instagram.com/reel/DhVWrhZPUuN/ 1,030 views at 34.8 h, skip 48.6%, 13.4 s,
+     but 1 share and 2 saves (0.22%). Stories pull viewers in; they do not give a reason to keep or send.
+  5. QUIZ (BUY OR SELL): quiz 01 1,469 views, then boxquiz 299 (2 shares). quiz4 https://www.instagram.com/reel/DhX7X3pz0Wn/
+     118 views, 0 saves at 10.8 h (too early, but weak). One win in three tries: pause quizzes after quiz4 is judged.
+  6. CROWD on xau: crowd_fakeout https://www.instagram.com/reel/DhQoc05waml/ 175 views (xauhi same crowd 1,171).
+  7. DROP: plain concept lessons (vol4 232, trend2 201, amd 283, goldpocket 218, roundbottom 225), Hindi lessons with no
+     person and no time hook (hundred_hi 112, bands_hi 122, prep_hi 125, samosa_hi 234 with 0 saves, paper_hi 337 with
+     0 saves), part 2 sequels (terms2_hi 121), Hindi gold price news (goldloan_hi 128).
+- WHAT THE NUMBERS SAY: reach comes from a person or a time hook; saves come from a calendar or a cheat sheet. The two
+  best saved reels (wkday 3.71%, terms_hi 3.54%) are lists you use later. Stories get 1,000+ reach and under 0.6% saves.
+- SKIP RATE: low skip brings reach (bnf 35.7%, avgdown 41.1%, shaadi 44.3%, dbl 48.6%) but not saves. Shares and saves on xau
+  follow usefulness, not skip (fvg3 70.5% skip, 40 saves).
+- DO (top priority, both pages): one TIME MAP every day on xau and every other day on xauhi until it stops working.
+  Every date and time verified at the official source (BLS, Federal Reserve, CME holiday calendar) and stated in Dubai time
+  (and India time on xauhi). Shape: time hook in frame 1, numbered beats, one honest risk, one action, recap card held 2 s
+  ("save this for next week"), then "send this to the friend who trades gold".
+- DO (stories, both pages): keep one people story a day, but end it on a SAVE CARD: the rule as a short numbered list held 2 s
+  ("3 rules from his story, save this before your next trade"). Test it on the next xauhi story and the next xau story;
+  compare saves per reach with shaadi_hi (0.46%) and dbl (0.22%).
 - DO (xau): one numbered chart list a day that ends in a decision, on a fresh subject.
-- DO (xauhi): people first, every day: alternate money mistake story and legend, and add a cheat sheet every other day.
-  Fix the save gap: end every story and legend on the RULE as a save card for 2 s ("save this before your next trade"),
-  then "send this to the friend who ...". Try a "3 rules from his story" recap card at the end of the next legend.
-- DO: hook = a visual promise, a count ("3 gaps, 3 trades"), a money shock, a person, or a real date or time.
-  One reel per page per slot, 3+ hours apart; lessons 40 to 65 s (owner, 15 Dec). Quizzes open on the question;
-  "comment WORD" goes last in the caption.
-- AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer; quiz and lists explain a
-  pattern, never call the market); definition titles, "why does ..." questions, lists that only name things, sequels.
-- NEXT IDEAS xau: "Gold's 24 hours in Dubai time" (time map); "The 5 US news days of January 2027" (time map, verify);
-  "4 stop loss spots on one chart, only 1 survives the sweep"; "3 wicks at the same level, 3 different meanings".
-  xauhi: shaadi_hi (queued story, ship next); a second legend with a rules recap card; "Usne stop loss hata diya... phir kya
-  hua"; "7 galtiyan jo pehle mahine mein account khaali karti hain" (cheat sheet, save CTA); a Hindi time map test
-  ("Gold ke 24 ghante, Dubai/India time mein") to see if xau's winner works with a person in it.
+- DO (xauhi): add a Hindi cheat sheet every other day (terms_hi shape, a new subject, not a part 2).
+- DO: hook = a real date or time, a count ("3 gaps, 3 trades"), a money shock, or a person. One reel per page per slot,
+  3+ hours apart; lessons 40 to 65 s (owner, 15 Dec). "comment WORD" goes last in the caption.
+- AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer; quizzes and lists explain
+  a pattern, never call the market); definition titles, "why does ..." questions, lists that only name things, sequels.
+- NEXT IDEAS xau: "Gold's 24 hours in Dubai time: when Asia, London and New York move it"; "The US news days of January 2027
+  that move gold" (verify each date at BLS and the Fed); "First trading day of the month: 3 things to watch"; "4 stop loss
+  spots on one chart, only 1 survives the sweep". xauhi: "January 2027 ke gold wale din, India time mein" (time map);
+  "7 galtiyan jo pehle mahine mein account khaali karti hain" (cheat sheet); "Usne stop loss hata diya... phir kya hua"
+  (story with a 3 rules save card); a legend with a rules recap card.
 - SHARE FORMATS (reference research 15 Dec, 58 reels, 5 gold pages): 1. protect your money news + action list; 2. legend
   trader story; 3. N things cheat sheet; 4. myth buster + 3 rules; 5. one screen roadmap.
   STYLE refs: @wot.daily (pain in line 1, "Where it fails" beat), @tradingkitab (open loop, numbered points, recap).
@@ -120,9 +119,10 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 - TEST next: a money number in frame 1 ("Dh0. 10 minutes. A menu in 2 languages.") to pull skip under 60%.
 
 ## Log (newest first, one line per day)
-- 2026-12-25: followers xau 188 (+9), xauhi 10 (+0). Best judged: xau wkday 1,716 views 21 shares 52 saves (3.60%), skip 58.6%
-  (16.8 h). xauhi bnf_hi legend 1,187 views, skip 35.6% (record) but 4 shares 5 saves. Flops: trend2 198, paper_hi 337.
-  7 day xau 18,945 views 175 shares 287 saves. Main change: time maps (when gold moves) become xau's #1 format.
+- 2026-12-26: followers xau 196 (+8), xauhi 10 (+0). newyear time map 1,565 views 9 shares 16 saves (30.8 h); wkday now 1,856
+  views 58 saves (3.71%). Best judged new reel: shaadi_hi 1,232 views 9 shares 5 saves. dbl English story 1,030 views but 2 saves.
+  7 day xau 13,696 views 93 shares 215 saves (holiday left the window). Main change: time maps daily on xau, every other day on xauhi.
+- 2026-12-25: followers xau 188 (+9), xauhi 10. wkday 1,716 views 52 saves (3.60%). Time maps become xau's #1 format.
 - 2026-12-24: followers xau 179 (+1), xauhi 10. avgdown_hi 1,375 views 2 saves. Viral lesson remakes dropped; xauhi story first.
 - 2026-12-23: followers xau 178 (+1), xauhi 10 (+4). terms_hi 1,263 views 17 shares 40 saves. No more sequels.
 - 2026-12-22: followers xau 177 (+6), xauhi 6. rules6 717 views 12 saves. xauhi tests a daily Hindi cheat sheet.
