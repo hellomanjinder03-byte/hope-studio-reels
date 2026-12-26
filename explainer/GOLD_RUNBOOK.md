@@ -288,3 +288,13 @@ Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,
 - Keep lower stage content (y > 850) left of x 930: Instagram's right buttons sit there (charts now end at 930).
 - xauhi got 2 reels, not 3: the remaining 10K+ HI rows were an EN repeat (4 phases ~ roadmap) or the same time map as
   sona24_hi. The next scout should look for fresh Hindi people/story reels (legend, money mistake) for xauhi.
+
+## 26 DEC STUDIO NOTE
+- xau got 3 (greeddesk 72,798, mothercandle 16,303, firstcandle 11,090), xauhi got 3 (sonabolta_hi 74,722, chandisona_hi
+  11,701, smc5_hi 10,273). The 4 older xau items (candlequiz, tf3, aman_day04, legend_bnf) are on hold (not_before 2099),
+  so they do not count as waiting. firstcandle was picked over piyushk.fx DgAOCAFz8WC (11,161, near tie) because it
+  carries a time map beat (London 12:00, New York 18:30 Dubai, winter), the format LEARNINGS ranks first.
+- No minus sign on screen (no hyphen rule): show a loss in red under a "LOSS TODAY" label (greeddesk.py money()).
+- ElevenLabs pushes from 3 parallel threads can collide on main ("is at X but expected Y"): re voice only the failed
+  lines under a temp name and git mv them into place.
+- Render is fast (about 15 s per 40 s reel on split.py); loudnorm two pass + volume lift lands within 0.3 LU of -14.
