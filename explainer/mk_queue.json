@@ -273,5 +273,27 @@
   "posted": null,
   "caption": "Two fathers. One gives money, one gives skills. 10 years later... 🪙📚\n\nTest one, a pit: one boy climbs out on cash, the other on books. Test two, a gap: one fills it with cash, the other builds a bridge. Test three, the sea: the last of the cash floats away, the other boy builds a boat.\n\nTen years later one has nothing left and the other runs a ferry across that sea. Money runs out. Skills multiply.\n\nWhich would you give your kids? Comment MONEY or SKILLS 👇 and send this to a parent.\n\nA parable told with our own characters. Not financial advice.\n\n#money #skills #mindset",
   "sources": "Story reel (STORIES row: MONEY OR KNOWLEDGE, WHO WINS IN 10 YEARS?, nurakhunov.dilmurat DYQuOBdCrRO), our own families, wording and staging; counters are story counters (cash $100K, $50K, $20K, $0; skills 1, 2, 3), no news facts. Chosen over news: 25 Dec Christmas and 26 Dec Saturday, US markets closed, no big story confirmable with two same day sources."
+ },
+ {
+  "id": "millioneach",
+  "slot": "what_if",
+  "not_before": "2026-12-29 09:00",
+  "video": "mk/millioneach.mp4",
+  "story": "mk/millioneach_story.mp4",
+  "sha": "1e4ecfd6cf8136acda4cc083a04358d83108fcca",
+  "posted": null,
+  "caption": "What if every person on Earth woke up with $1 million tomorrow? 💵\n\nThat's 8.3 billion new millionaires. Sounds amazing, until day two: nobody goes to work, the bakery is closed and the bus has no driver. There is the same bread as yesterday, but now everyone can pay anything, so prices fly.\n\n8.3 billion times a million is $8,300 trillion, about 65 years of everything the whole world makes. But not one extra loaf was baked. More money, same stuff, so each dollar buys less. Money isn't wealth. Wealth is the bread, the work and the skills.\n\nWould you still take the million? Comment YES or NO 👇 and send this to a friend.\n\nPeople: UN estimate, July 2026. World output: IMF, about $128 trillion for 2026. Our own maths, rounded. The $300 loaf is an example, not a forecast. Not financial advice.\n\n#money #inflation #economy",
+  "sources": "UN, World Population Day July 2026: about 8.3 billion people (ahram.org.eg, same source as worlddebt). IMF World Economic Outlook Oct 2026: world nominal GDP 2026 $128.0 trillion (ceoworld.biz table, 5 Nov 2026). Our maths: 8.3e9 x $1e6 = $8,300 trillion; 8,300 / 128 = 64.8 years (about 65). $3 to $300 loaf is a hypothetical example inside the what if. No news facts."
+ },
+ {
+  "id": "scribble",
+  "slot": "news_story",
+  "not_before": "2026-12-29 18:00",
+  "video": "mk/scribble.mp4",
+  "story": "mk/scribble_story.mp4",
+  "sha": "1e4ecfd6cf8136acda4cc083a04358d83108fcca",
+  "posted": null,
+  "caption": "He paid for his coffee with a scribble. The barista couldn't explain why it isn't money. ☕📝\n\nA $100 bill costs about 11 cents to print. So why does it buy $100 of stuff? One: the law says it pays any debt. Two: the government takes it for taxes. Three: it is very hard to copy. Four, the big one: trust. You take it because you know the next person will.\n\nWhen trust breaks, paper is just paper. In Germany in 1923, people pushed cash around in wheelbarrows because it bought almost nothing. Money is a promise everyone agrees to keep.\n\nWould you take the scribble? Comment YES or NO 👇 and share this with a friend.\n\nPrint cost: Federal Reserve, 2025 currency budget. A story told with our own characters. Not financial advice.\n\n#money #economics #finance",
+  "sources": "Story reel (STORIES row: WHY IS A PRINTED NOTE MONEY BUT YOUR SCRIBBLE ISN'T?, jocular_ocular DYOAe9lxtaJ), our own characters and wording. Facts: Federal Reserve FAQ 'How much does it cost to produce currency and coin?' (federalreserve.gov/faqs/currency_12771.htm): $100 note 11.3 cents in the 2025 currency budget; US notes are legal tender for all debts, public and private (31 U.S.C. 5103); Germany 1923 hyperinflation, cash carried in wheelbarrows (standard history). Chosen over news: run on 28 Dec 02:41 Dubai, 27 Dec was a Sunday, US markets closed, no big market story confirmable with two same day sources."
  }
 ]
