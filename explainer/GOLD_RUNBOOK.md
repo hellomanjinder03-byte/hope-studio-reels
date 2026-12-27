@@ -298,3 +298,14 @@ Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,
 - ElevenLabs pushes from 3 parallel threads can collide on main ("is at X but expected Y"): re voice only the failed
   lines under a temp name and git mv them into place.
 - Render is fast (about 15 s per 40 s reel on split.py); loudnorm two pass + volume lift lands within 0.3 LU of -14.
+
+## 27 DEC STUDIO NOTE
+- xau 0 waiting (the 4 held items do not count), xauhi 1 (types_hi): made 3 + 3. xau: goldday (time map, trading_with_gs 13,980),
+  trapped (story with a 3 rules card, piyushk.fx 11,161), smcroad (roadmap, chartswithharsh 10,273, its own look vs smc5_hi).
+  xauhi: potli_hi (chintukesawaal 34,755, Viraj), kangan_hi (budgetedbittu 14,474, Bunty), aaina_hi (psychologytrading 7,848, Viraj).
+  potli_hi and kangan_hi sit before types_hi in the queue (share order); aaina_hi after it.
+- The idea scout wallet was still empty, so no fresh scan; every pick came from measured rows in SHARE_TOPICS.md.
+- Viraj and Bunty reads carry 0.5 to 1 s pauses inside a line: shrinking every pause over 0.45 s to 0.32 s (numpy, then re encode)
+  cut 6 to 9 s from a Hindi reel without speeding the voice. Still needed one line dropped (potli GST line) and 3 kangan lines re voiced shorter.
+- Loudness: plain gain from the ebur128 measure plus alimiter, measured again and corrected, lands within 0.5 LU of -14
+  (the two pass linear loudnorm stayed at -13.4 when the target needed more than 6 dB of gain).
