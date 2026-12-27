@@ -757,6 +757,85 @@ function buildMap(G) {
 
 // ================= per frame
 const tmpV = new T.Vector3(), d3 = new T.Object3D();
+// ================= Deep sewer tunnels: cut-away section under Downtown (s.sew)
+const SEW = {};
+(function () {
+  const ZC = 250, X0 = -1800, X1 = 1800, Y0 = -45, Y1 = -90, RT = 6; SEW.ZC = ZC;
+  SEW.cy = (x) => Y0 + (Y1 - Y0) * (x - X0) / (X1 - X0);
+  SEW.cut = new T.Plane(new T.Vector3(0, 0, -1), ZC);
+  SEW.xcut = new T.Plane(new T.Vector3(-1, 0, 0), X1);
+  // the cut face: soil strata behind the tunnel
+  const strata = canvasTex(512, 2048, (g, w, h) => {
+    const bands = [[0, 0.02, '#3a3a3c'], [0.02, 0.05, '#8c7556'], [0.05, 0.22, '#c9a66b'], [0.22, 0.30, '#b48c55'], [0.30, 0.48, '#a07a4a'], [0.48, 0.52, '#8a6a42'], [0.52, 0.75, '#7a5d3c'], [0.75, 1, '#5d4733']];
+    bands.forEach(([a, b, c]) => { g.fillStyle = c; g.fillRect(0, a * h, w, (b - a) * h + 1); });
+    for (let i = 0; i < 60000; i++) { const y = Math.random() * h; g.fillStyle = `rgba(${Math.random() < 0.5 ? '255,240,210' : '40,28,18'},${0.05 + Math.random() * 0.12})`; g.fillRect(Math.random() * w, y, 1 + Math.random() * 4, 1 + Math.random() * 2); }
+    for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(60,45,30,0.35)'; g.beginPath(); g.ellipse(Math.random() * w, h * (0.3 + Math.random() * 0.7), 3 + Math.random() * 10, 2 + Math.random() * 6, 0, 0, 7); g.fill(); }
+  });
+  strata.repeat.set(140, 1); strata.wrapT = T.ClampToEdgeWrapping;
+  const faceM = new T.MeshStandardMaterial({ map: strata, emissiveMap: strata, emissive: 0xffffff, emissiveIntensity: 0.32, roughness: 1 });
+  const face = new T.Mesh(new T.PlaneGeometry(9000, 420), faceM); face.position.set(0, -210.5, ZC - RT - 0.8); S.add(face);
+  const lip = new T.Mesh(new T.BoxGeometry(9000, 0.8, 0.8), new T.MeshBasicMaterial({ color: 0xffd38a })); lip.position.set(0, -0.6, ZC - 0.4); S.add(lip);
+  SEW.section = [face, lip];
+  // tunnel in its own frame: local x along the tunnel
+  const L = Math.hypot(X1 - X0, Y1 - Y0), ang = Math.atan2(Y1 - Y0, X1 - X0);
+  const grp = new T.Group(); grp.position.set((X0 + X1) / 2, (Y0 + Y1) / 2, ZC); grp.rotation.z = ang; S.add(grp); SEW.grp = grp; SEW.L = L; SEW.ang = ang;
+  const ringT = canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#b9b5ac'; g.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * 0.08})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } g.fillStyle = '#6d6a64'; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 2, h); });
+  ringT.repeat.set(6, L / 1.6);
+  const clipT = [SEW.xcut];
+  const shellM = new T.MeshStandardMaterial({ map: ringT, color: 0xffffff, roughness: 0.85, side: T.DoubleSide, emissive: 0x2a2622, emissiveIntensity: 0.6, clippingPlanes: clipT });
+  const shell = new T.Mesh(new T.CylinderGeometry(RT, RT, L, 48, 1, true), shellM); shell.rotation.z = Math.PI / 2; grp.add(shell); shell.receiveShadow = true;
+  const rimM = new T.MeshStandardMaterial({ color: 0x8f8a80, roughness: 0.7, clippingPlanes: clipT });
+  const rim = new T.Mesh(new T.CylinderGeometry(RT + 0.6, RT + 0.6, L, 48, 1, true), rimM); rim.rotation.z = Math.PI / 2; grp.add(rim);
+  // water in the invert and a flowing sheen
+  const wM = new T.MeshPhysicalMaterial({ color: 0x5f8f7e, normalMap: waterN, normalScale: new T.Vector2(0.5, 0.5), roughness: 0.18, clearcoat: 0.7, clippingPlanes: clipT, emissive: 0x2a5a4c, emissiveIntensity: 0.9 });
+  const water = new T.Mesh(new T.PlaneGeometry(L, RT * 1.5), wM); water.rotation.x = -Math.PI / 2; water.position.y = -RT * 0.62; grp.add(water);
+  const fl = canvasTex(256, 16, (g, w, h) => { for (let i = 0; i < 60; i++) { const x = Math.random() * w, l = 20 + Math.random() * 60; const gr = g.createLinearGradient(x, 0, x + l, 0); gr.addColorStop(0, 'rgba(170,255,230,0)'); gr.addColorStop(0.7, 'rgba(170,255,230,0.9)'); gr.addColorStop(1, 'rgba(170,255,230,0)'); g.fillStyle = gr; g.fillRect(x, Math.random() * h, l, 1.5); } });
+  fl.repeat.set(L / 60, 1); SEW.flowT = fl;
+  const sheen = new T.Mesh(new T.PlaneGeometry(L, RT * 1.4), new T.MeshBasicMaterial({ map: fl, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, clippingPlanes: clipT })); sheen.rotation.x = -Math.PI / 2; sheen.position.y = -RT * 0.6; grp.add(sheen); SEW.sheen = sheen;
+  // tunnel lights along the crown
+  const nl = Math.floor(L / 25); const lamps = new T.InstancedMesh(new T.BoxGeometry(2.2, 0.35, 0.6), new T.MeshBasicMaterial({ color: 0xffd9a0, clippingPlanes: clipT }), nl);
+  for (let i = 0; i < nl; i++) { d3.position.set(-L / 2 + i * 25, RT * 0.86, -RT * 0.35); d3.rotation.set(0, 0, 0); d3.scale.setScalar(1); d3.updateMatrix(); lamps.setMatrixAt(i, d3.matrix); } grp.add(lamps);
+  SEW.glow = new T.PointLight(0xffd9a0, 0, 90, 1.6); grp.add(SEW.glow);
+  // tunnel boring machine
+  const tbm = new T.Group(); grp.add(tbm); SEW.tbm = tbm;
+  const yel = new T.MeshStandardMaterial({ color: 0xf2b705, metalness: 0.5, roughness: 0.35, emissive: 0x3a2a00, emissiveIntensity: 0.5 });
+  const dark = new T.MeshStandardMaterial({ color: 0x2c2f33, metalness: 0.7, roughness: 0.35 });
+  const sh = new T.Mesh(new T.CylinderGeometry(RT - 0.2, RT - 0.2, 14, 40, 1, true), new T.MeshStandardMaterial({ color: 0xf2b705, metalness: 0.5, roughness: 0.35, side: T.DoubleSide })); sh.rotation.z = Math.PI / 2; sh.position.x = -7; tbm.add(sh);
+  const head = new T.Group(); head.position.x = 0.6; tbm.add(head); SEW.head = head;
+  const disc = new T.Mesh(new T.CylinderGeometry(RT - 0.1, RT - 0.1, 1.2, 40), dark); disc.rotation.z = Math.PI / 2; head.add(disc);
+  for (let i = 0; i < 6; i++) { const sp = new T.Mesh(new T.BoxGeometry(1.4, RT * 1.9, 0.9), yel); sp.rotation.x = i * Math.PI / 6; sp.position.x = 0.8; head.add(sp); }
+  for (let i = 0; i < 36; i++) { const a = Math.random() * 6.28, r = Math.random() * (RT - 0.8); const ct = new T.Mesh(new T.ConeGeometry(0.25, 0.7, 8), M.steel); ct.rotation.z = -Math.PI / 2; ct.position.set(1.5, Math.cos(a) * r, Math.sin(a) * r); head.add(ct); }
+  const hub = new T.Mesh(new T.SphereGeometry(1.2, 16, 12), yel); hub.position.x = 1.4; head.add(hub);
+  for (let i = 0; i < 3; i++) { const gb = new T.Mesh(new T.BoxGeometry(10, 3, 3.6), i % 2 ? dark : yel); gb.position.set(-20 - i * 12, -RT * 0.45, 0); tbm.add(gb); const lt = new T.Mesh(new T.BoxGeometry(0.6, 0.4, 0.4), new T.MeshBasicMaterial({ color: 0xff7a2a })); lt.position.set(-20 - i * 12, -RT * 0.45 + 1.8, 1.9); tbm.add(lt); }
+  SEW.tbmLight = new T.SpotLight(0xffe2b0, 0, 120, 0.8, 0.5, 1.2); SEW.tbmLight.position.set(-30, 2, 0); SEW.tbmLight.target.position.set(2, 0, 0); tbm.add(SEW.tbmLight); tbm.add(SEW.tbmLight.target);
+  // dust at the cutter face
+  SEW.dust = new T.InstancedMesh(new T.SphereGeometry(0.35, 6, 4), new T.MeshStandardMaterial({ color: 0xcaa56c, roughness: 1, emissive: 0x3a2a14, emissiveIntensity: 0.6 }), 160); tbm.add(SEW.dust);
+  SEW.dustSeed = Array.from({ length: 160 }, () => [Math.random(), Math.random() * 6.28, Math.random()]);
+  // shafts from the street down to the tunnel, and link sewers feeding them
+  const dash = canvasTex(16, 64, (g, w, h) => { g.fillStyle = 'rgba(130,240,220,1)'; g.fillRect(0, 0, w, 24); }); dash.repeat.set(1, 12); SEW.dash = dash;
+  SEW.shafts = []; SEW.links = [];
+  [-1350, -800, -250, 300, 850, 1400].forEach((x, i) => { const yb = SEW.cy(x); const hgt = -yb;
+    const sm = new T.Mesh(new T.CylinderGeometry(3.2, 3.2, hgt, 24, 1, true), new T.MeshStandardMaterial({ color: 0xaaa59b, roughness: 0.8, side: T.DoubleSide, emissive: 0x24211d, emissiveIntensity: 0.6 })); sm.position.set(x, yb / 2, ZC); S.add(sm);
+    const fm = new T.Mesh(new T.CylinderGeometry(1.3, 1.3, hgt, 10, 1, true), new T.MeshBasicMaterial({ map: dash.clone(), transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false })); fm.material.map.needsUpdate = true; fm.material.map.repeat.set(1, hgt / 6); fm.position.set(x, yb / 2, ZC - 1.5); S.add(fm);
+    SEW.shafts.push({ sm, fm, i });
+    for (const sgn of [-1, 1]) { const pts = [new T.Vector3(x + sgn * 260, -5, ZC - RT), new T.Vector3(x + sgn * 120, -7, ZC - RT), new T.Vector3(x + sgn * 4, -9, ZC - RT)];
+      const tx = dash.clone(); tx.needsUpdate = true; tx.wrapS = T.RepeatWrapping; tx.rotation = Math.PI / 2; tx.repeat.set(1, 30);
+      const lm = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 40, 1.1, 6, false), new T.MeshBasicMaterial({ color: 0x8ff0dc, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false })); S.add(lm); SEW.links.push(lm); } });
+  // the old system: pump stations at street level, linked by pumped mains
+  SEW.pumps = []; const hall = new T.MeshStandardMaterial({ color: 0xdedad2, roughness: 0.6 });
+  const spots = [[-1500, -200], [-1100, 120], [-760, -420], [-420, 180], [-150, -260], [180, 160], [520, -330], [760, 120], [1080, -180], [1380, 140], [-1300, -560], [1250, -520], [-560, -40], [420, -60]];
+  spots.forEach((sp0, i) => { const x = sp0[0] * 0.45, z = sp0[1] * 0.45; sp0[0] = x; sp0[1] = z; const b = shadow(new T.Mesh(new T.BoxGeometry(18, 9, 14), hall)); b.position.set(x, 4.5, z); S.add(b);
+    const roof = new T.Mesh(new T.BoxGeometry(19, 1, 15), M.steel); roof.position.set(x, 9.5, z); S.add(roof);
+    const l = new T.Mesh(new T.SphereGeometry(7, 16, 12), new T.MeshBasicMaterial({ color: 0xff3a2a, transparent: true })); l.position.set(x, 17, z); S.add(l);
+    const beam = new T.Mesh(new T.CylinderGeometry(4, 14, 140, 16, 1, true), new T.MeshBasicMaterial({ color: 0xff4a30, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })); beam.position.set(x, 88, z); S.add(beam);
+    SEW.pumps.push({ b, roof, l, beam, x, z, i }); });
+  const red = canvasTex(256, 8, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,80,50,0.1)'); gr.addColorStop(0.5, 'rgba(255,140,90,1)'); gr.addColorStop(1, 'rgba(255,80,50,0.1)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  SEW.mains = []; for (let i = 0; i < spots.length - 1; i++) { const a = spots[i], b = spots[(i * 5 + 3) % spots.length];
+    const c = new T.CatmullRomCurve3([new T.Vector3(a[0], 1.2, a[1]), new T.Vector3((a[0] + b[0]) / 2, 1.2, (a[1] + b[1]) / 2 + 60), new T.Vector3(b[0], 1.2, b[1])]); const tx = red.clone(); tx.needsUpdate = true; tx.wrapS = T.RepeatWrapping; tx.repeat.set(c.getLength() / 120, 1);
+    const m = new T.Mesh(new T.TubeGeometry(c, 60, 4.5, 6, false), new T.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false })); S.add(m); SEW.mains.push({ m, tx }); }
+  [grp, ...SEW.section, ...SEW.shafts.flatMap((o) => [o.sm, o.fm]), ...SEW.links].forEach((o) => (o.visible = false));
+})();
+
 function proj(p) { tmpV.copy(p).project(cam); const z = cam.position.distanceTo(p); return [(tmpV.x + 1) / 2 * W, (1 - tmpV.y) / 2 * H, tmpV.z < 1 ? z : -1]; }
 function apply(t, s) {
   // light: dusk (default), golden, or day
@@ -864,6 +943,21 @@ function apply(t, s) {
     for (const k in EMESH) { const e = EMESH[k], up = (s.lift || {})[k] ?? 0, dim = s.dim ?? 0, hi = (s.glow || {})[k] ?? 0;
       e.grp.position.y = up * 90; e.top.emissiveIntensity = 0.45 * hi; e.top.color.set(EMCOL[k]).lerp(CLR(0x46606a), dim * (1 - Math.max(hi, Math.max(0, up)))); }
     for (const k in PINS) { const p = PINS[k], v = (s.pins || {})[k] ?? 0, up = (s.lift || {})[k] ?? 0; p.g.position.y = 32 + up * 90; p.dot.scale.setScalar(Math.max(0.001, v)); p.beamM.opacity = 0.55 * v; p.b.scale.y = 1 + 120 * v; p.b.position.y = p.b.scale.y / 2; } }
+  // deep sewer tunnels: s.sew = {cut, dig 0..1 (TBM position), spin, flow, shafts, links, pumps (0..1 still on), mains, glow}
+  { const w = Object.assign({ cut: 0, dig: 1, spin: 0, flow: 0, shafts: 0, links: 0, pumps: -1, mains: 0, glow: 0 }, s.sew || {});
+    const on = w.cut > 0; R.clippingPlanes = on ? [SEW.cut] : [];
+    [SEW.grp, ...SEW.section, ...SEW.shafts.flatMap((o) => [o.sm, o.fm]), ...SEW.links].forEach((o) => (o.visible = on));
+    const xd = -1800 + 3600 * w.dig; SEW.xcut.constant = xd;
+    const lx = (xd - 0) / Math.cos(SEW.ang); SEW.tbm.position.set(lx - 0.6, 0, 0); SEW.tbm.visible = on && w.dig < 0.999;
+    SEW.head.rotation.x = t * 2.2 * w.spin; SEW.tbmLight.intensity = on ? 2600 : 0; SEW.glow.position.set(lx - 40, 2, 0); SEW.glow.intensity = on ? 900 * (w.glow || 1) : 0;
+    SEW.dustSeed.forEach(([a, th, sp], i) => { const u = (a + t * (0.6 + sp)) % 1; d3.position.set(2 - u * 10, Math.cos(th) * 4.5 * (1 - u * 0.4) - u * 3, Math.sin(th) * 4.5); d3.rotation.set(0, 0, 0); d3.scale.setScalar(w.spin > 0.05 ? (1 - u) * 1.4 : 0.001); d3.updateMatrix(); SEW.dust.setMatrixAt(i, d3.matrix); }); SEW.dust.instanceMatrix.needsUpdate = true; d3.scale.setScalar(1);
+    SEW.sheen.material.opacity = 0.75 * w.flow; SEW.flowT.offset.x = -t * 0.9;
+    SEW.shafts.forEach((o) => { o.fm.material.opacity = Math.max(0, Math.min(1, w.shafts * 6 - o.i)) * 0.9; o.fm.material.map.offset.y = t * 1.2; });
+    SEW.links.forEach((m, i) => (m.material.opacity = Math.max(0, Math.min(1, w.links * 12 - i)) * 0.85));
+    SEW.pumps.forEach((p) => { const vis = w.pumps >= 0; p.b.visible = p.roof.visible = p.l.visible = p.beam.visible = vis; if (!vis) return;
+      const alive = p.i < w.pumps * SEW.pumps.length; const pulse = 0.65 + 0.35 * Math.sin(t * 5 + p.i);
+      p.l.material.color.setHex(alive ? 0xff3a2a : 0x3a3f44); p.l.material.opacity = 1; p.beam.material.opacity = alive ? 0.55 * pulse : 0; });
+    SEW.mains.forEach((o, i) => { o.m.material.opacity = w.mains * 0.9 * Math.min(1, Math.max(0, w.pumps * SEW.pumps.length - i * 0.9)); o.tx.offset.x = -t * 0.5; }); }
   // anchors
   const A = {};
   A.tip = proj(new T.Vector3(0, 828, 0));
