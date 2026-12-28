@@ -309,3 +309,17 @@ Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,
   cut 6 to 9 s from a Hindi reel without speeding the voice. Still needed one line dropped (potli GST line) and 3 kangan lines re voiced shorter.
 - Loudness: plain gain from the ebur128 measure plus alimiter, measured again and corrected, lands within 0.5 LU of -14
   (the two pass linear loudnorm stayed at -13.4 when the target needed more than 6 dB of gain).
+
+## 28 DEC STUDIO NOTE
+- xau 0 waiting (the 4 held items do not count), xauhi 1 (aaina_hi): made 3 xau + 2 xauhi. xau: words12 (12 word cheat sheet,
+  trading_with_gs 65,827, the LEARNINGS next idea), goldtest (glass of water density test, voltrex_44 31,559), shortsell
+  (borrowed coin, humphreytalks 28,791). xauhi: karat_hi (22K vs 18K, roshnideshmukhh 114,828), jeweller_hi (3 bill checks,
+  easyhaiifinance 39,732), both queued before aaina_hi (share order). Only 2 Hindi: the other 10K+ HI rows clash with English
+  topics posted in the last 30 days (0.01 lot vs explain_lotsize, the well's risk tools vs explain_onepercent and rules6, 4 phases
+  vs roadmap) or repeat whatis_hi; the next scout should find fresh Hindi rows.
+- Voices: generate all lines in one workbench cell (ThreadPoolExecutor, no git), then push the mp3s from the workbench one by one
+  with GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS and git pull. The shell cannot download composio or r2 links (proxy 403).
+- explainer/tighten.py now does the pause shrink (pauses over 0.45 s cut to 0.32 s, ends trimmed) in place.
+- reel-videos: a fetch of that branch in the main clone hangs. Clone it alone: `git clone --filter=blob:none --no-checkout
+  --single-branch --branch reel-videos URL dir`, then GIT_INDEX_FILE=tmp git read-tree HEAD, hash-object -w each mp4,
+  update-index --cacheinfo, write-tree, commit-tree -p HEAD, update-ref, push. Takes under a minute.
