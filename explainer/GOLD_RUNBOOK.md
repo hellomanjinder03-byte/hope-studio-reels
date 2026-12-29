@@ -323,3 +323,15 @@ Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,
 - reel-videos: a fetch of that branch in the main clone hangs. Clone it alone: `git clone --filter=blob:none --no-checkout
   --single-branch --branch reel-videos URL dir`, then GIT_INDEX_FILE=tmp git read-tree HEAD, hash-object -w each mp4,
   update-index --cacheinfo, write-tree, commit-tree -p HEAD, update-ref, push. Takes under a minute.
+
+## 29 DEC STUDIO NOTE
+- xau 0 waiting (the 4 held items do not count), xauhi 0: made 3 + 3. xau: smc24 (12 SMC letters acted out on one live chart,
+  jtradrfx 47,772), rulelock (4 locks, agora.circle 19,153), stuck (volume profile made of little traders, cache.capital 10,236).
+  xauhi: hallmark_hi (code table + 22K tag vs 750 stamp + rate maths + HUID, mrnewsmk 738,607, Bunty), etf_hi (gold ETF vs app
+  digital gold, SEBI 8 Nov 2025 caution, rochit.unfiltered 53,897, Bunty), khabar_hi (good news, price falls, sarafa bazaar,
+  _the_trade_logic 18,144, Viraj). Queued in share order per page.
+- Facts checked: BIS grades 14K585, 18K750, 20K833, 22K916, 23K958, 24K995, 9K375 (July 2025); 875 is NOT a BIS grade though
+  most hallmark reels list it. SEBI 8 Nov 2025 named the regulated routes: gold ETFs, exchange traded commodity derivatives, EGRs.
+- The anton font has no multiplication sign (it drew like a dash): write "x" on screen, never the times symbol.
+- All 45 voice lines in one workbench cell (6 threads, about 40 s), then pushed one by one in two cells (150 s budget each).
+- Keep PYTHONDONTWRITEBYTECODE=1 when rendering: the repo tracks __pycache__ and a dirty tree blocks git pull --rebase.
