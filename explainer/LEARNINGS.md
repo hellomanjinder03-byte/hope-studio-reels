@@ -52,51 +52,52 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   "wait, what?" history or nature fact a day at 19:00, like the Sharjah skulls.
 
 ## Gold pages (xau, xauhi)
-- 29 Dec, 7 days, reels 12 h to 7 days old: xau 18 reels, 207 followers (down 1 from 208), 10,646 views, 9,147 reach, 55 shares,
-  155 saves, median 298. xauhi 19 reels, 16 followers (+0), 16,625 views, 14,716 reach, 79 shares, 90 saves, median 1,172.
-  xauhi keeps beating xau on views and shares; xau still wins on saves.
-- NEW WINNER, MONEY GUIDE FOR BUYERS: karat_hi (22 carat is not for every piece) https://www.instagram.com/reel/DhfAyuWs1yR/
-  at 16.7 h: 1,374 views, 1,212 reach, 12 shares (0.99%), 10 saves (0.83%), skip 42.8%, 17.2 s watch. Best reel of the day and
-  the best save rate of any xauhi story or money reel this week. Not judged yet (10.7 h): jeweller_hi (3 things the jeweller
-  will not tell you) https://www.instagram.com/reel/DhfqQ0Fh0jF/ 344 views 4 shares; xau goldtest (real bar or plated?)
-  https://www.instagram.com/reel/DhfqCnRR0xO/ 255 views skip 50.4%. Note: both new 10.7 h reels start slower than kangan_hi
-  did (1,537 at 10.8 h); check them tomorrow before scaling.
-- ROADMAP HOLDS ON BOTH PAGES: smc5_hi https://www.instagram.com/reel/Dha7taPyqwL/ 1,515 views, 26 shares (1.96%), 24 saves;
-  smc5 https://www.instagram.com/reel/DhdgcSCpLz3/ at 30.8 h 1,201 views, 17 saves (1.68%), 4 shares, skip 68.5%.
-  BUT the shape alone does not bring reach: words12 (12 words, English) https://www.instagram.com/reel/DhfApOjqopD/ at 16.8 h
-  only 268 views, though 6 saves (2.60%) and 3 shares (1.30%), skip 71.7%, 6.9 s. A famous subject (SMC) pulls viewers in;
-  a glossary keeps the few who come. terms_hi in Hindi did 1,285 views, so the same idea is weaker on xau.
-- xauhi STORIES: reach yes, saves no. kangan_hi https://www.instagram.com/reel/DhdFO2CB-Cq/ 1,575 views but 3 saves (0.22%);
-  types_hi 1,226 views 8 saves (0.74%); potli_hi 1,283 views 8 saves, skip 36.4%. xau greeddesk 1,192 views 6 saves (0.57%).
-- xau CROWD: trapped https://www.instagram.com/reel/DhdFOZbO0wC/ 296 views at 34.7 h (crowd_fakeout 177). Stays dropped.
-- FORMAT RANKING (29 Dec, evidence first):
-  1. CHEAT SHEET / ROADMAP on a famous subject: smc5_hi 26 shares 24 saves; smc5 17 saves; wkday 58 saves (3.69%).
-     Only format with reach and saves on both pages. Weak when the subject is generic (words12 268 views).
-  2. MONEY GUIDE for people buying real gold (xauhi): karat_hi 1,374 views 12 shares 10 saves. One data point; confirm with
-     jeweller_hi and goldtest tomorrow.
-  3. TIME MAP WITH A FRESH ANGLE: wkday 1,861 views 58 saves, newyear 1,596 views 16 saves. Plain session times failed (goldday 317).
-  4. PEOPLE STORIES (reach, few saves): xauhi 1,150 to 1,575 views, skip 36% to 44%; xau 1,033 to 1,192.
+- 30 Dec, 7 days, reels 12 h to 7 days old: xau 19 reels, 205 followers (down 2 from 207, third day without growth), 11,659 views,
+  10,052 reach, 61 shares, 161 saves, median 296. xauhi 19 reels, 16 followers (+0), 15,776 views, 14,015 reach, 78 shares,
+  90 saves, median 1,167. xauhi still wins views and shares, xau still wins saves. Both pages had a weak last 2 days (below).
+- NEW WINNER ON xau, MONEY GUIDE IN ENGLISH: goldtest (real bar or gold plated copper?) https://www.instagram.com/reel/DhfqCnRR0xO/
+  at 34.8 h: 1,033 views (it was 255 at 10.7 h, so it grew late), 909 reach, 7 shares (0.77%), 6 saves (0.66%), skip 46.6%,
+  19.5 s average watch, the longest watch of any xau reel this week. The Dubai buyer test from 29 Dec worked: money guides travel in English.
+- MONEY GUIDES ONLY WORK WITH A DOUBT HOOK. Winners open on a doubt about the viewer's own gold: karat_hi "Har gehne ke liye
+  22 carat mat lo" https://www.instagram.com/reel/DhfAyuWs1yR/ 1,376 views, 12 shares, 10 saves, skip 42.8%, 17.2 s; goldtest
+  "Is your gold bar real?" skip 46.6%. Losers open on information: jeweller_hi "3 baatein jeweller nahi batayega"
+  https://www.instagram.com/reel/DhfqQ0Fh0jF/ 422 views at 34.7 h, skip 70.6% (but 4 shares, 1.09%); hallmark_hi "ek number asli
+  carat bata deta" https://www.instagram.com/reel/DhhlcD5BarL/ 116 views at 16.8 h, skip 64.2%. Not judged yet: etf_hi 198 at 10.8 h.
+- GLOSSARIES ON xau FAILED TWICE: smc24 (12 SMC letters) https://www.instagram.com/reel/Dhhlbm2MaH3/ 272 views at 16.8 h, skip 72.8%,
+  though 3 shares (1.30%) and 6 saves (2.61%); words12 now 291 views at 40.8 h, 2.38% saves. High save rate, no reach. Stop.
+- ROADMAP ON A FAMOUS SUBJECT still the best all round format: smc5_hi https://www.instagram.com/reel/Dha7taPyqwL/ 1,522 views,
+  26 shares (1.96%), 24 saves (1.81%); smc5 https://www.instagram.com/reel/DhdgcSCpLz3/ 1,202 views, 17 saves. wkday 1,864 views, 58 saves (3.69%).
+- STORIES FADED: xauhi aaina_hi https://www.instagram.com/reel/DhgFqgBgpUL/ 225 views at 30.7 h, skip 62.1% (stories before it did
+  1,150 to 1,576 at skip 36% to 44%); xau shortsell https://www.instagram.com/reel/DhgFqH_BFtd/ 145 views at 30.7 h, skip 49.6%.
+  Under 12 h, not judged: xau stuck 135, rulelock 118 (skip 81.3%), xauhi khabar_hi 250.
+- SKIP RULE ON xauhi: every xauhi reel with skip under 45% passed 1,100 views this week except samosa_hi (44.8%, 238). Above 60%
+  only the SMC roadmap broke out. The first second decides xauhi reach.
+- FORMAT RANKING (30 Dec, evidence first):
+  1. ROADMAP / CHEAT SHEET on a famous subject (smc5_hi, smc5, wkday). Reach and saves on both pages.
+  2. MONEY GUIDE WITH A DOUBT HOOK, both pages now (karat_hi 1,376; goldtest 1,033, longest xau watch). Info hooks fail (hallmark_hi 116).
+  3. TIME MAP WITH A FRESH ANGLE (wkday 1,864, newyear 1,601 views 16 saves). Plain session times failed (goldday 320).
+  4. PEOPLE STORIES: reach earlier in the week, but the last two (aaina_hi 225, shortsell 145) flopped. Every other day at most.
   5. NUMBERED CHART LIST THAT ENDS IN A DECISION (xau): basebox 815 views 15 saves; most others 200 to 300.
-  6. DROP: crowd on xau, quizzes (quiz4 122 views 0 saves), plain xau concept lessons (firstcandle 302, mothercandle 218,
-     londonbox 228, trend2 203), Hindi lessons with no person or hook (samosa_hi 238, 3 lines 123, hundred_hi 112),
+  6. DROP: glossaries on xau (smc24, words12), crowd on xau (trapped 296), quizzes (quiz4 122 views 0 saves), plain concept
+     lessons (mothercandle 218, londonbox 228, firstcandle 306), Hindi lessons with no person or hook (samosa_hi 238, 3 lines 123),
      foreign investor stories on xauhi (buffett_hi 113), sequels, gold price news.
-- WHAT THE NUMBERS SAY: reach comes from a person, a fresh time hook, a famous subject or a real buying decision; saves come
-  from a list you keep. Best reels do both: a buyer's decision told as a list (karat_hi), a famous subject as a roadmap (smc5).
-- DO (top priority, xauhi): one MONEY GUIDE a day for Indians buying real gold (karat, hallmark, making charges, exchange
-  of old gold, gold loan), every fact checked against BIS or the bank's own page that day, numbered points, a 3 rules save card,
-  "send this to whoever is buying gold for the next shaadi". Plus the daily roadmap. Stories every other day.
-- DO (xau): daily roadmap only on a subject people already search (price action, liquidity, risk, order blocks); no
-  glossaries. Test one Dubai buyer money guide (22K vs 24K in the Gold Souk, VAT, making charges) to see if karat_hi travels in English.
-- DO: hook = a count ("5 stages"), a real date, a money shock ("5 lakh: 18,000 up vs down"), a person, or a buying mistake
-  ("Don't buy 22 carat for this"). One reel per page per slot, 3+ hours apart; lessons 40 to 65 s (owner, 15 Dec).
-  "comment WORD" goes last in the caption.
-- AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer; buyer guides explain
-  purity and charges, never say gold will rise or tell anyone to buy); definition titles, "why does ..." questions,
-  glossaries on xau, sequels, quizzes, crowd on xau.
-- NEXT IDEAS xauhi: "Hallmark ka 6 digit HUID: dukaan mein 10 second mein check karo" (verify on BIS); "Purana sona exchange:
-  3 jagah paisa katta hai"; "Gold loan lene se pehle ye 3 sawaal"; roadmap "Price action seekhne ka sahi order: 5 stage".
-  xau: roadmap "Price action in the right order: 5 stages"; "Liquidity in the right order"; money guide "22K or 24K in Dubai:
-  which one for what"; story "Two traders, same $1,000, one used 1% risk" with a 3 rules card.
+- WHAT THE NUMBERS SAY: reach comes from a doubt about your own money, a famous subject or a fresh time hook; saves come from a
+  list you keep. The best reels do both: a doubt hook, then a numbered checklist and a save card.
+- DO (top priority, both pages): one MONEY GUIDE a day whose first line makes the viewer doubt gold they own or are about to buy
+  ("Is your 22K chain really 22K?", "Ye galti har shaadi mein hoti hai"). Every fact checked that day against BIS, the Dubai
+  Municipality or Dubai Gold and Jewellery Group page, or the bank's own page. Numbered checks, a 3 rules save card, "send this to
+  whoever is buying gold next". Plus the daily roadmap. Stories only every other day.
+- DO: hook = a doubt or mistake about the viewer's gold, a count ("5 stages"), a real date, a money shock ("5 lakh: 18,000 up vs
+  down"), or a person. Never "3 things X won't tell you" or "a number tells you" (info hooks, skip 64% to 71%).
+  One reel per page per slot, 3+ hours apart; lessons 40 to 65 s (owner, 15 Dec). "comment WORD" goes last in the caption.
+- AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer; buyer guides explain purity,
+  charges and checks, never say gold will rise or tell anyone to buy); definition titles, "why does ..." questions, glossaries,
+  sequels, quizzes, crowd on xau.
+- NEXT IDEAS xau: "Bought gold in Dubai? 3 checks on your receipt before you leave the shop" (making charge, VAT line, karat stamp,
+  verify each); "22K or 24K in Dubai: one is wrong for daily wear"; roadmap "Price action in the right order: 5 stages";
+  roadmap "Liquidity in the right order". xauhi: "916 likha hai, phir bhi 22 carat nahi? HUID se 10 second mein check karo"
+  (verify on BIS Care app page); "Purana sona exchange karne gaye? 3 jagah paisa katta hai"; "Gold loan: ye 3 sawaal nahi pucha to
+  nuksaan"; roadmap "Price action seekhne ka sahi order: 5 stage". Rewrite queued info hooks into doubt hooks before they run.
 - SHARE FORMATS (reference research 15 Dec, 58 reels, 5 gold pages): 1. protect your money news + action list; 2. legend
   trader story; 3. N things cheat sheet; 4. myth buster + 3 rules; 5. one screen roadmap.
   STYLE refs: @wot.daily (pain in line 1, "Where it fails" beat), @tradingkitab (open loop, numbered points, recap).
@@ -114,6 +115,8 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 - TEST next: a money number in frame 1 ("Dh0. 10 minutes. A menu in 2 languages.") to pull skip under 60%.
 
 ## Log (newest first, one line per day)
+- 2026-12-30: followers xau 205 (down 2), xauhi 16 (+0). goldtest English money guide 1,033 views 7 shares 6 saves, 19.5 s watch (34.8 h). jeweller_hi 422, hallmark_hi
+  116 (info hooks, skip 64% to 71%). smc24 glossary 272. Stories faded (aaina_hi 225, shortsell 145). Main change: money guides on both pages, doubt hooks only.
 - 2026-12-29: followers xau 207 (down 1), xauhi 16 (+0). karat_hi money guide 1,374 views 12 shares 10 saves skip 42.8% (16.7 h). smc5 English
   1,201 views 17 saves (30.8 h). words12 English glossary 268 views but 2.60% saves. Main change: daily buyer money guide on xauhi; xau roadmaps only on famous subjects.
 - 2026-12-28: followers xau 208 (+9), xauhi 16 (+3). smc5_hi roadmap 1,508 views 26 shares 25 saves (30.8 h); smc5 English 979 views
@@ -126,8 +129,7 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 - 2026-12-25: followers xau 188 (+9), xauhi 10. wkday 1,716 views 52 saves (3.60%). Time maps become xau's #1 format.
 - 2026-12-24: followers xau 179 (+1), xauhi 10. avgdown_hi 1,375 views 2 saves. Viral lesson remakes dropped; xauhi story first.
 - 2026-12-23: followers xau 178 (+1), xauhi 10 (+4). terms_hi 1,263 views 17 shares 40 saves. No more sequels.
-- 2026-12-22: followers xau 177 (+6), xauhi 6. rules6 717 views 12 saves. xauhi tests a daily Hindi cheat sheet.
-- 2026-12-21: followers xau 171 (+13), xauhi 6 (+1). dxy2 1,337 views 17 shares. Numbered chart lists that end in a decision become daily.
+- 2026-12-21 to 22: followers xau 171 to 177, xauhi 6. dxy2 1,337 views 17 shares; rules6 717 views 12 saves. Chart lists daily; Hindi cheat sheet test.
 - 2026-12-16 to 20: followers xau 59 to 158, xauhi 2 to 4. Holiday 4,437 views 54 shares; crowd ceiling 1,333 views; scam signals worst skip.
 
 ## WHY @wot.daily's SQUEEZE REEL FEELS SO DETAILED (studied 16 Dec 2026 23:35, 42 s, 291K views, 6.5K likes)
