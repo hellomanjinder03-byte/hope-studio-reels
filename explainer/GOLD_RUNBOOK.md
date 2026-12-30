@@ -335,3 +335,17 @@ Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,
 - The anton font has no multiplication sign (it drew like a dash): write "x" on screen, never the times symbol.
 - All 45 voice lines in one workbench cell (6 threads, about 40 s), then pushed one by one in two cells (150 s budget each).
 - Keep PYTHONDONTWRITEBYTECODE=1 when rendering: the repo tracks __pycache__ and a dirty tree blocks git pull --rebase.
+
+## 30 DEC STUDIO NOTE
+- xau 0 waiting (the 4 held items do not count), xauhi 0: made 3 + 3. xau: prob (brain wants certainty vs probability, pjtradesnq 11,254),
+  vwap (VWAP + 9 EMA hold and exit rule with the sideways fail day, ryanbands_ 9,034), fear (fear and greed crowd + plan card, 0x100x 8,499).
+  xauhi: import_hi (if India skipped gold for a year, professorofhow 878,108, Bunty), dubai_hi (why Dubai gold is cheaper: London fix
+  + tax, geosukhwant 35,930, Bunty), demo_hi (demo profit, exam fees gone, fx__biz 16,720, Viraj). Queued in share order per page.
+- Facts checked: India gold duty 6% to 15% from 13 May 2026 (10% basic + 5% AIDC), GST on gold still 3% (GST 2.0), so about 18.45%
+  over the world rate; FY26 gold imports 71.98 billion dollars (FY25 58), 721 tonnes (757), Switzerland about 40%, UAE over 16%,
+  South Africa about 10% (Commerce Ministry via PTI); UAE: 99% investment gold zero rated, jewellery 5% VAT.
+- New helper split_eps/kit30.py: stage card, mood meter (FEAR to GREED), plan rows, tiles, EMA and a value line for split.py.
+- A fresh clone works fast with `git clone --filter=blob:none --single-branch --branch main` (the old shallow clone's pull hung 2 min).
+- Loudness: one gain pass from ebur128 + alimiter, measured and corrected once more, lands within 0.5 LU of -14.
+- Next EN rows by shares: tori.trades 5 worst habits (6,969), algovistra close not wick (5,854), ic_funded stop on the beach (5,554).
+  Next HI: boomingbulls 0.01 lot (clashes explain_lotsize), dollarswithprasad Day 1 (close to whatis_hi): the HI list needs a fresh scout.
