@@ -1374,7 +1374,9 @@
     "caption": "Hold winners longer, cut losers faster, with 2 lines \ud83d\udc47\n\nLine 1: VWAP, the volume weighted average price. The day's average price, weighted by how much traded at each level.\nLine 2: the 9 EMA, the average of the last 9 candles. It hugs price.\n\nThe rules:\n1\ufe0f\u20e3 Price above VWAP: only look for buys, the 9 EMA is your floor\n2\ufe0f\u20e3 Price below VWAP: only look for sells, the 9 EMA is your ceiling\n3\ufe0f\u20e3 Exit when a candle closes back through the 9 EMA\n\nWhere it fails: on a sideways day price crosses both lines again and again. No clean trend, no trade. Spot gold VWAP uses tick volume, so treat it as a guide, not a signal.\n\nSave this \ud83d\udccc and send it to a friend who trades gold \ud83d\udce4\n\n#xauusd #goldtrading #forextrading #learntrading #tradingforbeginners #priceaction #daytrading #trading #vwap\n\nExample chart, not live data. Education only, not financial advice."
    }
   },
-  "posted": {}
+  "posted": {
+   "xau": "https://www.instagram.com/reel/DhkzUughtrC/"
+  }
  },
  {
   "id": "fear",
@@ -1418,7 +1420,9 @@
     "caption": "Dubai wala sona sach mein sasta hai? Asli wajah ye hai \ud83d\udc47\n\nSone ka duniya ka base rate London mein din mein do baar tay hota hai (10:30 aur 15:00, London time). Phir har desh apna tax jodta hai.\n\n1\ufe0f\u20e3 India: May 2026 se import duty 15%, upar se 3% GST. Yaani duniya ke rate se lagbhag 18% upar\n2\ufe0f\u20e3 Dubai: 99% shuddh bar aur coin par VAT 0%, jewellery par 5%\n3\ufe0f\u20e3 Dono jagah jewellery par making charge alag\n\nIndia laate waqt customs ki limit aur duty ke niyam lagte hain. Kharidne se pehle check karo.\n\nSona sasta nahi, tax kam hai.\n\nSave karo \ud83d\udccc aur us dost ko bhejo jo Dubai ja raha hai \ud83d\udce4\n\n#gold #sona #goldrate #goldprice #financehindi #tradinghindi #forextradingindia #investinghindi #dubaigold\n\nSirf education ke liye, financial advice nahi."
    }
   },
-  "posted": {}
+  "posted": {
+   "xauhi": "https://www.instagram.com/reel/DhkzVHxNJlQ/"
+  }
  },
  {
   "id": "demo_hi",
