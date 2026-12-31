@@ -349,3 +349,15 @@ Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,
 - Loudness: one gain pass from ebur128 + alimiter, measured and corrected once more, lands within 0.5 LU of -14.
 - Next EN rows by shares: tori.trades 5 worst habits (6,969), algovistra close not wick (5,854), ic_funded stop on the beach (5,554).
   Next HI: boomingbulls 0.01 lot (clashes explain_lotsize), dollarswithprasad Day 1 (close to whatis_hi): the HI list needs a fresh scout.
+
+## 31 DEC STUDIO NOTE
+- xau 0 waiting (the 4 held items do not count), xauhi 0: made 2 + 2, not 3 + 3, on purpose: LEARNINGS (31 Dec) runs a 2 reels a day
+  test with formats 1 to 3 only and stories paused on xau, and the remaining proven rows were stories (orderflowgoblin), plain concept
+  lessons (algovistra), a second stop loss reel the same day (ic_funded) or a series trailer with no lesson (the_money_monk01 Dgef5drN8s7).
+  xau: lizard (financialmindlab 11,822, stop loss = the tail, recovery table), habits (tori.trades 6,969, 5 habit cheat sheet).
+  xauhi: locker_hi (generous_gyan 435,575, money guide with a doubt hook, Bunty), tola_hi (goldgalleryslalah 323,509, Bunty).
+- Every caption now opens with the send line (LEARNINGS 31 Dec), and the last voice line names who to send it to.
+- Facts checked: RBI locker rules (2021, in force 2022): liability up to 100 x annual rent; RBI gold loan directions (June 2025, from
+  1 Apr 2026): LTV 85% up to 2.5 lakh, 80% for 2.5 to 5 lakh, 75% above 5 lakh; 1 tola = 11.6638 g.
+- tighten.py needs `pip install soundfile` in a fresh workspace (it failed silently when the output was hidden).
+- The HI list needs a fresh scout: the next HI rows clash with English (0.01 lot, the well's risk tools) or repeat whatis_hi.
