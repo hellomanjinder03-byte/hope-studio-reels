@@ -361,3 +361,17 @@ Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,
   1 Apr 2026): LTV 85% up to 2.5 lakh, 80% for 2.5 to 5 lakh, 75% above 5 lakh; 1 tola = 11.6638 g.
 - tighten.py needs `pip install soundfile` in a fresh workspace (it failed silently when the output was hidden).
 - The HI list needs a fresh scout: the next HI rows clash with English (0.01 lot, the well's risk tools) or repeat whatis_hi.
+
+## 1 JAN STUDIO NOTE
+- xau 0 waiting (the 4 held items do not count), xauhi 0: made 2 + 2, keeping the LEARNINGS 2 reels a day test (runs to 2 Jan) and
+  its rule that xau drops psychology remakes. xau: lab (can labs make gold, things__explained 25,934, myth buster), goldbar (how a bar
+  is made, solomoonwisdom 6,292, below the 10K bar but the only proven non psychology EN row left besides stories and plain concept
+  lessons; the roadmap row clashes with the 19 Dec roadmap). xauhi: salary_hi (Papa 3,000 vs you 30,000 in grams, whiteboard_wealth
+  67,151, Bunty), k24_hi (why no 24K jewellery, learnerbytes_ 40,012, Bunty). Queued in share order per page.
+- Facts checked: CERN ALICE (May 2025) about 86 billion gold nuclei over 2015 to 2018 = about 29 picograms; Marathon Fusion (2025) is a
+  preprint plan (5,000 kg a year per GW projected), no plant; 1995 India gold about Rs 4,658 per 10 g. Today's India rate was not
+  confirmed by search, so salary_hi shows it as an example rate (14,000 a gram).
+- The goldbar episode file is split_eps/bar.py (voice prefix bar_en); the queue id and video are goldbar.
+- Reference videos from media.getanyapi.com download fine from the shell (curl, 200), so frame sheets can be made locally.
+- Lists of EN rows left: stories (orderflowgoblin, soovwrld), plain concept lessons (algovistra, masterofbulls9, OTE, candles part 2),
+  event reels (Fed, use before the late January FOMC). Both pages need a fresh scout for money guides and roadmaps.
