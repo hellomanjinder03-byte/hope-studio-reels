@@ -52,52 +52,50 @@ Raw numbers for each review: insights table saved in the review run (posts from 
   "wait, what?" history or nature fact a day at 19:00, like the Sharjah skulls.
 
 ## Gold pages (xau, xauhi)
-- 31 Dec, 7 days, reels 12 h to 7 days old: xau 19 reels, 205 followers (+0, fourth day without growth), 11,414 views, 9,843 reach,
-  57 shares, 151 saves, median 306. xauhi 19 reels, 16 followers (+0), 15,983 views, 14,207 reach, 77 shares, 89 saves, median 1,167.
-- SLUMP, BOTH PAGES: no reel posted after 28 Dec 13:00 UTC has passed 430 views except goldtest. xauhi, last 6 judged reels: jeweller_hi
-  422, aaina_hi 225, hallmark_hi 116, etf_hi 233, khabar_hi 262, import_hi 281; together 5 shares and 4 saves. xau, last 5 judged: smc24 342,
-  shortsell 145, rulelock 121, stuck 162, prob 106; together 3 shares, 7 saves. Under 12 h, not judged: vwap 119, fear 39, dubai_hi 202, demo_hi 145.
-  Cause not proven: the New Year holiday, 3 reels a day per page, and weaker formats all overlap. Too little data to separate them yet.
-- SKIP RULE BROKE: import_hi https://www.instagram.com/reel/DhkKSMMB1HP/ ("Agar India 1 saal sona na khareede") had 38.5% skip and
-  12.3 s watch but only 281 views at 16.8 h, 0 shares, 0 saves. khabar_hi and etf_hi held at 50% skip and stalled near 250. A good hold
-  no longer brings reach by itself: reels with 0 shares in the first hours are not pushed further. Shares are now the main signal.
-- BEST OF THE LAST DAY: import_hi 281 views (above). Nothing posted in the last 24 h earned a share on either page.
-- STILL THE WINNERS (7 days): smc5_hi roadmap https://www.instagram.com/reel/Dha7taPyqwL/ 1,524 views, 26 shares (1.96% of reach), 24 saves;
-  wkday time map https://www.instagram.com/reel/DhUtXBFh3d4/ 1,871 views, 23 shares (1.46%), 57 saves (3.62%); karat_hi money guide
-  https://www.instagram.com/reel/DhfAyuWs1yR/ 1,378 views, 12 shares, 10 saves, skip 42.8%; goldtest https://www.instagram.com/reel/DhfqCnRR0xO/
-  1,037 views, 7 shares, 6 saves, 19.4 s watch; smc5 https://www.instagram.com/reel/DhdgcSCpLz3/ 1,203 views, 17 saves.
-- MONEY GUIDES: doubt hooks win (karat_hi, goldtest). Info hooks and offers fail: jeweller_hi 422 (skip 70.6%), hallmark_hi 116 (64.2%),
-  etf_hi "Sona lene ke liye lakhon nahi chahiye" 233, 0 shares. A doubt about gold the viewer owns is the shareable part, not the fact.
-- STORIES ON xau ARE DONE FOR NOW: shortsell 145, rulelock 121 (skip 81.7%), prob 106 (skip 74%), all 0 shares. On xauhi aaina_hi 225,
-  khabar_hi 262. The 1,000+ story wins (greeddesk 1,192, avgdown 1,033) are 4 to 6 days old and have not repeated.
-- FORMAT RANKING (31 Dec, evidence first):
-  1. ROADMAP / CHEAT SHEET on a famous subject (smc5_hi, smc5, wkday): best shares and saves on both pages.
-  2. MONEY GUIDE WITH A DOUBT HOOK (karat_hi, goldtest). Info hooks fail (hallmark_hi 116, etf_hi 233).
-  3. TIME MAP WITH A FRESH DATE ANGLE (wkday 1,871, newyear 1,606 views 16 saves). Plain session times failed (goldday 320).
-  4. NUMBERED CHART LIST ENDING IN A DECISION (xau): basebox 815 views, 15 saves (2.16%). Others 200 to 300.
-  5. PEOPLE STORIES: paused on xau (last 4 under 170 views); at most every other day on xauhi, only with a money shock hook.
-  6. DROP: crowd stick figure stories on xau (trapped 296, 0 shares), BUY OR SELL quizzes (quiz4 122 views, 0 saves; do not post the queued
-     candlequiz), glossaries (smc24 342, words12 291), plain concept lessons (mothercandle 218, londonbox 228, stuck 162), legend stories on
-     xauhi (buffett_hi 113), sequels, gold price news. Aman series and legend_bnf: no post in 7 days, not judged; test one only if it
-     opens on a money shock.
-- DO (top priority, next 2 days, a test): post 2 reels per page per day, not 3, and only from formats 1 to 3. Every reel names who to send
-  it to in the last line and in the caption's first line ("Send this to whoever is buying gold this wedding season"). Judge the test on
-  2 Jan: if 2 a day brings a reel back over 1,000 views, keep it.
-- DO: one MONEY GUIDE a day whose first line makes the viewer doubt gold they own or are about to buy. Facts checked that day against BIS,
-  Dubai Municipality, Dubai Gold and Jewellery Group or the bank's own page. Numbered checks, a 3 rules save card.
-- DO: hook = a doubt or mistake about the viewer's gold, a count ("5 stages"), a real date, a money shock ("5 lakh: 18,000 up vs down").
-  Never "3 things X won't tell you", "a number tells you" or "you don't need lakhs" (info and offer hooks). One reel per slot, 3+ hours
-  apart; lessons 40 to 65 s (owner, 15 Dec). "comment WORD" goes last in the caption.
-- AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer; buyer guides explain purity, charges
-  and checks, never say gold will rise or tell anyone to buy); definition titles, "why does ..." questions, glossaries, sequels, quizzes, crowd on xau.
-- NEXT IDEAS xau: time map "1 Jan: gold's first trading week of 2027, the 3 days that matter" (fresh date, like newyear); money guide
-  "Bought gold in Dubai? 3 checks on your receipt before you leave the shop"; "22K or 24K in Dubai: one is wrong for daily wear"; roadmap
-  "Price action in the right order: 5 stages". xauhi: "916 likha hai, phir bhi 22 carat nahi? HUID se 10 second mein check karo"
-  (verify on the BIS Care app page); "Purana sona exchange karne gaye? 3 jagah paisa katta hai"; roadmap "Price action seekhne ka sahi
-  order: 5 stage". Rewrite queued info hooks into doubt hooks before they run.
-- SHARE FORMATS (reference research 15 Dec, 58 reels, 5 gold pages): 1. protect your money news + action list; 2. legend trader story;
-  3. N things cheat sheet; 4. myth buster + 3 rules; 5. one screen roadmap. STYLE refs: @wot.daily (pain in line 1, "Where it fails"
-  beat), @tradingkitab (open loop, numbered points, recap).
+- 1 Jan, 7 days, reels 12 h to 7 days old: xau 19 reels, 205 followers (+0, fifth day flat), 7,312 views, 6,376 reach, 24 shares,
+  80 saves, median 228 (31 Dec: 11,414 views, median 306). xauhi 19 reels, 16 followers (+0), 14,305 views, 12,751 reach, 71 shares,
+  79 saves, median 539. The older winners are leaving the window; xau is falling fastest.
+- BREAKOUT, xauhi, the first reel over 430 views since 28 Dec except goldtest: tola_hi https://www.instagram.com/reel/DhnYl6zB7I-/
+  1,351 views, 1,193 reach, 12 shares (1.01%), 8 saves, 25 likes, 13.2 s watch, skip 49.3%, at 10.7 h (under 12 h, so early, judge again
+  on 2 Jan). Why it worked: line 1 names who to send it to ("Shaadi ki shopping karne wale dost ko ye zaroor bhejo"), then a correction of
+  something the viewer is sure about ("1 tola = 10 gram" is wrong, it is 11.664 g), then what it costs them at the counter.
+- SAME SEND LINE, NO CORRECTION, NO RESULT: locker_hi https://www.instagram.com/reel/DhmvAZHOpS1/ 155 views, 0 shares, 1 save (16.8 h).
+  lizard (xau) https://www.instagram.com/reel/Dhmu7qZgFRG/ 149 views, 0 shares, though skip 45.5% and 11.4 s watch. habits (xau) 71 views,
+  skip 73% at 10.8 h. The send line helps only when the body corrects a belief the viewer holds about money they spend.
+- CORRECTION TO 31 Dec: import_hi https://www.instagram.com/reel/DhkKSMMB1HP/ (skip 35.4%, 13.8 s) grew from 281 to 539 views by 40.8 h with
+  0 shares and 0 saves. A low skip still buys a slow second push, but only shares bring a breakout in the first hours.
+- 2 A DAY TEST, day 1 (31 Dec, 2 reels per page): xauhi got tola_hi; xau got nothing over 150. One day is too little to judge: keep the test
+  to 2 Jan as planned.
+- STILL THE WINNERS (7 days): smc5_hi roadmap https://www.instagram.com/reel/Dha7taPyqwL/ 1,526 views, 26 shares (1.96%), 24 saves;
+  karat_hi https://www.instagram.com/reel/DhfAyuWs1yR/ 1,380 views, 12 shares, 10 saves; goldtest https://www.instagram.com/reel/DhfqCnRR0xO/
+  1,037 views, 7 shares, 6 saves, 19.4 s; smc5 https://www.instagram.com/reel/DhdgcSCpLz3/ 1,203 views, 17 saves. wkday and newyear left
+  the window. Best saves per reach on xau are glossaries (words12 2.38%, smc24 2.09%) but both stayed under 350 views.
+- FORMAT RANKING (1 Jan, evidence first):
+  1. MONEY GUIDE WITH A CORRECTION OR DOUBT HOOK (tola_hi 1,351 / 12 shares, karat_hi 1,380 / 12, goldtest 1,037 / 7). Now #1 on xauhi.
+     Info hooks still fail: hallmark_hi 117, etf_hi 235, dubai_hi 338, jeweller_hi 423.
+  2. ROADMAP / CHEAT SHEET on a famous subject (smc5_hi, smc5): best shares per reach, but no new one posted since 28 Dec.
+  3. TIME MAP WITH A FRESH DATE ANGLE (wkday, newyear, both now outside the window). Plain session times failed (goldday 320).
+  4. NUMBERED CHART LIST ENDING IN A DECISION (xau): basebox 817 views, 15 saves. Others 200 to 300.
+  5. PEOPLE STORIES: paused on xau (last 6: 106 to 300 views); xauhi last 4 (aaina_hi 225, khabar_hi 262, demo_hi 147) no better.
+  6. DROP: crowd stick figure stories (trapped 300, 0 shares), BUY OR SELL quizzes (quiz4 122, 0 saves), legend stories (buffett_hi 113),
+     mindset and habit remakes on xau (prob 106, fear 127, rulelock 121, vwap 123, lizard 149, habits 71), plain concept lessons, sequels,
+     gold price news. Aman series: no post in 7 days, not judged.
+- DO (top priority): xauhi leads every day with a tola_hi style money guide: send line naming a real buyer first, then "you think X, it is
+  really Y", then the rupee or dirham cost, then 3 checks on a save card. Facts checked that day against BIS, Dubai Municipality, Dubai Gold
+  and Jewellery Group or the bank's own page.
+- DO: xau stops remaking trading psychology reels. Its 2 slots: one English money guide for Dubai buyers (goldtest style, 1,037 views) and
+  one roadmap or time map. Keep the 2 a day test and one reel per slot, 3+ hours apart; lessons 40 to 65 s (owner, 15 Dec).
+- DO: hook = a wrong belief about the viewer's own gold, a count ("5 stages"), a real date, a money shock. Never "3 things X won't tell
+  you", "a number tells you" or "you don't need lakhs". "comment WORD" goes last in the caption.
+- AVOID: buy or sell calls, price targets, "works every time" (education only, keep the disclaimer; buyer guides explain purity, weight,
+  charges and checks, never say gold will rise or tell anyone to buy); definition titles, "why does ..." questions, quizzes, crowd, sequels.
+- NEXT IDEAS xau: "Bought gold in Dubai? 1 tola is not 10 grams: check the weight on your receipt" (English tola, verify the Dubai rate
+  page); "22K or 24K in Dubai: one is wrong for daily wear"; roadmap "Price action in the right order: 5 stages"; time map "Gold's first
+  full week of 2027: the 3 days that matter". xauhi: "916 likha hai, phir bhi 22 carat nahi? HUID se 10 second mein check karo" (BIS Care
+  app page); "Purana sona exchange karne gaye? 3 jagah paisa katta hai"; "Making charge 10% bola, bill pe 18% kaise?"; roadmap "Price
+  action seekhne ka sahi order: 5 stage". Rewrite queued info hooks into correction hooks before they run.
+- SHARE FORMATS (reference research 15 Dec, 58 reels, 5 gold pages): protect your money + action list; legend story; N things cheat sheet;
+  myth buster + 3 rules; one screen roadmap. STYLE refs: @wot.daily (pain in line 1), @tradingkitab (open loop, numbered, recap).
 
 ## Hope Studio (hope)
 - 16 Dec, 5 reels over 12 h old in 7 days, 4 followers: 115 views in total, median 24, 0 shares, 0 saves.
@@ -112,6 +110,8 @@ Raw numbers for each review: insights table saved in the review run (posts from 
 - TEST next: a money number in frame 1 ("Dh0. 10 minutes. A menu in 2 languages.") to pull skip under 60%.
 
 ## Log (newest first, one line per day)
+- 2027-01-01: followers xau 205 (+0), xauhi 16 (+0). Breakout tola_hi 1,351 views 12 shares 8 saves at 10.7 h (correction hook plus wedding send line).
+  xau 7 day views 7,312 (down from 11,414), nothing since 28 Dec over 343. Main change: correction money guide is #1; xau drops psychology remakes.
 - 2026-12-31: followers xau 205 (+0), xauhi 16 (+0). Slump: nothing posted after 28 Dec 13:00 UTC passed 430 views except goldtest 1,037. Best of the day import_hi 281,
   skip 38.5%, 0 shares: low skip no longer brings reach. xau stories 106 to 162. Main change: test 2 reels a day per page, formats 1 to 3 only, stories paused on xau.
 - 2026-12-30: followers xau 205 (down 2), xauhi 16 (+0). goldtest English money guide 1,033 views 7 shares 6 saves, 19.5 s watch (34.8 h). jeweller_hi 422, hallmark_hi
