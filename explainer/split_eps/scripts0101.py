@@ -25,7 +25,7 @@ BAR = {
   "So water washes it over a shaking table. The heavy gold sinks, and the dirt washes away.",
   "A furnace melts it at over 1,000 degrees, and the waste floats off. But silver and copper are still mixed in.",
   "So a refinery uses electricity to make it 99.99% pure, then pours it into a mold and stamps a serial number.",
-  "One big bank bar, about 12 kilos, is worth over a million dollars. Send this to the friend who buys gold bars."],
+  "One big bank bar, about 12 kilos, is worth over a million dollars. Save this, and send it to the friend who buys gold bars."],
  "vo": [
   "Spray paint a brick gold, and you have a gold bar. Until one scratch shows the brick.",
   "Real gold hides in rock, as specks too small to see. A tonne of rock can hold just a few grams.",
