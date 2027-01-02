@@ -1,3 +1,8 @@
+> SAFETY RULES, IRAN / ISRAEL / US CONFLICT (owner approved 2 Jan 2027, he lives in Dubai; override everything below): UAE facts only from WAM, UAE
+> ministries and UAE authorities, never anything negative about the UAE. NEVER draw or show strikes, missiles, interceptions, debris or damage in the
+> UAE (wd_dubaiblasts must not be used as a template). No casualty numbers, predictions, rumours, unconfirmed claims or sides. Sources conflict = leave it out.
+> Safe explainers and their slots: wd_safe_queue.json, shared parts in mk_eps/wd_safe.py.
+
 > WORLD DECODED 2.0 (owner, 19 Dec 2026 00:05): HINDI PAGE STOPPED (@worlddecodedhindi: no more builds or posts). ENGLISH ONLY.
 > The old flat paper / beige map look is RETIRED ("looks cheap, boring, all similar"). Every reel now uses the new look:
 > mk.py + wdx.py ("situation room": near black blue, lit country slabs with drop shadow, graticule, city lights, beacons with
