@@ -375,3 +375,16 @@ Rebuild queue: candlequiz (the.rumers quiz 50K + priyanshu.trdr 1.33M), tf3 (24,
 - Reference videos from media.getanyapi.com download fine from the shell (curl, 200), so frame sheets can be made locally.
 - Lists of EN rows left: stories (orderflowgoblin, soovwrld), plain concept lessons (algovistra, masterofbulls9, OTE, candles part 2),
   event reels (Fed, use before the late January FOMC). Both pages need a fresh scout for money guides and roadmaps.
+
+## 2 JAN STUDIO NOTE
+- xau 0 waiting (the 4 held items do not count), xauhi 0: made 2 + 2, keeping the LEARNINGS rule of 2 a day on xauhi and the xau plan
+  (English versions of the proven xauhi money guides for Dubai buyers). xau: goldtola (goldgalleryslalah 323,509, Dubai 10 tola bar =
+  116.64 g, example 400 AED a gram), karat (roshnideshmukhh 114,828, 24K/22K/21K/18K). xauhi, from a fresh keyword scan (the HI list had
+  no proven money guides left): huid_hi (ca.poojaonfinance DeTbhe7tjoo 150,658, BIS Care HUID check), exch_hi (roshnideshmukhh
+  DemjwWmxWA8 90,793, old gold exchange = sale, 12.5% LTCG, remaking instead). Queued in share order per page.
+- Facts checked: LTCG on gold over 24 months 12.5% without indexation (2026 rules pages); 2006 India gold about Rs 8,400 per 10 g;
+  HUID 6 characters, mandatory since 1 July 2021, BIS Care verifies purity, item type and jeweller and takes complaints; 10 tola bar 116.64 g.
+- Good HI scan queries for money guides: 'purana sona bechne par kitna milta hai', 'huid gold check', 'making charge gold hindi'.
+  Most jeweller bill and rate formula reels (marketians DJLZ1_Szfyd 377,742; pankush.chhabra DB_ejKfyy_h 69,649) repeat the
+  hallmark_hi rate formula: skip them. New page worth watching: roshnideshmukhh (two 90K+ share money guides).
+- git grep in the blob:none clone fetches blobs and hangs: use plain grep -r on the working tree for shortcode dedupe.
